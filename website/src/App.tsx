@@ -21,6 +21,16 @@ const AppPage = lazy(() =>
     default: module.AppPage,
   }))
 );
+const IndustriesPage = lazy(() =>
+  import('./pages/IndustriesPage').then((module) => ({
+    default: module.IndustriesPage,
+  }))
+);
+const FreightPage = lazy(() =>
+  import('./pages/freight/FreightPage').then((module) => ({
+    default: module.FreightPage,
+  }))
+);
 
 interface AppProps {
   initialTheme?: 'light' | 'dark';
@@ -71,6 +81,13 @@ function AppShell({
       )}
       <Suspense fallback={<PageFallback />}>
         <Routes>
+          <Route path="/industries" element={<IndustriesPage />} />
+          <Route path="/app/freight" element={<FreightPage isDark={isDark} theme={theme} setTheme={setTheme} />} />
+          <Route path="/app/freight/import" element={<FreightPage isDark={isDark} theme={theme} setTheme={setTheme} />} />
+          <Route path="/app/freight/dashboard" element={<FreightPage isDark={isDark} theme={theme} setTheme={setTheme} />} />
+          <Route path="/app/freight/jobs" element={<FreightPage isDark={isDark} theme={theme} setTheme={setTheme} />} />
+          <Route path="/app/freight/findings" element={<FreightPage isDark={isDark} theme={theme} setTheme={setTheme} />} />
+          <Route path="/app/freight/*" element={<FreightPage isDark={isDark} theme={theme} setTheme={setTheme} />} />
           <Route path="/app/*" element={<AppPage isDark={isDark} theme={theme} setTheme={setTheme} />} />
           <Route path="/privacy" element={<PrivacyPolicy />} />
           <Route path="/terms" element={<TermsOfService />} />
