@@ -156,8 +156,87 @@ export interface FreightRunResultBase {
   diagnostics: readonly FreightDiagnostic[];
 }
 
-export interface FreightSlice2Result extends FreightRunResultBase {
-  findings: readonly [];
+export type RuleId = 'R01' | 'R02' | 'R03' | 'R04' | 'R05' | 'R06';
+
+export type FindingCode =
+  | 'UNDERBILLING'
+  | 'EXCESS_SUPPLIER_COST'
+  | 'OUTSTANDING_RECEIVABLE'
+  | 'UNBILLED_REIMBURSEMENT'
+  | 'DUPLICATE_SUPPLIER_INVOICE'
+  | 'NEGATIVE_JOB_MARGIN';
+
+export type FindingEntityType =
+  | 'JOB'
+  | 'CUSTOMER_INVOICE'
+  | 'REIMBURSEMENT_CHARGE'
+  | 'SUPPLIER_INVOICE_GROUP';
+
+export type FindingSeverity = 'WARNING' | 'ERROR';
+
+export type FindingStatus = 'CANDIDATE';
+
+export interface FreightFindingEvidence {
+  file: FreightFileName;
+  sourceRow: number;
+  recordId: string;
+  reference: string;
+  amountPaisa: PaisaString;
+}
+
+export interface FreightFinding {
+  stableId: string;
+  ruleId: RuleId;
+  code: FindingCode;
+  jobId: string;
+  entityType: FindingEntityType;
+  entityId: string;
+  exposurePaisa: PaisaString | null;
+  dueStatus: InvoiceDueStatus | null;
+  severity: FindingSeverity;
+  status: FindingStatus;
+  provisional: boolean;
+  nextAction: string;
+  explanation: string;
+  evidence: readonly FreightFindingEvidence[];
+}
+
+export interface FreightFingerprint {
+  algorithm: 'fnv1a64-over-sorted-canonical-rows-v1';
+  value: string;
+  sourceDataRowCount: number;
+}
+
+export interface FreightSourceFile {
+  key: FreightFileKey;
+  fileName: FreightFileName;
+}
+
+export interface FreightJobOrigin {
+  jobId: string;
+  file: 'jobs.csv';
+  sourceRow: number;
+  origin: string;
+  destination: string;
+}
+
+export interface FreightRunResult extends FreightRunResultBase {
+  fingerprint: FreightFingerprint;
+  findings: readonly FreightFinding[];
+  runId: string;
+  analysisCutoff: IsoDateString;
+  sourceFiles: readonly FreightSourceFile[];
+  jobOrigins: readonly FreightJobOrigin[];
+}
+
+export type FreightSlice2Result = FreightRunResult;
+
+export type FreightExportName = 'summary' | 'jobs' | 'findings' | 'diagnostics' | 'invoiceBalances';
+
+export interface FreightExport {
+  name: FreightExportName;
+  fileName: string;
+  csv: string;
 }
 
 export interface FreightBlockedResult {
@@ -165,4 +244,4 @@ export interface FreightBlockedResult {
   diagnostics: readonly FreightDiagnostic[];
 }
 
-export type FreightAnalysisOutcome = FreightBlockedResult | FreightSlice2Result;
+export type FreightAnalysisOutcome = FreightBlockedResult | FreightRunResult;

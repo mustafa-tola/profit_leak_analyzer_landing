@@ -19,6 +19,8 @@ export interface ParsedJob {
   jobId: string;
   customerId: string;
   jobDate: string;
+  origin: string;
+  destination: string;
   status: string;
   expectedRevenue: bigint | null;
   expectedCost: bigint | null;
@@ -164,6 +166,8 @@ export function parseJobs(rows: readonly string[][]): ParsedJob[] {
       jobId,
       customerId: fields[INDEX.customerId],
       jobDate: fields[INDEX.jobDate],
+      origin: fields[INDEX.origin],
+      destination: fields[INDEX.destination],
       status: fields[INDEX.status],
       expectedRevenue,
       expectedCost,
