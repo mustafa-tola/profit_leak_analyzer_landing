@@ -15,6 +15,8 @@ import {
 } from './cutoffDuplicates';
 import { loadCsvFile } from './csv';
 import { isValidIsoDate } from './date';
+import { buildFreightFingerprint } from './fingerprint';
+import { buildFreightFindings } from './findings';
 import {
   createDiagnostic,
   cutoffDiagnostic,
@@ -27,6 +29,7 @@ import { buildMetrics } from './metrics';
 import { parseJobs, type ParsedJob } from './parseJobs';
 import { matchPayments } from './payments';
 import { parseTransactions, type ParsedTransaction } from './parseTransactions';
+import { buildFreightProvenance } from './provenance';
 import { buildInvoiceBalances } from './settlement';
 import { trimField } from './text';
 import type {
@@ -36,8 +39,6 @@ import type {
   FreightFileKey,
   FreightInputFiles,
 } from './types';
-
-const EMPTY_FINDINGS: readonly [] = [];
 
 function blocked(diagnostics: readonly OrderedDiagnostic[]): FreightBlockedResult {
   return { status: 'BLOCKED', diagnostics: finalizeDiagnostics(diagnostics) };
@@ -161,6 +162,13 @@ export function analyzeFreight(input: AnalyzeFreightInput): FreightAnalysisOutco
     rowsByFile[fileKey] = loaded.rows;
   }
 
+  const fingerprint = buildFreightFingerprint({
+    rowsByFile,
+    schemaVersion,
+    ruleVersion,
+    cutoff: input.cutoff,
+  });
+
   const primaryDiagnostics = primaryKeyDiagnostics(
     rowsByFile.jobs,
     rowsByFile.customerTransactions,
@@ -201,6 +209,21 @@ export function analyzeFreight(input: AnalyzeFreightInput): FreightAnalysisOutco
     ),
   );
 
+  const findings = buildFreightFindings({
+    jobs,
+    transactions,
+    settlements: paymentResult.settlements,
+    jobResults: metrics.jobs,
+    taint,
+  });
+  const provenance = buildFreightProvenance({
+    jobs,
+    fingerprint,
+    schemaVersion,
+    ruleVersion,
+    cutoff: input.cutoff,
+  });
+
   const rowCounts = countRows(
     jobs,
     transactions.filter((transaction) => transaction.kind === 'customer'),
@@ -226,10 +249,16 @@ export function analyzeFreight(input: AnalyzeFreightInput): FreightAnalysisOutco
     schemaVersion,
     ruleVersion,
     rowCounts,
-    dashboard: { ...metrics.dashboard, diagnosticCount: diagnostics.length },
+    dashboard: {
+      ...metrics.dashboard,
+      findingCount: findings.length,
+      diagnosticCount: diagnostics.length,
+    },
     jobs: metrics.jobs,
     invoiceBalances,
     diagnostics,
-    findings: EMPTY_FINDINGS,
+    findings,
+    fingerprint,
+    ...provenance,
   };
 }
