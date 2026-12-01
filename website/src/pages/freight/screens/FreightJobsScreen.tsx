@@ -7,14 +7,11 @@ import { EmptyState } from '../../../components/ui/EmptyState';
 import { Input } from '../../../components/ui/Input';
 import { Select } from '../../../components/ui/Select';
 import type {
-  FreightFileName,
-  FreightFinding,
   FreightJobResult,
   FreightRunResult,
 } from '../../../freight/index';
 import {
   FREIGHT_DUE_STATUS_LABELS,
-  FREIGHT_FINDING_LABELS,
   FREIGHT_JOB_STATUS_LABELS,
   FREIGHT_RELIABILITY_LABELS,
   formatFreightDate,
@@ -25,23 +22,17 @@ import {
 import {
   FreightDefinitionList,
   FreightPreviousResultCard,
-  FreightPrototypeLabel,
   FreightStateNotice,
   FreightStatusBadge,
 } from '../components/FreightPresentation';
+import { FreightFindingCard } from '../components/FreightFindingCard';
+import { FreightFinancialSignal } from '../components/FreightFinancialSignal';
+import { FreightJobList } from '../components/FreightJobList';
+import {
+  buildFinancialSignals,
+  formatFreightSourceLabel,
+} from '../components/freightViewModels';
 import type { FreightAction, FreightState } from '../freightState';
-
-function sourceFileLabel(file: FreightFileName): string {
-  if (file === 'jobs.csv') return 'Jobs file';
-  if (file === 'customer_transactions.csv') return 'Customer invoices and receipts';
-  return 'Supplier invoices and payments';
-}
-
-function jobTone(job: FreightJobResult): 'success' | 'warning' | 'info' {
-  if (job.status === 'CLOSED') return 'success';
-  if (job.status === 'BILLABLE') return 'info';
-  return 'warning';
-}
 
 export function FreightJobsScreen({
   state,
@@ -52,13 +43,20 @@ export function FreightJobsScreen({
 }) {
   const result = state.lastValidResult;
   const returnJobIdRef = useRef<string | null>(null);
-  const rowButtonRefs = useRef(new Map<string, HTMLButtonElement>());
+  const rowButtonRefs = useRef({
+    desktop: new Map<string, HTMLButtonElement>(),
+    mobile: new Map<string, HTMLButtonElement>(),
+  });
 
   useEffect(() => {
     if (state.selectedJobId !== null || returnJobIdRef.current === null) return;
     const jobId = returnJobIdRef.current;
     returnJobIdRef.current = null;
-    rowButtonRefs.current.get(jobId)?.focus();
+    const visibleButton = [
+      rowButtonRefs.current.desktop.get(jobId),
+      rowButtonRefs.current.mobile.get(jobId),
+    ].find((element) => element !== undefined && element.getClientRects().length > 0);
+    visibleButton?.focus();
   }, [state.selectedJobId]);
 
   const origins = useMemo(
@@ -101,8 +99,7 @@ export function FreightJobsScreen({
   };
 
   return (
-    <div className="space-y-6">
-      <FreightPrototypeLabel />
+    <div className="space-y-4 sm:space-y-5">
       <FreightStateNotice state={state} />
       {state.blocked !== null && result !== null && <FreightPreviousResultCard result={result} />}
 
@@ -151,7 +148,7 @@ export function FreightJobsScreen({
               />
               <Select
                 id="freight-job-status"
-                label="Status"
+                label="Job status"
                 value={state.jobStatus}
                 onChange={(event) =>
                   dispatch({
@@ -192,62 +189,19 @@ export function FreightJobsScreen({
               }
             />
           ) : (
-            <div className="table-wrap" role="region" aria-label="Jobs" tabIndex={0}>
-              <table className="table">
-                <thead>
-                  <tr>
-                    <th scope="col">Job</th>
-                    <th scope="col">Route</th>
-                    <th scope="col">Status</th>
-                    <th scope="col">Recorded profit</th>
-                    <th scope="col">Variance</th>
-                    <th scope="col">Margin</th>
-                    <th scope="col">Flag</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {filteredJobs.map((job) => {
-                    const origin = origins.get(job.jobId);
-                    return (
-                      <tr key={job.jobId}>
-                        <th scope="row" className="border-b border-line px-4 py-3.5 text-left text-sm font-semibold text-ink">
-                          <button
-                            type="button"
-                            ref={(element) => {
-                              if (element !== null) rowButtonRefs.current.set(job.jobId, element);
-                              else rowButtonRefs.current.delete(job.jobId);
-                            }}
-                            onClick={() => {
-                              returnJobIdRef.current = job.jobId;
-                              dispatch({ type: 'SELECT_JOB', jobId: job.jobId });
-                            }}
-                            className="rounded text-left font-semibold text-accent-ink underline-offset-4 hover:underline"
-                          >
-                            {job.jobId}
-                          </button>
-                        </th>
-                        <td className="text-sm text-muted">
-                          {origin !== undefined ? `${origin.origin} → ${origin.destination}` : 'Route not supplied'}
-                        </td>
-                        <td>
-                          <FreightStatusBadge tone={jobTone(job)}>
-                            {FREIGHT_JOB_STATUS_LABELS[job.status]}
-                          </FreightStatusBadge>
-                        </td>
-                        <td className="money">{formatFreightPaisa(job.recordedGrossProfitPaisa)}</td>
-                        <td className="money">{formatFreightMoneyOrDash(job.signedVariancePaisa)}</td>
-                        <td className="money">{formatFreightPercent(job.grossMarginPercent)}</td>
-                        <td>
-                          <FreightStatusBadge tone={job.provisional ? 'warning' : 'success'}>
-                            {job.provisional ? 'Provisional' : 'Complete'}
-                          </FreightStatusBadge>
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
+            <FreightJobList
+              jobs={filteredJobs}
+              origins={origins}
+              onSelect={(jobId) => {
+                returnJobIdRef.current = jobId;
+                dispatch({ type: 'SELECT_JOB', jobId });
+              }}
+              registerRowButton={(jobId, variant, element) => {
+                const buttons = rowButtonRefs.current[variant];
+                if (element === null) buttons.delete(jobId);
+                else buttons.set(jobId, element);
+              }}
+            />
           )}
         </>
       )}
@@ -269,6 +223,7 @@ function JobDetail({
   const origin = result.jobOrigins.find((item) => item.jobId === job.jobId);
   const balances = result.invoiceBalances.filter((balance) => balance.jobId === job.jobId);
   const findings = result.findings.filter((finding) => finding.jobId === job.jobId);
+  const signals = buildFinancialSignals(job);
   const variance =
     job.signedVariancePaisa === null
       ? 'A variance is not shown because the approved baseline is unknown or the records are not complete.'
@@ -277,7 +232,7 @@ function JobDetail({
         : `Recorded gross profit is ${formatFreightPaisa(job.favourableVariancePaisa)} above the approved baseline for comparable records.`;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-5">
       <Button
         variant="secondary"
         size="sm"
@@ -292,18 +247,29 @@ function JobDetail({
           <h2 id="freight-job-detail-heading" className="font-display text-2xl font-semibold text-ink">
             {job.jobId}
           </h2>
-          <FreightStatusBadge tone={jobTone(job)}>{FREIGHT_JOB_STATUS_LABELS[job.status]}</FreightStatusBadge>
-          <FreightStatusBadge tone={job.provisional ? 'warning' : 'success'}>
-            {job.provisional ? 'Provisional figures' : 'Complete records'}
+          <FreightStatusBadge tone="info">{FREIGHT_JOB_STATUS_LABELS[job.status]}</FreightStatusBadge>
+          <FreightStatusBadge tone={signals.figureQuality.tone}>
+            {signals.figureQuality.label}
           </FreightStatusBadge>
         </div>
         <p className="mt-1 text-sm text-muted">
           {origin !== undefined ? `${origin.origin} to ${origin.destination}` : 'Route not supplied'} · Analysis date{' '}
           {formatFreightDate(result.cutoff)}
         </p>
+        <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
+          <FreightFinancialSignal kind={signals.profit.kind} tone={signals.profit.tone}>
+            {signals.profit.label}
+          </FreightFinancialSignal>
+          <FreightFinancialSignal kind={signals.variance.kind} tone={signals.variance.tone}>
+            {signals.variance.label}
+          </FreightFinancialSignal>
+          <FreightFinancialSignal kind={signals.margin.kind} tone={signals.margin.tone}>
+            {signals.margin.label}
+          </FreightFinancialSignal>
+        </div>
       </section>
 
-      <section aria-labelledby="freight-job-numbers-heading" className="card p-5 sm:p-6">
+      <section aria-labelledby="freight-job-numbers-heading" className="card p-4 sm:p-5">
         <h3 id="freight-job-numbers-heading" className="font-display text-lg font-semibold text-ink">
           Numbers for this job
         </h3>
@@ -329,11 +295,11 @@ function JobDetail({
               },
               { label: 'Recorded gross profit', value: formatFreightPaisa(job.recordedGrossProfitPaisa) },
               {
-                label: 'Signed variance',
+                label: 'Difference from approved baseline',
                 value: formatFreightMoneyOrDash(job.signedVariancePaisa),
                 hint: job.signedVariancePaisa === null ? 'Unknown baseline' : undefined,
               },
-              { label: 'Gross margin', value: formatFreightPercent(job.grossMarginPercent) },
+              { label: 'Margin', value: formatFreightPercent(job.grossMarginPercent) },
               { label: 'Still to collect', value: formatFreightPaisa(job.receivablesPaisa) },
               { label: 'Still to pay', value: formatFreightPaisa(job.payablesPaisa) },
             ]}
@@ -342,9 +308,9 @@ function JobDetail({
         <p className="mt-4 text-sm text-muted">{variance}</p>
       </section>
 
-      <section aria-labelledby="freight-job-reliability-heading" className="card p-5 sm:p-6">
+      <section aria-labelledby="freight-job-reliability-heading" className="card p-4 sm:p-5">
         <h3 id="freight-job-reliability-heading" className="font-display text-lg font-semibold text-ink">
-          How reliable are these figures?
+          How complete are these figures?
         </h3>
         <ul className="mt-3 space-y-2 text-sm text-muted">
           <li>Revenue records: {FREIGHT_RELIABILITY_LABELS[job.reliability.revenue]}.</li>
@@ -355,7 +321,7 @@ function JobDetail({
         </ul>
       </section>
 
-      <section aria-labelledby="freight-job-balances-heading" className="card p-5 sm:p-6">
+      <section aria-labelledby="freight-job-balances-heading" className="card p-4 sm:p-5">
         <h3 id="freight-job-balances-heading" className="font-display text-lg font-semibold text-ink">
           Invoice balances and due status
         </h3>
@@ -402,31 +368,16 @@ function JobDetail({
         <p className="mt-3 text-xs text-muted">Balances are not losses or profit adjustments.</p>
       </section>
 
-      <section aria-labelledby="freight-job-review-heading" className="card p-5 sm:p-6">
+      <section aria-labelledby="freight-job-review-heading" className="card p-4 sm:p-5">
         <h3 id="freight-job-review-heading" className="font-display text-lg font-semibold text-ink">
           Review items for this job
         </h3>
         {findings.length === 0 ? (
           <p className="mt-2 text-sm text-muted">No review items were raised for this job.</p>
         ) : (
-          <ul className="mt-4 space-y-4">
+          <ul className="mt-4 space-y-3">
             {findings.map((finding) => (
-              <li key={finding.stableId} className="border-b border-line/60 pb-4 last:border-b-0 last:pb-0">
-                <div className="flex flex-wrap items-center gap-2">
-                  <h4 className="text-sm font-semibold text-ink">{FREIGHT_FINDING_LABELS[finding.code]}</h4>
-                  <FreightStatusBadge tone="warning">Candidate for review</FreightStatusBadge>
-                  {finding.provisional && (
-                    <FreightStatusBadge tone="info">Provisional</FreightStatusBadge>
-                  )}
-                </div>
-                <p className="money mt-2 text-sm text-ink">
-                  {finding.exposurePaisa === null
-                    ? 'Amount not calculated'
-                    : formatFreightPaisa(finding.exposurePaisa)}
-                </p>
-                <p className="mt-1 text-sm text-muted">{finding.explanation}</p>
-                <p className="mt-1 text-sm text-ink">Action: {finding.nextAction}</p>
-              </li>
+              <FreightFindingCard key={finding.stableId} finding={finding} />
             ))}
           </ul>
         )}
@@ -439,7 +390,7 @@ function JobDetail({
         </Link>
       </section>
 
-      <details className="card p-5 sm:p-6">
+      <details className="card p-4 sm:p-5">
         <summary className="cursor-pointer text-sm font-semibold text-ink">Source details</summary>
         <div className="mt-4 space-y-4 text-sm">
           <div>
@@ -448,7 +399,7 @@ function JobDetail({
               {balances.length === 0 && <li>No accepted invoice records.</li>}
               {balances.map((balance) => (
                 <li key={`${balance.file}-${balance.recordId}-source`}>
-                  {sourceFileLabel(balance.file)} · {balance.recordId} · {balance.documentRef} ·{' '}
+                  {formatFreightSourceLabel(balance.file)} · {balance.documentRef} ·{' '}
                   {formatFreightPaisa(balance.amountPaisa)}
                 </li>
               ))}
@@ -458,10 +409,10 @@ function JobDetail({
             <h4 className="font-semibold text-ink">Review item evidence</h4>
             <ul className="mt-2 space-y-1 text-muted">
               {findings.length === 0 && <li>No review item evidence.</li>}
-              {findings.flatMap((finding: FreightFinding) =>
+              {findings.flatMap((finding) =>
                 finding.evidence.map((evidence) => (
-                  <li key={`${finding.stableId}-${evidence.file}-${evidence.sourceRow}`}>
-                    {sourceFileLabel(evidence.file)} · row {evidence.sourceRow} · {evidence.reference} ·{' '}
+                  <li key={`${finding.stableId}-${evidence.file}-${evidence.reference}`}>
+                    {formatFreightSourceLabel(evidence.file)} · {evidence.reference} ·{' '}
                     {formatFreightPaisa(evidence.amountPaisa)}
                   </li>
                 )),

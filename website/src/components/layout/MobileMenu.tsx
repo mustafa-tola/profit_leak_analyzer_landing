@@ -116,8 +116,8 @@ export function WorkspaceHeader({
     try {
       if (navigator.share) {
         await navigator.share({
-          title: `Marginovia Run ${run?.run_id.slice(0, 8) ?? ''}`,
-          text: run ? `Seller ${run.seller_id} · ${run.analysis_quality}` : 'Marginovia workspace',
+          title: 'Marginovia analysis',
+          text: 'Review this analysis in Marginovia.',
           url,
         });
       } else if (navigator.clipboard?.writeText) {
@@ -142,12 +142,12 @@ export function WorkspaceHeader({
   };
 
   const viewLabels: Record<string, string> = {
-    dashboard: 'COD Analysis',
+    dashboard: 'Seller overview',
     upload: 'Upload & Analyze',
     exceptions: 'Exceptions',
     settlements: 'Settlements',
     reports: 'Reports',
-    history: 'Run History',
+    history: 'Previous analyses',
     settings: 'Settings',
     help: 'Help & Support',
   };
@@ -177,11 +177,22 @@ export function WorkspaceHeader({
           {viewLabels[view]}
         </h1>
         {view === 'dashboard' && run && (
-          <p className="flex flex-wrap gap-x-3 gap-y-0.5 text-xs font-medium text-muted">
-            <span>Seller <span className="text-ink">{run.seller_id}</span></span>
-            <span>Run <span className="font-mono text-ink">{run.run_id.slice(0, 8)}</span></span>
-            <span className="whitespace-nowrap">As of <span className="text-ink">{run.as_of_date ?? '—'}</span></span>
-          </p>
+          <div className="mt-0.5 text-xs font-medium text-muted">
+            <p>Analysis date {run.as_of_date ?? 'not available'}</p>
+            <details className="mt-0.5">
+              <summary className="w-fit cursor-pointer hover:text-ink">Analysis details</summary>
+              <dl className="mt-1 space-y-0.5">
+                <div>
+                  <dt className="inline">Seller: </dt>
+                  <dd className="inline text-ink">{run.seller_id}</dd>
+                </div>
+                <div>
+                  <dt className="inline">Run: </dt>
+                  <dd className="inline font-mono text-ink">{run.run_id.slice(0, 8)}</dd>
+                </div>
+              </dl>
+            </details>
+          </div>
         )}
       </div>
       <div className="col-span-2 flex flex-wrap items-center justify-end gap-2 md:shrink-0">
@@ -235,9 +246,7 @@ export function WorkspaceHeader({
                 </div>
                 {run ? (
                   <div className="space-y-3 px-4 py-4 text-sm">
-                    <p className="text-muted">
-                      Run <span className="font-mono font-medium text-ink">{run.run_id.slice(0, 8)}</span>
-                    </p>
+                    <p className="font-medium text-ink">Analysis ready</p>
                     <p className="text-muted">{run.quality_message}</p>
                     <dl className="space-y-1.5 rounded-lg bg-canvas p-3 text-xs">
                       <div className="flex justify-between gap-3">
@@ -272,7 +281,7 @@ export function WorkspaceHeader({
                         }}
                         className="rounded-lg border border-line px-3 py-1.5 text-xs font-semibold text-ink hover:bg-subtle"
                       >
-                        Run history
+                        Previous analyses
                       </button>
                     </div>
                   </div>

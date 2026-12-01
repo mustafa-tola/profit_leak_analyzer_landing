@@ -1,21 +1,21 @@
 import type { Dispatch } from 'react';
-import { FileSpreadsheet, Loader2, UploadCloud } from 'lucide-react';
-import { Alert } from '../../../components/ui/Alert';
+import { FileSpreadsheet, UploadCloud } from 'lucide-react';
 import { Button } from '../../../components/ui/Button';
 import { EmptyState } from '../../../components/ui/EmptyState';
 import { Input } from '../../../components/ui/Input';
 import type { FreightFileKey } from '../../../freight/index';
-import { FREIGHT_STATUS_BANNERS } from '../freightFormat';
 import { downloadFreightFile } from '../freightDownload';
 import {
   FREIGHT_SAMPLE_FILE_NAMES,
   FREIGHT_TEMPLATES,
   loadFreightSample,
 } from '../freightSamples';
+import { FreightFilePicker } from '../components/FreightFilePicker';
 import {
   FreightPreviousResultCard,
   FreightStateNotice,
 } from '../components/FreightPresentation';
+import { buildFileSelectionView } from '../components/freightViewModels';
 import type { FreightAction, FreightState } from '../freightState';
 
 const FILE_SLOTS: ReadonlyArray<{
@@ -23,7 +23,7 @@ const FILE_SLOTS: ReadonlyArray<{
   label: string;
   hint: string;
 }> = [
-  { key: 'jobs', label: 'Jobs', hint: 'One row for each freight job.' },
+  { key: 'jobs', label: 'Freight jobs', hint: 'One row for each freight job.' },
   {
     key: 'customerTransactions',
     label: 'Customer invoices and receipts',
@@ -59,6 +59,8 @@ export function FreightImportScreen({
     dispatch({ type: 'LOAD_SAMPLE', ...sample });
   };
 
+  const hasAnyFile = Object.values(state.files).some((bytes) => bytes !== null);
+
   return (
     <div className="grid gap-6 lg:grid-cols-12" aria-busy={state.loading}>
       <section className="lg:col-span-8" aria-labelledby="freight-import-heading">
@@ -66,12 +68,12 @@ export function FreightImportScreen({
           Load freight data
         </h2>
         <p className="mt-1 text-sm text-muted">
-          Use the sample data or choose three CSV files. Nothing is uploaded.
+          Try the sample, or choose the three files below. Files stay in this browser.
         </p>
 
-        <div className="card mt-5 p-5 sm:p-6">
-          <div className="flex flex-wrap items-end gap-3">
-            <div className="min-w-[12rem] flex-1">
+        <div className="card mt-5 p-4 sm:p-5">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end">
+            <div className="min-w-0 flex-1">
               <Input
                 id="freight-analysis-date"
                 label="Analysis date"
@@ -81,73 +83,73 @@ export function FreightImportScreen({
                 hint="Records dated after this day are excluded."
               />
             </div>
-            <Button
-              variant="secondary"
-              leftIcon={<FileSpreadsheet className="h-4 w-4 shrink-0" aria-hidden="true" />}
-              onClick={loadSample}
-            >
-              Load sample data
-            </Button>
+            <div className="shrink-0">
+              <Button
+                leftIcon={<FileSpreadsheet className="h-4 w-4 shrink-0" aria-hidden="true" />}
+                onClick={loadSample}
+                className="min-h-11"
+              >
+                Load sample data
+              </Button>
+              <p className="mt-1 text-xs text-muted">One click opens the example analysis.</p>
+            </div>
           </div>
 
-          <div className="mt-6 space-y-5">
-            {FILE_SLOTS.map((slot) => (
-              <div key={slot.key} className="rounded-[14px] border border-line bg-canvas p-4">
-                <div className="flex flex-wrap items-start justify-between gap-3">
-                  <div>
-                    <h3 className="text-sm font-semibold text-ink">{slot.label}</h3>
-                    <p className="mt-0.5 text-xs text-muted">{slot.hint}</p>
-                  </div>
-                  <Button
-                    variant="text"
-                    size="sm"
-                    onClick={() =>
-                      downloadFreightFile(
-                        FREIGHT_TEMPLATES[slot.key].fileName,
-                        FREIGHT_TEMPLATES[slot.key].csv,
-                      )
-                    }
-                  >
-                    Download template
-                  </Button>
-                </div>
-                <div className="mt-3">
-                  <Input
-                    id={`freight-file-${slot.key}`}
-                    label={`Choose file for ${slot.label}`}
-                    type="file"
-                    accept=".csv,text/csv"
-                    onChange={(event) =>
-                      void handleFile(slot.key, event.target.files?.[0] ?? null)
-                    }
-                    hint={`Expected name: ${FREIGHT_SAMPLE_FILE_NAMES[slot.key]}`}
-                  />
-                </div>
-                <div className="mt-2 flex flex-wrap items-center gap-3">
-                  {state.inputNames[slot.key] !== '' && (
-                    <p className="text-xs text-muted">Selected: {state.inputNames[slot.key]}</p>
-                  )}
-                  {state.files[slot.key] !== null && (
+          <div className="mt-6 space-y-4">
+            {FILE_SLOTS.map((slot) => {
+              const view = buildFileSelectionView({
+                bytes: state.files[slot.key],
+                name: state.inputNames[slot.key],
+                rowCounts: state.lastValidResult?.rowCounts[slot.key] ?? null,
+              });
+              return (
+                <div key={slot.key} className="rounded-[14px] border border-line bg-canvas p-4">
+                  <div className="flex flex-wrap items-start justify-between gap-3">
+                    <div>
+                      <h3 className="text-sm font-semibold text-ink">{slot.label}</h3>
+                      <p className="mt-0.5 text-xs text-muted">{slot.hint}</p>
+                    </div>
                     <Button
                       variant="text"
                       size="sm"
-                      onClick={() => handleFile(slot.key, null)}
+                      onClick={() =>
+                        downloadFreightFile(
+                          FREIGHT_TEMPLATES[slot.key].fileName,
+                          FREIGHT_TEMPLATES[slot.key].csv,
+                        )
+                      }
                     >
-                      Remove
+                      Download template
                     </Button>
-                  )}
+                  </div>
+                  <div className="mt-3">
+                    <FreightFilePicker
+                      id={`freight-file-${slot.key}`}
+                      label={slot.label}
+                      hint={`Expected name: ${FREIGHT_SAMPLE_FILE_NAMES[slot.key]}`}
+                      selected={view.selected}
+                      displayName={view.displayName}
+                      sizeText={view.sizeText}
+                      rowCountText={view.rowCountText}
+                      onSelect={(file) => handleFile(slot.key, file)}
+                      onRemove={() => handleFile(slot.key, null)}
+                    />
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
 
-          <p className="mt-5 text-xs text-muted">Up to 1 MB and 1,000 data rows per file.</p>
+          <p className="mt-5 text-xs text-muted">
+            Each file can be up to 1 MB and 1,000 records.
+          </p>
           <div className="mt-5 flex flex-wrap items-center gap-3">
             <Button
               leftIcon={<UploadCloud className="h-4 w-4 shrink-0" aria-hidden="true" />}
               onClick={onAnalyze}
               disabled={state.loading}
               isLoading={state.loading}
+              className="min-h-11"
             >
               Check data and analyse
             </Button>
@@ -159,18 +161,14 @@ export function FreightImportScreen({
               Start over
             </Button>
           </div>
+          <p className="mt-2 text-xs text-muted">
+            If a check fails, the message will tell you what to fix.
+          </p>
         </div>
 
         <div className="mt-6 space-y-4">
           {state.loading ? (
-            <div
-              role="status"
-              aria-busy="true"
-              className="flex items-center gap-3 rounded-[14px] border border-accent/30 bg-accent-soft px-4 py-3.5 text-sm text-accent-ink"
-            >
-              <Loader2 className="h-4 w-4 shrink-0 animate-spin" aria-hidden="true" />
-              <span>{FREIGHT_STATUS_BANNERS.loading}</span>
-            </div>
+            <FreightStateNotice state={state} />
           ) : state.blocked ? (
             <>
               <FreightStateNotice state={state} />
@@ -182,14 +180,13 @@ export function FreightImportScreen({
             <FreightStateNotice state={state} />
           ) : (
             <EmptyState
-              title={FREIGHT_STATUS_BANNERS.empty}
-              description="Load the sample data or choose your own files, then run the checks."
-              icon={<FileSpreadsheet className="h-5 w-5 text-muted" aria-hidden="true" />}
-              action={
-                <Button variant="secondary" onClick={loadSample}>
-                  Load sample data
-                </Button>
+              title={hasAnyFile ? 'Files ready to check' : 'No files selected yet'}
+              description={
+                hasAnyFile
+                  ? 'Choose Check data and analyse when you are ready.'
+                  : 'Load the sample data, or choose the files listed above.'
               }
+              icon={<FileSpreadsheet className="h-5 w-5 text-muted" aria-hidden="true" />}
             />
           )}
         </div>
@@ -202,20 +199,15 @@ export function FreightImportScreen({
       </section>
 
       <aside className="lg:col-span-4" aria-labelledby="freight-import-notes-heading">
-        <div className="card p-5 sm:p-6 lg:sticky lg:top-6">
+        <div className="card p-4 sm:p-5 lg:sticky lg:top-6">
           <h2 id="freight-import-notes-heading" className="font-display text-lg font-semibold text-ink">
             Before you start
           </h2>
           <ul className="mt-3 space-y-3 text-sm text-muted">
-            <li>• The files stay in this browser. No financial data is sent anywhere.</li>
-            <li>• The sample uses twelve made-up jobs so you can try the full flow.</li>
-            <li>• Review items are candidates for a person to check, not confirmed losses.</li>
-            <li>• Invoice balances are amounts still to collect or pay, not profit adjustments.</li>
+            <li>Files stay in this browser. Nothing is uploaded.</li>
+            <li>Review items are candidates for a person to check, not confirmed losses.</li>
+            <li>Invoice balances are amounts still to collect or pay, not profit adjustments.</li>
           </ul>
-          <Alert variant="info" className="mt-5">
-            If a file is rejected, the message will say what to correct. A failed run never replaces a
-            previous successful analysis.
-          </Alert>
           <details className="mt-5 border-t border-line pt-4">
             <summary className="cursor-pointer text-sm font-semibold text-ink">Source details</summary>
             <ul className="mt-2 space-y-1 text-xs text-muted">
@@ -226,9 +218,6 @@ export function FreightImportScreen({
               ))}
             </ul>
           </details>
-          <p className="mt-4 text-xs text-muted">
-            Data checks run in your browser only when you choose to analyse.
-          </p>
         </div>
       </aside>
     </div>

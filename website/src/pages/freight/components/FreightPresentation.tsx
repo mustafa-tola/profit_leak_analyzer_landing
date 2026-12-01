@@ -27,7 +27,7 @@ const STATUS_ICON_CLASSES: Record<FreightTone, string> = {
 };
 
 export function FreightPrototypeLabel() {
-  return <SampleBadge label="Prototype · synthetic data only" />;
+  return <SampleBadge label="Preview · sample data only" />;
 }
 
 export function FreightStatusIcon({ tone }: { tone: FreightTone }) {

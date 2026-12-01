@@ -1,7 +1,7 @@
 import React from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
 import { SignedIn, SignedOut, SignIn, useAuth } from '@clerk/clerk-react';
-import { ShieldCheck } from 'lucide-react';
+import { SignInBrandPanel } from '../../components/auth/SignInBrandPanel';
 import { Footer } from '../../components/Footer';
 import { Navbar } from '../../components/Navbar';
 import { FreightWorkspace } from './FreightWorkspace';
@@ -32,19 +32,24 @@ export function FreightPage({
     return (
       <main className="mx-auto max-w-3xl px-5 py-16 sm:px-6">
         <div className="card p-6 sm:p-8">
-          <p className="text-sm font-semibold text-accent-ink">Freight forwarding preview</p>
-          <h1 className="mt-2 font-display text-2xl font-semibold text-ink sm:text-3xl">
-            Sign-in setup required
-          </h1>
-          <p className="mt-3 text-sm leading-relaxed text-muted">
-            This protected preview needs sign-in to be configured. Return to the home page or contact support.
-          </p>
-          <a
-            href="/"
-            className="mt-6 inline-flex items-center text-sm font-semibold text-accent-ink underline-offset-4 hover:underline"
+          <SignInBrandPanel
+            eyebrow="Marginovia freight preview"
+            heading="Sign-in setup needed"
+            description="This protected preview needs sign-in to be configured. Return to the home page if you are just exploring."
           >
-            Return to the home page
-          </a>
+            <details className="mt-5 border-t border-line pt-4">
+              <summary className="cursor-pointer text-sm font-semibold text-ink">Technical setup details</summary>
+              <p className="mt-2 text-sm text-muted">
+                Contact the demo owner if sign-in needs to be configured for this preview.
+              </p>
+            </details>
+            <a
+              href="/"
+              className="mt-6 inline-flex items-center text-sm font-semibold text-accent-ink underline-offset-4 hover:underline"
+            >
+              Return to the home page
+            </a>
+          </SignInBrandPanel>
         </div>
       </main>
     );
@@ -54,22 +59,12 @@ export function FreightPage({
     <main className="min-h-screen bg-canvas text-ink">
       <SignedOut>
         <Navbar theme={theme} onToggleTheme={() => setTheme((current) => (current === 'dark' ? 'light' : 'dark'))} />
-        <div className="mx-auto grid max-w-6xl gap-8 px-5 py-12 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-start lg:py-16">
-          <section className="space-y-6">
-            <div>
-              <p className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-xs font-semibold uppercase tracking-wide text-muted shadow-soft">
-                <ShieldCheck className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
-                Protected preview
-              </p>
-              <h1 className="mt-4 font-display text-3xl font-semibold leading-tight text-ink sm:text-4xl">
-                Sign in to open the freight forwarding preview.
-              </h1>
-              <p className="mt-3 max-w-xl text-base leading-relaxed text-muted">
-                The sample data stays in your browser. You can review jobs, check review items and download CSV
-                results.
-              </p>
-            </div>
-          </section>
+        <div className="mx-auto grid max-w-6xl gap-8 px-5 py-12 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(22rem,0.9fr)] lg:items-start lg:gap-12 lg:py-16">
+          <SignInBrandPanel
+            eyebrow="Marginovia freight preview"
+            heading="Sign in to try the freight preview"
+            description="Use sample freight jobs to explore profit differences and review items. Your files stay in this browser."
+          />
           <section aria-label="Sign in" className="card flex justify-center p-4 sm:p-6 lg:sticky lg:top-24">
             <SignIn
               routing="hash"
