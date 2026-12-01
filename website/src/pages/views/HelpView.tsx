@@ -25,8 +25,8 @@ const articles: HelpArticle[] = [
     icon: <Upload className="h-4 w-4" aria-hidden="true" />,
     content: [
       'Open Upload & Analyze and choose Orders, Shipments and Settlements CSVs. Allocations are optional and are used only when a batch remittance needs shipment-level attribution.',
-      'Every row must carry a seller_id matching your verified organization claim. The engine normalizes and validates rows before reconciliation; rejected rows are reported and excluded from totals.',
-      'Open the resulting run from Dashboard or Previous Runs. Financial totals come from matched evidence; exceptions are provisional findings that need review.',
+      'Every row must carry your account identifier matching your verified organization claim. The engine normalizes and validates rows before reconciliation; rejected rows are reported and excluded from totals.',
+      'Open the resulting run from Seller overview or Previous analyses. Financial totals come from matched evidence; exceptions are provisional findings that need review.',
       'Download summary, exception or settlement CSVs from the Reports screen or the Export button in the header.',
     ],
   },
@@ -116,7 +116,7 @@ export function HelpView({ onViewChange, onExport }: HelpViewProps) {
             <div className="mt-4 flex flex-wrap items-center gap-3">
               <Link
                 to="/privacy"
-                className="inline-flex items-center justify-center gap-2 rounded-[9px] bg-accent px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/30"
+                className="inline-flex items-center justify-center gap-2 rounded-[9px] bg-accent px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
               >
                 Privacy &amp; terms
               </Link>
@@ -176,7 +176,7 @@ function ArticleCard({
         <button
           type="button"
           onClick={onToggle}
-          className="rounded-md p-1 text-[#B8CBD4] transition hover:text-[#0B1F44] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/30"
+          className="rounded-md p-1 text-[#B8CBD4] transition hover:text-[#0B1F44] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
           aria-label={`${open ? 'Close' : 'Read'} ${article.title}`}
           aria-expanded={open}
           aria-controls={`help-content-${article.id}`}
@@ -208,7 +208,7 @@ function QuickAction({
     <button
       type="button"
       onClick={onClick}
-      className="flex w-full items-center gap-3 rounded-lg border border-line bg-surface p-3 text-left transition hover:bg-[#F1F5F9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/30"
+      className="flex w-full items-center gap-3 rounded-lg border border-line bg-surface p-3 text-left transition hover:bg-[#F1F5F9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
     >
       <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#E2E8F0] text-[#0B1F44]">{icon}</div>
       <div>

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useReducer, useRef } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { analyzeFreight } from '../../freight/index';
 import { FreightNav } from './components/FreightNav';
+import { FreightPrototypeLabel } from './components/FreightPresentation';
 import { FreightDashboardScreen } from './screens/FreightDashboardScreen';
 import { FreightFindingsScreen } from './screens/FreightFindingsScreen';
 import { FreightImportScreen } from './screens/FreightImportScreen';
@@ -73,7 +74,8 @@ export function FreightWorkspace({ isDark }: { isDark: boolean }) {
           <span className="text-sm text-muted" aria-hidden="true">
             /
           </span>
-          <span className="text-sm font-medium text-ink">Freight forwarding preview</span>
+          <span className="text-sm font-medium text-ink">Freight forwarding</span>
+          <FreightPrototypeLabel />
           <Link to="/" className="ml-auto text-sm font-medium text-accent-ink underline-offset-4 hover:underline">
             Back to home
           </Link>
@@ -89,7 +91,9 @@ export function FreightWorkspace({ isDark }: { isDark: boolean }) {
             onAnalyze={analyze}
           />
         )}
-        {screen === 'dashboard' && <FreightDashboardScreen state={state} />}
+        {screen === 'dashboard' && (
+          <FreightDashboardScreen state={state} dispatch={dispatch} />
+        )}
         {screen === 'jobs' && <FreightJobsScreen state={state} dispatch={dispatch} />}
         {screen === 'findings' && <FreightFindingsScreen state={state} dispatch={dispatch} />}
       </main>

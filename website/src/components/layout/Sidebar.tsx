@@ -22,12 +22,12 @@ type SidebarItem = {
 };
 
 const SIDEBAR_ITEMS: SidebarItem[] = [
-  { id: 'dashboard', label: 'Dashboard', icon: <LayoutDashboard className="h-4 w-4" aria-hidden="true" /> },
+  { id: 'dashboard', label: 'Seller overview', icon: <LayoutDashboard className="h-4 w-4" aria-hidden="true" /> },
   { id: 'upload', label: 'Upload & Analyze', icon: <FileUp className="h-4 w-4" aria-hidden="true" /> },
   { id: 'exceptions', label: 'Exceptions', icon: <ShieldAlert className="h-4 w-4" aria-hidden="true" /> },
   { id: 'settlements', label: 'Settlements', icon: <FileCheck className="h-4 w-4" aria-hidden="true" /> },
   { id: 'reports', label: 'Reports', icon: <FileText className="h-4 w-4" aria-hidden="true" /> },
-  { id: 'history', label: 'Previous Runs', icon: <History className="h-4 w-4" aria-hidden="true" /> },
+  { id: 'history', label: 'Previous analyses', icon: <History className="h-4 w-4" aria-hidden="true" /> },
 ];
 
 interface SidebarProps {

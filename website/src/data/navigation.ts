@@ -6,5 +6,5 @@ export const navLinks: NavLink[] = [
 { label: 'Demo', href: '#demo' },
 { label: 'Pricing', href: '#pricing' },
 { label: 'Industries', href: 'industries' },
-{ label: 'Analyze', href: 'app' },
+{ label: 'Seller workspace', href: 'app' },
 { label: 'FAQs', href: '#faqs' }];

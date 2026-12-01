@@ -63,7 +63,7 @@ export function ExceptionsView({ run }: ExceptionsViewProps) {
       <div className="rounded-lg border border-dashed border-line bg-surface p-10 text-center">
         <AlertTriangle className="mx-auto h-10 w-10 text-muted" aria-hidden="true" />
         <h2 className="mt-3 font-display text-lg font-semibold text-ink">No analysis selected</h2>
-        <p className="mt-1 text-sm text-muted">Open a run from Dashboard or History to review exceptions.</p>
+        <p className="mt-1 text-sm text-muted">Open a run from Seller overview or Previous analyses to review exceptions.</p>
       </div>
     );
   }

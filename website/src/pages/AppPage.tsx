@@ -1,7 +1,8 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { SignedIn, SignedOut, SignIn, useAuth, useUser } from '@clerk/clerk-react';
-import { AlertCircle, FileSpreadsheet, LayoutDashboard, ShieldCheck } from 'lucide-react';
+import { AlertCircle, FileSpreadsheet, LayoutDashboard } from 'lucide-react';
+import { SignInBrandPanel } from '../components/auth/SignInBrandPanel';
 import { Navbar } from '../components/Navbar';
 import { Footer } from '../components/Footer';
 import { WorkspaceHeader, MobileMenu } from '../components/layout/MobileMenu';
@@ -14,7 +15,7 @@ import { ReportsView } from './views/ReportsView';
 import { HistoryView } from './views/HistoryView';
 import { SettingsView } from './views/SettingsView';
 import { HelpView } from './views/HelpView';
-import { apiUrl, getAnalysis, listAnalyses, uploadAnalysis, type PublicAnalysisRun, type PublicAnalysisSummary } from '../lib/api';
+import { getAnalysis, listAnalyses, uploadAnalysis, type PublicAnalysisRun, type PublicAnalysisSummary } from '../lib/api';
 import { downloadRunCsv } from '../lib/export';
 
 const clerkKey = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY;
@@ -56,17 +57,20 @@ export function AppPage({ isDark, theme, setTheme }: { isDark: boolean; theme: '
     return (
       <main className="mx-auto max-w-3xl px-5 py-16 sm:px-6">
         <div className="card p-6 sm:p-8">
-          <p className="text-sm font-semibold text-accent-ink">Marginovia workspace</p>
-          <h1 className="mt-2 font-display text-2xl font-semibold text-ink sm:text-3xl">Live analysis setup required</h1>
-          <p className="mt-3 text-sm leading-relaxed text-muted">
-            Set <code className="rounded bg-subtle px-1.5 py-0.5 text-ink">VITE_CLERK_PUBLISHABLE_KEY</code> and{' '}
-            <code className="rounded bg-subtle px-1.5 py-0.5 text-ink">VITE_API_URL</code> in{' '}
-            <code className="rounded bg-subtle px-1.5 py-0.5 text-ink">website/.env</code>, then restart the Vite dev server.
-          </p>
-          <p className="mt-3 text-sm text-muted">
-            API target: <code className="rounded bg-subtle px-1.5 py-0.5 text-ink">{apiUrl()}</code>
-          </p>
-          <a href="/" className="mt-6 inline-flex items-center text-sm font-semibold text-accent-ink underline-offset-4 hover:underline">Back to home</a>
+          <SignInBrandPanel
+            eyebrow="Marginovia seller workspace"
+            heading="Sign-in setup needed"
+            description="This demo workspace needs sign-in to be configured. Return to the home page if you are just exploring."
+          >
+            <details className="mt-5 border-t border-line pt-4">
+              <summary className="cursor-pointer text-sm font-semibold text-ink">Technical setup details</summary>
+              <p className="mt-2 text-sm text-muted">
+                Sign-in and API settings must be configured for this workspace, then the app needs a
+                restart.
+              </p>
+            </details>
+            <a href="/" className="mt-6 inline-flex items-center text-sm font-semibold text-accent-ink underline-offset-4 hover:underline">Back to home</a>
+          </SignInBrandPanel>
         </div>
       </main>
     );
@@ -76,19 +80,12 @@ export function AppPage({ isDark, theme, setTheme }: { isDark: boolean; theme: '
     <main className="min-h-screen bg-[rgb(var(--canvas))]">
       <SignedOut>
         <Navbar theme={theme} onToggleTheme={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))} />
-        <div className="mx-auto grid max-w-6xl gap-8 px-5 py-12 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-start lg:py-16">
-          <section className="space-y-6">
-            <div>
-              <p className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-xs font-semibold uppercase tracking-wide text-muted shadow-soft">
-                <ShieldCheck className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
-                Secure seller workspace
-              </p>
-              <h1 className="mt-4 font-display text-3xl font-semibold leading-tight text-ink sm:text-4xl">Sign in to reconcile COD payments</h1>
-              <p className="mt-3 max-w-xl text-base leading-relaxed text-muted">
-                Upload seller, courier, and settlement exports to review expected receivables, verified payments, outstanding balances, and provisional exceptions.
-              </p>
-            </div>
-          </section>
+        <div className="mx-auto grid max-w-6xl gap-8 px-5 py-12 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(22rem,0.9fr)] lg:items-start lg:gap-12 lg:py-16">
+          <SignInBrandPanel
+            eyebrow="Marginovia seller workspace"
+            heading="Sign in to see where your COD money stands"
+            description="Review expected amounts, recorded payments, outstanding balances and items that need a person to check."
+          />
           <section aria-label="Sign in" className="card flex justify-center p-4 sm:p-6 lg:sticky lg:top-24">
             <SignIn routing="hash" signUpUrl="/app#/sign-up" forceRedirectUrl="/app" signUpForceRedirectUrl="/app" />
           </section>
@@ -233,7 +230,7 @@ function LiveAnalysisApp({ isDark }: { isDark: boolean }) {
   };
 
   const accountLabel = user?.primaryEmailAddress?.emailAddress ?? user?.id ?? 'Signed-in user';
-  const orgLabel = 'Seller Workspace';
+  const orgLabel = 'Seller workspace';
   const isDesktop = windowWidth >= 1024;
 
   const exportSelectedRun = () => {
@@ -352,12 +349,12 @@ function LiveAnalysisApp({ isDark }: { isDark: boolean }) {
 }
 
 const SIDEBAR_ITEMS: Array<{ id: AppView; label: string; icon: React.ReactNode; badge?: number | string }> = [
-  { id: 'dashboard', label: 'Dashboard', icon: <LayoutDashboard className="h-5 w-5" aria-hidden="true" /> },
+  { id: 'dashboard', label: 'Seller overview', icon: <LayoutDashboard className="h-5 w-5" aria-hidden="true" /> },
   { id: 'upload', label: 'Upload & Analyze', icon: <UploadIcon className="h-5 w-5" aria-hidden="true" /> },
   { id: 'exceptions', label: 'Exceptions', icon: <ShieldAlertIcon className="h-5 w-5" aria-hidden="true" /> },
   { id: 'settlements', label: 'Settlements', icon: <FileCheckIcon className="h-5 w-5" aria-hidden="true" /> },
   { id: 'reports', label: 'Reports', icon: <FileTextIcon className="h-5 w-5" aria-hidden="true" /> },
-  { id: 'history', label: 'Previous Runs', icon: <HistoryIcon className="h-5 w-5" aria-hidden="true" /> },
+  { id: 'history', label: 'Previous analyses', icon: <HistoryIcon className="h-5 w-5" aria-hidden="true" /> },
 ];
 
 function UploadIcon({ className }: { className?: string }) {

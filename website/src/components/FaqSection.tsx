@@ -20,7 +20,7 @@ export function FaqSection() {
               <Link
                 to="/app"
                 className="inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-4 py-2.5 text-sm font-semibold text-accent-ink shadow-sm hover:bg-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
-                Open workspace →
+                Open seller workspace →
               </Link>
             }
           />
