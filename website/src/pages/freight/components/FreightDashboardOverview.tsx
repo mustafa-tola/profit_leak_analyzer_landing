@@ -41,8 +41,7 @@ export function FreightDashboardOverview({
 
       <FreightKpiStrip result={result} />
       <p className="mt-3 text-sm text-muted">
-        Figures come only from records accepted in this analysis. Review items are candidates, not
-        confirmed losses.
+        Recorded figures include accepted records only. Comparable-job profitability is shown separately where noted.
       </p>
 
       <div className="mt-5 grid gap-4 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">

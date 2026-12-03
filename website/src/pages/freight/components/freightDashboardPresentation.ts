@@ -76,6 +76,12 @@ function barPercent(magnitude: bigint, maximum: bigint): number {
   return Number((magnitude * 10000n) / maximum) / 100;
 }
 
+function halfBarPercent(magnitude: bigint, maximum: bigint): number {
+  if (maximum <= 0n || magnitude <= 0n) return 0;
+  // Diverging scale: each side is half the track, symmetric around zero.
+  return Number((magnitude * 10000n) / maximum) / 200;
+}
+
 function reliabilityAttention(
   jobs: readonly FreightJobResult[],
   field: keyof FreightReliability,
@@ -142,7 +148,7 @@ export function buildVarianceItems(
       jobId: item.job.jobId,
       amount: item.rawAmount,
       direction: item.direction,
-      widthPercent: barPercent(item.magnitude, maximum),
+      widthPercent: halfBarPercent(item.magnitude, maximum),
       provisional: item.job.provisional,
     }));
 

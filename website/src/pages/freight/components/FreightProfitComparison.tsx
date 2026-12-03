@@ -22,10 +22,10 @@ function ComparisonBar({
           {value.display}
         </span>
       </div>
-      <div className="relative mt-2 h-2 rounded-full bg-canvas" aria-hidden="true">
+      <div className="relative mt-2 h-2 overflow-hidden rounded-full bg-canvas" aria-hidden="true">
         <span
           className={`absolute inset-y-0 left-0 rounded-full ${tone}`}
-          style={{ width: `${value.widthPercent}%` }}
+          style={{ width: `${Math.min(Math.max(value.widthPercent, 0), 100)}%` }}
         />
       </div>
     </div>
@@ -74,10 +74,14 @@ export function FreightProfitComparison({ result }: { result: FreightRunResult }
               tone={BigInt(view.recorded.amount) < 0n ? 'bg-danger' : 'bg-accent-ink'}
             />
           </div>
-          <p className="mt-1 text-[11px] text-muted">Bars use the same zero-based scale.</p>
+          <p className="mt-1 text-[11px] text-muted">
+            Comparable jobs only · bars use the same zero-based scale.
+          </p>
           <dl className="mt-4 grid gap-2 border-t border-line pt-4 text-sm sm:grid-cols-2">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <dt className="text-muted">Net profit variance</dt>
+              <dt className="text-muted" title="Recorded gross profit minus expected gross profit">
+                Net profit variance
+              </dt>
               <dd className={`money font-semibold ${netTone}`}>
                 {formatFreightPaisa(view.netVariancePaisa)}
               </dd>
@@ -94,8 +98,8 @@ export function FreightProfitComparison({ result }: { result: FreightRunResult }
                 {formatFreightPaisa(view.favourableVariancePaisa)}
               </dd>
             </div>
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <dt className="text-muted">Billed revenue / direct cost</dt>
+            <div className="flex flex-wrap items-baseline justify-between gap-2 sm:col-span-2">
+              <dt className="text-muted">Portfolio-wide billed revenue / direct cost</dt>
               <dd className="money font-semibold text-ink">
                 {view.revenueDisplay} / {view.directCostDisplay}
               </dd>
