@@ -15,11 +15,12 @@ export function FreightFindingMix({
 }) {
   const navigate = useNavigate();
   const items = buildFindingMix(result.findings);
-  const total = items.reduce((sum, item) => sum + item.count, 0);
+  const maxCount = items.reduce((current, item) => Math.max(current, item.count), 0);
+  const topItem = items.find((item) => item.count > 0);
   const title =
-    items.length === 0
+    topItem === undefined
       ? 'No review items in this analysis'
-      : `Most review items are ${items[0].label}`;
+      : `Most review items are ${topItem.label}`;
 
   return (
     <section aria-labelledby="freight-finding-mix-heading" className="card p-4 sm:p-5">
@@ -33,55 +34,45 @@ export function FreightFindingMix({
       ) : (
         <ul className="mt-4 space-y-2">
           {items.map((item) => {
-            const category = item.code === 'OTHER' ? null : item.code;
-            const label = `Show ${item.label} review items`;
-            const content = (
-              <>
-                <span className="flex min-w-0 items-center justify-between gap-3">
-                  <span className="truncate text-sm text-ink">{item.label}</span>
-                  <span className="money text-sm font-semibold text-ink">{item.count}</span>
-                </span>
-                <span className="mt-2 block h-1.5 rounded-full bg-canvas" aria-hidden="true">
-                  <span
-                    className="block h-full rounded-full bg-ink"
-                    style={{ width: `${(item.count / total) * 100}%` }}
-                  />
-                </span>
-              </>
-            );
-
+            const category = item.code as FreightFindingCategoryFilter;
+            const selected = selectedCategory === category;
+            const width = maxCount === 0 ? 0 : (item.count / maxCount) * 100;
+            const inactive = item.count === 0;
             return (
               <li key={item.code}>
-                {category === null ? (
-                  <div className="min-h-11 rounded-[9px] border border-line bg-canvas px-3 py-2">
-                    {content}
-                  </div>
-                ) : (
-                  <button
-                    type="button"
-                    aria-label={label}
-                    aria-pressed={selectedCategory === category}
-                    onClick={() => {
-                      dispatch({ type: 'SET_FINDING_CATEGORY', value: category });
-                      dispatch({ type: 'SET_TAB', tab: 'review' });
-                      navigate('/app/freight/findings');
-                    }}
-                    className={`min-h-11 w-full rounded-[9px] border px-3 py-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink ${
-                      selectedCategory === category
-                        ? 'border-accent bg-accent-soft'
-                        : 'border-line bg-surface hover:bg-subtle/60'
-                    }`}
-                  >
-                    {content}
-                  </button>
-                )}
+                <button
+                  type="button"
+                  aria-label={`Show ${item.label} review items`}
+                  aria-pressed={selected}
+                  onClick={() => {
+                    dispatch({ type: 'SET_FINDING_CATEGORY', value: selected ? 'ALL' : category });
+                    dispatch({ type: 'SET_TAB', tab: 'review' });
+                    navigate('/app/freight/findings');
+                  }}
+                  className={`min-h-11 w-full rounded-[9px] border px-3 py-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink ${
+                    selected
+                      ? 'border-accent bg-accent-soft'
+                      : 'border-line bg-surface hover:bg-subtle/60'
+                  } ${inactive ? 'opacity-75' : ''}`}
+                >
+                  <span className="flex min-w-0 items-center justify-between gap-3">
+                    <span className="truncate text-sm text-ink">{item.label}</span>
+                    <span className="money text-sm font-semibold text-ink">{item.count}</span>
+                  </span>
+                  <span className="mt-2 block h-1.5 rounded-full bg-canvas" aria-hidden="true">
+                    <span
+                      className={`block h-full rounded-full ${item.count === 0 ? 'bg-line' : 'bg-ink'}`}
+                      style={{ width: `${width}%` }}
+                    />
+                  </span>
+                </button>
               </li>
             );
           })}
         </ul>
       )}
       <p className="mt-3 text-xs text-muted">
-        Counts only. Review items can overlap and are not a loss total.
+        All {items.length} categories shown. Counts only; review items can overlap and are not a loss total.
       </p>
     </section>
   );

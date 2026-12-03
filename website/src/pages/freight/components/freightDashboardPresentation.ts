@@ -60,6 +60,9 @@ export interface ComparisonView {
   recorded: ComparisonValueView;
   revenueDisplay: string;
   directCostDisplay: string;
+  netVariancePaisa: PaisaString;
+  grossAdverseVariancePaisa: PaisaString;
+  favourableVariancePaisa: PaisaString;
 }
 
 function absolutePaisa(value: PaisaString): bigint {
@@ -69,8 +72,8 @@ function absolutePaisa(value: PaisaString): bigint {
 
 function barPercent(magnitude: bigint, maximum: bigint): number {
   if (maximum <= 0n || magnitude <= 0n) return 0;
-  // Bars grow from the centre line, so the largest value uses half the track.
-  return Number((magnitude * 10000n) / maximum) / 200;
+  // Common zero-based absolute scale: full track represents the largest magnitude.
+  return Number((magnitude * 10000n) / maximum) / 100;
 }
 
 function reliabilityAttention(
@@ -82,26 +85,19 @@ function reliabilityAttention(
 
 export function buildFindingMix(
   findings: readonly FreightFinding[],
-  limit = 4,
 ): FindingMixItem[] {
   const counts = new Map<FindingCode, number>();
   for (const finding of findings) {
     counts.set(finding.code, (counts.get(finding.code) ?? 0) + 1);
   }
 
-  const items: FindingMixItem[] = Object.entries(FREIGHT_FINDING_LABELS)
+  return Object.entries(FREIGHT_FINDING_LABELS)
     .map(([code, label]) => ({
       code: code as FindingCode,
       label,
       count: counts.get(code as FindingCode) ?? 0,
     }))
-    .filter((item) => item.count > 0)
     .sort((left, right) => right.count - left.count || left.label.localeCompare(right.label));
-
-  if (items.length <= limit) return items;
-
-  const otherCount = items.slice(limit).reduce((total, item) => total + item.count, 0);
-  return [...items.slice(0, limit), { code: 'OTHER', label: 'Other', count: otherCount }];
 }
 
 export function buildVarianceItems(
@@ -200,13 +196,14 @@ export function buildComparison(dashboard: FreightDashboard): ComparisonView {
       ? absolutePaisa(expected)
       : absolutePaisa(recorded);
 
+  const netMagnitude = absolutePaisa(net);
   const title =
     dashboard.comparableJobCount === 0
       ? 'No jobs can be compared in this analysis.'
       : netAmount < 0n
-        ? `Recorded profit was ${formatFreightPaisa(dashboard.grossAdverseVarianceComparablePaisa)} below the approved baseline`
+        ? `Recorded profit was ${formatFreightPaisa(netMagnitude.toString())} below the approved baseline`
         : netAmount > 0n
-          ? `Recorded profit was ${formatFreightPaisa(dashboard.favourableVarianceComparablePaisa)} above the approved baseline`
+          ? `Recorded profit was ${formatFreightPaisa(netMagnitude.toString())} above the approved baseline`
           : 'Recorded profit matched the approved baseline';
 
   return {
@@ -226,5 +223,8 @@ export function buildComparison(dashboard: FreightDashboard): ComparisonView {
     },
     revenueDisplay: formatFreightPaisa(dashboard.recordedRevenuePaisa),
     directCostDisplay: formatFreightPaisa(dashboard.recordedDirectCostPaisa),
+    netVariancePaisa: dashboard.netVarianceComparablePaisa,
+    grossAdverseVariancePaisa: dashboard.grossAdverseVarianceComparablePaisa,
+    favourableVariancePaisa: dashboard.favourableVarianceComparablePaisa,
   };
 }

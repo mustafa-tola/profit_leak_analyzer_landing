@@ -11,8 +11,8 @@ const FREIGHT_NAV_ITEMS = [
 export function FreightNav() {
   const { pathname } = useLocation();
   return (
-    <nav aria-label="Freight preview sections" className="border-b border-line bg-surface">
-      <ul className="mx-auto flex max-w-7xl flex-wrap justify-center gap-2 px-4 py-2 sm:justify-start sm:px-6">
+    <nav aria-label="Freight workspace sections" className="border-b border-line bg-surface">
+      <ul className="mx-auto flex w-full max-w-7xl flex-wrap justify-center gap-2 px-4 py-2 sm:justify-start sm:px-6 lg:px-8">
         {FREIGHT_NAV_ITEMS.map((item) => {
           const current = pathname === item.to;
           const Icon = item.icon;

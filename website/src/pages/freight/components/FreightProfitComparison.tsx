@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { EmptyState } from '../../../components/ui/EmptyState';
 import type { FreightRunResult } from '../../../freight/index';
+import { formatFreightPaisa } from '../freightFormat';
 import { buildComparison, type ComparisonValueView } from './freightDashboardPresentation';
 
 function ComparisonBar({
@@ -12,21 +13,19 @@ function ComparisonBar({
   value: ComparisonValueView;
   tone: string;
 }) {
+  const isNegative = BigInt(value.amount) < 0n;
   return (
     <div>
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
         <span className="text-sm font-medium text-ink">{label}</span>
-        <span className="money text-sm font-semibold text-ink">{value.display}</span>
+        <span className={`money text-sm font-semibold ${isNegative ? 'text-danger' : 'text-ink'}`}>
+          {value.display}
+        </span>
       </div>
       <div className="relative mt-2 h-2 rounded-full bg-canvas" aria-hidden="true">
-        <span className="absolute inset-y-0 left-1/2 w-px bg-line" />
         <span
-          className={`absolute inset-y-0 rounded-full ${tone}`}
-          style={{
-            width: `${value.widthPercent}%`,
-            left: value.side === 'right' ? '50%' : undefined,
-            right: value.side === 'left' ? '50%' : undefined,
-          }}
+          className={`absolute inset-y-0 left-0 rounded-full ${tone}`}
+          style={{ width: `${value.widthPercent}%` }}
         />
       </div>
     </div>
@@ -35,6 +34,10 @@ function ComparisonBar({
 
 export function FreightProfitComparison({ result }: { result: FreightRunResult }) {
   const view = buildComparison(result.dashboard);
+
+  const netAmount = BigInt(view.netVariancePaisa);
+  const netTone =
+    netAmount < 0n ? 'text-danger' : netAmount > 0n ? 'text-accent-ink' : 'text-muted';
 
   return (
     <section aria-labelledby="freight-comparison-heading" className="card p-4 sm:p-5">
@@ -60,18 +63,42 @@ export function FreightProfitComparison({ result }: { result: FreightRunResult }
       ) : (
         <>
           <div className="mt-4 space-y-3">
-            <ComparisonBar label="Expected" value={view.expected} tone="bg-ink" />
-            <ComparisonBar label="Recorded" value={view.recorded} tone="bg-muted" />
+            <ComparisonBar
+              label="Expected gross profit"
+              value={view.expected}
+              tone="bg-ink"
+            />
+            <ComparisonBar
+              label="Recorded gross profit"
+              value={view.recorded}
+              tone={BigInt(view.recorded.amount) < 0n ? 'bg-danger' : 'bg-accent-ink'}
+            />
           </div>
-          <p className="mt-1 text-center text-[11px] text-muted">No difference</p>
+          <p className="mt-1 text-[11px] text-muted">Bars use the same zero-based scale.</p>
           <dl className="mt-4 grid gap-2 border-t border-line pt-4 text-sm sm:grid-cols-2">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <dt className="text-muted">Billed revenue</dt>
-              <dd className="money font-semibold text-ink">{view.revenueDisplay}</dd>
+              <dt className="text-muted">Net profit variance</dt>
+              <dd className={`money font-semibold ${netTone}`}>
+                {formatFreightPaisa(view.netVariancePaisa)}
+              </dd>
             </div>
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <dt className="text-muted">Recorded direct cost</dt>
-              <dd className="money font-semibold text-ink">{view.directCostDisplay}</dd>
+              <dt className="text-muted">Gross adverse variance</dt>
+              <dd className="money font-semibold text-danger">
+                {formatFreightPaisa(view.grossAdverseVariancePaisa)}
+              </dd>
+            </div>
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <dt className="text-muted">Favourable variance</dt>
+              <dd className="money font-semibold text-accent-ink">
+                {formatFreightPaisa(view.favourableVariancePaisa)}
+              </dd>
+            </div>
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <dt className="text-muted">Billed revenue / direct cost</dt>
+              <dd className="money font-semibold text-ink">
+                {view.revenueDisplay} / {view.directCostDisplay}
+              </dd>
             </div>
           </dl>
         </>

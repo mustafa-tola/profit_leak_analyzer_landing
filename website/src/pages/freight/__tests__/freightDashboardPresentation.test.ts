@@ -117,14 +117,17 @@ function makeFinding(overrides: Partial<FreightFinding> = {}): FreightFinding {
 }
 
 describe('freightDashboardPresentation', () => {
-  it('titles the baseline comparison from the engine result and scales bars to the centre line', () => {
+  it('titles the comparison from net profit variance and uses a common zero-based scale', () => {
     const view = buildComparison(makeDashboard());
     expect(view.empty).toBe(false);
     expect(view.title).toBe('Recorded profit was PKR 200.00 below the approved baseline');
     expect(view.expected.display).toBe('PKR 1,000.00');
     expect(view.recorded.display).toBe('PKR 800.00');
-    expect(view.expected.widthPercent).toBe(50);
-    expect(view.recorded.widthPercent).toBe(40);
+    expect(view.expected.widthPercent).toBe(100);
+    expect(view.recorded.widthPercent).toBe(80);
+    expect(view.netVariancePaisa).toBe('-20000');
+    expect(view.grossAdverseVariancePaisa).toBe('20000');
+    expect(view.favourableVariancePaisa).toBe('0');
     expect(view.revenueDisplay).toBe('PKR 2,000.00');
     expect(view.directCostDisplay).toBe('PKR 1,200.00');
   });
@@ -149,7 +152,7 @@ describe('freightDashboardPresentation', () => {
     expect(view.title).toBe('No jobs can be compared in this analysis.');
   });
 
-  it('counts finding types and groups the remainder without adding amounts', () => {
+  it('shows all six finding categories individually with zero counts', () => {
     const findings = [
       makeFinding({ stableId: '1', code: 'UNDERBILLING' }),
       makeFinding({ stableId: '2', code: 'UNDERBILLING' }),
@@ -161,11 +164,9 @@ describe('freightDashboardPresentation', () => {
       { code: 'UNDERBILLING', label: 'Underbilling', count: 2 },
       { code: 'NEGATIVE_JOB_MARGIN', label: 'Negative job margin', count: 1 },
       { code: 'OUTSTANDING_RECEIVABLE', label: 'Unpaid customer invoices', count: 1 },
-    ]);
-    expect(buildFindingMix(findings, 2)).toEqual([
-      { code: 'UNDERBILLING', label: 'Underbilling', count: 2 },
-      { code: 'NEGATIVE_JOB_MARGIN', label: 'Negative job margin', count: 1 },
-      { code: 'OTHER', label: 'Other', count: 1 },
+      { code: 'DUPLICATE_SUPPLIER_INVOICE', label: 'Duplicate supplier invoices', count: 0 },
+      { code: 'EXCESS_SUPPLIER_COST', label: 'Excess supplier charges', count: 0 },
+      { code: 'UNBILLED_REIMBURSEMENT', label: 'Unbilled reimbursements', count: 0 },
     ]);
   });
 
@@ -206,18 +207,18 @@ describe('freightDashboardPresentation', () => {
     expect(view.items[0]).toMatchObject({
       amount: '3000',
       direction: 'below',
-      widthPercent: 50,
+      widthPercent: 100,
       provisional: false,
     });
     expect(view.items[1]).toMatchObject({
       jobId: 'JOB-ABOVE',
       direction: 'above',
-      widthPercent: 16.665,
+      widthPercent: 33.33,
     });
     expect(view.items[2]).toMatchObject({
       jobId: 'JOB-SMALL',
       direction: 'below',
-      widthPercent: 16.665,
+      widthPercent: 33.33,
       provisional: true,
     });
   });
