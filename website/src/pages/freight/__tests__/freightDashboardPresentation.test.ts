@@ -207,18 +207,18 @@ describe('freightDashboardPresentation', () => {
     expect(view.items[0]).toMatchObject({
       amount: '3000',
       direction: 'below',
-      widthPercent: 100,
+      widthPercent: 50,
       provisional: false,
     });
     expect(view.items[1]).toMatchObject({
       jobId: 'JOB-ABOVE',
       direction: 'above',
-      widthPercent: 33.33,
+      widthPercent: 16.665,
     });
     expect(view.items[2]).toMatchObject({
       jobId: 'JOB-SMALL',
       direction: 'below',
-      widthPercent: 33.33,
+      widthPercent: 16.665,
       provisional: true,
     });
   });

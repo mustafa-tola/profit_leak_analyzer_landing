@@ -41,7 +41,7 @@ export function FreightKpiStrip({ result }: { result: FreightRunResult }) {
         label="Net profit variance"
         value={<span className={netTone}>{formatFreightPaisa(result.dashboard.netVarianceComparablePaisa)}</span>}
         context={`Across ${result.dashboard.comparableJobCount} of ${result.dashboard.jobCount} comparable jobs`}
-        note="Expected minus recorded gross profit baseline."
+        note="Recorded gross profit minus expected gross profit."
       />
       <FreightKpiCard
         label="Gross adverse variance"
@@ -57,7 +57,7 @@ export function FreightKpiStrip({ result }: { result: FreightRunResult }) {
       <FreightKpiCard
         label="Review items"
         value={`${result.dashboard.findingCount}`}
-        context={`${result.dashboard.diagnosticCount} data checks`}
+        context={`${result.dashboard.diagnosticCount} ${result.dashboard.diagnosticCount === 1 ? 'data check' : 'data checks'}`}
         note="Candidates for review, not confirmed losses."
       />
     </dl>

@@ -47,9 +47,11 @@ export function FreightVarianceChart({
       <h3 id="freight-variance-heading" className="font-display text-base font-semibold text-ink">
         {view.comparableCount === 0
           ? 'No jobs can be compared in this analysis.'
-          : `${view.belowCount} of ${view.comparableCount} comparable jobs finished below the approved baseline`}
+          : `${view.belowCount} of ${view.comparableCount} comparable ${view.comparableCount === 1 ? 'job' : 'jobs'} performed below the approved baseline`}
       </h3>
-      <p className="mt-1 text-sm text-muted">Largest differences first · PKR</p>
+      <p className="mt-1 text-sm text-muted">
+        Largest differences first · common symmetric scale · zero line at center
+      </p>
 
       {view.items.length === 0 ? (
         <div className="mt-4">
@@ -84,16 +86,22 @@ export function FreightVarianceChart({
                     {formatFreightPaisa(item.amount)}
                   </span>
                 </div>
-                <div className="relative mt-2 h-2 rounded-full bg-surface" aria-hidden="true">
-                  <span className="absolute inset-y-0 left-1/2 w-px bg-line" />
-                  <span
-                    className={`absolute inset-y-0 rounded-full ${tone(item.direction)}`}
-                    style={{
-                      width: `${item.widthPercent}%`,
-                      left: item.direction === 'above' ? '50%' : undefined,
-                      right: item.direction === 'below' ? '50%' : undefined,
-                    }}
-                  />
+                <div
+                  className="relative mt-2 h-2 overflow-hidden rounded-full bg-surface"
+                  aria-hidden="true"
+                >
+                  <span className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-line" />
+                  {item.direction !== 'on' && (
+                    <span
+                      className={`absolute inset-y-0 max-w-[50%] rounded-full ${tone(item.direction)}`}
+                      style={{
+                        width: `${Math.min(item.widthPercent, 50)}%`,
+                        ...(item.direction === 'above'
+                          ? { left: '50%' }
+                          : { right: '50%' }),
+                      }}
+                    />
+                  )}
                 </div>
               </li>
             ))}
