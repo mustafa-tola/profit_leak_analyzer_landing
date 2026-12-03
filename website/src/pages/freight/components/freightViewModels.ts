@@ -41,7 +41,9 @@ export interface FindingEvidenceView {
 export interface FindingSummaryView {
   label: string;
   referenceLabel: string;
+  exposureLabel: string;
   exposureText: string;
+  exposureNote: string;
   dueLabel: string | null;
   evidence: readonly FindingEvidenceView[];
 }
@@ -128,7 +130,7 @@ export function buildFinancialSignals(job: FreightJobResult): FreightFinancialSi
           ? { label: 'Zero margin', kind: 'flat', tone: 'info' }
           : margin < 0
             ? { label: 'Negative margin', kind: 'down', tone: 'error' }
-            : { label: 'Healthy margin', kind: 'up', tone: 'success' },
+            : { label: 'Positive margin', kind: 'up', tone: 'success' },
     variance:
       varianceSign === -1
         ? { label: 'Below baseline', kind: 'down', tone: 'error' }
@@ -145,13 +147,21 @@ export function buildFinancialSignals(job: FreightJobResult): FreightFinancialSi
 
 export function buildFindingSummary(finding: FreightFinding): FindingSummaryView {
   const reference = finding.evidence.find((item) => item.reference.trim() !== '')?.reference.trim();
+  const isOutstandingBalance =
+    finding.code === 'OUTSTANDING_RECEIVABLE' || finding.code === 'UNBILLED_REIMBURSEMENT';
+
   return {
     label: FREIGHT_FINDING_LABELS[finding.code],
-    referenceLabel: reference === undefined ? 'Sample freight job' : `Reference ${reference}`,
+    referenceLabel:
+      reference === undefined ? `Job ${finding.jobId}` : `Job ${finding.jobId} · Ref ${reference}`,
+    exposureLabel: isOutstandingBalance ? 'Outstanding balance' : 'Potential exposure',
     exposureText:
       finding.exposurePaisa === null
         ? 'Amount not calculated'
         : formatFreightPaisa(finding.exposurePaisa),
+    exposureNote: isOutstandingBalance
+      ? 'Outstanding balance · not a confirmed loss.'
+      : 'Not a confirmed loss.',
     dueLabel: finding.dueStatus === null ? null : FREIGHT_DUE_STATUS_LABELS[finding.dueStatus],
     evidence: finding.evidence.map((item, index) => ({
       key: `${item.file}-${item.reference}-${index}`,

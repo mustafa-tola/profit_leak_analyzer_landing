@@ -29,12 +29,12 @@ export function FreightFindingCard({
           <p className="mt-1 text-sm text-muted">{summary.referenceLabel}</p>
           <div className="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1">
             <span className="text-xs font-semibold uppercase tracking-wide text-muted">
-              Potential exposure
+              {summary.exposureLabel}
             </span>
             <span className="money text-base font-semibold text-ink">{summary.exposureText}</span>
           </div>
-          <p className="text-xs text-muted">Not a confirmed loss.</p>
-          <span className="btn-text mt-3">Evidence and next step</span>
+          <p className="text-xs text-muted">{summary.exposureNote}</p>
+          <span className="btn-text mt-3">View evidence and suggested action</span>
         </summary>
 
         <dl className="mt-4 grid gap-4 border-t border-line pt-4 text-sm sm:grid-cols-2">

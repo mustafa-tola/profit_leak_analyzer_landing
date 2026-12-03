@@ -137,13 +137,26 @@ describe('freightViewModels', () => {
 
     const breakEven = buildFinancialSignals(makeJob({ grossMarginPercent: '0.00' }));
     expect(breakEven.margin.label).toBe('Zero margin');
+
+    const positive = buildFinancialSignals(makeJob({ grossMarginPercent: '12.50' }));
+    expect(positive.margin.label).toBe('Positive margin');
+  });
+
+  it('labels unpaid invoices as outstanding balances, not confirmed losses', () => {
+    const summary = buildFindingSummary(
+      makeFinding({ code: 'OUTSTANDING_RECEIVABLE', dueStatus: 'NOT_DUE' }),
+    );
+    expect(summary.exposureLabel).toBe('Outstanding balance');
+    expect(summary.exposureNote).toBe('Outstanding balance · not a confirmed loss.');
   });
 
   it('uses source labels and document references in finding evidence', () => {
     const summary = buildFindingSummary(makeFinding());
     expect(summary.label).toBe('Underbilling');
-    expect(summary.referenceLabel).toBe('Reference INV-100');
+    expect(summary.referenceLabel).toBe('Job JOB-1 · Ref INV-100');
+    expect(summary.exposureLabel).toBe('Potential exposure');
     expect(summary.exposureText).toBe('PKR 1,234.56');
+    expect(summary.exposureNote).toBe('Not a confirmed loss.');
     expect(summary.dueLabel).toBe('Overdue');
     expect(summary.evidence).toEqual([
       {

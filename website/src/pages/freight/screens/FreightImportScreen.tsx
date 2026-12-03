@@ -68,12 +68,41 @@ export function FreightImportScreen({
           Load freight data
         </h2>
         <p className="mt-1 text-sm text-muted">
-          Try the sample, or choose the three files below. Files stay in this browser.
+          Explore the built-in sample for a quick demo, or import your own synthetic CSV files below. Files stay in this browser.
         </p>
 
-        <div className="card mt-5 p-4 sm:p-5">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-end">
-            <div className="min-w-0 flex-1">
+        <div className="mt-5 space-y-4">
+          <section aria-labelledby="freight-sample-heading" className="rounded-[14px] border border-accent/30 bg-accent-soft/20 p-4 sm:p-5">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.08em] text-accent-ink">Sample exploration</p>
+                <h3 id="freight-sample-heading" className="mt-1 font-display text-lg font-semibold text-ink">
+                  Explore the built-in sample data
+                </h3>
+                <p className="mt-1 text-sm text-muted">
+                  Loads the built-in demo dataset and analysis date. No CSV upload needed.
+                </p>
+              </div>
+              <Button
+                leftIcon={<FileSpreadsheet className="h-4 w-4 shrink-0" aria-hidden="true" />}
+                onClick={loadSample}
+                className="min-h-11 shrink-0"
+              >
+                Explore sample data
+              </Button>
+            </div>
+          </section>
+
+          <section aria-labelledby="freight-manual-heading" className="card p-4 sm:p-5">
+            <p className="text-xs font-semibold uppercase tracking-[0.08em] text-muted">Manual import</p>
+            <h3 id="freight-manual-heading" className="mt-1 font-display text-lg font-semibold text-ink">
+              Import synthetic CSV files
+            </h3>
+            <p className="mt-1 text-sm text-muted">
+              Use this for your own test files. Choose the three CSV files below, then run the checks.
+            </p>
+
+            <div className="mt-4 max-w-xs">
               <Input
                 id="freight-analysis-date"
                 label="Analysis date"
@@ -83,17 +112,6 @@ export function FreightImportScreen({
                 hint="Records dated after this day are excluded."
               />
             </div>
-            <div className="shrink-0">
-              <Button
-                leftIcon={<FileSpreadsheet className="h-4 w-4 shrink-0" aria-hidden="true" />}
-                onClick={loadSample}
-                className="min-h-11"
-              >
-                Load sample data
-              </Button>
-              <p className="mt-1 text-xs text-muted">One click opens the example analysis.</p>
-            </div>
-          </div>
 
           <div className="mt-6 space-y-4">
             {FILE_SLOTS.map((slot) => {
@@ -164,6 +182,7 @@ export function FreightImportScreen({
           <p className="mt-2 text-xs text-muted">
             If a check fails, the message will tell you what to fix.
           </p>
+          </section>
         </div>
 
         <div className="mt-6 space-y-4">
@@ -184,7 +203,7 @@ export function FreightImportScreen({
               description={
                 hasAnyFile
                   ? 'Choose Check data and analyse when you are ready.'
-                  : 'Load the sample data, or choose the files listed above.'
+                  : 'Explore the built-in sample data above, or choose your own CSV files in Manual import.'
               }
               icon={<FileSpreadsheet className="h-5 w-5 text-muted" aria-hidden="true" />}
             />

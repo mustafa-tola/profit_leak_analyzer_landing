@@ -5,7 +5,6 @@ import type { FreightRunResult } from '../../../freight/index';
 import {
   FREIGHT_RUN_STATUS_LABELS,
   formatFreightDate,
-  formatFreightPaisa,
 } from '../freightFormat';
 import type { FreightAction, FreightState } from '../freightState';
 import { FreightStatusBadge } from './FreightPresentation';
@@ -51,33 +50,13 @@ export function FreightDashboardOverview({
         <FreightDashboardCompleteness result={result} dispatch={dispatch} />
       </div>
 
-      <div className="mt-4 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+      <div className="mt-4 grid gap-4 lg:grid-cols-2">
         <FreightVarianceChart result={result} dispatch={dispatch} />
         <FreightFindingMix
           result={result}
           dispatch={dispatch}
           selectedCategory={state.findingCategory}
         />
-        <section aria-labelledby="freight-balances-heading" className="card p-4 sm:p-5">
-          <h3 id="freight-balances-heading" className="font-display text-base font-semibold text-ink">
-            Balances still to settle
-          </h3>
-          <dl className="mt-4 space-y-3 text-sm">
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <dt className="text-muted">Still to collect from customers</dt>
-              <dd className="money font-semibold text-ink">
-                {formatFreightPaisa(result.dashboard.receivablesPaisa)}
-              </dd>
-            </div>
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <dt className="text-muted">Still to pay suppliers</dt>
-              <dd className="money font-semibold text-ink">
-                {formatFreightPaisa(result.dashboard.payablesPaisa)}
-              </dd>
-            </div>
-          </dl>
-          <p className="mt-3 text-xs text-muted">Invoice balance · not a loss.</p>
-        </section>
       </div>
 
       <div className="mt-4 flex flex-wrap gap-2">

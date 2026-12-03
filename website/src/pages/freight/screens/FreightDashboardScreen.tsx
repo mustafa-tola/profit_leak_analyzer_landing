@@ -11,9 +11,11 @@ import type { FreightAction, FreightState } from '../freightState';
 export function FreightDashboardScreen({
   state,
   dispatch,
+  onExploreSample,
 }: {
   state: FreightState;
   dispatch: Dispatch<FreightAction>;
+  onExploreSample: () => void;
 }) {
   const result = state.lastValidResult;
 
@@ -27,11 +29,16 @@ export function FreightDashboardScreen({
         !state.loading && state.blocked === null ? (
           <EmptyState
             title="No analysis yet"
-            description="Load freight data and run the checks to see the dashboard."
+            description="Explore sample freight data to see the dashboard, or import your own CSV files."
             action={
-              <Link to="/app/freight/import" className="btn-secondary">
-                Go to import
-              </Link>
+              <div className="flex flex-wrap justify-center gap-2">
+                <button type="button" className="btn-primary" onClick={onExploreSample}>
+                  Explore sample data
+                </button>
+                <Link to="/app/freight/import" className="btn-secondary">
+                  Import CSV files
+                </Link>
+              </div>
             }
           />
         ) : null

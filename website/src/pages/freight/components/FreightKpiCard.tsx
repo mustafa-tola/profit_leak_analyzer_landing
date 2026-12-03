@@ -28,31 +28,37 @@ export function FreightKpiCard({
 }
 
 export function FreightKpiStrip({ result }: { result: FreightRunResult }) {
+  const net = BigInt(result.dashboard.netVarianceComparablePaisa);
+  const netTone =
+    net < 0n ? 'text-danger' : net > 0n ? 'text-accent-ink' : 'text-ink';
+  const recordedTone =
+    BigInt(result.dashboard.recordedGrossProfitPaisa) < 0n ? 'text-danger' : 'text-ink';
+
   return (
-    <dl className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
+    <dl className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
       <FreightKpiCard
         primary
+        label="Net profit variance"
+        value={<span className={netTone}>{formatFreightPaisa(result.dashboard.netVarianceComparablePaisa)}</span>}
+        context={`Across ${result.dashboard.comparableJobCount} of ${result.dashboard.jobCount} comparable jobs`}
+        note="Expected minus recorded gross profit baseline."
+      />
+      <FreightKpiCard
         label="Gross adverse variance"
-        value={formatFreightPaisa(result.dashboard.grossAdverseVarianceComparablePaisa)}
-        context={`Across ${result.dashboard.comparableJobCount} of ${result.dashboard.jobCount} jobs that can be compared`}
-        note="Unfavourable differences only · not a confirmed loss."
+        value={<span className="text-danger">{formatFreightPaisa(result.dashboard.grossAdverseVarianceComparablePaisa)}</span>}
+        context="Unfavourable differences only"
+        note="Separate from net profit variance."
       />
       <FreightKpiCard
         label="Recorded gross profit"
-        value={formatFreightPaisa(result.dashboard.recordedGrossProfitPaisa)}
+        value={<span className={recordedTone}>{formatFreightPaisa(result.dashboard.recordedGrossProfitPaisa)}</span>}
         context="All accepted jobs"
       />
       <FreightKpiCard
-        label="Still to collect from customers"
-        value={formatFreightPaisa(result.dashboard.receivablesPaisa)}
-        context="Invoice balance"
-        note="Not a loss."
-      />
-      <FreightKpiCard
-        label="Still to pay suppliers"
-        value={formatFreightPaisa(result.dashboard.payablesPaisa)}
-        context="Invoice balance"
-        note="Not a loss."
+        label="Review items"
+        value={`${result.dashboard.findingCount}`}
+        context={`${result.dashboard.diagnosticCount} data checks`}
+        note="Candidates for review, not confirmed losses."
       />
     </dl>
   );
