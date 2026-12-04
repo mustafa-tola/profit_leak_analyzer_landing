@@ -45,6 +45,16 @@ Accepted invoice counts are 14 customer invoices and 26 supplier invoices. The m
 | Supplier invoice outstanding | `6700000` |
 | Supplier payment excess | `0` |
 
+## Findings export monetary units
+
+In `freight_findings.csv`, the embedded `evidence_json` field serializes each
+`amountPaisa` as an exact integer paisa string. For example, PKR 250,000.00
+is `"25000000"`. Earlier exports placed PKR decimal strings in this field
+(for example, `"250000.00"`). Consumers of those earlier files must account
+for that unit difference. CSV columns explicitly labelled `_PKR`, including
+`exposure_PKR`, still use two-decimal PKR strings. The CSV headers and
+analysis schema version retain their existing values.
+
 ## Per-job scenario table
 
 Amounts below are PKR. Paisa values are in the manifest.
