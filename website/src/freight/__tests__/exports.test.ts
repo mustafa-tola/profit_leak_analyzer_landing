@@ -85,4 +85,15 @@ describe('export snapshots and CSV escaping', () => {
     expect(r04).toBeDefined();
     for (const fragment of R04_EVIDENCE_AMOUNT_FRAGMENTS) expect(r04).toContain(fragment);
   });
+
+  it('preserves integer paisa strings beyond JavaScript number precision', () => {
+    const result = sampleRun();
+    const finding = result.findings[0];
+    const evidence = { ...finding.evidence[0], amountPaisa: '9007199254740993' };
+    const csv = buildFreightExport({
+      ...result,
+      findings: [{ ...finding, evidence: [evidence] }],
+    }, 'findings').csv;
+    expect(csv).toContain('""amountPaisa"":""9007199254740993""');
+  });
 });

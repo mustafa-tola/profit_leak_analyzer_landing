@@ -62,9 +62,9 @@ export const SUMMARY_REQUIRED_LINES: readonly string[] = [
 ];
 
 export const FIRST_R01_EVIDENCE_CELL =
-  '"[{""file"":""jobs.csv"",""sourceRow"":2,""recordId"":""FF-001"",""reference"":""FF-001"",""amountPaisa"":""250000.00""},{""file"":""customer_transactions.csv"",""sourceRow"":2,""recordId"":""C-001-INV"",""reference"":""CI-001"",""amountPaisa"":""235000.00""}]"';
+  '"[{""file"":""jobs.csv"",""sourceRow"":2,""recordId"":""FF-001"",""reference"":""FF-001"",""amountPaisa"":""25000000""},{""file"":""customer_transactions.csv"",""sourceRow"":2,""recordId"":""C-001-INV"",""reference"":""CI-001"",""amountPaisa"":""23500000""}]"';
 
 export const R04_EVIDENCE_AMOUNT_FRAGMENTS: readonly string[] = [
-  '""amountPaisa"":""30000.00""',
-  '""amountPaisa"":""10000.00""',
+  '""amountPaisa"":""3000000""',
+  '""amountPaisa"":""1000000""',
 ];

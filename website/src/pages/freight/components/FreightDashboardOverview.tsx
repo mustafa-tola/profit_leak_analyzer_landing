@@ -5,6 +5,7 @@ import type { FreightRunResult } from '../../../freight/index';
 import {
   FREIGHT_RUN_STATUS_LABELS,
   formatFreightDate,
+  formatFreightPaisa,
 } from '../freightFormat';
 import type { FreightAction, FreightState } from '../freightState';
 import { FreightStatusBadge } from './FreightPresentation';
@@ -43,6 +44,27 @@ export function FreightDashboardOverview({
       <p className="mt-3 text-sm text-muted">
         Recorded figures include accepted records only. Comparable-job profitability is shown separately where noted.
       </p>
+
+      <section aria-labelledby="freight-balances-heading" className="card mt-4 p-4 sm:p-5">
+        <h3 id="freight-balances-heading" className="font-display font-semibold text-ink">
+          Portfolio outstanding balances
+        </h3>
+        <dl className="mt-2 grid gap-3 sm:grid-cols-2">
+          <div>
+            <dt className="text-sm text-muted">Outstanding receivables</dt>
+            <dd className="money font-semibold text-ink">{formatFreightPaisa(result.dashboard.receivablesPaisa)}</dd>
+          </div>
+          <div>
+            <dt className="text-sm text-muted">Outstanding payables</dt>
+            <dd className="money font-semibold text-ink">{formatFreightPaisa(result.dashboard.payablesPaisa)}</dd>
+          </div>
+        </dl>
+        <p className="mt-2 text-sm text-muted">
+          {result.status === 'PARTIAL_DATA'
+            ? 'Provisional totals from accepted records. Incomplete data may affect these balances.'
+            : 'Totals reflect accepted records through the analysis date.'}
+        </p>
+      </section>
 
       <div className="mt-5 grid gap-4 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <FreightProfitComparison result={result} />

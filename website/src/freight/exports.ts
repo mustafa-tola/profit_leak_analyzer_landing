@@ -196,7 +196,7 @@ function findingsRows(result: FreightRunResult): string[][] {
         sourceRow: evidence.sourceRow,
         recordId: evidence.recordId,
         reference: evidence.reference,
-        amountPaisa: pkr(evidence.amountPaisa),
+        amountPaisa: evidence.amountPaisa,
       })),
     );
     return [
