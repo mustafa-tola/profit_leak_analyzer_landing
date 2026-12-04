@@ -131,9 +131,6 @@ function createAuthenticator(): Authenticator {
   const authorizedParties = parseList(process.env.CLERK_AUTHORIZED_PARTIES);
   productionOrigins('CLERK_AUTHORIZED_PARTIES', authorizedParties);
   const claim = sellerClaim(process.env.CLERK_SELLER_CLAIM);
-  if (production && claim === 'org_slug') {
-    throw new Error('Production requires CLERK_SELLER_CLAIM=org_id or sub');
-  }
   console.log('Authentication: Clerk bearer tokens');
   return createClerkAuthenticator({
     secretKey,
