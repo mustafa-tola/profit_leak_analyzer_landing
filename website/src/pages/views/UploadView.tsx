@@ -12,7 +12,7 @@ type SlotKey = 'orders_file' | 'shipments_file' | 'settlements_file' | 'allocati
 
 const SLOTS: Array<{ key: SlotKey; label: string; required: boolean; hint: string }> = [
   { key: 'orders_file', label: 'Orders CSV', required: true, hint: 'Order-level records (seller_id must match your account).' },
-  { key: 'shipments_file', label: 'Shipments CSV', required: true, hint: 'Courier/shipment records for the same seller.' },
+  { key: 'shipments_file', label: 'Shipments CSV', required: true, hint: 'Courier/shipment records for the same business account.' },
   { key: 'settlements_file', label: 'Settlements CSV', required: true, hint: 'Courier settlement/payment records.' },
   { key: 'allocations_file', label: 'Allocations CSV (optional)', required: false, hint: 'Optional allocation evidence, if available.' },
 ];
@@ -174,7 +174,7 @@ export function UploadView({ onAnalyze, uploading = false }: UploadViewProps) {
         <div className="rounded-lg border border-line bg-surface p-5 shadow-soft">
           <h2 className="font-display text-base font-semibold text-ink sm:text-lg">How it works</h2>
           <div className="mt-4 space-y-4 text-sm">
-            <div><p className="font-medium text-ink">1. Upload</p><p className="text-muted">Provide orders, shipments, and settlements CSV files for the same seller.</p></div>
+            <div><p className="font-medium text-ink">1. Upload</p><p className="text-muted">Provide orders, shipments, and settlements CSV files for the same business account.</p></div>
             <div><p className="font-medium text-ink">2. Validate</p><p className="text-muted">The engine checks required fields, formats, and data quality.</p></div>
             <div><p className="font-medium text-ink">3. Analyze</p><p className="text-muted">Reconciliation computes expected vs verified amounts, outstanding balances, and provisional exceptions.</p></div>
           </div>

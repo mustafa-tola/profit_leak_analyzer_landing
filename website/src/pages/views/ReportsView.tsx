@@ -18,7 +18,7 @@ export function ReportsView({ run, isDark = false }: ReportsViewProps) {
     return (
       <div className="empty-state">
         <h2 className="mt-4 font-display text-lg font-semibold text-ink">No analysis selected</h2>
-        <p className="mt-1 text-sm text-muted">Open a run from Seller overview or Previous analyses to view the report.</p>
+        <p className="mt-1 text-sm text-muted">Open a run from Overview or Previous analyses to view the report.</p>
       </div>
     );
   }
@@ -67,7 +67,7 @@ export function ReportsView({ run, isDark = false }: ReportsViewProps) {
 
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border border-line bg-surface px-4 py-3 text-xs text-muted shadow-sm">
         <span className="font-mono font-semibold tracking-wide text-ink">RUN {run.run_id.slice(0, 8)}</span>
-        <span>Seller <strong className="font-semibold text-ink">{run.seller_id}</strong></span>
+        <span>Account <strong className="font-semibold text-ink">{run.seller_id}</strong></span>
         <span>As of <strong className="font-semibold text-ink">{run.as_of_date ?? '—'}</strong></span>
         <span>Engine <strong className="font-semibold text-ink">v{run.engine_version}</strong></span>
         <Badge variant={qualityVariant}>{qualityText}</Badge>

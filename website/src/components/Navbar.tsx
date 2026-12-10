@@ -58,7 +58,7 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
         <div className="flex items-center gap-1.5">
           <ThemeToggle theme={theme} onToggle={onToggleTheme} />
           <div className="hidden sm:block">
-            <ButtonLink href="/app">Open seller workspace</ButtonLink>
+            <ButtonLink href="/industries">Open workspace</ButtonLink>
           </div>
           <button
             type="button"
@@ -96,8 +96,8 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
               ))}
             </ul>
             <div className="mt-3">
-              <ButtonLink href="/app" fullWidth onClick={() => setOpen(false)}>
-                Open seller workspace
+              <ButtonLink href="/industries" fullWidth onClick={() => setOpen(false)}>
+                Open workspace
               </ButtonLink>
             </div>
           </motion.nav>

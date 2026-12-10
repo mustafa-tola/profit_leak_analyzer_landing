@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
-import { LayoutDashboard, ListChecks, TableProperties, UploadCloud } from 'lucide-react';
+import { ArrowLeftRight, LayoutDashboard, ListChecks, TableProperties, UploadCloud } from 'lucide-react';
 
 const FREIGHT_NAV_ITEMS = [
   { to: '/app/freight/import', label: 'Import', icon: UploadCloud },
@@ -31,6 +31,15 @@ export function FreightNav() {
             </li>
           );
         })}
+        <li className="sm:ml-auto">
+          <Link
+            to="/industries"
+            className="inline-flex min-h-11 items-center gap-2 rounded-[9px] px-3 py-2 text-sm font-medium text-muted transition-colors hover:bg-subtle hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          >
+            <ArrowLeftRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>All industries</span>
+          </Link>
+        </li>
       </ul>
     </nav>
   );

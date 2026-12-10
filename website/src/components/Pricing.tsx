@@ -35,8 +35,8 @@ export function Pricing({ onSelectPlan }: PricingProps) {
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
         <SectionHeader
           id="pricing-heading"
-          title="Simple pricing that scales with your order volume"
-          description="Start free with a reconciliation run, then upgrade for higher volumes, ongoing tracking, and team workflows."
+          title="Simple pricing that grows with your business"
+          description="Start free with one reconciliation run, then upgrade for higher volumes, ongoing tracking and team workflows — for e-commerce parcels or freight jobs."
         />
 
         <div className="mt-14 grid gap-5 lg:grid-cols-3">
@@ -73,7 +73,7 @@ function PricingCard({ tier, onSelect }: { tier: PricingTier; onSelect: () => vo
 
       <div className="mt-7">
         <ButtonLink
-          href={tier.id === 'free' ? '/app' : '#get-started'}
+          href={tier.id === 'free' ? '/industries' : '#get-started'}
           fullWidth
           variant={tier.featured ? 'primary' : 'secondary'}
           onClick={onSelect}

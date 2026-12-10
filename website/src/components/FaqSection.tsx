@@ -14,13 +14,13 @@ export function FaqSection() {
         <div>
           <SectionHeader
             id="faqs-heading"
-            title="Questions sellers ask first"
-            description="Get answers on supported couriers, required files, data handling, and how discrepancies are flagged."
+            title="Questions finance and operations teams ask first"
+            description="Answers on supported industries, required files, data handling, and how discrepancies are flagged."
             aside={
               <Link
-                to="/app"
+                to="/industries"
                 className="inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-4 py-2.5 text-sm font-semibold text-accent-ink shadow-sm hover:bg-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
-                Open seller workspace →
+                Find your workspace →
               </Link>
             }
           />

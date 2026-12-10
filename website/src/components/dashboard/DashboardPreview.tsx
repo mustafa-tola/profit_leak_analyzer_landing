@@ -47,11 +47,11 @@ export function DashboardPreview({
             <p className="mt-1.5 max-w-3xl text-sm leading-relaxed text-muted">
               {live
                 ? 'Verified amounts and evidence-backed exceptions for the selected analysis run. Provisional discrepancies require review before action.'
-                : 'A preview of the COD reconciliation dashboard. All figures shown are sample data for illustration only.'}
+                : 'A preview of the e-commerce reconciliation dashboard. All figures shown are sample data for illustration only.'}
             </p>
             <div className="mt-3 flex flex-wrap items-center gap-2">
               <MetaChip icon={<CalendarDays className="h-3.5 w-3.5" />} label={live ? (data.asOfDate ? `As of ${data.asOfDate}` : 'Live run') : 'Sep 2026 cohort'} />
-              <MetaChip icon={<Truck className="h-3.5 w-3.5" />} label={live ? (data.sellerId ? `Seller ${data.sellerId}` : 'Seller account') : 'All couriers'} />
+              <MetaChip icon={<Truck className="h-3.5 w-3.5" />} label={live ? (data.sellerId ? `Account ${data.sellerId}` : 'Business account') : 'All couriers'} />
             </div>
           </div>
           {live ? (

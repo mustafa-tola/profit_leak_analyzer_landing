@@ -30,7 +30,7 @@ export function SettingsView({ sellerId, onViewChange }: SettingsViewProps) {
       >
         <SettingRow label="Signed in as" value={user?.primaryEmailAddress?.emailAddress ?? user?.username ?? user?.id ?? 'Signed-in user'} />
         <SettingRow label="User ID" value={user?.id ?? '—'} />
-        <SettingRow label="Seller ID" value={sellerId ?? 'Set by your organization claim; appears in run results'} />
+        <SettingRow label="Account ID" value={sellerId ?? 'Set by your organization claim; appears in run results'} />
         <SettingRow label="Account management" value="Use the avatar menu in the header" />
       </SettingsSection>
 
@@ -40,8 +40,8 @@ export function SettingsView({ sellerId, onViewChange }: SettingsViewProps) {
         icon={<ShieldCheck className="h-5 w-5" aria-hidden="true" />}
       >
         <SettingRow label="Authentication" value="Clerk" />
-        <SettingRow label="Seller authorization" value="Verified from the session token on every request" />
-        <SettingRow label="Data access" value="Scoped to your seller identity" />
+        <SettingRow label="Account authorization" value="Verified from the session token on every request" />
+        <SettingRow label="Data access" value="Scoped to your business account" />
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-line bg-surface px-4 py-3">
           <div>
             <p className="text-sm font-medium text-ink">End your session</p>

@@ -11,23 +11,24 @@ export const privacyPolicy: LegalDocument = {
   title: 'Privacy Policy',
   lastUpdated: 'October 25, 2026',
   intro:
-  'This policy describes how this academic prototype of Marginovia handles information. The current build is a static demonstration website: it does not offer accounts, file uploads, live analysis, payments or data storage. This policy must be replaced before any production service is launched.',
+  'This policy describes how this prototype of Marginovia handles information. The public site presents marketing content, a sample dashboard and an in-browser freight preview. A separate e-commerce workspace uses sign-in and accepts uploaded files; the freight preview does not. This policy must be replaced before any commercial service is launched.',
   sections: [
   {
     id: 'scope',
     heading: 'Scope of this prototype',
     paragraphs: [
-    'Marginovia is an academic demonstration of a proposed financial analytics product for cash-on-delivery sellers in Pakistan. This site and its dashboard preview are for presentation and evaluation only. None of the production features described elsewhere on the site are active.']
+    'Marginovia is a demonstration of a proposed financial reconciliation product for B2B and B2C businesses. The public pages, sample dashboard and freight preview are for presentation and evaluation. The e-commerce workspace accepts uploaded files and stores reconciliation runs against your signed-in account.']
 
   },
   {
     id: 'information-we-collect',
     heading: 'Information we collect',
     paragraphs: [
-    'This prototype does not create accounts and does not collect, transmit or store order, courier, settlement or customer data.'],
+    'The e-commerce workspace uses sign-in, and uploaded reconciliation files and the runs produced from them are stored against your account. The freight preview stays in your browser and does not upload files.'],
     bullets: [
-    'Demo form — the email address, order volume and plan you enter are held only in your browser’s memory to demonstrate validation. They are not sent to a server, saved to storage or shared.',
-    'Theme preference — the light/dark toggle applies to the current page only and resets on reload.',
+    'E-commerce workspace — uploaded CSVs and generated runs are stored so you can reopen and export them. Access is scoped to your signed-in business account.',
+    'Freight preview — the sample dataset is loaded in your browser only. No freight file is uploaded, transmitted or stored.',
+    'Demo form — the email address, transaction volume and plan you enter are held only in your browser’s memory to demonstrate validation. They are not sent to a server or shared.',
     'No analytics or advertising — the site does not use analytics, tracking pixels, advertising cookies or similar technologies.']
 
   },
@@ -42,35 +43,35 @@ export const privacyPolicy: LegalDocument = {
     id: 'how-we-use',
     heading: 'How information is used',
     paragraphs: [
-    'Information entered into the demo form is used only in the browser to show required-field and email-format validation. It is not used to contact you, create a request, produce an analysis or train any model.']
+    'Demo form information is used only in the browser to show required-field and email-format validation. E-commerce uploads are used only to generate your reconciliation runs and exports. Neither is used to train any model.']
 
   },
   {
     id: 'sample-data',
     heading: 'Sample data',
     paragraphs: [
-    'All dashboard figures, findings and reports shown on this site are fictional sample data. They do not describe any real merchant, order, parcel, payout or customer.']
+    'Dashboard figures, findings and reports shown on the public pages are fictional sample data. The freight preview also uses a fictional sample dataset. They do not describe any real merchant, forwarder, job, order, parcel, payout or customer.']
 
   },
   {
     id: 'retention',
     heading: 'Retention and deletion',
     paragraphs: [
-    'Because this prototype does not transmit or store demo form entries, there is no server-side record to retain or delete. Entries remain visible only in the current browser tab and are cleared when you reload or leave the page.']
+    'Demo form entries are never transmitted, so there is no server-side record of them to retain or delete. E-commerce workspace runs are retained so you can reopen and export them; review your deployment’s retention settings before using production data. Freight preview data is held in browser memory only and clears when you reload or leave the page.']
 
   },
   {
     id: 'security',
     heading: 'Security',
     paragraphs: [
-    'This is a static demonstration site and no production security programme is claimed. Do not enter real business, customer, payment or other confidential information into the demo form or any other part of the prototype.']
+    'This is a demonstration service and no production security programme or compliance certification is claimed. The e-commerce workspace uses account-scoped access and encrypted transfer, but you should not rely on it for regulated or confidential data without your own review. Do not enter real customer or payment data into the demo form.']
 
   },
   {
     id: 'sharing',
     heading: 'Sharing',
     paragraphs: [
-    'We do not sell, rent or share demo form entries because they are never transmitted to us. The only external request described above is the Google Fonts font download.']
+    'We do not sell, rent or share demo form entries because they are never transmitted to us. E-commerce account data is not shared with other accounts. External requests described above include the Google Fonts font download and the sign-in provider used by the e-commerce workspace.']
 
   },
   {
@@ -93,27 +94,27 @@ export const termsOfService: LegalDocument = {
   title: 'Terms of Service',
   lastUpdated: 'October 25, 2026',
   intro:
-  'These terms govern use of the Marginovia demonstration website. It is an academic prototype, not a commercial service, and no production functionality is offered.',
+  'These terms govern use of the Marginovia demonstration website. It is a demonstration, not a commercial service, and no commercial functionality is offered.',
   sections: [
   {
     id: 'the-prototype',
     heading: 'The prototype',
     paragraphs: [
-    'This site is a static demonstration of a proposed analytics product for cash-on-delivery sellers. It presents marketing content and a sample dashboard only. It does not provide accounts, file uploads, live analysis, report generation, payments, courier claims or money transfers.']
+    'This site is a demonstration of a proposed reconciliation product for B2B and B2C businesses. The public pages present marketing content, a sample dashboard and an in-browser freight preview. An e-commerce workspace accepts sign-in and file uploads for reconciliation. No payments, courier claims or money transfers are provided.']
 
   },
   {
     id: 'demo-form',
     heading: 'Demo request form',
     paragraphs: [
-    'The request form validates the email address and order volume in your browser and then displays a demo result. It does not create, send or store a request, and no analysis or response will follow. Do not enter confidential or third-party personal data.']
+    'The request form validates the email address and transaction volume in your browser and then displays a demo result. It does not create, send or store a request, and no response will follow. Do not enter confidential or third-party personal data.']
 
   },
   {
     id: 'findings',
     heading: 'Sample findings are illustrative',
     paragraphs: [
-    'Every metric, finding, chart and table shown on the site is fictional sample data. A sample “discrepancy” is not evidence of a real loss and must not be relied on for any business, accounting, tax or legal decision.']
+    'Every metric, finding, chart and table shown on the public pages and in the freight preview is fictional sample data. A sample “discrepancy” is not evidence of a real loss and must not be relied on for any business, accounting, tax or legal decision.']
 
   },
   {
@@ -136,7 +137,7 @@ export const termsOfService: LegalDocument = {
     paragraphs: ['You agree not to:'],
     bullets: [
     'Enter real customer, payment or confidential business data into the demo form.',
-    'Misrepresent the sample dashboard as a real analysis of any merchant.',
+    'Misrepresent the sample dashboard or freight preview as a real analysis of any business.',
     'Attempt to disrupt, overload or gain unauthorised access to the site or its hosting.',
     'Use the site for any unlawful purpose.']
 
@@ -145,7 +146,7 @@ export const termsOfService: LegalDocument = {
     id: 'intellectual-property',
     heading: 'Content and intellectual property',
     paragraphs: [
-    'The Marginovia name, written content, visual design and sample dashboard are presented for this academic demonstration. You may view and share the site for evaluation purposes, but you may not present it as a live commercial service.']
+    'The Marginovia name, written content, visual design and sample dashboard are presented for this demonstration. You may view and share the site for evaluation purposes, but you may not present it as a live commercial service.']
 
   },
   {

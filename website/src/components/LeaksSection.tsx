@@ -24,8 +24,8 @@ export function LeaksSection() {
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
         <SectionHeader
           id="features-heading"
-          title="Four places COD margin quietly disappears"
-          description="Courier costs, returns, delayed settlements, and payout gaps rarely live in one report. Marginovia brings them together and shows the evidence behind every finding."
+          title="Four places margin quietly disappears"
+          description="Courier costs, returns, delayed settlements and payout gaps rarely live in one report. Marginovia brings them together for B2B and B2C businesses — with the evidence behind every finding."
         />
 
         <div className="mt-14 grid gap-px overflow-hidden rounded-[14px] border border-line bg-line shadow-soft md:grid-cols-2">
@@ -44,7 +44,10 @@ export function LeaksSection() {
                     </p>
                   </div>
                 </div>
-                <h3 className="mt-6 font-display text-xl font-bold tracking-tight text-ink">{leak.title}</h3>
+                <p className="mt-5 inline-flex w-fit rounded-full border border-line bg-canvas px-2.5 py-1 text-[11px] font-semibold tracking-wide text-muted">
+                  {leak.audience}
+                </p>
+                <h3 className="mt-3 font-display text-xl font-bold tracking-tight text-ink">{leak.title}</h3>
                 <p className="mt-2.5 leading-relaxed text-muted">{leak.problem}</p>
                 <div className="mt-auto pt-6">
                   <div className="rounded-lg border border-line bg-canvas px-4 py-3.5">

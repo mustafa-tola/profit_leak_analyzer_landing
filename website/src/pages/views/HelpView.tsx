@@ -21,12 +21,12 @@ const articles: HelpArticle[] = [
   {
     id: 'getting-started',
     title: 'Getting Started with Marginovia',
-    description: 'Learn how to upload COD files, run reconciliation, and review results.',
+    description: 'Learn how to upload e-commerce files, run reconciliation, and review results.',
     icon: <Upload className="h-4 w-4" aria-hidden="true" />,
     content: [
       'Open Upload & Analyze and choose Orders, Shipments and Settlements CSVs. Allocations are optional and are used only when a batch remittance needs shipment-level attribution.',
       'Every row must carry your account identifier matching your verified organization claim. The engine normalizes and validates rows before reconciliation; rejected rows are reported and excluded from totals.',
-      'Open the resulting run from Seller overview or Previous analyses. Financial totals come from matched evidence; exceptions are provisional findings that need review.',
+      'Open the resulting run from Overview or Previous analyses. Financial totals come from matched evidence; exceptions are provisional findings that need review.',
       'Download summary, exception or settlement CSVs from the Reports screen or the Export button in the header.',
     ],
   },
@@ -55,12 +55,12 @@ const articles: HelpArticle[] = [
   },
   {
     id: 'isolation',
-    title: 'Seller Isolation & Security',
-    description: 'How your data is kept separate from other seller accounts.',
+    title: 'Account Isolation & Security',
+    description: 'How your data is kept separate from other business accounts.',
     icon: <ShieldCheck className="h-4 w-4" aria-hidden="true" />,
     content: [
-      'The seller identity is taken from a verified Clerk session token, not from the upload form or client-supplied IDs.',
-      'Every run, read and export is scoped to that identity in the API and database. A run belonging to another seller is not discoverable even when its ID is known.',
+      'Your account identity is taken from a verified session token, not from the upload form or client-supplied IDs.',
+      'Every run, read and export is scoped to that identity in the API and database. A run belonging to another account is not discoverable even when its ID is known.',
       'Raw source rows retained as audit evidence are never returned by the read API.',
     ],
   },
@@ -91,7 +91,7 @@ export function HelpView({ onViewChange, onExport }: HelpViewProps) {
         <div className="rounded-lg border border-line bg-surface shadow-soft p-5 sm:p-6">
           <h1 className="font-display text-2xl font-semibold text-ink sm:text-3xl">Help &amp; Support</h1>
           <p className="mt-2 text-sm leading-relaxed text-muted">
-            Find answers to common questions about Marginovia, COD reconciliation, and using the workspace effectively.
+            Find answers to common questions about Marginovia, reconciliation, and using the workspace effectively.
           </p>
         </div>
 

@@ -1,7 +1,10 @@
 export type LeakIcon = 'rto' | 'deductions' | 'settlement' | 'payout';
 
+export type LeakAudience = 'B2C' | 'B2B' | 'B2B & B2C';
+
 export type Leak = {
   icon: LeakIcon;
+  audience: LeakAudience;
   title: string;
   problem: string;
   sampleValue: string;
@@ -12,9 +15,10 @@ export type Leak = {
 export const leaks: Leak[] = [
   {
     icon: 'rto',
-    title: 'Return-to-origin losses',
+    audience: 'B2C',
+    title: 'Returns that erase the margin',
     problem:
-      'Refused and returned parcels add forward, return, and handling costs without revenue. Without reconciliation, the true impact stays hidden across couriers and cities.',
+      'Refused and returned parcels add forward, return and handling costs without revenue. Without reconciliation, the true impact stays hidden across couriers and cities.',
     sampleValue: '27.1%',
     sampleCaption: 'RTO rate · sample cohort',
     detection:
@@ -22,32 +26,35 @@ export const leaks: Leak[] = [
   },
   {
     icon: 'deductions',
-    title: 'Unexpected courier deductions',
+    audience: 'B2B & B2C',
+    title: 'Charges you did not agree to',
     problem:
-      'Weight adjustments, fees, and other deductions can reduce net payouts in ways that are hard to spot in raw exports.',
+      'Weight adjustments, surcharges and supplier invoices can reduce net margin in ways that are hard to spot in raw exports.',
     sampleValue: 'PKR 4,050',
     sampleCaption: 'Fee variance · sample',
     detection:
-      'Compare expected amounts and settlement evidence to surface deduction-related differences for review.',
+      'Compare expected and recorded charges against evidence to surface deduction and overbilling differences for review.',
   },
   {
     icon: 'settlement',
-    title: 'Delayed COD settlements',
+    audience: 'B2B & B2C',
+    title: 'Cash that arrives late or short',
     problem:
-      'COD collected by couriers may be paid late or partially, making cash flow and outstanding balances difficult to track manually.',
+      'Payments may arrive late, partially or in batches, making cash flow and outstanding balances difficult to track manually.',
     sampleValue: 'PKR 168,900',
-    sampleCaption: 'Outstanding receivable · sample',
+    sampleCaption: 'Outstanding balance · sample',
     detection:
-      'Measure expected vs verified payments and outstanding receivables per run, with clear coverage and quality signals.',
+      'Measure expected versus verified payments and outstanding balances per run, with clear coverage and quality signals.',
   },
   {
     icon: 'payout',
-    title: 'Payment discrepancies',
+    audience: 'B2B',
+    title: 'Jobs that quietly lose money',
     problem:
-      'When payouts don’t match expectations, finding the cause across orders and settlements can take hours of spreadsheet work.',
+      'A job can look profitable on the quote and still lose money once recorded costs and approved recovery are applied.',
     sampleValue: 'PKR 12,460',
-    sampleCaption: 'Flagged variance · sample',
+    sampleCaption: 'Negative-margin exposure · sample',
     detection:
-      'Flag provisional, evidence-backed exceptions tied to analyzed records so your team can investigate efficiently.',
+      'Compare approved versus recorded revenue and cost, and flag negative-margin jobs with the rows behind them.',
   },
 ];

@@ -142,7 +142,7 @@ export function WorkspaceHeader({
   };
 
   const viewLabels: Record<string, string> = {
-    dashboard: 'Seller overview',
+    dashboard: 'Overview',
     upload: 'Upload & Analyze',
     exceptions: 'Exceptions',
     settlements: 'Settlements',
@@ -183,7 +183,7 @@ export function WorkspaceHeader({
               <summary className="w-fit cursor-pointer hover:text-ink">Analysis details</summary>
               <dl className="mt-1 space-y-0.5">
                 <div>
-                  <dt className="inline">Seller: </dt>
+                  <dt className="inline">Account: </dt>
                   <dd className="inline text-ink">{run.seller_id}</dd>
                 </div>
                 <div>

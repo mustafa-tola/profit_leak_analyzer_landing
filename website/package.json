@@ -2,7 +2,7 @@
   "name": "profit-leak-analyzer",
   "version": "0.0.1",
   "private": true,
-  "description": "Academic prototype of a COD cost and settlement analytics dashboard.",
+  "description": "Financial reconciliation and profit-leak intelligence for B2B and B2C businesses.",
   "type": "module",
   "scripts": {
     "dev": "npx vite",

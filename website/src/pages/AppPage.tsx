@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate, Link } from 'react-router-dom';
 import { SignedIn, SignedOut, SignIn, useAuth, useUser } from '@clerk/clerk-react';
-import { AlertCircle, FileSpreadsheet, LayoutDashboard } from 'lucide-react';
+import { AlertCircle, ArrowLeftRight, FileSpreadsheet, LayoutDashboard } from 'lucide-react';
 import { SignInBrandPanel } from '../components/auth/SignInBrandPanel';
 import { Navbar } from '../components/Navbar';
 import { Footer } from '../components/Footer';
@@ -58,7 +58,7 @@ export function AppPage({ isDark, theme, setTheme }: { isDark: boolean; theme: '
       <main className="mx-auto max-w-3xl px-5 py-16 sm:px-6">
         <div className="card p-6 sm:p-8">
           <SignInBrandPanel
-            eyebrow="Marginovia seller workspace"
+            eyebrow="Marginovia · E-commerce workspace"
             heading="Sign-in setup needed"
             description="This demo workspace needs sign-in to be configured. Return to the home page if you are just exploring."
           >
@@ -82,8 +82,8 @@ export function AppPage({ isDark, theme, setTheme }: { isDark: boolean; theme: '
         <Navbar theme={theme} onToggleTheme={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))} />
         <div className="mx-auto grid max-w-6xl gap-8 px-5 py-12 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(22rem,0.9fr)] lg:items-start lg:gap-12 lg:py-16">
           <SignInBrandPanel
-            eyebrow="Marginovia seller workspace"
-            heading="Sign in to see where your COD money stands"
+            eyebrow="Marginovia · E-commerce workspace"
+            heading="Sign in to see where your money stands"
             description="Review expected amounts, recorded payments, outstanding balances and items that need a person to check."
           />
           <section aria-label="Sign in" className="card flex justify-center p-4 sm:p-6 lg:sticky lg:top-24">
@@ -93,13 +93,13 @@ export function AppPage({ isDark, theme, setTheme }: { isDark: boolean; theme: '
         <Footer />
       </SignedOut>
       <SignedIn>
-        <SellerWorkspace isDark={isDark} />
+        <WorkspaceSession isDark={isDark} />
       </SignedIn>
     </main>
   );
 }
 
-function SellerWorkspace({ isDark }: { isDark: boolean }) {
+function WorkspaceSession({ isDark }: { isDark: boolean }) {
   const { sessionId, orgId, orgSlug } = useAuth();
   return <LiveAnalysisApp key={JSON.stringify([sessionId, orgId, orgSlug])} isDark={isDark} />;
 }
@@ -230,7 +230,7 @@ function LiveAnalysisApp({ isDark }: { isDark: boolean }) {
   };
 
   const accountLabel = user?.primaryEmailAddress?.emailAddress ?? user?.id ?? 'Signed-in user';
-  const orgLabel = 'Seller workspace';
+  const orgLabel = 'E-commerce workspace';
   const isDesktop = windowWidth >= 1024;
 
   const exportSelectedRun = () => {
@@ -301,6 +301,15 @@ function LiveAnalysisApp({ isDark }: { isDark: boolean }) {
               <HelpIcon className="h-5 w-5" aria-hidden="true" />Help & Support
             </button>
           </div>
+          <div className="px-3 pb-2">
+            <Link
+              to="/industries"
+              className="flex w-full items-center gap-3 rounded-[14px] px-3 py-2.5 text-left text-sm font-medium text-muted transition hover:bg-subtle hover:text-ink"
+            >
+              <ArrowLeftRight className="h-5 w-5" aria-hidden="true" />
+              <span>All industries</span>
+            </Link>
+          </div>
           <div className="border-t border-line/30 px-4 py-4">
             <div className="flex items-center gap-3 rounded-[14px] bg-accent/20 px-3 py-3">
               <UserIcon className="h-5 w-5 shrink-0 text-muted" aria-hidden="true" />
@@ -349,7 +358,7 @@ function LiveAnalysisApp({ isDark }: { isDark: boolean }) {
 }
 
 const SIDEBAR_ITEMS: Array<{ id: AppView; label: string; icon: React.ReactNode; badge?: number | string }> = [
-  { id: 'dashboard', label: 'Seller overview', icon: <LayoutDashboard className="h-5 w-5" aria-hidden="true" /> },
+  { id: 'dashboard', label: 'Overview', icon: <LayoutDashboard className="h-5 w-5" aria-hidden="true" /> },
   { id: 'upload', label: 'Upload & Analyze', icon: <UploadIcon className="h-5 w-5" aria-hidden="true" /> },
   { id: 'exceptions', label: 'Exceptions', icon: <ShieldAlertIcon className="h-5 w-5" aria-hidden="true" /> },
   { id: 'settlements', label: 'Settlements', icon: <FileCheckIcon className="h-5 w-5" aria-hidden="true" /> },
