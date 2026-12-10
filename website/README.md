@@ -1,8 +1,8 @@
 # Marginovia
 
-An academic prototype of a financial analytics product for Pakistani cash-on-delivery sellers. It presents a static marketing site and a sample reconciliation dashboard that illustrate how hidden courier costs, RTO losses and settlement gaps could be traced back to source rows.
+A prototype of a financial reconciliation and profit-leak intelligence platform for B2B and B2C businesses. It presents a marketing site, a sample e-commerce reconciliation dashboard, a signed-in e-commerce workspace, and an in-browser freight-forwarding preview that illustrate how hidden costs, margin slips and settlement gaps can be traced back to source rows.
 
-The React and Vite workspace uses a separate Node API with Clerk bearer-token authentication, strict CSV ingestion, the TypeScript reconciliation engine, and seller-scoped PostgreSQL persistence through Prisma.
+The React and Vite workspace uses a separate Node API with Clerk bearer-token authentication, strict CSV ingestion, the TypeScript reconciliation engine, and account-scoped PostgreSQL persistence through Prisma.
 
 ## Run the website locally
 
@@ -72,7 +72,7 @@ npm.cmd run api:smoke
 
 ## Prototype scope
 
-- The public marketing dashboard uses fictional sample data. The signed-in workspace displays the seller's uploaded runs.
+- The public marketing dashboard uses fictional sample data. The signed-in e-commerce workspace displays your account's uploaded runs. The freight preview runs on a built-in fixture in the browser and uploads nothing.
 - The demo request form validates entries in the browser only. It does not transmit or store anything.
 - The API stores source rows as audit evidence in PostgreSQL. A retention/deletion policy is still pending.
 - A potential discrepancy in the dashboard is not a confirmed loss.

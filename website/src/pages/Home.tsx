@@ -1,11 +1,13 @@
 import { lazy, Suspense, useState } from 'react';
 import { Hero } from '../components/Hero';
+import { IndustriesSection } from '../components/IndustriesSection';
 import { LeaksSection } from '../components/LeaksSection';
 import { HowItWorks } from '../components/HowItWorks';
 import { Pricing } from '../components/Pricing';
 import { FaqSection } from '../components/FaqSection';
 import { LeadForm } from '../components/LeadForm';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
+import { brand } from '../data/brand';
 import type { PlanId } from '../data/pricing';
 
 const DashboardPreview = lazy(() =>
@@ -20,13 +22,14 @@ export function Home({ isDark }: HomeProps) {
   const [selectedPlan, setSelectedPlan] = useState<PlanId>('free');
 
   useDocumentMeta(
-    'Marginovia — COD Reconciliation & Settlement Intelligence',
-    'Discover leaks. Recover revenue. Protect profits. Reconcile courier settlements, track verified payments and outstanding receivables, and review evidence-backed exceptions in one workspace.'
+    brand.seo.title,
+    brand.seo.description
   );
 
   return (
     <main>
       <Hero />
+      <IndustriesSection />
       <LeaksSection />
       <HowItWorks />
       <Suspense fallback={<DashboardPreviewFallback />}>

@@ -6,9 +6,9 @@ import { findings } from '../data/dashboard';
 import { formatPKR } from '../utils/currency';
 
 const footerStats = [
-  { label: 'Courier expenses', value: 'PKR 412,860' },
-  { label: 'RTO rate', value: '19.2%' },
-  { label: 'Overdue COD', value: 'PKR 168,900' },
+  { label: 'Fees & deductions', value: 'PKR 412,860' },
+  { label: 'Returns rate', value: '19.2%' },
+  { label: 'Outstanding', value: 'PKR 168,900' },
 ];
 
 export function HeroSummaryCard() {
@@ -22,14 +22,14 @@ export function HeroSummaryCard() {
         aria-label="Sample reconciliation summary"
         className="overflow-hidden rounded-[14px] border border-line bg-surface shadow-lift">
         <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-3.5">
-          <p className="text-[13px] font-medium text-muted">Sample run · 1,486 shipped parcels</p>
+          <p className="text-[13px] font-medium text-muted">Sample run · 1,486 transactions</p>
           <SampleBadge />
         </div>
 
         <div className="px-5 pb-5 pt-6">
           <p className="text-sm font-medium text-muted">Potential settlement discrepancies</p>
           <p className="mt-1.5 text-4xl font-semibold tabular-nums tracking-tight text-ink">PKR 38,240</p>
-          <p className="mt-2 text-[13px] text-warn">47 orders flagged for review — provisional, not confirmed losses</p>
+          <p className="mt-2 text-[13px] text-warn">47 records flagged for review — provisional, not confirmed losses</p>
 
           <ul className="mt-5 divide-y divide-line rounded-[14px] border border-line">
             {findings.slice(0, 3).map((f) => (
@@ -40,7 +40,7 @@ export function HeroSummaryCard() {
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-[13px] font-medium text-ink">{f.title}</p>
                   <p className="text-[12px] text-muted">
-                    {f.courier} · {f.orders} orders
+                    {f.courier} · {f.orders} records
                   </p>
                 </div>
                 <div className="flex flex-col items-end gap-1">

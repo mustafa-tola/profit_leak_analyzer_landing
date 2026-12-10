@@ -17,7 +17,7 @@ export function HowItWorks() {
         <SectionHeader
           id="how-heading"
           title="From raw exports to results you can act on"
-          description="No courier integrations or portal logins. Upload the CSV exports you already have and get a clear reconciliation view."
+          description="No new integrations or portal logins. Upload the exports you already have — e-commerce parcels or freight jobs — and get a clear reconciliation view."
         />
 
         <div className="relative mt-16">
@@ -53,17 +53,19 @@ export function HowItWorks() {
 function StepArtifact({ index }: { index: number }) {
   const shell = 'rounded-lg border border-line bg-canvas p-3.5 text-[12px]';
   if (index === 0) {
+    const tracks = [
+      { label: 'E-commerce', files: 'orders · shipments · settlements' },
+      { label: 'Freight', files: 'jobs · customer · supplier transactions' },
+    ];
     return (
-      <div className={`${shell} space-y-2`}>
-        {[
-          { name: 'orders.csv', rows: 'Required' },
-          { name: 'shipments.csv', rows: 'Required' },
-          { name: 'settlements.csv', rows: 'Required' },
-        ].map((f) => (
-          <div key={f.name} className="flex items-center gap-2">
-            <FileSpreadsheetIcon className="h-3.5 w-3.5 shrink-0 text-accent-ink" aria-hidden="true" />
-            <span className="truncate font-medium text-ink">{f.name}</span>
-            <span className="ml-auto shrink-0 text-muted">{f.rows}</span>
+      <div className={`${shell} space-y-2.5`}>
+        {tracks.map((track) => (
+          <div key={track.label} className="flex items-start gap-2">
+            <FileSpreadsheetIcon className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent-ink" aria-hidden="true" />
+            <div className="min-w-0">
+              <p className="font-semibold text-ink">{track.label}</p>
+              <p className="text-[11px] leading-snug text-muted">{track.files}</p>
+            </div>
           </div>
         ))}
       </div>

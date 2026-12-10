@@ -11,7 +11,7 @@ export function SettlementsView({ run }: SettlementsViewProps) {
     return (
       <div className="empty-state">
         <h2 className="mt-4 font-display text-lg font-semibold text-ink">No analysis selected</h2>
-        <p className="mt-1 text-sm text-muted">Open a run from Seller overview or Previous analyses to view settlement details.</p>
+        <p className="mt-1 text-sm text-muted">Open a run from Overview or Previous analyses to view settlement details.</p>
       </div>
     );
   }

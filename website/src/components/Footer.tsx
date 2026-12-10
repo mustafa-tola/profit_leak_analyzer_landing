@@ -12,8 +12,8 @@ export function Footer() {
         <div>
           <Logo />
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted">
-            COD reconciliation and settlement intelligence for Pakistani sellers. Track expected vs verified payments,
-            outstanding receivables, and evidence-backed exceptions in one workspace.
+            Financial reconciliation and profit-leak intelligence for B2B and B2C businesses. Track expected
+            versus verified amounts, outstanding balances, and evidence-backed exceptions in one workspace.
           </p>
         </div>
 
@@ -33,10 +33,10 @@ export function Footer() {
         <div>
           <h2 className="text-sm font-semibold text-ink">Get started</h2>
           <p className="mt-4 text-sm leading-relaxed text-muted">
-            Upload your order, shipment, and settlement CSVs to generate a reconciliation run with clear, auditable results.
+            Upload the exports you already have to generate a reconciliation run with clear, auditable results.
           </p>
-          <Link to="/app" className="mt-4 inline-block text-sm font-semibold text-accent-ink underline-offset-4 hover:underline">
-            Open Marginovia workspace
+          <Link to="/industries" className="mt-4 inline-block text-sm font-semibold text-accent-ink underline-offset-4 hover:underline">
+            Choose your workspace
           </Link>
         </div>
 

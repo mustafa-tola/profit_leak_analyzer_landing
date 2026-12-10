@@ -6,7 +6,7 @@ import { Link } from 'react-router-dom';
 import { Input } from '../components/ui/Input';
 import { Select } from '../components/ui/Select';
 import { Button } from '../components/ui/Button';
-import { leadAssurances, orderVolumeOptions } from '../data/leadForm';
+import { leadAssurances, volumeOptions } from '../data/leadForm';
 import { pricingTiers } from '../data/pricing';
 import type { PlanId } from '../data/pricing';
 
@@ -29,7 +29,7 @@ export function LeadForm({ plan, onPlanChange }: LeadFormProps) {
     const next: Errors = {};
     if (!email.trim()) next.email = 'Enter your work email.';
     else if (!EMAIL_PATTERN.test(email.trim())) next.email = 'Enter a valid email address.';
-    if (!volume) next.volume = 'Select your monthly order volume.';
+    if (!volume) next.volume = 'Select your monthly transaction volume.';
     setErrors(next);
     if (Object.keys(next).length > 0) {
       return;
@@ -55,10 +55,10 @@ export function LeadForm({ plan, onPlanChange }: LeadFormProps) {
         <div className="grid gap-10 overflow-hidden rounded-[14px] bg-[#0B1F44] p-7 sm:p-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-16 lg:p-14">
           <div>
             <h2 id="cta-heading" className="font-display text-3xl font-bold tracking-tight text-[#F1F5F9] sm:text-4xl">
-              Ready to see where your COD money stands?
+              Ready to see where your money stands?
             </h2>
             <p className="mt-4 max-w-lg text-lg leading-relaxed text-[#F1F5F9]/80">
-              Start with a free reconciliation run in the Marginovia workspace, or request a demo and we’ll help you get set up for your volume and couriers.
+              Start with a free reconciliation run, or request a demo and we’ll help you get set up for your volume and industry.
             </p>
             <ul className="mt-8 space-y-3">
               {leadAssurances.map((a) => (
@@ -95,10 +95,10 @@ export function LeadForm({ plan, onPlanChange }: LeadFormProps) {
                   </p>
                   <div className="mt-6 flex flex-col gap-2">
                     <Link
-                      to="/app"
+                      to="/industries"
                       className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-accent px-4 text-sm font-semibold text-white hover:bg-accent-hover"
                     >
-                      Open Marginovia workspace
+                      Choose your workspace
                       <ArrowRightIcon className="h-4 w-4" aria-hidden="true" />
                     </Link>
                     <button
@@ -160,7 +160,7 @@ export function LeadForm({ plan, onPlanChange }: LeadFormProps) {
                       type="email"
                       autoComplete="email"
                       required
-                      placeholder="you@yourstore.pk"
+                      placeholder="you@yourbusiness.pk"
                       value={email}
                       onChange={(e) => {
                         setEmail(e.target.value);
@@ -173,7 +173,7 @@ export function LeadForm({ plan, onPlanChange }: LeadFormProps) {
                   <div>
                     <Select
                       id="lead-volume"
-                      label="Monthly order volume"
+                      label="Monthly transaction volume"
                       required
                       value={volume}
                       onChange={(e) => {
@@ -183,7 +183,7 @@ export function LeadForm({ plan, onPlanChange }: LeadFormProps) {
                       error={errors.volume}
                     >
                       <option value="" disabled>Select a range</option>
-                      {orderVolumeOptions.map((o) => (
+                      {volumeOptions.map((o) => (
                         <option key={o} value={o}>{o}</option>
                       ))}
                     </Select>
@@ -193,7 +193,7 @@ export function LeadForm({ plan, onPlanChange }: LeadFormProps) {
                     Request Demo
                   </Button>
                   <p className="text-center text-[12px] leading-relaxed text-muted">
-                    Prefer to try it now? <Link to="/app" className="font-semibold text-accent-ink underline-offset-4 hover:underline">Start a free analysis</Link>.
+                    Prefer to try it now? <Link to="/industries" className="font-semibold text-accent-ink underline-offset-4 hover:underline">Start a free analysis</Link>.
                   </p>
                 </motion.form>
               )}

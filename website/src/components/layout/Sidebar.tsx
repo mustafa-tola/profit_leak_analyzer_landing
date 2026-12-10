@@ -1,5 +1,5 @@
 import React from 'react';
-import { useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import {
   LayoutDashboard,
   FileUp,
@@ -11,6 +11,7 @@ import {
   HelpCircle,
   User,
   X,
+  ArrowLeftRight,
 } from 'lucide-react';
 import { Badge } from '../ui/Badge';
 
@@ -22,7 +23,7 @@ type SidebarItem = {
 };
 
 const SIDEBAR_ITEMS: SidebarItem[] = [
-  { id: 'dashboard', label: 'Seller overview', icon: <LayoutDashboard className="h-4 w-4" aria-hidden="true" /> },
+  { id: 'dashboard', label: 'Overview', icon: <LayoutDashboard className="h-4 w-4" aria-hidden="true" /> },
   { id: 'upload', label: 'Upload & Analyze', icon: <FileUp className="h-4 w-4" aria-hidden="true" /> },
   { id: 'exceptions', label: 'Exceptions', icon: <ShieldAlert className="h-4 w-4" aria-hidden="true" /> },
   { id: 'settlements', label: 'Settlements', icon: <FileCheck className="h-4 w-4" aria-hidden="true" /> },
@@ -133,6 +134,17 @@ export function Sidebar({
           <HelpCircle className="h-4 w-4" aria-hidden="true" />
           Help & Support
         </button>
+      </div>
+
+      <div className="px-2 pb-2">
+        <Link
+          to="/industries"
+          onClick={onClose}
+          className="flex w-full items-center gap-2.5 rounded-[10px] px-2.5 py-2 text-[13px] font-medium text-muted transition hover:bg-subtle hover:text-ink dark:text-muted/60 dark:hover:bg-white/10 dark:hover:text-white"
+        >
+          <ArrowLeftRight className="h-4 w-4" aria-hidden="true" />
+          All industries
+        </Link>
       </div>
 
       <div className="px-2 py-3 border-t border-line/30">
