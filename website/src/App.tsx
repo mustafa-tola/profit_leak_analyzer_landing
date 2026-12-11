@@ -3,8 +3,10 @@ import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
+import { RouteRobots } from './components/RouteRobots';
 import { ScrollManager } from './components/ScrollManager';
 import { Home } from './pages/Home';
+import { NotFoundPage } from './pages/NotFoundPage';
 
 const PrivacyPolicy = lazy(() =>
   import('./pages/PrivacyPolicy').then((module) => ({
@@ -53,6 +55,7 @@ export function App({ initialTheme = 'light' }: AppProps) {
     <BrowserRouter>
       <MotionConfig reducedMotion="user">
         <ScrollManager />
+        <RouteRobots />
         <AppShell theme={theme} setTheme={setTheme} isDark={isDark} />
       </MotionConfig>
     </BrowserRouter>
@@ -81,6 +84,7 @@ function AppShell({
       )}
       <Suspense fallback={<PageFallback />}>
         <Routes>
+          <Route path="/" element={<Home isDark={isDark} />} />
           <Route path="/industries" element={<IndustriesPage />} />
           <Route path="/app/freight" element={<FreightPage isDark={isDark} theme={theme} setTheme={setTheme} />} />
           <Route path="/app/freight/import" element={<FreightPage isDark={isDark} theme={theme} setTheme={setTheme} />} />
@@ -91,7 +95,7 @@ function AppShell({
           <Route path="/app/*" element={<AppPage isDark={isDark} theme={theme} setTheme={setTheme} />} />
           <Route path="/privacy" element={<PrivacyPolicy />} />
           <Route path="/terms" element={<TermsOfService />} />
-          <Route path="*" element={<Home isDark={isDark} />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </Suspense>
       {!isAppRoute && <Footer />}
