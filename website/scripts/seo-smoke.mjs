@@ -3,15 +3,18 @@
  *
  * This serves `dist/` with a plain static server: it proves the built HTML,
  * fingerprinted assets, robots.txt and sitemap.xml are present with the right
- * MIME types, and that unknown paths/assets are 404s. It does not emulate
- * Vercel rewrites, redirects or headers; those are verified separately when a
- * preview deployment is available.
+ * MIME types, and that unknown paths/assets are 404s. The local server cannot
+ * emulate Vercel's header rules (it always sends Vercel's default
+ * `public, max-age=0, must-revalidate`), so cache-header claims are asserted
+ * against `vercel.json` directly rather than against this server.
  */
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { extname, join, normalize, resolve } from 'node:path';
 
-const root = resolve(process.cwd(), 'dist');
+const websiteRoot = process.cwd();
+const root = resolve(websiteRoot, 'dist');
+const vercelConfig = JSON.parse(await readFile(join(websiteRoot, 'vercel.json'), 'utf8'));
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -43,6 +46,46 @@ async function fileExists(path) {
   } catch {
     return false;
   }
+}
+
+function escapeRegExp(value) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+/** Matcher for the Vercel `source` syntax used here: exact, :path, :path* and :file(<regex>). */
+function matchesSource(path, source) {
+  if (source === path) return true;
+  const fileRule = source.match(/^(.*)\/:file\((.*)\)$/);
+  if (fileRule) {
+    const [, base, pattern] = fileRule;
+    const match = path.match(new RegExp(`^${escapeRegExp(base)}/([^/]+)$`));
+    return Boolean(match) && new RegExp(`^(?:${pattern})$`).test(match[1]);
+  }
+  if (source.endsWith('/:path*')) {
+    const base = source.slice(0, -'/:path*'.length);
+    return path === base || path.startsWith(`${base}/`);
+  }
+  if (source.endsWith('/:path')) {
+    const base = source.slice(0, -'/:path'.length);
+    return new RegExp(`^${escapeRegExp(base)}/[^/]+$`).test(path);
+  }
+  return false;
+}
+
+function cacheHeaderValues(path) {
+  return (vercelConfig.headers ?? [])
+    .filter((rule) => matchesSource(path, rule.source))
+    .flatMap((rule) => rule.headers ?? [])
+    .filter((header) => header.key.toLowerCase() === 'cache-control')
+    .map((header) => header.value);
+}
+
+function hasLongLivedCache(path) {
+  return cacheHeaderValues(path).some((value) => {
+    if (/immutable/i.test(value)) return true;
+    const maxAge = value.match(/max-age=(\d+)/);
+    return Boolean(maxAge) && Number(maxAge[1]) > 0;
+  });
 }
 
 const server = createServer(async (request, response) => {
@@ -124,14 +167,50 @@ try {
   );
 
   const missingAsset = await fetch(`${base}/assets/does-not-exist.js`);
-  const missingAssetCache = missingAsset.headers.get('cache-control') ?? '';
   check('Missing asset returns 404', missingAsset.status === 404);
-  check('Missing asset is not cached as immutable', !/immutable/i.test(missingAssetCache), missingAssetCache);
+  check(
+    'vercel.json applies no long-lived cache to a missing /assets path',
+    !hasLongLivedCache('/assets/does-not-exist.js'),
+    cacheHeaderValues('/assets/does-not-exist.js').join(', ') || 'platform default'
+  );
+
+  const missingHashAsset = await fetch(`${base}/assets/index-AbCd1234.js`);
+  check('Missing hash-like asset returns 404', missingHashAsset.status === 404);
+  check(
+    'vercel.json applies no long-lived cache to a missing hash-like asset',
+    !hasLongLivedCache('/assets/index-AbCd1234.js'),
+    cacheHeaderValues('/assets/index-AbCd1234.js').join(', ') || 'platform default'
+  );
 
   const missingPage = await fetch(`${base}/this-page-does-not-exist-xyz`);
   check('Unknown public path returns 404', missingPage.status === 404);
 
   check('Branded 404 document exists', await fileExists(join(root, '404.html')));
+
+  const redirectLines = (await readFile(join(root, '_redirects'), 'utf8').catch(() => ''))
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter((line) => line && !line.startsWith('#'));
+  const redirectSources = redirectLines.map((line) => line.split(/\s+/)[0]);
+  const validFreightRoutes = [
+    '/app/freight',
+    '/app/freight/import',
+    '/app/freight/dashboard',
+    '/app/freight/jobs',
+    '/app/freight/findings',
+  ];
+  // `_redirects` is not read by Vercel; it is the SPA fallback for any plain
+  // static host, kept in sync with vercel.json so both agree on valid routes.
+  check(
+    '_redirects fallback uses no wildcard or splat app routes',
+    !redirectSources.some(
+      (source) => source.startsWith('/app') && (source.includes('*') || source.includes(':splat'))
+    )
+  );
+  check(
+    '_redirects lists every valid freight route explicitly',
+    validFreightRoutes.every((route) => redirectSources.includes(route))
+  );
 } finally {
   server.close();
 }
