@@ -21,15 +21,12 @@
     { "source": "/app/settings", "destination": "/index.html" },
     { "source": "/app/help", "destination": "/index.html" },
     { "source": "/app/freight", "destination": "/index.html" },
-    { "source": "/app/freight/:path*", "destination": "/index.html" }
+    { "source": "/app/freight/import", "destination": "/index.html" },
+    { "source": "/app/freight/dashboard", "destination": "/index.html" },
+    { "source": "/app/freight/jobs", "destination": "/index.html" },
+    { "source": "/app/freight/findings", "destination": "/index.html" }
   ],
   "headers": [
-    {
-      "source": "/assets/:file(.+-[A-Za-z0-9_-]{8}\\.(?:js|css|woff2?|ttf|otf|eot|svg|png|jpe?g|gif|webp|avif|ico))",
-      "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
-      ]
-    },
     {
       "source": "/",
       "headers": [{ "key": "Cache-Control", "value": "no-cache" }]

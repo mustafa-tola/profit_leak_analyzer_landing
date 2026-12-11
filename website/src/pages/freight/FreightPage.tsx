@@ -1,9 +1,10 @@
 import React from 'react';
-import { Navigate, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 import { SignedIn, SignedOut, SignIn, useAuth } from '@clerk/clerk-react';
 import { SignInBrandPanel } from '../../components/auth/SignInBrandPanel';
 import { Footer } from '../../components/Footer';
 import { Navbar } from '../../components/Navbar';
+import { NotFoundPage } from '../NotFoundPage';
 import { FreightWorkspace } from './FreightWorkspace';
 
 const clerkKey = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY;
@@ -26,7 +27,7 @@ export function FreightPage({
   setTheme: React.Dispatch<React.SetStateAction<'light' | 'dark'>>;
 }) {
   const { pathname } = useLocation();
-  if (!FREIGHT_PATHS.has(pathname)) return <Navigate to="/app/freight" replace />;
+  if (!FREIGHT_PATHS.has(pathname)) return <NotFoundPage />;
 
   if (!clerkKey) {
     return (

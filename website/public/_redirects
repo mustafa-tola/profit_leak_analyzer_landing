@@ -4,5 +4,16 @@
 /privacy       /index.html    200
 /terms         /index.html    200
 
-/app           /index.html    200
-/app/*         /index.html    200
+/app                   /index.html    200
+/app/upload            /index.html    200
+/app/exceptions        /index.html    200
+/app/settlements       /index.html    200
+/app/reports           /index.html    200
+/app/history           /index.html    200
+/app/settings          /index.html    200
+/app/help              /index.html    200
+/app/freight           /index.html    200
+/app/freight/import    /index.html    200
+/app/freight/dashboard /index.html    200
+/app/freight/jobs      /index.html    200
+/app/freight/findings  /index.html    200
