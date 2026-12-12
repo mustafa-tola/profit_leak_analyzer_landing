@@ -9,22 +9,22 @@
   ],
   "rewrites": [
     { "source": "/", "destination": "/index.html" },
-    { "source": "/industries", "destination": "/index.html" },
-    { "source": "/privacy", "destination": "/index.html" },
-    { "source": "/terms", "destination": "/index.html" },
-    { "source": "/app", "destination": "/index.html" },
-    { "source": "/app/upload", "destination": "/index.html" },
-    { "source": "/app/exceptions", "destination": "/index.html" },
-    { "source": "/app/settlements", "destination": "/index.html" },
-    { "source": "/app/reports", "destination": "/index.html" },
-    { "source": "/app/history", "destination": "/index.html" },
-    { "source": "/app/settings", "destination": "/index.html" },
-    { "source": "/app/help", "destination": "/index.html" },
-    { "source": "/app/freight", "destination": "/index.html" },
-    { "source": "/app/freight/import", "destination": "/index.html" },
-    { "source": "/app/freight/dashboard", "destination": "/index.html" },
-    { "source": "/app/freight/jobs", "destination": "/index.html" },
-    { "source": "/app/freight/findings", "destination": "/index.html" }
+    { "source": "/industries", "destination": "/industries.html" },
+    { "source": "/privacy", "destination": "/privacy.html" },
+    { "source": "/terms", "destination": "/terms.html" },
+    { "source": "/app", "destination": "/app.html" },
+    { "source": "/app/upload", "destination": "/app.html" },
+    { "source": "/app/exceptions", "destination": "/app.html" },
+    { "source": "/app/settlements", "destination": "/app.html" },
+    { "source": "/app/reports", "destination": "/app.html" },
+    { "source": "/app/history", "destination": "/app.html" },
+    { "source": "/app/settings", "destination": "/app.html" },
+    { "source": "/app/help", "destination": "/app.html" },
+    { "source": "/app/freight", "destination": "/app.html" },
+    { "source": "/app/freight/import", "destination": "/app.html" },
+    { "source": "/app/freight/dashboard", "destination": "/app.html" },
+    { "source": "/app/freight/jobs", "destination": "/app.html" },
+    { "source": "/app/freight/findings", "destination": "/app.html" }
   ],
   "headers": [
     {
@@ -46,6 +46,34 @@
     {
       "source": "/terms",
       "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
+    },
+    {
+      "source": "/industries.html",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-cache" },
+        { "key": "X-Robots-Tag", "value": "noindex" }
+      ]
+    },
+    {
+      "source": "/privacy.html",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-cache" },
+        { "key": "X-Robots-Tag", "value": "noindex" }
+      ]
+    },
+    {
+      "source": "/terms.html",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-cache" },
+        { "key": "X-Robots-Tag", "value": "noindex" }
+      ]
+    },
+    {
+      "source": "/app.html",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-cache" },
+        { "key": "X-Robots-Tag", "value": "noindex" }
+      ]
     },
     {
       "source": "/app",

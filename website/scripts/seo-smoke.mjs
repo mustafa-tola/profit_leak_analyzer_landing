@@ -1,38 +1,48 @@
 /**
- * Static-production smoke test for the M1 SEO build output.
+ * Static-production smoke test for the M2 prerendered build.
  *
- * This serves `dist/` with a plain static server: it proves the built HTML,
- * fingerprinted assets, robots.txt and sitemap.xml are present with the right
- * MIME types, and that unknown paths/assets are 404s. The local server cannot
- * emulate Vercel's header rules (it always sends Vercel's default
- * `public, max-age=0, must-revalidate`), so cache-header claims are asserted
- * against `vercel.json` directly rather than against this server.
+ * Serves `dist/` with a simulator of the `vercel.json` redirect/rewrite rules
+ * (see scripts/lib/vercel-static-server.mjs) and asserts that:
+ *   - the four public pages ship real, crawlable HTML with unique metadata and
+ *     exactly one absolute canonical each,
+ *   - the private shell is a separate document with no marketing content,
+ *   - unknown public, app and freight paths still return real 404s,
+ *   - robots.txt and the generated sitemap are served correctly.
+ *
+ * Cache-header claims come from `vercel.json` and are marked as such; this
+ * server always sends Vercel's native `public, max-age=0, must-revalidate`
+ * policy for static files, so it cannot prove platform caching behaviour.
  */
-import { createServer } from 'node:http';
-import { readFile, stat } from 'node:fs/promises';
-import { extname, join, normalize, resolve } from 'node:path';
+import { readFile } from 'node:fs/promises';
+import { join, resolve } from 'node:path';
+import { headerValues, startStaticServer } from './lib/vercel-static-server.mjs';
 
 const websiteRoot = process.cwd();
 const root = resolve(websiteRoot, 'dist');
 const vercelConfig = JSON.parse(await readFile(join(websiteRoot, 'vercel.json'), 'utf8'));
 
-const MIME_TYPES = {
-  '.html': 'text/html; charset=utf-8',
-  '.js': 'text/javascript; charset=utf-8',
-  '.mjs': 'text/javascript; charset=utf-8',
-  '.css': 'text/css; charset=utf-8',
-  '.txt': 'text/plain; charset=utf-8',
-  '.xml': 'application/xml; charset=utf-8',
-  '.json': 'application/json; charset=utf-8',
-  '.svg': 'image/svg+xml',
-  '.png': 'image/png',
-  '.jpg': 'image/jpeg',
-  '.jpeg': 'image/jpeg',
-  '.webp': 'image/webp',
-  '.ico': 'image/x-icon',
-  '.woff': 'font/woff',
-  '.woff2': 'font/woff2',
-};
+const PUBLIC_PAGES = [
+  { path: '/', file: 'index.html', title: 'Financial Reconciliation & Profit Leak Detection | Marginovia', heading: 'Every rupee, reconciled and accounted for.' },
+  { path: '/industries', file: 'industries.html', title: 'Freight & E-commerce Reconciliation | Marginovia', heading: 'Built for your business' },
+  { path: '/privacy', file: 'privacy.html', title: 'Privacy Policy | Marginovia', heading: 'Privacy Policy' },
+  { path: '/terms', file: 'terms.html', title: 'Terms of Service | Marginovia', heading: 'Terms of Service' },
+];
+
+const APP_ROUTES = [
+  '/app',
+  '/app/upload',
+  '/app/exceptions',
+  '/app/settlements',
+  '/app/reports',
+  '/app/history',
+  '/app/settings',
+  '/app/help',
+  '/app/freight',
+  '/app/freight/import',
+  '/app/freight/dashboard',
+  '/app/freight/jobs',
+  '/app/freight/findings',
+];
 
 const results = [];
 
@@ -40,104 +50,119 @@ function check(name, condition, detail = '') {
   results.push({ name, passed: Boolean(condition), detail });
 }
 
-async function fileExists(path) {
-  try {
-    return (await stat(path)).isFile();
-  } catch {
-    return false;
-  }
+function canonicalIn(html) {
+  return [...html.matchAll(/<link rel="canonical" href="([^"]+)"/g)].map((match) => match[1]);
 }
 
-function escapeRegExp(value) {
-  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+function titleIn(html) {
+  return html.match(/<title>([^<]*)<\/title>/)?.[1]?.replace(/&amp;/g, '&').replace(/&quot;/g, '"') ?? '';
 }
 
-/** Matcher for the Vercel `source` syntax used here: exact, :path, :path* and :file(<regex>). */
-function matchesSource(path, source) {
-  if (source === path) return true;
-  const fileRule = source.match(/^(.*)\/:file\((.*)\)$/);
-  if (fileRule) {
-    const [, base, pattern] = fileRule;
-    const match = path.match(new RegExp(`^${escapeRegExp(base)}/([^/]+)$`));
-    return Boolean(match) && new RegExp(`^(?:${pattern})$`).test(match[1]);
-  }
-  if (source.endsWith('/:path*')) {
-    const base = source.slice(0, -'/:path*'.length);
-    return path === base || path.startsWith(`${base}/`);
-  }
-  if (source.endsWith('/:path')) {
-    const base = source.slice(0, -'/:path'.length);
-    return new RegExp(`^${escapeRegExp(base)}/[^/]+$`).test(path);
-  }
-  return false;
+function descriptionIn(html) {
+  return html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? '';
 }
 
-function cacheHeaderValues(path) {
-  return (vercelConfig.headers ?? [])
-    .filter((rule) => matchesSource(path, rule.source))
-    .flatMap((rule) => rule.headers ?? [])
-    .filter((header) => header.key.toLowerCase() === 'cache-control')
-    .map((header) => header.value);
+function robotsIn(html) {
+  return html.match(/<meta name="robots" content="([^"]*)"/)?.[1] ?? '';
 }
 
-function hasLongLivedCache(path) {
-  return cacheHeaderValues(path).some((value) => {
-    if (/immutable/i.test(value)) return true;
-    const maxAge = value.match(/max-age=(\d+)/);
-    return Boolean(maxAge) && Number(maxAge[1]) > 0;
-  });
+function headingCount(html, level) {
+  return (html.match(new RegExp(`<h${level}[\\s>]`, 'g')) ?? []).length;
 }
 
-const server = createServer(async (request, response) => {
-  const url = new URL(request.url ?? '/', 'http://localhost');
-  const pathname = decodeURIComponent(url.pathname);
-  const relative = normalize(pathname).replace(/^([/\\])+/, '');
-  const target = join(root, relative);
-
-  if (!target.startsWith(root)) {
-    response.writeHead(403).end('Forbidden');
-    return;
-  }
-
-  const candidate = pathname.endsWith('/') || relative === '' ? join(target, 'index.html') : target;
-  const body = await readFile(candidate).catch(() => null);
-
-  if (!body) {
-    const notFound = await readFile(join(root, '404.html')).catch(() => Buffer.from('Not found'));
-    response
-      .writeHead(404, {
-        'Content-Type': 'text/html; charset=utf-8',
-        'Cache-Control': 'public, max-age=0, must-revalidate',
-      })
-      .end(notFound);
-    return;
-  }
-
-  response
-    .writeHead(200, {
-      'Content-Type': MIME_TYPES[extname(candidate).toLowerCase()] ?? 'application/octet-stream',
-      'Cache-Control': 'public, max-age=0, must-revalidate',
-    })
-    .end(body);
-});
-
-await new Promise((resolveReady) => server.listen(0, '127.0.0.1', resolveReady));
-const base = `http://127.0.0.1:${server.address().port}`;
+const { server, base } = await startStaticServer({ root, config: vercelConfig });
+const documents = new Map();
 
 try {
-  const indexHtml = await readFile(join(root, 'index.html'), 'utf8');
+  // ── Public documents ──────────────────────────────────────────────────────
+  for (const page of PUBLIC_PAGES) {
+    const response = await fetch(`${base}${page.path}`);
+    const html = await response.text();
+    documents.set(page.path, html);
 
-  const home = await fetch(`${base}/`);
+    check(
+      `GET ${page.path} returns prerendered HTML`,
+      response.status === 200 && response.headers.get('content-type')?.includes('text/html'),
+      `${response.status} ${response.headers.get('content-type')}`
+    );
+    check(
+      `GET ${page.path} contains real body content without JavaScript`,
+      html.includes(page.heading) && headingCount(html, 1) === 1,
+      `h1 count ${headingCount(html, 1)}`
+    );
+    check(`GET ${page.path} has the approved title`, titleIn(html) === page.title, titleIn(html));
+    check(
+      `GET ${page.path} has exactly one absolute canonical`,
+      canonicalIn(html).length === 1 && canonicalIn(html)[0] === `https://marginovia.com${page.path}`,
+      canonicalIn(html).join(', ')
+    );
+    check(
+      `GET ${page.path} is indexable and has no meta keywords`,
+      robotsIn(html) === 'index, follow' && !/name="keywords"/.test(html),
+      robotsIn(html)
+    );
+    check(
+      `GET ${page.path} declares the private shell as a separate document`,
+      !html.includes('data-prerendered="true"></div>') && html.includes('<div id="root" data-prerendered="true">')
+    );
+    check(
+      `GET ${page.path} links crawlable icons instead of a data URI`,
+      ['/favicon.ico', '/favicon.svg', '/apple-touch-icon.png'].every((icon) => html.includes(`href="${icon}"`)) &&
+        !/rel="icon"[^>]*href="data:/.test(html)
+    );
+    check(
+      `GET ${page.path} ships the complete social card`,
+      [
+        'og:title',
+        'og:description',
+        'og:type',
+        'og:site_name',
+        'og:url',
+        'og:image',
+        'og:image:alt',
+        'og:image:width',
+        'og:image:height',
+      ].every((key) => html.includes(`property="${key}"`)) &&
+        html.includes('<meta name="twitter:card" content="summary_large_image" />') &&
+        html.includes('<meta name="twitter:image"')
+    );
+    check(
+      `GET ${page.path} leaks no credentials or customer records`,
+      !/(VITE_CLERK|CLERK_SECRET|DATABASE_URL|sk_live|sk_test|pk_live|service_role|Bearer\s|postgres:\/\/|analysisId|sellerId)/i.test(
+        html
+      )
+    );
+  }
+
   check(
-    'GET / returns the built app shell',
-    home.status === 200 && home.headers.get('content-type')?.includes('text/html'),
-    `${home.status} ${home.headers.get('content-type')}`
+    'Public titles and descriptions are unique',
+    new Set(PUBLIC_PAGES.map((page) => titleIn(documents.get(page.path)))).size === PUBLIC_PAGES.length &&
+      new Set(PUBLIC_PAGES.map((page) => descriptionIn(documents.get(page.path)))).size === PUBLIC_PAGES.length
   );
-  check('Built app shell mounts React', indexHtml.includes('<div id="root"></div>'));
 
-  const references = [...indexHtml.matchAll(/(?:src|href)="(\/assets\/[^"]+\.(?:js|css))"/g)].map((match) => match[1]);
-  check('Built HTML references fingerprinted JS and CSS', references.length >= 2, references.join(', '));
+  check(
+    'Homepage links to every other public page so crawlers can reach them',
+    ['/industries', '/privacy', '/terms'].every((path) => documents.get('/').includes(`href="${path}"`))
+  );
 
+  check(
+    'Social metadata uses absolute URLs and the large card',
+    ['og:title', 'og:description', 'og:url', 'og:image', 'og:image:alt', 'og:type', 'og:site_name'].every(
+      (key) => documents.get('/').includes(`property="${key}"`)
+    ) &&
+      documents.get('/').includes('<meta name="twitter:card" content="summary_large_image" />') &&
+      documents.get('/').includes('content="https://marginovia.com/og-image.png"')
+  );
+
+  // ── Assets and social image ───────────────────────────────────────────────
+  const references = [
+    ...new Set(
+      [...documents.get('/').matchAll(/(?:src|href)="(\/assets\/[^"]+\.(?:js|css))"/g)].map(
+        (match) => match[1]
+      )
+    ),
+  ];
+  check('Prerendered HTML references fingerprinted JS and CSS', references.length >= 2, references.join(', '));
   for (const reference of references) {
     const response = await fetch(`${base}${reference}`);
     const type = response.headers.get('content-type') ?? '';
@@ -145,6 +170,98 @@ try {
     check(`${reference} returns 200 with the right MIME type`, response.status === 200 && expected, type);
   }
 
+  for (const asset of ['/og-image.png', '/favicon.ico', '/favicon.svg', '/apple-touch-icon.png']) {
+    const response = await fetch(`${base}${asset}`);
+    check(`Social/icon asset ${asset} is available`, response.status === 200, String(response.status));
+  }
+
+  // ── Private shell ─────────────────────────────────────────────────────────
+  const appHtml = await (await fetch(`${base}/app`)).text();
+  check(
+    'GET /app returns the private shell with no marketing content',
+    appHtml.includes('<div id="root"></div>') &&
+      !appHtml.includes('data-prerendered') &&
+      !appHtml.includes(PUBLIC_PAGES[0].heading),
+    `${appHtml.length} bytes`
+  );
+  check('GET /app is noindex', robotsIn(appHtml) === 'noindex, nofollow', robotsIn(appHtml));
+  check(
+    'GET /app exposes no canonical or social metadata',
+    canonicalIn(appHtml).length === 0 && !/og:/.test(appHtml) && !/twitter:/.test(appHtml)
+  );
+  check(
+    'Private shell leaks no credentials or financial sample data',
+    !/VITE_CLERK|publishableKey|sk_live|service_role|PKR|Sample reconciliation/i.test(appHtml)
+  );
+
+  const shellAlias = await fetch(`${base}/app.html`);
+  check('/app.html is reachable but noindex by configuration', shellAlias.status === 200 &&
+    headerValues(vercelConfig, '/app.html', 'X-Robots-Tag').includes('noindex'));
+
+  for (const route of APP_ROUTES) {
+    const response = await fetch(`${base}${route}`);
+    const html = await response.text();
+    check(
+      `GET ${route} serves the private shell`,
+      response.status === 200 && html.includes('<div id="root"></div>') && !html.includes(PUBLIC_PAGES[0].heading),
+      String(response.status)
+    );
+  }
+
+  // ── Real 404s ─────────────────────────────────────────────────────────────
+  for (const path of [
+    '/this-page-does-not-exist-xyz',
+    '/app/nonexistent-test',
+    '/app/nonexistent-test/nested',
+    '/app/freight/nonexistent-test',
+    '/app/freight/jobs/extra',
+    '/app/freightx',
+  ]) {
+    const response = await fetch(`${base}${path}`);
+    check(`GET ${path} returns a real 404`, response.status === 404, String(response.status));
+  }
+
+  // ── Redirects and normalisation ───────────────────────────────────────────
+  const indexRedirect = await fetch(`${base}/index.html`, { redirect: 'manual' });
+  check(
+    'GET /index.html redirects permanently to /',
+    indexRedirect.status === 308 && indexRedirect.headers.get('location') === '/',
+    `${indexRedirect.status} ${indexRedirect.headers.get('location')}`
+  );
+
+  const trailingSlash = await fetch(`${base}/industries/`, { redirect: 'manual' });
+  check(
+    'GET /industries/ normalises to /industries',
+    trailingSlash.status === 308 && trailingSlash.headers.get('location') === '/industries',
+    `${trailingSlash.status} ${trailingSlash.headers.get('location')}`
+  );
+
+  const queryHome = await fetch(`${base}/?utm_source=newsletter`);
+  const queryHtml = await queryHome.text();
+  check(
+    'Tracking parameters do not change the canonical',
+    queryHome.status === 200 && canonicalIn(queryHtml)[0] === 'https://marginovia.com/'
+  );
+
+  const queryIndustries = await fetch(`${base}/industries?utm_source=newsletter`);
+  check(
+    'Tracking parameters preserve the industries canonical',
+    queryIndustries.status === 200 &&
+      canonicalIn(await queryIndustries.text())[0] === 'https://marginovia.com/industries'
+  );
+
+  // ── Alias documents ───────────────────────────────────────────────────────
+  for (const page of PUBLIC_PAGES.filter((entry) => entry.path !== '/')) {
+    const alias = await fetch(`${base}/${page.file}`);
+    check(
+      `Alias /${page.file} is served but not indexable`,
+      alias.status === 200 &&
+        headerValues(vercelConfig, `/${page.file}`, 'X-Robots-Tag').includes('noindex'),
+      String(alias.status)
+    );
+  }
+
+  // ── robots.txt and sitemap ────────────────────────────────────────────────
   const robots = await fetch(`${base}/robots.txt`);
   const robotsBody = await robots.text();
   check(
@@ -159,57 +276,89 @@ try {
   const sitemap = await fetch(`${base}/sitemap.xml`);
   const sitemapBody = await sitemap.text();
   const sitemapType = sitemap.headers.get('content-type') ?? '';
+  const locations = [...sitemapBody.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
   check(
-    'GET /sitemap.xml is XML and lists four canonical pages',
+    'GET /sitemap.xml is XML and lists exactly the four canonical pages',
     sitemap.status === 200 &&
       (sitemapType.includes('application/xml') || sitemapType.includes('text/xml')) &&
-      (sitemapBody.match(/<loc>/g) ?? []).length === 4
+      locations.join('\n') === PUBLIC_PAGES.map((page) => `https://marginovia.com${page.path}`).join('\n'),
+    locations.join(', ')
   );
-
-  const missingAsset = await fetch(`${base}/assets/does-not-exist.js`);
-  check('Missing asset returns 404', missingAsset.status === 404);
   check(
-    'vercel.json applies no long-lived cache to a missing /assets path',
-    !hasLongLivedCache('/assets/does-not-exist.js'),
-    cacheHeaderValues('/assets/does-not-exist.js').join(', ') || 'platform default'
+    'Sitemap omits lastmod, query strings and app paths',
+    !/<lastmod>/i.test(sitemapBody) &&
+      locations.every((location) => !/\?/i.test(location) && !/\/app(?:[/?#]|$)/i.test(location))
   );
 
-  const missingHashAsset = await fetch(`${base}/assets/index-AbCd1234.js`);
-  check('Missing hash-like asset returns 404', missingHashAsset.status === 404);
+  // ── Missing assets ────────────────────────────────────────────────────────
+  for (const asset of ['/assets/does-not-exist.js', '/assets/index-AbCd1234.js']) {
+    const response = await fetch(`${base}${asset}`);
+    check(`Missing asset ${asset} returns 404`, response.status === 404, String(response.status));
+    check(
+      `vercel.json applies no long-lived cache to ${asset}`,
+      !headerValues(vercelConfig, asset, 'Cache-Control').some(
+        (value) => /immutable/i.test(value) || Number(value.match(/max-age=(\d+)/)?.[1] ?? 0) > 0
+      )
+    );
+  }
+
+  // ── Static configuration invariants ───────────────────────────────────────
   check(
-    'vercel.json applies no long-lived cache to a missing hash-like asset',
-    !hasLongLivedCache('/assets/index-AbCd1234.js'),
-    cacheHeaderValues('/assets/index-AbCd1234.js').join(', ') || 'platform default'
+    'vercel.json applies no long-lived or immutable cache anywhere',
+    !(vercelConfig.headers ?? []).some((rule) =>
+      (rule.headers ?? []).some((header) =>
+        header.key.toLowerCase() === 'cache-control' &&
+        (/immutable/i.test(header.value) || Number(header.value.match(/max-age=(\d+)/)?.[1] ?? 0) > 0)
+      )
+    )
   );
-
-  const missingPage = await fetch(`${base}/this-page-does-not-exist-xyz`);
-  check('Unknown public path returns 404', missingPage.status === 404);
-
-  check('Branded 404 document exists', await fileExists(join(root, '404.html')));
+  check(
+    'vercel.json does not add a pattern cache rule for /assets',
+    !(vercelConfig.headers ?? []).some((rule) => rule.source.startsWith('/assets/'))
+  );
+  check(
+    'Every app route has an explicit rewrite to the private shell',
+    APP_ROUTES.every((route) =>
+      (vercelConfig.rewrites ?? []).some((rule) => rule.source === route && rule.destination === '/app.html')
+    )
+  );
+  check(
+    'No rewrite sends public pages to the private shell',
+    !(vercelConfig.rewrites ?? []).some(
+      (rule) => PUBLIC_PAGES.some((page) => page.path === rule.source) && rule.destination === '/app.html'
+    )
+  );
+  check(
+    'Unknown app paths are not rewritten, so the platform can return 404',
+    !(vercelConfig.rewrites ?? []).some(
+      (rule) => rule.source === '/app/:path*' || rule.source === '/app/freight/:path*'
+    )
+  );
 
   const redirectLines = (await readFile(join(root, '_redirects'), 'utf8').catch(() => ''))
     .split(/\r?\n/)
     .map((line) => line.trim())
     .filter((line) => line && !line.startsWith('#'));
   const redirectSources = redirectLines.map((line) => line.split(/\s+/)[0]);
-  const validFreightRoutes = [
-    '/app/freight',
-    '/app/freight/import',
-    '/app/freight/dashboard',
-    '/app/freight/jobs',
-    '/app/freight/findings',
-  ];
-  // `_redirects` is not read by Vercel; it is the SPA fallback for any plain
-  // static host, kept in sync with vercel.json so both agree on valid routes.
   check(
     '_redirects fallback uses no wildcard or splat app routes',
-    !redirectSources.some(
-      (source) => source.startsWith('/app') && (source.includes('*') || source.includes(':splat'))
-    )
+    !redirectSources.some((source) => source.startsWith('/app') && (source.includes('*') || source.includes(':splat')))
   );
   check(
-    '_redirects lists every valid freight route explicitly',
-    validFreightRoutes.every((route) => redirectSources.includes(route))
+    '_redirects lists every app route and points at the private shell',
+    redirectLines
+      .filter((line) => line.startsWith('/app'))
+      .every((line) => line.split(/\s+/)[1] === '/app.html') &&
+      APP_ROUTES.filter((route) => route !== '/app').every((route) => redirectSources.includes(route))
+  );
+  check(
+    '_redirects points public routes at their own documents',
+    PUBLIC_PAGES.filter((page) => page.path !== '/').every((page) =>
+      redirectLines.some((line) => {
+        const [source, destination] = line.split(/\s+/);
+        return source === page.path && destination === `/${page.file}`;
+      })
+    )
   );
 } finally {
   server.close();

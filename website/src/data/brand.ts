@@ -16,11 +16,4 @@ export const brand = {
     workspace: 'Open workspace',
     chooseWorkspace: 'Choose your workspace',
   },
-  seo: {
-    title: 'Marginovia — Financial Reconciliation for B2B and B2C Businesses',
-    description:
-      'Marginovia reconciles orders, jobs, invoices, payments and settlements for B2B and B2C businesses. See expected vs verified amounts, outstanding balances and evidence-backed exceptions in one workspace.',
-    keywords:
-      'Marginovia, financial reconciliation, profit leak analysis, COD reconciliation, freight forwarding profitability, settlement reconciliation, outstanding receivables, Pakistan',
-  },
 } as const;
