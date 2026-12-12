@@ -57,7 +57,7 @@ function PricingCard({ tier, onSelect }: { tier: PricingTier; onSelect: () => vo
       <div className="flex items-center justify-between">
         <h3 className={`font-display text-lg font-bold ${c.title}`}>{tier.name}</h3>
         {tier.featured && (
-          <span className="rounded-full bg-accent px-2.5 py-1 text-[11px] font-bold text-white">
+          <span className="rounded-full action-fill px-2.5 py-1 text-[11px] font-bold">
             Most popular
           </span>
         )}

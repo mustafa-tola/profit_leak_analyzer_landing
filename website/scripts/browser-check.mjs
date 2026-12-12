@@ -183,7 +183,9 @@ async function main() {
       // Clerk and Google Fonts are the only external origins the pages use.
       // Let them reach the real network so the app renders as it would in
       // production; fail everything else fast so nothing can hang the run.
-      if (/clerk|gstatic|googleapis/.test(url.hostname)) {
+      const readOnly = process.env.SEO_READ_ONLY === '1';
+      if (/clerk|gstatic|googleapis/.test(url.hostname) &&
+          (!readOnly || ['GET', 'HEAD'].includes(params.request.method))) {
         await send('Fetch.continueRequest', { requestId: params.requestId }).catch(() => undefined);
       } else {
         await send('Fetch.failRequest', { requestId: params.requestId, errorReason: 'Aborted' }).catch(
@@ -297,7 +299,7 @@ async function main() {
     keywords: document.querySelectorAll('meta[name="keywords"]').length,
     prerendered: document.getElementById('root')?.dataset.prerendered === 'true',
     chart: document.querySelectorAll('.recharts-wrapper').length,
-    loadingFallback: document.body.innerText.includes('Loading dashboard preview'),
+    loadingFallback: !!document.querySelector('#demo [role="status"], #demo [role="alert"]'),
     navs: document.querySelectorAll('header[aria-label="Primary navigation"]').length,
     footers: document.querySelectorAll('footer').length,
     ogCount: document.querySelectorAll('meta[property^="og:"]').length,
@@ -343,9 +345,19 @@ async function main() {
   for (const page of PAGES) {
     await goto(page.path);
     if (page.chart) {
-      // The chart is a lazy import, so this also proves hydration completed.
+      await evaluate('document.fonts.ready.then(() => true)');
+      await sleep(500);
+      const deferred = await evaluate(`(() => {
+        window.__demo = document.getElementById('demo');
+        return !!window.__demo && !document.querySelector('.recharts-wrapper') &&
+          !performance.getEntriesByType('resource').some(r => r.name.includes('DashboardPreview'));
+      })()`);
+      record('home defers the chart above the demo', deferred);
+      await evaluate(`window.__demo.scrollIntoView({ behavior: 'instant' })`);
       await waitFor(`document.querySelectorAll('.recharts-wrapper').length > 0`, 20000);
       await sleep(500);
+      record('home keeps the original demo anchor', await evaluate("window.__demo === document.getElementById('demo')"));
+      await evaluate("window.scrollTo({ top: 0, behavior: 'instant' })");
     }
     if (page.path === '/') {
       await evaluate('document.fonts.ready.then(() => true)');
@@ -416,7 +428,7 @@ async function main() {
 
   // Home's chart is imported from an effect rather than React.lazy; make sure
   // it still mounts when the user returns to home without a full reload.
-  await clientNavigate('/');
+  await clientNavigate('/#demo');
   const chartAfterClientNav = await waitFor(
     `document.querySelectorAll('.recharts-wrapper').length > 0`,
     20000,

@@ -16,7 +16,7 @@ const baseStyles =
 
 const variantStyles: Record<ButtonVariant, string> = {
   primary:
-    'bg-accent text-white shadow-sm hover:bg-accent-hover',
+    'action-fill shadow-sm',
   secondary:
     'border border-line bg-surface text-ink shadow-sm hover:bg-subtle',
   ghost:

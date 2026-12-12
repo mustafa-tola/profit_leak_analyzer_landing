@@ -97,6 +97,8 @@ function renderDocument(metadata, { body, prerendered, assets }) {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Inter+Display:wght@500;600;700&amp;display=swap" />
     <meta name="color-scheme" content="light dark" />
     <title>${escapeHtml(metadata.title)}</title>
 ${[...metaTags, ...canonical].map((line) => `    ${line}`).join('\n')}

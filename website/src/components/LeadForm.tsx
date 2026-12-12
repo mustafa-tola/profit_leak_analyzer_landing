@@ -96,7 +96,7 @@ export function LeadForm({ plan, onPlanChange }: LeadFormProps) {
                   <div className="mt-6 flex flex-col gap-2">
                     <Link
                       to="/industries"
-                      className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-accent px-4 text-sm font-semibold text-white hover:bg-accent-hover"
+                      className="inline-flex h-11 items-center justify-center gap-2 rounded-lg action-fill px-4 text-sm font-semibold"
                     >
                       Choose your workspace
                       <ArrowRightIcon className="h-4 w-4" aria-hidden="true" />

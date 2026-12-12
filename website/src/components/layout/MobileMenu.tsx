@@ -269,7 +269,7 @@ export function WorkspaceHeader({
                           setNotificationsOpen(false);
                           onViewChange('exceptions');
                         }}
-                        className="rounded-lg bg-accent px-3 py-1.5 text-xs font-semibold text-white hover:bg-accent-hover"
+                        className="rounded-lg action-fill px-3 py-1.5 text-xs font-semibold"
                       >
                         Review exceptions
                       </button>
@@ -294,7 +294,7 @@ export function WorkspaceHeader({
                         setNotificationsOpen(false);
                         onViewChange('upload');
                       }}
-                      className="rounded-lg bg-accent px-3 py-1.5 text-xs font-semibold text-white hover:bg-accent-hover"
+                      className="rounded-lg action-fill px-3 py-1.5 text-xs font-semibold"
                     >
                       Upload &amp; analyze
                     </button>
