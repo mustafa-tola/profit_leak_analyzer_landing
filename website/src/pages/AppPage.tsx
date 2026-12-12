@@ -17,6 +17,7 @@ import { SettingsView } from './views/SettingsView';
 import { HelpView } from './views/HelpView';
 import { getAnalysis, listAnalyses, uploadAnalysis, type PublicAnalysisRun, type PublicAnalysisSummary } from '../lib/api';
 import { downloadRunCsv } from '../lib/export';
+import { NotFoundPage } from './NotFoundPage';
 
 const clerkKey = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY;
 
@@ -53,6 +54,14 @@ const PATH_VIEWS: Record<string, AppView> = {
 };
 
 export function AppPage({ isDark, theme, setTheme }: { isDark: boolean; theme: 'light' | 'dark'; setTheme: React.Dispatch<React.SetStateAction<'light' | 'dark'>> }) {
+  const { pathname } = useLocation();
+
+  // The e-commerce workspace only has the routes listed above. Anything else
+  // under `/app` is a real 404 at the HTTP layer, so a client-side transition
+  // to an unknown workspace path must land on the same not-found page instead
+  // of silently opening the dashboard.
+  if (!PATH_VIEWS[pathname]) return <NotFoundPage />;
+
   if (!clerkKey) {
     return (
       <main className="mx-auto max-w-3xl px-5 py-16 sm:px-6">

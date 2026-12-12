@@ -3,29 +3,20 @@ import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
-import { RouteRobots } from './components/RouteRobots';
+import { DocumentMetadata } from './components/DocumentMetadata';
 import { ScrollManager } from './components/ScrollManager';
 import { Home } from './pages/Home';
+import { IndustriesPage } from './pages/IndustriesPage';
+import { PrivacyPolicy } from './pages/PrivacyPolicy';
+import { TermsOfService } from './pages/TermsOfService';
 import { NotFoundPage } from './pages/NotFoundPage';
 
-const PrivacyPolicy = lazy(() =>
-  import('./pages/PrivacyPolicy').then((module) => ({
-    default: module.PrivacyPolicy,
-  }))
-);
-const TermsOfService = lazy(() =>
-  import('./pages/TermsOfService').then((module) => ({
-    default: module.TermsOfService,
-  }))
-);
+// The four public pages above are imported eagerly so the build-time
+// prerenderer can render their real content. Authenticated workspaces stay
+// lazy: they must never be part of a prerendered document.
 const AppPage = lazy(() =>
   import('./pages/AppPage').then((module) => ({
     default: module.AppPage,
-  }))
-);
-const IndustriesPage = lazy(() =>
-  import('./pages/IndustriesPage').then((module) => ({
-    default: module.IndustriesPage,
   }))
 );
 const FreightPage = lazy(() =>
@@ -55,14 +46,19 @@ export function App({ initialTheme = 'light' }: AppProps) {
     <BrowserRouter>
       <MotionConfig reducedMotion="user">
         <ScrollManager />
-        <RouteRobots />
+        <DocumentMetadata />
         <AppShell theme={theme} setTheme={setTheme} isDark={isDark} />
       </MotionConfig>
     </BrowserRouter>
   );
 }
 
-function AppShell({
+/**
+ * Shared page shell for both the browser and the build-time prerenderer.
+ * Keeping one implementation guarantees the prerendered markup and the
+ * hydrated markup are identical.
+ */
+export function AppShell({
   theme,
   setTheme,
   isDark,

@@ -1,4 +1,5 @@
-import { lazy, Suspense, useState } from 'react';
+import { useEffect, useState } from 'react';
+import type { ComponentType } from 'react';
 import { Hero } from '../components/Hero';
 import { IndustriesSection } from '../components/IndustriesSection';
 import { LeaksSection } from '../components/LeaksSection';
@@ -6,25 +7,40 @@ import { HowItWorks } from '../components/HowItWorks';
 import { Pricing } from '../components/Pricing';
 import { FaqSection } from '../components/FaqSection';
 import { LeadForm } from '../components/LeadForm';
-import { useDocumentMeta } from '../hooks/useDocumentMeta';
-import { brand } from '../data/brand';
 import type { PlanId } from '../data/pricing';
 
-const DashboardPreview = lazy(() =>
-  import('../components/dashboard/DashboardPreview').then((module) => ({
-    default: module.DashboardPreview,
-  }))
-);
+type DashboardPreviewProps = { isDark: boolean };
+
+/**
+ * The dashboard preview is heavy (it pulls in Recharts), so it is loaded as a
+ * separate chunk after hydration. It deliberately does NOT use `React.lazy` +
+ * `Suspense`: the prerendered HTML contains the fallback, and a Suspense
+ * boundary that flips during hydration makes React discard the server markup
+ * and log a recoverable error (#419). Mounting it from an effect keeps the
+ * first client render identical to the prerendered document, then swaps the
+ * real chart in.
+ */
+function useDashboardPreview() {
+  const [Component, setComponent] = useState<ComponentType<DashboardPreviewProps> | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    import('../components/dashboard/DashboardPreview').then((module) => {
+      if (active) setComponent(() => module.DashboardPreview);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  return Component;
+}
 
 type HomeProps = { isDark: boolean };
 
 export function Home({ isDark }: HomeProps) {
   const [selectedPlan, setSelectedPlan] = useState<PlanId>('free');
-
-  useDocumentMeta(
-    brand.seo.title,
-    brand.seo.description
-  );
+  const DashboardPreview = useDashboardPreview();
 
   return (
     <main>
@@ -32,9 +48,7 @@ export function Home({ isDark }: HomeProps) {
       <IndustriesSection />
       <LeaksSection />
       <HowItWorks />
-      <Suspense fallback={<DashboardPreviewFallback />}>
-        <DashboardPreview isDark={isDark} />
-      </Suspense>
+      {DashboardPreview ? <DashboardPreview isDark={isDark} /> : <DashboardPreviewFallback />}
       <Pricing onSelectPlan={setSelectedPlan} />
       <FaqSection />
       <LeadForm plan={selectedPlan} onPlanChange={setSelectedPlan} />

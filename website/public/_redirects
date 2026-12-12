@@ -1,19 +1,21 @@
+# Non-Vercel static-host fallback. Vercel reads vercel.json instead; these rules
+# are kept in sync so any plain static host serves the same documents.
 /index.html    /    308
 
-/industries    /index.html    200
-/privacy       /index.html    200
-/terms         /index.html    200
+/industries    /industries.html    200
+/privacy       /privacy.html       200
+/terms         /terms.html         200
 
-/app                   /index.html    200
-/app/upload            /index.html    200
-/app/exceptions        /index.html    200
-/app/settlements       /index.html    200
-/app/reports           /index.html    200
-/app/history           /index.html    200
-/app/settings          /index.html    200
-/app/help              /index.html    200
-/app/freight           /index.html    200
-/app/freight/import    /index.html    200
-/app/freight/dashboard /index.html    200
-/app/freight/jobs      /index.html    200
-/app/freight/findings  /index.html    200
+/app                   /app.html    200
+/app/upload            /app.html    200
+/app/exceptions        /app.html    200
+/app/settlements       /app.html    200
+/app/reports           /app.html    200
+/app/history           /app.html    200
+/app/settings          /app.html    200
+/app/help              /app.html    200
+/app/freight           /app.html    200
+/app/freight/import    /app.html    200
+/app/freight/dashboard /app.html    200
+/app/freight/jobs      /app.html    200
+/app/freight/findings  /app.html    200

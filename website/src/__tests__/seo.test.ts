@@ -1,9 +1,22 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import {
+  APPROVED_PUBLIC_PATHS,
+  OG_IMAGE_HEIGHT,
+  OG_IMAGE_WIDTH,
+  PUBLIC_ROUTES,
+  assertValidPublicRoutes,
+  buildPublicMetadata,
+  canonicalFor,
+  isAppPath,
+  type PublicRoutePath,
+} from '../seo/publicRoutes';
+import { renderSitemapXml } from '../seo/sitemap';
 
 const websiteRoot = process.cwd();
 const read = (relativePath: string) => readFileSync(resolve(websiteRoot, relativePath), 'utf8');
+const readBytes = (relativePath: string) => readFileSync(resolve(websiteRoot, relativePath));
 
 type VercelHeader = { key: string; value: string };
 type VercelRule = { source: string; destination?: string; permanent?: boolean; headers?: VercelHeader[] };
@@ -75,8 +88,8 @@ function matchesSource(path: string, source: string): boolean {
   return false;
 }
 
-function rewriteMatches(path: string) {
-  return (config.rewrites ?? []).some((rule) => matchesSource(path, rule.source));
+function rewriteDestination(path: string) {
+  return (config.rewrites ?? []).find((rule) => matchesSource(path, rule.source))?.destination;
 }
 
 function matchingHeaderValues(path: string, key: string) {
@@ -103,17 +116,21 @@ describe('M1 SEO: robots.txt', () => {
   });
 });
 
-describe('M1 SEO: sitemap.xml', () => {
-  const sitemap = read('public/sitemap.xml');
+describe('M2 SEO: generated sitemap.xml', () => {
+  const sitemap = renderSitemapXml();
   const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
 
-  it('lists only the canonical public pages', () => {
+  it('lists only the canonical public pages from the registry', () => {
     expect(locations).toEqual([
       'https://marginovia.com/',
       'https://marginovia.com/industries',
       'https://marginovia.com/privacy',
       'https://marginovia.com/terms',
     ]);
+  });
+
+  it('is generated from the same registry the prerenderer uses', () => {
+    expect(locations).toEqual(PUBLIC_ROUTES.map((route) => canonicalFor(route)));
   });
 
   it('excludes app, API, redirect, error, preview and query-string URLs', () => {
@@ -126,14 +143,153 @@ describe('M1 SEO: sitemap.xml', () => {
   it('does not claim lastmod dates it cannot verify', () => {
     expect(sitemap).not.toMatch(/<lastmod>/i);
   });
+
+  it('is the only sitemap shipped, so the static copy cannot conflict', () => {
+    expect(existsSync(resolve(websiteRoot, 'public/sitemap.xml'))).toBe(false);
+  });
 });
 
-describe('M1 SEO: Vercel routing', () => {
+describe('M2 SEO: public route registry', () => {
+  it('covers exactly the four approved pages with unique metadata', () => {
+    expect(PUBLIC_ROUTES.map((route) => route.path)).toEqual(PUBLIC_SOURCES);
+    expect(new Set(PUBLIC_ROUTES.map((route) => route.title)).size).toBe(4);
+    expect(new Set(PUBLIC_ROUTES.map((route) => route.description)).size).toBe(4);
+    expect(new Set(PUBLIC_ROUTES.map((route) => route.outputFile)).size).toBe(4);
+  });
+
+  it('never treats the private workspace as a public route', () => {
+    for (const route of PUBLIC_ROUTES) {
+      expect(isAppPath(route.path)).toBe(false);
+      expect(route.outputFile).not.toBe('app.html');
+    }
+  });
+
+  it('builds one absolute canonical and indexable robots for every public page', () => {
+    for (const route of PUBLIC_ROUTES) {
+      const metadata = buildPublicMetadata(route);
+      expect(metadata.canonical).toBe(`https://marginovia.com${route.path}`);
+      expect(metadata.robots).toBe('index, follow');
+      expect(metadata.metas.some((meta) => meta.key === 'keywords')).toBe(false);
+    }
+  });
+
+  it('shares one metadata object between static and client rendering', () => {
+    for (const route of PUBLIC_ROUTES) {
+      const metadata = buildPublicMetadata(route);
+      const keys = metadata.metas.map((meta) => meta.key);
+
+      expect(keys).toEqual(
+        expect.arrayContaining([
+          'description',
+          'og:title',
+          'og:description',
+          'og:url',
+          'og:image',
+          'og:image:alt',
+          'og:type',
+          'og:site_name',
+          'twitter:card',
+          'twitter:title',
+          'twitter:description',
+          'twitter:image',
+        ])
+      );
+      expect(metadata.metas.find((meta) => meta.key === 'og:url')?.content).toBe(metadata.canonical);
+      expect(metadata.metas.find((meta) => meta.key === 'og:title')?.content).toBe(metadata.title);
+    }
+  });
+});
+
+describe('M2 SEO: registry validation', () => {
+  const cloneRoutes = () => PUBLIC_ROUTES.map((route) => ({ ...route }));
+
+  it('accepts the shipped registry', () => {
+    expect(() => assertValidPublicRoutes()).not.toThrow();
+    expect(PUBLIC_ROUTES.map((route) => route.path)).toEqual([...APPROVED_PUBLIC_PATHS]);
+  });
+
+  it('rejects a duplicate path', () => {
+    const routes = cloneRoutes();
+    routes[1].path = '/';
+    expect(() => assertValidPublicRoutes(routes)).toThrow(/duplicate path/);
+  });
+
+  it('rejects duplicate output files, titles and descriptions', () => {
+    for (const field of ['outputFile', 'title', 'description'] as const) {
+      const routes = cloneRoutes();
+      routes[1][field] = routes[0][field];
+      expect(() => assertValidPublicRoutes(routes), field).toThrow(new RegExp(`duplicate ${field}`));
+    }
+  });
+
+  it('rejects authenticated workspace paths and the reserved private shell file', () => {
+    const workspace = cloneRoutes();
+    workspace[0].path = '/app' as PublicRoutePath;
+    expect(() => assertValidPublicRoutes(workspace)).toThrow(/workspace routes must never be prerendered/);
+
+    const reserved = cloneRoutes();
+    reserved[1].outputFile = 'app.html';
+    expect(() => assertValidPublicRoutes(reserved)).toThrow(/reserved for the private application shell/);
+  });
+
+  it('rejects malformed paths and a missing approved route', () => {
+    const trailingSlash = cloneRoutes();
+    trailingSlash[1].path = '/industries/' as PublicRoutePath;
+    expect(() => assertValidPublicRoutes(trailingSlash)).toThrow(/lowercase absolute path/);
+
+    expect(() => assertValidPublicRoutes(cloneRoutes().slice(0, 3))).toThrow(/expected exactly 4 public routes/);
+  });
+});
+
+describe('M2 SEO: brand and social assets', () => {
+  it('ships a 1200×630 social image rather than a placeholder', () => {
+    const png = readBytes('public/og-image.png');
+    expect(png.subarray(0, 8).toString('hex')).toBe('89504e470d0a1a0a');
+    expect(png.readUInt32BE(16)).toBe(OG_IMAGE_WIDTH);
+    expect(png.readUInt32BE(20)).toBe(OG_IMAGE_HEIGHT);
+    expect(png.length).toBeGreaterThan(10_000);
+  });
+
+  it('ships a 180×180 touch icon and a crawlable favicon set', () => {
+    const icon = readBytes('public/apple-touch-icon.png');
+    expect(icon.subarray(0, 8).toString('hex')).toBe('89504e470d0a1a0a');
+    expect(icon.readUInt32BE(16)).toBe(180);
+    expect(icon.readUInt32BE(20)).toBe(180);
+
+    for (const asset of ['public/favicon.svg', 'public/favicon.ico']) {
+      expect(existsSync(resolve(websiteRoot, asset)), asset).toBe(true);
+      expect(readBytes(asset).length, asset).toBeGreaterThan(0);
+    }
+  });
+
+  it('links real icon files and never a data-URI favicon', () => {
+    const shell = read('index.html');
+    expect(shell).toContain('href="/favicon.ico"');
+    expect(shell).toContain('href="/favicon.svg"');
+    expect(shell).toContain('href="/apple-touch-icon.png"');
+    expect(shell).not.toMatch(/rel="icon"[^>]*href="data:/);
+  });
+});
+
+describe('M2 SEO: Vercel routing', () => {
   const rewrites = config.rewrites ?? [];
 
-  it('rewrites only known document and app routes to the SPA shell', () => {
-    expect(rewrites.map((rule) => rule.source)).toEqual([...PUBLIC_SOURCES, ...APP_SOURCES]);
-    expect(rewrites.every((rule) => rule.destination === '/index.html')).toBe(true);
+  it('serves each public page from its own prerendered document', () => {
+    for (const route of PUBLIC_ROUTES) {
+      expect(rewriteDestination(route.path), route.path).toBe(`/${route.outputFile}`);
+    }
+  });
+
+  it('never sends a public page to the private application shell', () => {
+    for (const route of PUBLIC_ROUTES) {
+      expect(rewriteDestination(route.path)).not.toBe('/app.html');
+    }
+  });
+
+  it('serves every authenticated route from the private shell', () => {
+    for (const source of APP_SOURCES) {
+      expect(rewriteDestination(source), source).toBe('/app.html');
+    }
   });
 
   it('does not recreate a broad catch-all rewrite', () => {
@@ -157,9 +313,9 @@ describe('M1 SEO: Vercel routing', () => {
 });
 
 describe('M1.1 SEO-02: explicit freight routing', () => {
-  it('rewrites every valid freight route to the SPA shell', () => {
+  it('rewrites every valid freight route to the private shell', () => {
     for (const route of VALID_FREIGHT_ROUTES) {
-      expect(rewriteMatches(route)).toBe(true);
+      expect(rewriteDestination(route)).toBe('/app.html');
     }
   });
 
@@ -169,10 +325,10 @@ describe('M1.1 SEO-02: explicit freight routing', () => {
   });
 
   it('does not rewrite unknown freight routes, so the platform can return a real 404', () => {
-    expect(rewriteMatches('/app/freight/nonexistent-test')).toBe(false);
-    expect(rewriteMatches('/app/freight/jobs/extra')).toBe(false);
-    expect(rewriteMatches('/app/freightx')).toBe(false);
-    expect(rewriteMatches('/app/nonexistent-test')).toBe(false);
+    expect(rewriteDestination('/app/freight/nonexistent-test')).toBeUndefined();
+    expect(rewriteDestination('/app/freight/jobs/extra')).toBeUndefined();
+    expect(rewriteDestination('/app/freightx')).toBeUndefined();
+    expect(rewriteDestination('/app/nonexistent-test')).toBeUndefined();
   });
 
   it('keeps X-Robots-Tag noindex on every freight application path', () => {
@@ -204,10 +360,23 @@ describe('M1.1 SEO-02: explicit freight routing', () => {
   });
 });
 
-describe('M1 SEO: app noindex', () => {
-  it('sets X-Robots-Tag noindex on /app and every nested app route', () => {
+describe('M2 SEO: private shell and public documents', () => {
+  it('marks the private shell and every nested app route noindex', () => {
     expect(findHeader('/app', 'X-Robots-Tag')?.value).toBe('noindex');
     expect(findHeader('/app/:path*', 'X-Robots-Tag')?.value).toBe('noindex');
+    expect(findHeader('/app.html', 'X-Robots-Tag')?.value).toBe('noindex');
+  });
+
+  it('marks the prerendered aliases noindex so they cannot compete with canonicals', () => {
+    for (const route of PUBLIC_ROUTES.filter((entry) => entry.path !== '/')) {
+      expect(matchingHeaderValues(`/${route.outputFile}`, 'X-Robots-Tag'), route.outputFile).toContain('noindex');
+    }
+  });
+
+  it('does not apply noindex to the canonical public pages', () => {
+    for (const route of PUBLIC_ROUTES) {
+      expect(matchingHeaderValues(route.path, 'X-Robots-Tag'), route.path).not.toContain('noindex');
+    }
   });
 
   it('does not apply noindex globally', () => {
@@ -217,8 +386,12 @@ describe('M1 SEO: app noindex', () => {
     expect(globalNoindex).toBeFalsy();
   });
 
-  it('keeps the public shell indexable for marketing routes', () => {
-    expect(read('index.html')).toContain('<meta name="robots" content="index, follow" />');
+  it('keeps the source shell a noindex template with no marketing metadata', () => {
+    const shell = read('index.html');
+
+    expect(shell).toContain('<meta name="robots" content="noindex, nofollow" />');
+    expect(shell).not.toMatch(/rel="canonical"/);
+    expect(shell).not.toMatch(/og:title|twitter:card/);
   });
 });
 
