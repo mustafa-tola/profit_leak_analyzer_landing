@@ -1,6 +1,5 @@
 import React from 'react';
 import { CalendarDays, Download, Info, Truck } from 'lucide-react';
-import { SectionHeader } from '../SectionHeader';
 import { SampleBadge } from '../SampleBadge';
 import { KpiRow } from './KpiRow';
 import { ExpenseChart } from './ExpenseChart';
@@ -32,7 +31,7 @@ export function DashboardPreview({
   const rtoDefinition = data.rtoDefinition ?? sampleRtoDefinition;
   const costDefinition = data.costDefinition ?? sampleCostDefinition;
 
-  const body = (
+  return (
     <article className={`min-w-0 overflow-hidden rounded-[14px] border border-line bg-surface ${embedded ? 'shadow-soft' : 'shadow-lift ring-1 ring-white/10'}`}>
       <header className="border-b border-line bg-surface px-4 py-4 sm:px-6 sm:py-5">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
@@ -59,7 +58,7 @@ export function DashboardPreview({
               <button
                 type="button"
                 onClick={onExport}
-                className="inline-flex shrink-0 items-center gap-2 self-start rounded-[9px] bg-accent px-3.5 py-2 text-sm font-semibold text-white shadow-sm transition-colors duration-150 hover:bg-accent-hover focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+                className="inline-flex shrink-0 items-center gap-2 self-start rounded-[9px] action-fill px-3.5 py-2 text-sm font-semibold shadow-sm transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
               >
                 <Download className="h-4 w-4" />
                 Export summary CSV
@@ -67,7 +66,7 @@ export function DashboardPreview({
             ) : null
           ) : (
             <span
-              className="inline-flex shrink-0 items-center gap-2 self-start rounded-xl bg-accent px-3.5 py-2 text-sm font-semibold text-white shadow-sm"
+              className="inline-flex shrink-0 items-center gap-2 self-start rounded-xl action-fill px-3.5 py-2 text-sm font-semibold shadow-sm"
               aria-hidden="true"
             >
               <Download className="h-4 w-4" />
@@ -176,23 +175,6 @@ export function DashboardPreview({
         </aside>
       </div>
     </article>
-  );
-
-  if (embedded) return body;
-
-  return (
-    <section id="demo" aria-labelledby="demo-heading" className="bg-navy py-24 sm:py-28">
-      <div className="mx-auto max-w-6xl px-5 sm:px-6">
-        <SectionHeader
-          id="demo-heading"
-          onDark
-          title="Every rupee between checkout and payout"
-          description="A preview of the Marginovia dashboard. All figures shown are sample data for illustration only."
-          aside={<SampleBadge onDark label="All figures are sample data" />}
-        />
-        <div className="mt-12">{body}</div>
-      </div>
-    </section>
   );
 }
 

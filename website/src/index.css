@@ -29,11 +29,11 @@
   --surface: 255 255 255;
   --subtle: 226 232 240;
   --ink: 11 31 68;
-  --muted: 100 116 139;
+  --muted: 71 85 105;
   --line: 203 213 225;
   --accent: 16 185 129;
   --accent-hover: 5 150 105;
-  --accent-ink: 5 150 105;
+  --accent-ink: 4 120 87;
   --accent-soft: 209 250 229;
   --warn: 146 64 14;
   --warn-soft: 255 244 229;
@@ -65,6 +65,10 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: 80px;
 }
+/* A smooth jump can finish at a stale offset when the demo expands above the target. */
+html:has(.marketing-home #demo [role="status"]) {
+  scroll-behavior: auto;
+}
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -84,6 +88,33 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   font-feature-settings: 'cv11', 'ss01';
+}
+
+/* Match Inter's wrapping while it loads on systems with Segoe UI.
+   The adjusted faces are local only and never take precedence over Inter. */
+@font-face {
+  font-family: 'Inter fallback';
+  src: local('Segoe UI');
+  font-weight: 400 500;
+  size-adjust: 108%;
+}
+@font-face {
+  font-family: 'Inter fallback';
+  src: local('Segoe UI Semibold');
+  font-weight: 600;
+  size-adjust: 108%;
+}
+@font-face {
+  font-family: 'Inter fallback';
+  src: local('Segoe UI Bold');
+  font-weight: 700;
+  size-adjust: 108%;
+}
+.marketing-home, .marketing-home .font-sans {
+  font-family: 'Inter', 'Inter fallback', ui-sans-serif, system-ui, sans-serif;
+}
+.marketing-home :is(h1, h2, h3, h4, .font-display) {
+  font-family: 'Inter Display', 'Inter', 'Inter fallback', ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
@@ -126,7 +157,7 @@ body {
 
   /* Buttons */
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-[9px] bg-accent px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/30;
+    @apply inline-flex items-center justify-center gap-2 rounded-[9px] px-4 py-2.5 text-sm font-semibold shadow-sm transition-colors disabled:cursor-not-allowed;
   }
   .btn-secondary {
     @apply inline-flex items-center justify-center gap-2 rounded-[9px] border border-line bg-surface px-4 py-2.5 text-sm font-semibold text-ink shadow-sm transition-colors hover:bg-subtle disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/30;
@@ -238,4 +269,30 @@ body {
 }
 .page-grid {
   @apply grid gap-5 sm:gap-6 lg:grid-cols-12 lg:gap-6;
+}
+
+/* Filled actions and badges need a different pair from decorative emerald. */
+.btn-primary, .action-fill {
+  background-color: #047857;
+  color: white;
+}
+.btn-primary:hover, :where(a, button).action-fill:hover {
+  background-color: #065f46;
+}
+.dark .btn-primary, .dark .action-fill {
+  background-color: rgb(var(--accent));
+  color: #0b1f44;
+}
+.dark .btn-primary:enabled:hover, .dark :where(a, button:enabled).action-fill:hover,
+.dark a.btn-primary:hover {
+  background-color: rgb(var(--accent-hover));
+}
+:is(a, button):is(.btn-primary, .action-fill):focus-visible {
+  outline: 3px solid rgb(var(--accent-ink));
+  outline-offset: 3px;
+}
+button:is(.btn-primary, .action-fill):disabled {
+  background-color: rgb(var(--subtle));
+  color: rgb(var(--muted));
+  opacity: 1;
 }

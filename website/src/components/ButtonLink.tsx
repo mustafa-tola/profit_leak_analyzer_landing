@@ -13,7 +13,7 @@ type ButtonLinkProps = {
 };
 
 const variantClasses: Record<Variant, string> = {
-  primary: 'bg-accent text-white shadow-sm hover:bg-accent-hover',
+  primary: 'action-fill shadow-sm',
   secondary: 'border border-line bg-surface text-ink hover:bg-subtle',
   onDark: 'border border-white/20 bg-white/5 text-white hover:bg-white/10'
 };

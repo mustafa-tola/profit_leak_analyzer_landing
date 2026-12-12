@@ -91,7 +91,7 @@ export function UploadView({ onAnalyze, uploading = false }: UploadViewProps) {
       <div className="space-y-5">
         <div className="flex flex-col gap-1 border-b border-line pb-4">
           <ol className="flex items-center gap-4 text-xs font-medium text-muted sm:gap-8">
-            <li className="flex items-center gap-2"><span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent text-white">1</span><span className="font-bold text-accent-ink">Upload</span></li>
+            <li className="flex items-center gap-2"><span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full action-fill">1</span><span className="font-bold text-accent-ink">Upload</span></li>
             <span className="h-px w-8 bg-line" aria-hidden="true" />
             <li className="flex items-center gap-2 opacity-60"><span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-line">2</span><span>Validate</span></li>
             <span className="h-px w-8 bg-line" aria-hidden="true" />
