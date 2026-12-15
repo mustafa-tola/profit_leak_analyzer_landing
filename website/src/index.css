@@ -1,5 +1,5 @@
 /* @import url() FONT IMPORTS MUST ALWAYS BE AT THE VERY TOP OF THIS FILE, ABOVE THE TAILWIND IMPORTS — DO NOT DELETE THIS COMMENT */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Display:wght@500;600;700&display=swap');
+
 
 /* CRITICAL: THE FOLLOWING TAILWIND IMPORTS MUST NEVER BE DELETED OR REORDERED — DO NOT DELETE THIS COMMENT */
 @import 'tailwindcss/base';
@@ -65,7 +65,7 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: 80px;
 }
-/* A smooth jump can finish at a stale offset when the demo expands above the target. */
+/* Jump directly past the dormant demo instead of animating through its observer. */
 html:has(.marketing-home #demo [role="status"]) {
   scroll-behavior: auto;
 }
@@ -96,25 +96,62 @@ body {
   font-family: 'Inter fallback';
   src: local('Segoe UI');
   font-weight: 400 500;
-  size-adjust: 108%;
+  size-adjust: 107%;
 }
 @font-face {
   font-family: 'Inter fallback';
   src: local('Segoe UI Semibold');
   font-weight: 600;
-  size-adjust: 108%;
+  size-adjust: 107%;
 }
 @font-face {
   font-family: 'Inter fallback';
   src: local('Segoe UI Bold');
   font-weight: 700;
-  size-adjust: 108%;
+  size-adjust: 107%;
+}
+/* Match Inter's average advance on devices with Arial or Roboto. */
+@font-face {
+  font-family: 'Inter Arial';
+  src: local('Arial');
+  font-weight: 400 500;
+  size-adjust: 105%;
+}
+@font-face {
+  font-family: 'Inter Arial';
+  src: local('Arial Bold');
+  font-weight: 600 700;
+  size-adjust: 105%;
+}
+@font-face {
+  font-family: 'Inter Roboto';
+  src: local('Roboto');
+  font-weight: 400 500;
+  size-adjust: 104%;
+}
+@font-face {
+  font-family: 'Inter Roboto';
+  src: local('Roboto Bold');
+  font-weight: 600 700;
+  size-adjust: 104%;
+}
+@font-face {
+  font-family: 'Inter Verdana';
+  src: local('Verdana');
+  font-weight: 400 500;
+  size-adjust: 92%;
+}
+@font-face {
+  font-family: 'Inter Verdana';
+  src: local('Verdana Bold');
+  font-weight: 600 700;
+  size-adjust: 92%;
 }
 .marketing-home, .marketing-home .font-sans {
-  font-family: 'Inter', 'Inter fallback', ui-sans-serif, system-ui, sans-serif;
+  font-family: 'Inter', 'Inter fallback', 'Inter Roboto', 'Inter Arial', 'Inter Verdana', ui-sans-serif, system-ui, sans-serif;
 }
 .marketing-home :is(h1, h2, h3, h4, .font-display) {
-  font-family: 'Inter Display', 'Inter', 'Inter fallback', ui-sans-serif, system-ui, sans-serif;
+  font-family: 'Inter Display', 'Inter', 'Inter fallback', 'Inter Roboto', 'Inter Arial', 'Inter Verdana', ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {

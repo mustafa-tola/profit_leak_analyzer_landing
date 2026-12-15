@@ -1,17 +1,23 @@
-import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { monthlyExpenses as sampleExpenses, type MonthlyExpense } from '../../data/dashboard';
 
 type ExpenseChartProps = {
+  Layer?: React.ComponentType<ChartLayerProps>;
+  status?: string;
   isDark: boolean;
   data?: MonthlyExpense[];
   label?: string;
   sampleLabel?: string;
 };
 
-type TooltipEntry = { name?: string; value?: number; color?: string };
-type TooltipContentProps = { active?: boolean; payload?: TooltipEntry[]; label?: string };
+export type ChartLayerProps = {
+  data: MonthlyExpense[];
+  sampleLabel: string;
+  c: Record<'forward' | 'returns' | 'grid' | 'tick' | 'cursor', string>;
+};
 
 export function ExpenseChart({
+  Layer,
+  status,
   isDark,
   data = sampleExpenses,
   label = 'Apr – Sep 2026 · PKR thousands',
@@ -34,24 +40,24 @@ export function ExpenseChart({
         </div>
       </div>
       <div className="mt-4 h-56 min-h-[14rem] w-full min-w-0 sm:h-64">
-        <ResponsiveContainer width="100%" height="100%">
-          <BarChart data={data} barCategoryGap="28%" margin={{ top: 8, right: 8, left: -16, bottom: 0 }}>
-            <CartesianGrid vertical={false} stroke={c.grid} strokeDasharray="3 3" />
-            <XAxis dataKey="month" tickLine={false} axisLine={false} tick={{ fill: c.tick, fontSize: 12 }} />
-            <YAxis
-              tickLine={false}
-              axisLine={false}
-              tick={{ fill: c.tick, fontSize: 12 }}
-              tickFormatter={(v: number) => `${v}k`}
-            />
-            <Tooltip
-              cursor={{ fill: c.cursor }}
-              content={(props) => renderTooltip(props as unknown as TooltipContentProps, sampleLabel)}
-            />
-            <Bar dataKey="forward" name="Forward freight" stackId="cost" fill={c.forward} radius={[0, 0, 0, 0]} />
-            <Bar dataKey="returns" name="Return freight" stackId="cost" fill={c.returns} radius={[4, 4, 0, 0]} />
-          </BarChart>
-        </ResponsiveContainer>
+        {Layer ? (
+          <Layer data={data} c={c} sampleLabel={sampleLabel} />
+        ) : (
+          <div className="flex h-full flex-col justify-center overflow-auto text-xs text-ink">
+            <table className="w-full text-right tabular-nums">
+              <thead><tr><th className="text-left">Month</th><th>Forward</th><th>Return</th></tr></thead>
+              <tbody>
+                {data.map(({ month, forward, returns }) => (
+                  <tr key={month} className="border-t border-line">
+                    <th scope="row" className="py-1 text-left">{month}</th>
+                    <td>{forward}</td><td>{returns}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p role="status" className="mt-2 text-muted">{status}</p>
+          </div>
+        )}
       </div>
     </section>
   );
@@ -63,28 +69,5 @@ function LegendDot({ color, label }: { color: string; label: string }) {
       <span className="h-2.5 w-2.5 rounded-sm" style={{ backgroundColor: color }} aria-hidden="true" />
       {label}
     </span>
-  );
-}
-
-function renderTooltip({ active, payload, label }: TooltipContentProps, sampleLabel: string) {
-  if (!active || !payload || payload.length === 0) return null;
-  const total = payload.reduce((sum, p) => sum + (p.value ?? 0), 0);
-  return (
-    <div className="rounded-xl border border-line bg-surface px-3.5 py-3 text-xs shadow-lift">
-      <p className="font-semibold text-ink">{label}{sampleLabel ? ` · ${sampleLabel}` : ''}</p>
-      {payload.map((p) => (
-        <p key={p.name} className="mt-1.5 flex items-center justify-between gap-6 text-muted">
-          <span className="flex items-center gap-1.5">
-            <span className="h-2 w-2 rounded-sm" style={{ backgroundColor: p.color }} aria-hidden="true" />
-            {p.name}
-          </span>
-          <span className="tabular-nums text-ink">PKR {p.value?.toFixed(1)}k</span>
-        </p>
-      ))}
-      <p className="mt-2 flex justify-between border-t border-line pt-2 font-medium text-ink">
-        <span>Total</span>
-        <span className="tabular-nums">PKR {total.toFixed(1)}k</span>
-      </p>
-    </div>
   );
 }

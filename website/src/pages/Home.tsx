@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import type { ComponentType } from 'react';
+import { DashboardLayout } from '../components/dashboard/DashboardLayout';
 import { useLocation } from 'react-router-dom';
 import { SectionHeader } from '../components/SectionHeader';
 import { SampleBadge } from '../components/SampleBadge';
@@ -37,7 +37,7 @@ function DemoSection({ isDark }: DashboardPreviewProps) {
   const content = useRef<HTMLDivElement>(null);
   const { hash } = useLocation();
   const [requested, setRequested] = useState(false);
-  const [Preview, setPreview] = useState<ComponentType<DashboardPreviewProps> | null>(null);
+  const [Layer, setLayer] = useState<typeof import('../components/dashboard/ChartLayer').ChartLayer>();
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
@@ -62,8 +62,8 @@ function DemoSection({ isDark }: DashboardPreviewProps) {
   useEffect(() => {
     if (!requested) return;
     let active = true;
-    import('../components/dashboard/DashboardPreview').then(
-      (module) => { if (active) setPreview(() => module.DashboardPreview); },
+    import('../components/dashboard/ChartLayer').then(
+      (module) => { if (active) setLayer(() => module.ChartLayer); },
       () => { if (active) setFailed(true); },
     );
     return () => { active = false; };
@@ -80,24 +80,11 @@ function DemoSection({ isDark }: DashboardPreviewProps) {
           aside={<SampleBadge onDark label="All figures are sample data" />}
         />
         <div className="mt-12">
-          {Preview ? (
-            <Preview isDark={isDark} />
-          ) : (
-            <div className="grid min-h-[clamp(24rem,70svh,42rem)] place-items-center rounded-[14px] border border-line bg-surface p-6 text-center text-ink">
-              {failed ? (
-                <p role="alert">
-                  The preview could not load.{' '}
-                  <button type="button" className="font-semibold underline" onClick={() => window.location.reload()}>
-                    Reload the page
-                  </button>
-                </p>
-              ) : (
-                <p role="status" aria-busy={requested} className="text-muted">
-                  {requested ? 'Loading dashboard preview…' : 'Interactive dashboard preview'}
-                </p>
-              )}
-            </div>
-          )}
+          <DashboardLayout
+            isDark={isDark}
+            Layer={Layer}
+            status={failed ? 'Chart unavailable. Monthly figures are shown above.' : requested ? 'Loading chart...' : undefined}
+          />
         </div>
       </div>
     </section>

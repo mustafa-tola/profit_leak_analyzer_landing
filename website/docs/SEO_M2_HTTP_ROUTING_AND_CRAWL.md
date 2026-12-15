@@ -61,7 +61,7 @@ every typo into a 200 and break RT-08.
 | HT-21 | Private shell document | Empty root, no canonical, no social tags, no marketing content | Executable |
 | HT-22 | Static output hygiene | No credentials, tokens, customer identifiers or customer financial records in any generated document | Executable |
 | HT-23 | Missing assets | 404, including hash-like filenames | Executable |
-| HT-24 | Existing fingerprinted JS/CSS | 200 with `text/javascript` / `text/css` | Executable |
+| HT-24 | Existing fingerprinted JS/CSS | 200 with `text/javascript` or `application/javascript` for JS and `text/css` for CSS. SEO smoke HT-24 checks each asset and rejects HTML. | Executable |
 | HT-25 | Cache headers | No `immutable` and no long `max-age` anywhere; no `/assets/*` pattern rule | Config-only + executable config assertions |
 
 **Deployment-pending:** Vercel's actual handling of `X-Robots-Tag`, the real

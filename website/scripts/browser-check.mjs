@@ -349,13 +349,15 @@ async function main() {
       await sleep(500);
       const deferred = await evaluate(`(() => {
         window.__demo = document.getElementById('demo');
-        return !!window.__demo && !document.querySelector('.recharts-wrapper') &&
-          !performance.getEntriesByType('resource').some(r => r.name.includes('DashboardPreview'));
+        window.__demoHeight = window.__demo.offsetHeight;
+        return !!document.querySelector('#expenses-heading')?.closest('section').querySelector('table') && !document.querySelector('.recharts-wrapper') &&
+          !performance.getEntriesByType('resource').some(r => r.name.includes('ChartLayer'));
       })()`);
       record('home defers the chart above the demo', deferred);
       await evaluate(`window.__demo.scrollIntoView({ behavior: 'instant' })`);
       await waitFor(`document.querySelectorAll('.recharts-wrapper').length > 0`, 20000);
       await sleep(500);
+      record('chart activation preserves demo height', await evaluate('window.__demo.offsetHeight === window.__demoHeight'));
       record('home keeps the original demo anchor', await evaluate("window.__demo === document.getElementById('demo')"));
       await evaluate("window.scrollTo({ top: 0, behavior: 'instant' })");
     }
@@ -400,8 +402,8 @@ async function main() {
       `demo top ${staticLayout.demo.top}→${hydratedLayout.demo.top}`,
     );
     record(
-      'home: the chart region grows only below its own top edge',
-      hydratedLayout.demo.height > staticLayout.demo.height,
+      'home: the chart region keeps its prerendered height',
+      Math.abs(hydratedLayout.demo.height - staticLayout.demo.height) <= 1,
       `demo height ${staticLayout.demo.height}→${hydratedLayout.demo.height} (skeleton → live chart)`,
     );
     record(
