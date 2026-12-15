@@ -1,3 +1,4 @@
+import { assetMimeMatches } from './lib/asset-mime.mjs';
 /**
  * Static-production smoke test for the M2 prerendered build.
  *
@@ -166,8 +167,8 @@ try {
   for (const reference of references) {
     const response = await fetch(`${base}${reference}`);
     const type = response.headers.get('content-type') ?? '';
-    const expected = reference.endsWith('.css') ? type.includes('text/css') : /javascript/.test(type);
-    check(`${reference} returns 200 with the right MIME type`, response.status === 200 && expected, type);
+    const expected = assetMimeMatches(reference, type);
+    check(`HT-24 ${reference} returns 200 with the right MIME type`, response.status === 200 && expected, type);
   }
 
   for (const asset of ['/og-image.png', '/favicon.ico', '/favicon.svg', '/apple-touch-icon.png']) {

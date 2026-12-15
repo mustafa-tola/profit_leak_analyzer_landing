@@ -70,6 +70,25 @@ export function AppShell({
   const location = useLocation();
   const isAppRoute = location.pathname.startsWith('/app');
 
+  // Public routes are eager. A dehydrated boundary here can be interrupted by
+  // immediate history updates. Only workspace routes need a lazy fallback.
+  const routes = (
+    <Routes>
+      <Route path="/" element={<Home isDark={isDark} />} />
+      <Route path="/industries" element={<IndustriesPage />} />
+      <Route path="/app/freight" element={<FreightPage isDark={isDark} theme={theme} setTheme={setTheme} />} />
+      <Route path="/app/freight/import" element={<FreightPage isDark={isDark} theme={theme} setTheme={setTheme} />} />
+      <Route path="/app/freight/dashboard" element={<FreightPage isDark={isDark} theme={theme} setTheme={setTheme} />} />
+      <Route path="/app/freight/jobs" element={<FreightPage isDark={isDark} theme={theme} setTheme={setTheme} />} />
+      <Route path="/app/freight/findings" element={<FreightPage isDark={isDark} theme={theme} setTheme={setTheme} />} />
+      <Route path="/app/freight/*" element={<FreightPage isDark={isDark} theme={theme} setTheme={setTheme} />} />
+      <Route path="/app/*" element={<AppPage isDark={isDark} theme={theme} setTheme={setTheme} />} />
+      <Route path="/privacy" element={<PrivacyPolicy />} />
+      <Route path="/terms" element={<TermsOfService />} />
+      <Route path="*" element={<NotFoundPage />} />
+    </Routes>
+  );
+
   return (
     <div className="min-h-screen w-full bg-canvas font-sans text-ink antialiased">
       {!isAppRoute && (
@@ -78,22 +97,7 @@ export function AppShell({
           onToggleTheme={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
         />
       )}
-      <Suspense fallback={<PageFallback />}>
-        <Routes>
-          <Route path="/" element={<Home isDark={isDark} />} />
-          <Route path="/industries" element={<IndustriesPage />} />
-          <Route path="/app/freight" element={<FreightPage isDark={isDark} theme={theme} setTheme={setTheme} />} />
-          <Route path="/app/freight/import" element={<FreightPage isDark={isDark} theme={theme} setTheme={setTheme} />} />
-          <Route path="/app/freight/dashboard" element={<FreightPage isDark={isDark} theme={theme} setTheme={setTheme} />} />
-          <Route path="/app/freight/jobs" element={<FreightPage isDark={isDark} theme={theme} setTheme={setTheme} />} />
-          <Route path="/app/freight/findings" element={<FreightPage isDark={isDark} theme={theme} setTheme={setTheme} />} />
-          <Route path="/app/freight/*" element={<FreightPage isDark={isDark} theme={theme} setTheme={setTheme} />} />
-          <Route path="/app/*" element={<AppPage isDark={isDark} theme={theme} setTheme={setTheme} />} />
-          <Route path="/privacy" element={<PrivacyPolicy />} />
-          <Route path="/terms" element={<TermsOfService />} />
-          <Route path="*" element={<NotFoundPage />} />
-        </Routes>
-      </Suspense>
+      {isAppRoute ? <Suspense fallback={<PageFallback />}>{routes}</Suspense> : routes}
       {!isAppRoute && <Footer />}
     </div>
   );
