@@ -7,10 +7,31 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+enum TenantStatus {
+  ACTIVE
+  DISABLED
+}
+
+/// Provisioned tenant record. The Clerk org id is the exact auth/tenant key.
+model Tenant {
+  clerkOrgId  String       @id @map("clerk_org_id") @db.VarChar(191)
+  status      TenantStatus
+  sellerCode  String       @map("seller_code") @db.VarChar(191)
+  displayName String       @map("display_name") @db.VarChar(191)
+  metadata    Json?
+  createdAt   DateTime     @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt   DateTime     @updatedAt @map("updated_at") @db.Timestamptz(3)
+  runs        AnalysisRun[]
+
+  @@map("tenants")
+}
+
 /// One immutable analysis run. Money remains in the engine's bigint-safe JSON
 /// representation; never store numeric money in this table.
 model AnalysisRun {
   id                 String       @id @db.Uuid
+  tenantId           String?      @map("tenant_id") @db.VarChar(191)
+  tenant             Tenant?      @relation(fields: [tenantId], references: [clerkOrgId], onDelete: Restrict, onUpdate: Cascade)
   sellerId           String       @map("seller_id") @db.VarChar(191)
   persistenceVersion String       @map("persistence_version") @db.VarChar(64)
   createdAt          DateTime     @map("created_at") @db.Timestamptz(3)
@@ -32,6 +53,9 @@ model AnalysisRun {
   @@index([sellerId, createdAt(sort: Desc)])
   @@index([sellerId, inputFingerprint])
   @@index([sellerId, analysisQuality])
+  @@index([tenantId, createdAt(sort: Desc)])
+  @@index([tenantId, inputFingerprint])
+  @@index([tenantId, id])
   @@map("analysis_runs")
 }
 

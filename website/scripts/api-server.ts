@@ -1,17 +1,12 @@
 /**
  * Node HTTP adapter for the PLA API.
  *
- * Development:
+ * Development (explicitly configured local principal):
  *   $env:PLA_DEV_HEADER_AUTH = "1"
+ *   $env:PLA_DEV_PRINCIPAL_ORG_ID = "org_local_dev"
+ *   $env:PLA_DEV_PRINCIPAL_USER_ID = "user_local_dev"
+ *   $env:PLA_TENANT_REGISTRY_JSON = '{"version":1,"tenants":[{"clerkOrgId":"org_local_dev","status":"active","sellerCode":"SELLER-DEMO","displayName":"Local Dev"}]}'
  *   npm.cmd run api:dev
- *
- * PostgreSQL + Clerk:
- *   npm.cmd run db:deploy
- *   npm.cmd run api:dev
- *
- * Without DATABASE_URL the server falls back to the in-memory repository so the
- * Phase 2 smoke check remains runnable. Set PLA_REPOSITORY=prisma to require a
- * database explicitly.
  */
 
 import { createServer, type IncomingMessage } from 'node:http';
@@ -20,15 +15,20 @@ import {
   AnalysisService,
   InMemoryAnalysisRepository,
   PrismaAnalysisRepository,
+  createAccessHandler,
   createAnalyzeHandler,
   createClerkAuthenticator,
-  createDevHeaderAuthenticator,
+  createClerkMembershipVerifier,
+  createDevPrincipalAuthenticator,
   createGetAnalysisHandler,
   createHealthHandler,
   createListAnalysesHandler,
+  loadTenantRegistry,
+  validateServerConfig,
   type AnalysisRepository,
   type Authenticator,
-  type ClerkSellerClaim,
+  type MembershipVerifier,
+  type TenantRegistry,
 } from '../src/api';
 import { resolveCorsHeaders } from '../src/api/cors';
 import { loadLocalEnv } from '../src/db/env';
@@ -38,11 +38,13 @@ loadLocalEnv();
 
 const host = process.env.HOST?.trim() || '127.0.0.1';
 const port = Number(process.env.PORT ?? 8787);
-const production = process.env.NODE_ENV === 'production';
+const config = validateServerConfig(process.env, process.env.NODE_ENV === 'production');
+// Kept out of the validated config object so it cannot be logged or serialized.
+const clerkSecretKey = process.env.CLERK_SECRET_KEY?.trim() ?? '';
 
-// ── Rate limiting (in-memory, per seller + IP) ──────────────────────────────
-const RATE_LIMIT_WINDOW_MS = 60 * 1000; // 1 minute
-const RATE_LIMIT_MAX_REQUESTS = 60; // 60 requests per minute per key
+// Rate limiting (in-memory, per IP). Tenant-aware limits are not yet implemented.
+const RATE_LIMIT_WINDOW_MS = 60 * 1000;
+const RATE_LIMIT_MAX_REQUESTS = 60;
 const rateLimitStore = new Map<string, { count: number; resetAt: number }>();
 setInterval(() => {
   const now = Date.now();
@@ -65,89 +67,61 @@ function rateLimit(key: string): { allowed: boolean; remaining: number; resetAt:
   return { allowed: true, remaining: RATE_LIMIT_MAX_REQUESTS - entry.count, resetAt: entry.resetAt };
 }
 
-function parseList(value: string | undefined): string[] | undefined {
-  const items = value
-    ?.split(',')
-    .map((item) => item.trim())
-    .filter(Boolean);
-  return items && items.length > 0 ? items : undefined;
-}
-
-function productionOrigins(name: string, origins: string[] | undefined): void {
-  if (!production) return;
-  if (!origins?.length || !origins.every((origin) => {
-    const url = URL.canParse(origin) ? new URL(origin) : null;
-    return url?.protocol === 'https:' && url.origin === origin;
-  })) {
-    throw new Error(`${name} must contain explicit HTTPS origins in production`);
-  }
-}
-
-function sellerClaim(value: string | undefined): ClerkSellerClaim {
-  if (value === undefined || value.trim() === '') return 'org_slug';
-  if (value === 'org_slug' || value === 'org_id' || value === 'sub') return value;
-  throw new Error('CLERK_SELLER_CLAIM must be org_slug, org_id, or sub');
-}
-
 function createRepository(): AnalysisRepository {
-  const configured = process.env.PLA_REPOSITORY?.trim().toLowerCase();
-  const mode = configured ?? (process.env.DATABASE_URL ? 'prisma' : 'memory');
-  if (production && mode !== 'prisma') {
-    throw new Error('Production requires PostgreSQL persistence');
-  }
-
-  if (mode === 'memory') {
+  if (config.repositoryMode === 'memory') {
     console.log('Persistence: in-memory (development only)');
     return new InMemoryAnalysisRepository();
   }
-
-  if (mode === 'prisma') {
-    if (!process.env.DATABASE_URL) {
-      throw new Error(
-        'DATABASE_URL is required for PLA_REPOSITORY=prisma. Set it or use PLA_REPOSITORY=memory.',
-      );
-    }
-    console.log('Persistence: PostgreSQL via Prisma');
-    return new PrismaAnalysisRepository(getPrismaClient());
-  }
-
-  throw new Error('PLA_REPOSITORY must be "prisma" or "memory"');
+  console.log('Persistence: PostgreSQL via Prisma');
+  return new PrismaAnalysisRepository(getPrismaClient());
 }
 
 function createAuthenticator(): Authenticator {
-  if (process.env.PLA_DEV_HEADER_AUTH === '1') {
-    if (production) throw new Error('Development header authentication is disabled in production');
-    console.log('Authentication: development x-seller-id adapter');
-    return createDevHeaderAuthenticator(true);
+  if (config.devHeaderAuth) {
+    console.log('Authentication: explicit local principal adapter (dev only)');
+    return createDevPrincipalAuthenticator({
+      enabled: true,
+      production: config.production,
+      orgId: config.devPrincipalOrgId ?? '',
+      userId: config.devPrincipalUserId ?? '',
+    });
   }
 
-  const secretKey = process.env.CLERK_SECRET_KEY?.trim();
-  if (!secretKey) {
-    throw new Error(
-      'Set PLA_DEV_HEADER_AUTH=1 for local development or CLERK_SECRET_KEY for Clerk authentication.',
-    );
-  }
-
-  const authorizedParties = parseList(process.env.CLERK_AUTHORIZED_PARTIES);
-  productionOrigins('CLERK_AUTHORIZED_PARTIES', authorizedParties);
-  const claim = sellerClaim(process.env.CLERK_SELLER_CLAIM);
-  console.log('Authentication: Clerk bearer tokens');
+  console.log('Authentication: Clerk bearer tokens (exact org_id)');
   return createClerkAuthenticator({
-    secretKey,
-    authorizedParties,
-    sellerClaim: claim,
+    secretKey: clerkSecretKey,
+    authorizedParties: config.clerkAuthorizedParties,
+    issuer: config.clerkIssuer,
   });
 }
 
-const configuredOrigins = parseList(process.env.PLA_CORS_ORIGINS);
-productionOrigins('PLA_CORS_ORIGINS', configuredOrigins);
-const allowedOrigins = configuredOrigins ?? ['http://localhost:5173'];
+function createMembershipVerifier(): MembershipVerifier {
+  if (config.devHeaderAuth) {
+    // Dev-only explicit verifier: still allowlisted and server-configured.
+    return {
+      async verifyMembership(orgId: string, userId: string) {
+        if (orgId === config.devPrincipalOrgId && userId === config.devPrincipalUserId) {
+          return 'org:admin';
+        }
+        return null;
+      },
+    };
+  }
+  return createClerkMembershipVerifier({ secretKey: clerkSecretKey });
+}
+
+const tenantRegistry: TenantRegistry = loadTenantRegistry({
+  path: config.tenantRegistryPath,
+  json: config.tenantRegistryJson,
+});
 const repository = createRepository();
 const authenticator = createAuthenticator();
+const membershipVerifier = createMembershipVerifier();
 const service = new AnalysisService({ repository });
-const analyzeHandler = createAnalyzeHandler({ authenticator, service });
-const getAnalysisHandler = createGetAnalysisHandler({ authenticator, repository });
-const listAnalysesHandler = createListAnalysesHandler({ authenticator, repository });
+const accessHandler = createAccessHandler({ authenticator, tenantRegistry, membershipVerifier });
+const analyzeHandler = createAnalyzeHandler({ authenticator, service, tenantRegistry, membershipVerifier });
+const getAnalysisHandler = createGetAnalysisHandler({ authenticator, repository, tenantRegistry, membershipVerifier });
+const listAnalysesHandler = createListAnalysesHandler({ authenticator, repository, tenantRegistry, membershipVerifier });
 const healthHandler = createHealthHandler();
 
 function toWebRequest(request: IncomingMessage, url: URL): Request {
@@ -156,7 +130,6 @@ function toWebRequest(request: IncomingMessage, url: URL): Request {
     if (value === undefined) return;
     headers.set(key, Array.isArray(value) ? value.join(',') : value);
   });
-
   const method = request.method ?? 'GET';
   const init: RequestInit & { duplex?: 'half' } = { method, headers };
   if (method !== 'GET' && method !== 'HEAD') {
@@ -178,13 +151,10 @@ const server = createServer(async (request, response) => {
   const origin = Array.isArray(request.headers.origin)
     ? request.headers.origin[0]
     : request.headers.origin ?? null;
-  const corsHeaders = resolveCorsHeaders(origin, { allowedOrigins });
+  const corsHeaders = resolveCorsHeaders(origin, { allowedOrigins: config.corsOrigins });
   Object.entries(corsHeaders).forEach(([key, value]) => response.setHeader(key, value));
 
-  // Forwarded headers are caller-controlled unless a trusted ingress rewrites them.
-  const rate = url.pathname === '/health'
-    ? null
-    : rateLimit(request.socket.remoteAddress ?? 'unknown');
+  const rate = url.pathname === '/health' ? null : rateLimit(request.socket.remoteAddress ?? 'unknown');
   if (rate) {
     response.setHeader('ratelimit-limit', String(RATE_LIMIT_MAX_REQUESTS));
     response.setHeader('ratelimit-remaining', String(rate.remaining));
@@ -194,11 +164,7 @@ const server = createServer(async (request, response) => {
       response.setHeader('retry-after', String(Math.max(1, Math.ceil((rate.resetAt - Date.now()) / 1000))));
       response.setHeader('cache-control', 'no-store');
       response.setHeader('content-type', 'application/json; charset=utf-8');
-      response.end(
-        JSON.stringify({
-          error: { code: 'RATE_LIMITED', message: 'Too many requests. Please try again later.' },
-        }),
-      );
+      response.end(JSON.stringify({ error: { code: 'RATE_LIMITED', message: 'Too many requests. Please try again later.' } }));
       return;
     }
   }
@@ -212,46 +178,25 @@ const server = createServer(async (request, response) => {
   try {
     const webRequest = toWebRequest(request, url);
     let webResponse: Response;
-
     const runMatch = /^\/api\/analyses\/([^/]+)$/.exec(url.pathname);
 
-    if (url.pathname === '/health') {
-      webResponse = healthHandler(webRequest);
-    } else if (url.pathname === '/api/analyses' && webRequest.method === 'GET') {
-      webResponse = await listAnalysesHandler(webRequest);
-    } else if (runMatch) {
-      webResponse = await getAnalysisHandler(webRequest, runMatch[1]);
-    } else if (url.pathname === '/api/analyses') {
-      webResponse = await analyzeHandler(webRequest);
-    } else {
-      webResponse = new Response(
-        JSON.stringify({ error: { code: 'NOT_FOUND', message: 'Route not found' } }),
-        {
-          status: 404,
-          headers: { 'content-type': 'application/json; charset=utf-8' },
-        },
-      );
-    }
+    if (url.pathname === '/health') webResponse = healthHandler(webRequest);
+    else if (url.pathname === '/api/access') webResponse = await accessHandler(webRequest);
+    else if (url.pathname === '/api/analyses' && webRequest.method === 'GET') webResponse = await listAnalysesHandler(webRequest);
+    else if (runMatch) webResponse = await getAnalysisHandler(webRequest, runMatch[1]);
+    else if (url.pathname === '/api/analyses') webResponse = await analyzeHandler(webRequest);
+    else webResponse = new Response(JSON.stringify({ error: { code: 'NOT_FOUND', message: 'Route not found' } }), { status: 404, headers: { 'content-type': 'application/json; charset=utf-8' } });
 
     response.statusCode = webResponse.status;
     if (webResponse.status >= 500) console.error('API handler returned a server error');
-    webResponse.headers.forEach((value, key) => {
-      response.setHeader(key, value);
-    });
+    webResponse.headers.forEach((value, key) => { response.setHeader(key, value); });
     const body = await webResponse.arrayBuffer();
     response.end(Buffer.from(body));
   } catch {
     console.error('API request processing failed');
     response.statusCode = 500;
     response.setHeader('content-type', 'application/json; charset=utf-8');
-    response.end(
-      JSON.stringify({
-        error: {
-          code: 'INTERNAL_ERROR',
-          message: 'The API could not process the request',
-        },
-      }),
-    );
+    response.end(JSON.stringify({ error: { code: 'INTERNAL_ERROR', message: 'The API could not process the request' } }));
   }
 });
 
@@ -264,10 +209,5 @@ async function shutdown(): Promise<void> {
   server.close();
   await disconnectPrisma();
 }
-
-process.once('SIGINT', () => {
-  void shutdown().then(() => process.exit(0));
-});
-process.once('SIGTERM', () => {
-  void shutdown().then(() => process.exit(0));
-});
+process.once('SIGINT', () => { void shutdown().then(() => process.exit(0)); });
+process.once('SIGTERM', () => { void shutdown().then(() => process.exit(0)); });

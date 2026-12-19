@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate, Link } from 'react-router-dom';
 import { SignedIn, SignedOut, SignIn, useAuth, useUser } from '@clerk/clerk-react';
 import { AlertCircle, ArrowLeftRight, FileSpreadsheet, LayoutDashboard } from 'lucide-react';
+import { OrganizationGate } from '../components/auth/OrganizationGate';
 import { SignInBrandPanel } from '../components/auth/SignInBrandPanel';
 import { Navbar } from '../components/Navbar';
 import { Footer } from '../components/Footer';
@@ -15,8 +16,18 @@ import { ReportsView } from './views/ReportsView';
 import { HistoryView } from './views/HistoryView';
 import { SettingsView } from './views/SettingsView';
 import { HelpView } from './views/HelpView';
-import { getAnalysis, listAnalyses, uploadAnalysis, type PublicAnalysisRun, type PublicAnalysisSummary } from '../lib/api';
+import {
+  apiErrorMessage,
+  getAnalysis,
+  listAnalyses,
+  uploadAnalysis,
+  type PublicAnalysisRun,
+  type PublicAnalysisSummary,
+  type WorkspaceAccess,
+} from '../lib/api';
 import { downloadRunCsv } from '../lib/export';
+
+const EXPORT_NOT_ALLOWED_MESSAGE = "You don't have permission to export. Contact your administrator.";
 import { NotFoundPage } from './NotFoundPage';
 
 const clerkKey = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY;
@@ -102,18 +113,46 @@ export function AppPage({ isDark, theme, setTheme }: { isDark: boolean; theme: '
         <Footer />
       </SignedOut>
       <SignedIn>
-        <WorkspaceSession isDark={isDark} />
+        <OrganizationGate
+          eyebrow="Marginovia · E-commerce workspace"
+          heading="Choose your workspace"
+          description="Select an organization you belong to. If you do not see it, ask an administrator to add you."
+        >
+          {({ access, organizationName, sessionId, orgId }) => (
+            <WorkspaceSession
+              key={JSON.stringify([sessionId, orgId])}
+              isDark={isDark}
+              access={access}
+              organizationName={organizationName}
+            />
+          )}
+        </OrganizationGate>
       </SignedIn>
     </main>
   );
 }
 
-function WorkspaceSession({ isDark }: { isDark: boolean }) {
-  const { sessionId, orgId, orgSlug } = useAuth();
-  return <LiveAnalysisApp key={JSON.stringify([sessionId, orgId, orgSlug])} isDark={isDark} />;
+function WorkspaceSession({
+  isDark,
+  access,
+  organizationName,
+}: {
+  isDark: boolean;
+  access: WorkspaceAccess;
+  organizationName: string;
+}) {
+  return <LiveAnalysisApp isDark={isDark} access={access} organizationName={organizationName} />;
 }
 
-function LiveAnalysisApp({ isDark }: { isDark: boolean }) {
+function LiveAnalysisApp({
+  isDark,
+  access,
+  organizationName,
+}: {
+  isDark: boolean;
+  access: WorkspaceAccess;
+  organizationName: string;
+}) {
   const { getToken } = useAuth();
   const { user } = useUser();
   const location = useLocation();
@@ -127,6 +166,10 @@ function LiveAnalysisApp({ isDark }: { isDark: boolean }) {
   const [loadingRun, setLoadingRun] = useState(false);
   const [uploading, setUploading] = useState(false);
   const uploadInProgress = useRef(false);
+  const generationRef = useRef(0);
+  const controllerRef = useRef<AbortController | null>(null);
+  const detailControllerRef = useRef<AbortController | null>(null);
+  const uploadControllerRef = useRef<AbortController | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [isMobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [windowWidth, setWindowWidth] = useState(typeof window !== 'undefined' ? window.innerWidth : 1024);
@@ -142,16 +185,48 @@ function LiveAnalysisApp({ isDark }: { isDark: boolean }) {
   }, [location.pathname]);
 
   const token = useCallback(async () => {
-    const t = await getToken();
-    if (!t) throw new Error('No Clerk session token is available. Please sign in again.');
+    const t = await getToken({ skipCache: true });
+    if (!t) {
+      throw Object.assign(new Error('Your session has expired. Please sign in again.'), {
+        status: 401,
+        code: 'AUTH_REQUIRED',
+      });
+    }
     return t;
   }, [getToken]);
 
+  useEffect(() => {
+    const generation = ++generationRef.current;
+    const listController = controllerRef;
+    const detailController = detailControllerRef;
+    const uploadController = uploadControllerRef;
+    return () => {
+      generationRef.current += 1;
+      listController.current?.abort();
+      detailController.current?.abort();
+      uploadController.current?.abort();
+      void generation;
+    };
+  }, []);
+
+  const freshRequest = useCallback((controller: { current: AbortController | null }) => {
+    controller.current?.abort();
+    const next = new AbortController();
+    controller.current = next;
+    return { signal: next.signal, generation: generationRef.current };
+  }, []);
+
+  const isCurrent = useCallback((generation: number, signal: AbortSignal) => {
+    return generation === generationRef.current && !signal.aborted;
+  }, []);
+
   const loadRuns = useCallback(async (opts?: { selectFirst?: boolean; selectRunId?: string }) => {
+    const { signal, generation } = freshRequest(controllerRef);
     setLoadingList(true);
     setError(null);
     try {
-      const data = await listAnalyses(await token());
+      const data = await listAnalyses(await token(), signal);
+      if (!isCurrent(generation, signal)) return;
       setRuns(data);
       const target = opts?.selectRunId ?? (opts?.selectFirst ? data[0]?.run_id : undefined) ?? selectedRunId;
       if (target && data.some((r) => r.run_id === target)) {
@@ -163,25 +238,29 @@ function LiveAnalysisApp({ isDark }: { isDark: boolean }) {
         setSelectedRun(null);
       }
     } catch (e) {
-      setError(handleApiError(e));
+      if (!isCurrent(generation, signal)) return;
+      setError(apiErrorMessage(e));
     } finally {
-      setLoadingList(false);
+      if (isCurrent(generation, signal)) setLoadingList(false);
     }
-  }, [token, selectedRunId]);
+  }, [freshRequest, isCurrent, selectedRunId, token]);
 
   const loadRunDetail = useCallback(async (runId: string) => {
+    const { signal, generation } = freshRequest(detailControllerRef);
     setLoadingRun(true);
     setError(null);
     try {
-      const detail = await getAnalysis(await token(), runId);
+      const detail = await getAnalysis(await token(), runId, signal);
+      if (!isCurrent(generation, signal)) return;
       setSelectedRun(detail);
     } catch (e) {
-      setError(handleApiError(e));
+      if (!isCurrent(generation, signal)) return;
+      setError(apiErrorMessage(e));
       setSelectedRun(null);
     } finally {
-      setLoadingRun(false);
+      if (isCurrent(generation, signal)) setLoadingRun(false);
     }
-  }, [token]);
+  }, [freshRequest, isCurrent, token]);
 
   useEffect(() => {
     void loadRuns({ selectFirst: true });
@@ -192,36 +271,34 @@ function LiveAnalysisApp({ isDark }: { isDark: boolean }) {
     if (selectedRunId) void loadRunDetail(selectedRunId);
   }, [selectedRunId, loadRunDetail]);
 
-  const handleApiError = (e: unknown): string => {
-    const err = e instanceof Error ? e : new Error(String(e));
-    const status = (err as Error & { status?: number }).status;
-    if (status === 401 || err.message.includes('Session expired')) {
-      setSelectedRun(null);
-      setSelectedRunId(null);
-      setRuns([]);
-      return 'Your session has expired. Please sign in again.';
-    }
-    return err.message;
-  };
 
   const onAnalyze = async (form: FormData) => {
     if (uploadInProgress.current) return;
+    if (!access.capabilities.includes('upload_analyze')) {
+      setError("You don't have permission to upload and analyze files. Contact your administrator.");
+      return;
+    }
     uploadInProgress.current = true;
+    const { signal, generation } = freshRequest(uploadControllerRef);
     setUploading(true);
     setError(null);
     try {
-      const created = await uploadAnalysis(await token(), form);
+      const created = await uploadAnalysis(await token(), form, signal);
+      if (!isCurrent(generation, signal)) return;
       setRuns((prev) => [created, ...prev.filter((r) => r.run_id !== created.run_id)]);
       setSelectedRunId(created.run_id);
       setSelectedRun(created);
       navigate(VIEW_PATHS.dashboard);
       setView('dashboard');
     } catch (e) {
-      setError(handleApiError(e));
+      if (!isCurrent(generation, signal)) return;
+      setError(apiErrorMessage(e));
       throw e;
     } finally {
-      uploadInProgress.current = false;
-      setUploading(false);
+      if (isCurrent(generation, signal)) {
+        uploadInProgress.current = false;
+        setUploading(false);
+      }
     }
   };
 
@@ -239,11 +316,18 @@ function LiveAnalysisApp({ isDark }: { isDark: boolean }) {
   };
 
   const accountLabel = user?.primaryEmailAddress?.emailAddress ?? user?.id ?? 'Signed-in user';
-  const orgLabel = 'E-commerce workspace';
+  const orgLabel = organizationName;
   const isDesktop = windowWidth >= 1024;
 
+  const canExport = access.capabilities.includes('export');
   const exportSelectedRun = () => {
-    if (selectedRun) downloadRunCsv(selectedRun, 'summary');
+    if (!selectedRun) return;
+    if (!canExport) {
+      setError(EXPORT_NOT_ALLOWED_MESSAGE);
+      return;
+    }
+    setError(null);
+    downloadRunCsv(selectedRun, 'summary');
   };
 
   const viewComponents: Record<AppView, React.ReactNode> = {
@@ -260,9 +344,22 @@ function LiveAnalysisApp({ isDark }: { isDark: boolean }) {
     upload: <UploadView onAnalyze={onAnalyze} uploading={uploading} />,
     exceptions: <ExceptionsView run={selectedRun} />,
     settlements: <SettlementsView run={selectedRun} />,
-    reports: <ReportsView run={selectedRun} isDark={isDark} />,
+    reports: (
+      <ReportsView
+        run={selectedRun}
+        isDark={isDark}
+        canExport={canExport}
+        onExportDenied={() => setError(EXPORT_NOT_ALLOWED_MESSAGE)}
+      />
+    ),
     history: <HistoryView runs={runs} selectedRunId={selectedRunId} onSelectRun={handleSelectRun} loading={loadingList} onRefresh={() => void loadRuns()} />,
-    settings: <SettingsView sellerId={selectedRun?.seller_id} onViewChange={handleViewChange} />,
+    settings: (
+      <SettingsView
+        sellerId={selectedRun?.seller_id}
+        organizationName={organizationName}
+        onViewChange={handleViewChange}
+      />
+    ),
     help: (
       <HelpView
         onViewChange={handleViewChange}

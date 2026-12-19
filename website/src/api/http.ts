@@ -1,6 +1,6 @@
 import { IngestionError } from '../ingestion/errors';
 import type { SourceName } from '../engine/types';
-import type { Authenticator } from './auth';
+import type { Authenticator, AuthResult, AuthorizedContext, Capability, VerifiedIdentity } from './auth';
 import {
   FILE_FIELDS,
   REQUIRED_FILE_SOURCES,
@@ -8,13 +8,21 @@ import {
   parseAnalyzeFields,
 } from './contracts';
 import { ApiError, RequestValidationError } from './errors';
-import type { AnalysisRepository, PersistedAnalysisRun } from './persistence';
-import { normalizeSellerId } from './service';
+import type {
+  AnalysisRepository,
+  PersistedAnalysisRun,
+  PersistedAnalysisSummary,
+} from './persistence';
 import type { AnalysisService, UploadFiles } from './service';
+import { authorizeTenant, hasCapability } from './tenant-authorization';
+import type { MembershipVerifier } from './membership';
+import type { TenantRegistry } from './tenant-registry';
 
 export interface AnalyzeHandlerDeps {
   authenticator: Authenticator;
   service: AnalysisService;
+  tenantRegistry: TenantRegistry;
+  membershipVerifier: MembershipVerifier;
   maxTotalBytes?: number;
 }
 
@@ -58,6 +66,29 @@ function ingestionStatus(code: string): number {
   if (code === 'FILE_TOO_LARGE') return 413;
   if (code === 'UNSUPPORTED_FILE_TYPE') return 415;
   return 422;
+}
+
+function authStatus(code: string): number {
+  switch (code) {
+    case 'AUTH_REQUIRED':
+    case 'AUTH_INVALID':
+    case 'ORG_ID_CONFLICT':
+      return 401;
+    case 'ORG_REQUIRED':
+    case 'TENANT_NOT_PROVISIONED':
+    case 'TENANT_DISABLED':
+    case 'ROLE_FORBIDDEN':
+      return 403;
+    case 'MEMBERSHIP_VERIFICATION_FAILED':
+    case 'TENANT_CONFIG_INVALID':
+      return 503;
+    default:
+      return 401;
+  }
+}
+
+function authFailure(code: string, message: string): Response {
+  return json(authStatus(code), errorBody(code, message));
 }
 
 /**
@@ -106,6 +137,56 @@ export function toPublicAnalysisRun(stored: PersistedAnalysisRun) {
   };
 }
 
+/**
+ * Public representation of a list summary. It exposes only the fields the
+ * workspace list consumes and omits internal tenant scope and full-payload data.
+ */
+export function toPublicAnalysisSummary(stored: PersistedAnalysisSummary) {
+  return {
+    persistence_version: stored.persistence_version,
+    run_id: stored.run_id,
+    seller_id: stored.seller_id,
+    created_at: stored.created_at,
+    as_of_date: stored.as_of_date,
+    engine_version: stored.engine_version,
+    schema_version: stored.schema_version,
+    mapping_version: stored.mapping_version,
+    input_fingerprint: stored.input_fingerprint,
+    analysis_quality: stored.analysis_quality,
+    quality_message: stored.quality_message,
+    output_hash: stored.output_hash,
+    counts: stored.counts,
+    kpis_pkr: stored.kpis_pkr,
+    verification: stored.verification,
+  };
+}
+
+async function authorizeRequest(
+  request: Request,
+  deps: { authenticator: Authenticator; tenantRegistry: TenantRegistry; membershipVerifier: MembershipVerifier },
+  capability: Capability,
+): Promise<AuthorizedContext | Response> {
+  let identity: AuthResult<VerifiedIdentity>;
+  try {
+    identity = await deps.authenticator(request);
+  } catch {
+    return authFailure('AUTH_INVALID', 'Authentication failed');
+  }
+  if (!identity.ok) {
+    return authFailure(identity.code, identity.message);
+  }
+
+  const authorized = await authorizeTenant(identity.value, {
+    registry: deps.tenantRegistry,
+    membershipVerifier: deps.membershipVerifier,
+  });
+  if (!authorized.ok) return authFailure(authorized.code, authorized.message);
+  if (!hasCapability(authorized.value, capability)) {
+    return authFailure('ROLE_FORBIDDEN', 'You do not have permission to perform this action');
+  }
+  return authorized.value;
+}
+
 export function createAnalyzeHandler(deps: AnalyzeHandlerDeps): AnalyzeHandler {
   const maxTotalBytes = deps.maxTotalBytes ?? DEFAULT_MAX_TOTAL_BYTES;
 
@@ -116,15 +197,8 @@ export function createAnalyzeHandler(deps: AnalyzeHandlerDeps): AnalyzeHandler {
       });
     }
 
-    let identity;
-    try {
-      identity = await deps.authenticator(request);
-    } catch {
-      return json(401, errorBody('UNAUTHORIZED', 'Authentication failed'));
-    }
-    if (!identity) {
-      return json(401, errorBody('UNAUTHORIZED', 'Authentication is required'));
-    }
+    const auth = await authorizeRequest(request, deps, 'upload_analyze');
+    if (auth instanceof Response) return auth;
 
     const contentType = request.headers.get('content-type') ?? '';
     if (contentType.split(';', 1)[0].trim().toLowerCase() !== 'multipart/form-data') {
@@ -203,7 +277,8 @@ export function createAnalyzeHandler(deps: AnalyzeHandlerDeps): AnalyzeHandler {
       }
 
       const { stored } = await deps.service.analyzeUpload({
-        sellerId: identity.seller_id,
+        tenantId: auth.tenantId,
+        sellerId: auth.sellerId,
         options,
         files,
       });
@@ -244,30 +319,47 @@ export function createHealthHandler(): (request: Request) => Response {
   };
 }
 
+export interface AccessHandlerDeps {
+  authenticator: Authenticator;
+  tenantRegistry: TenantRegistry;
+  membershipVerifier: MembershipVerifier;
+}
+
+/**
+ * Returns the minimal, non-technical access summary used by the workspace gate.
+ * It verifies the same server-side tenant authorization as the data endpoints.
+ */
+export function createAccessHandler(deps: AccessHandlerDeps): (request: Request) => Promise<Response> {
+  return async (request) => {
+    if (request.method !== 'GET') {
+      return json(405, errorBody('METHOD_NOT_ALLOWED', 'Use GET for this endpoint'), {
+        allow: 'GET',
+      });
+    }
+
+    const auth = await authorizeRequest(request, deps, 'read');
+    if (auth instanceof Response) return auth;
+
+    return json(200, {
+      data: {
+        display_name: auth.displayName ?? 'Your workspace',
+        capabilities: auth.capabilities,
+      },
+    });
+  };
+}
+
 export interface ReadHandlerDeps {
   authenticator: Authenticator;
   repository: AnalysisRepository;
+  tenantRegistry: TenantRegistry;
+  membershipVerifier: MembershipVerifier;
 }
 
 export type GetAnalysisHandler = (request: Request, runId: string) => Promise<Response>;
 export type ListAnalysesHandler = (request: Request) => Promise<Response>;
 
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
-
-async function readIdentity(
-  deps: ReadHandlerDeps,
-  request: Request,
-): Promise<{ sellerId: string } | Response> {
-  try {
-    const identity = await deps.authenticator(request);
-    if (!identity) {
-      return json(401, errorBody('UNAUTHORIZED', 'Authentication is required'));
-    }
-    return { sellerId: normalizeSellerId(identity.seller_id) };
-  } catch {
-    return json(401, errorBody('UNAUTHORIZED', 'Authentication failed'));
-  }
-}
 
 export function createGetAnalysisHandler(deps: ReadHandlerDeps): GetAnalysisHandler {
   return async (request, runId) => {
@@ -277,15 +369,15 @@ export function createGetAnalysisHandler(deps: ReadHandlerDeps): GetAnalysisHand
       });
     }
 
-    const identity = await readIdentity(deps, request);
-    if (identity instanceof Response) return identity;
+    const auth = await authorizeRequest(request, deps, 'read');
+    if (auth instanceof Response) return auth;
 
     if (!UUID_PATTERN.test(runId)) {
       return json(404, errorBody('ANALYSIS_NOT_FOUND', 'Analysis run not found'));
     }
 
     try {
-      const stored = await deps.repository.findById(identity.sellerId, runId);
+      const stored = await deps.repository.findById(auth.tenantId, runId);
       if (!stored) {
         return json(404, errorBody('ANALYSIS_NOT_FOUND', 'Analysis run not found'));
       }
@@ -308,19 +400,19 @@ export function createListAnalysesHandler(deps: ReadHandlerDeps): ListAnalysesHa
       });
     }
 
-    const identity = await readIdentity(deps, request);
-    if (identity instanceof Response) return identity;
+    const auth = await authorizeRequest(request, deps, 'read');
+    if (auth instanceof Response) return auth;
 
     const url = new URL(request.url);
     const limit = Math.min(Math.max(Number(url.searchParams.get('limit') ?? '20'), 1), 100);
     const cursor = url.searchParams.get('cursor') ?? undefined;
 
     try {
-      const runs = await deps.repository.listSummaries(identity.sellerId);
+      const runs = await deps.repository.listSummaries(auth.tenantId);
       const startIndex = cursor ? runs.findIndex((r) => r.run_id === cursor) + 1 : 0;
       const page = runs.slice(startIndex, startIndex + limit);
       const nextCursor = page.length === limit && startIndex + limit < runs.length ? page[page.length - 1].run_id : undefined;
-      return json(200, { data: page, next_cursor: nextCursor, count: runs.length });
+      return json(200, { data: page.map(toPublicAnalysisSummary), next_cursor: nextCursor, count: runs.length });
     } catch {
       return json(500, errorBody('INTERNAL_ERROR', 'Analyses could not be listed'));
     }

@@ -1,12 +1,11 @@
-import React from 'react';
 import { useAuth, useUser } from '@clerk/clerk-react';
 import { AlertCircle, ArrowRight, Bell, FileText, LogOut, ShieldCheck, User } from 'lucide-react';
 import { Button } from '../../components/ui/Button';
 import { Card, CardBody } from '../../components/ui/Card';
-import { apiUrl } from '../../lib/api';
 
 interface SettingsViewProps {
   sellerId?: string;
+  organizationName?: string;
   onViewChange: (id: string) => void;
 }
 
@@ -17,7 +16,7 @@ interface SettingsSectionProps {
   children: React.ReactNode;
 }
 
-export function SettingsView({ sellerId, onViewChange }: SettingsViewProps) {
+export function SettingsView({ sellerId, organizationName, onViewChange }: SettingsViewProps) {
   const { signOut } = useAuth();
   const { user } = useUser();
 
@@ -25,12 +24,12 @@ export function SettingsView({ sellerId, onViewChange }: SettingsViewProps) {
     <div className="max-w-2xl space-y-6">
       <SettingsSection
         title="Account"
-        description="Identity supplied by your verified Clerk session."
+        description="Identity supplied by your verified sign-in."
         icon={<User className="h-5 w-5" aria-hidden="true" />}
       >
-        <SettingRow label="Signed in as" value={user?.primaryEmailAddress?.emailAddress ?? user?.username ?? user?.id ?? 'Signed-in user'} />
-        <SettingRow label="User ID" value={user?.id ?? '—'} />
-        <SettingRow label="Account ID" value={sellerId ?? 'Set by your organization claim; appears in run results'} />
+        <SettingRow label="Signed in as" value={user?.primaryEmailAddress?.emailAddress ?? user?.username ?? 'Signed-in user'} />
+        {organizationName ? <SettingRow label="Organization" value={organizationName} /> : null}
+        {!organizationName && sellerId ? <SettingRow label="Account" value="Set by your organization" /> : null}
         <SettingRow label="Account management" value="Use the avatar menu in the header" />
       </SettingsSection>
 
@@ -39,8 +38,8 @@ export function SettingsView({ sellerId, onViewChange }: SettingsViewProps) {
         description="Authentication and access control for your workspace."
         icon={<ShieldCheck className="h-5 w-5" aria-hidden="true" />}
       >
-        <SettingRow label="Authentication" value="Clerk" />
-        <SettingRow label="Account authorization" value="Verified from the session token on every request" />
+        <SettingRow label="Authentication" value="Sign-in" />
+        <SettingRow label="Account authorization" value="Verified from your session on every request" />
         <SettingRow label="Data access" value="Scoped to your business account" />
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-line bg-surface px-4 py-3">
           <div>
@@ -58,7 +57,6 @@ export function SettingsView({ sellerId, onViewChange }: SettingsViewProps) {
         description="Live service configuration for this prototype."
         icon={<FileText className="h-5 w-5" aria-hidden="true" />}
       >
-        <SettingRow label="API endpoint" value={apiUrl()} />
         <SettingRow label="Exports" value="CSV (summary, exceptions, settlement evidence)" />
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-line bg-surface px-4 py-3">
           <div>
@@ -77,7 +75,7 @@ export function SettingsView({ sellerId, onViewChange }: SettingsViewProps) {
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-warn" aria-hidden="true" />
             <p>
               This academic prototype does not provide editable profile fields, notification preferences or a
-              workspace reset. Analysis runs and uploaded evidence are stored by the API; retention and deletion
+              workspace reset. Analysis runs and uploaded evidence are stored by the service; retention and deletion
               policies are still pending.
             </p>
           </div>

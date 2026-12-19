@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "dev": "npx vite",
-    "build": "npx vite build --manifest && node scripts/prerender.mjs",
+    "build": "npx vite build --manifest && node scripts/prerender.mjs && node scripts/apply-staging-crawl-control.mjs",
     "build:client": "npx vite build --manifest",
     "build:api": "node scripts/build-api.mjs",
     "build:all": "npm run build && npm run build:api",

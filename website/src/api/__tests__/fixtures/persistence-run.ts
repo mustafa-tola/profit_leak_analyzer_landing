@@ -3,17 +3,20 @@ import type { PersistedAnalysisRun } from '../../persistence';
 import type { Jsonified } from '../../serialization';
 
 export const SAMPLE_RUN_ID = '11111111-1111-4111-8111-111111111111';
+export const SAMPLE_TENANT_ID = 'org_test_demo';
 export const SAMPLE_OUTPUT_HASH = 'b'.repeat(64);
 
 export function sampleRun(
-  overrides: { sellerId?: string; runId?: string } = {},
+  overrides: { sellerId?: string; tenantId?: string; runId?: string } = {},
 ): PersistedAnalysisRun {
   const runId = overrides.runId ?? SAMPLE_RUN_ID;
+  const tenantId = overrides.tenantId ?? SAMPLE_TENANT_ID;
   const sellerId = overrides.sellerId ?? 'SELLER-DEMO';
 
   return {
     persistence_version: 'pla-persistence-v1',
     run_id: runId,
+    tenant_id: tenantId,
     seller_id: sellerId,
     created_at: '2026-11-07T10:00:00.000Z',
     as_of_date: '2026-10-30',

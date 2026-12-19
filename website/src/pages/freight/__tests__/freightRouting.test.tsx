@@ -15,6 +15,12 @@ vi.mock('@clerk/clerk-react', () => ({
   SignIn: () => null,
   UserButton: () => null,
   useAuth: () => ({ sessionId: null, orgId: null, orgSlug: null }),
+  useOrganizationList: () => ({
+    isLoaded: true,
+    userMemberships: { data: [], isLoading: false, hasNextPage: false, fetchNext: () => undefined },
+    userInvitations: { data: [], isLoading: false, hasNextPage: false, fetchNext: () => undefined },
+    setActive: async () => undefined,
+  }),
 }));
 
 const VALID_FREIGHT_ROUTES = [

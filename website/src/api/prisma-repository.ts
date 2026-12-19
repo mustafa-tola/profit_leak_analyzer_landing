@@ -23,6 +23,7 @@ type RunRecord = Prisma.AnalysisRunGetPayload<{ include: typeof RUN_INCLUDE }>;
 
 const SUMMARY_SELECT = {
   id: true,
+  tenantId: true,
   sellerId: true,
   persistenceVersion: true,
   createdAt: true,
@@ -102,6 +103,9 @@ function toPersistedSummary(record: SummaryRecord): PersistedAnalysisSummary {
       `Stored analysis ${record.id} uses unsupported persistence version ${record.persistenceVersion}`,
     );
   }
+  if (!record.tenantId) {
+    throw new Error(`Stored analysis ${record.id} is missing tenant scope`);
+  }
 
   const result = record.result as unknown as Jsonified<AnalysisResult>;
   if (record.analysisQuality !== result.analysis_quality) {
@@ -114,6 +118,7 @@ function toPersistedSummary(record: SummaryRecord): PersistedAnalysisSummary {
   return {
     persistence_version: PERSISTENCE_VERSION,
     run_id: record.id,
+    tenant_id: record.tenantId,
     seller_id: record.sellerId,
     created_at: record.createdAt.toISOString(),
     as_of_date: asIsoDate(record.asOfDate),
@@ -149,13 +154,18 @@ function toPersistedRun(record: RunRecord): PersistedAnalysisRun {
 }
 
 /**
- * PostgreSQL/Prisma implementation of the Phase 2 persistence contract.
- * Seller scoping is enforced in every query, not only at write time.
+ * PostgreSQL/Prisma implementation of the persistence contract.
+ * Tenant scoping is enforced in every query, not only at write time.
  */
 export class PrismaAnalysisRepository implements AnalysisRepository {
   constructor(private readonly client: PrismaClient) {}
 
   async save(run: PersistedAnalysisRun): Promise<void> {
+    const tenantId = run.tenant_id.trim();
+    if (!tenantId) {
+      throw new Error('Analysis run tenant_id is required');
+    }
+
     const sourceFiles: Prisma.SourceFileCreateManyInput[] = run.source_files.map((file) => ({
       runId: run.run_id,
       source: file.source,
@@ -182,6 +192,7 @@ export class PrismaAnalysisRepository implements AnalysisRepository {
       await tx.analysisRun.create({
         data: {
           id: run.run_id,
+          tenantId,
           sellerId: run.seller_id,
           persistenceVersion: run.persistence_version,
           createdAt: new Date(run.created_at),
@@ -213,26 +224,32 @@ export class PrismaAnalysisRepository implements AnalysisRepository {
     });
   }
 
-  async findById(sellerId: string, runId: string): Promise<PersistedAnalysisRun | null> {
+  async findById(tenantId: string, runId: string): Promise<PersistedAnalysisRun | null> {
+    const normalizedTenant = tenantId.trim();
+    if (!normalizedTenant) return null;
     const record = await this.client.analysisRun.findFirst({
-      where: { id: runId, sellerId },
+      where: { id: runId, tenantId: normalizedTenant },
       include: RUN_INCLUDE,
     });
     return record ? toPersistedRun(record) : null;
   }
 
-  async list(sellerId: string): Promise<PersistedAnalysisRun[]> {
+  async list(tenantId: string): Promise<PersistedAnalysisRun[]> {
+    const normalizedTenant = tenantId.trim();
+    if (!normalizedTenant) return [];
     const records = await this.client.analysisRun.findMany({
-      where: { sellerId },
+      where: { tenantId: normalizedTenant },
       orderBy: { createdAt: 'desc' },
       include: RUN_INCLUDE,
     });
     return records.map(toPersistedRun);
   }
 
-  async listSummaries(sellerId: string): Promise<PersistedAnalysisSummary[]> {
+  async listSummaries(tenantId: string): Promise<PersistedAnalysisSummary[]> {
+    const normalizedTenant = tenantId.trim();
+    if (!normalizedTenant) return [];
     const records = await this.client.analysisRun.findMany({
-      where: { sellerId },
+      where: { tenantId: normalizedTenant },
       orderBy: { createdAt: 'desc' },
       select: SUMMARY_SELECT,
     });

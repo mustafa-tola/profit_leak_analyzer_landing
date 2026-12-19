@@ -35,16 +35,95 @@ export interface PublicAnalysisRun extends PublicAnalysisSummary {
   result: Record<string, unknown>;
 }
 
+export type WorkspaceCapability = 'read' | 'upload_analyze' | 'export';
+
+export interface WorkspaceAccess {
+  display_name: string;
+  capabilities: WorkspaceCapability[];
+}
+
+export class ApiRequestError extends Error {
+  status?: number;
+  code?: string;
+  details?: unknown;
+
+  constructor(message: string, options: { status?: number; code?: string; details?: unknown } = {}) {
+    super(message);
+    this.name = 'ApiRequestError';
+    this.status = options.status;
+    this.code = options.code;
+    this.details = options.details;
+  }
+}
+
+export function isApiRequestError(error: unknown): error is ApiRequestError {
+  return error instanceof ApiRequestError;
+}
+
+/** Human-facing messages never expose internal codes or claim malformed sessions as access denial. */
+export function apiErrorMessage(error: unknown): string {
+  if (isAbortError(error)) return 'The request was cancelled.';
+  if (!isApiRequestError(error)) {
+    return error instanceof Error ? error.message : 'Something went wrong. Please try again.';
+  }
+
+  switch (error.code) {
+    case 'ORG_REQUIRED':
+      return 'Choose an organization to continue.';
+    case 'TENANT_NOT_PROVISIONED':
+      return 'This organization is not set up for Marginovia. Ask an administrator to enable it.';
+    case 'TENANT_DISABLED':
+      return 'This organization is currently disabled. Contact your administrator.';
+    case 'ROLE_FORBIDDEN':
+      return 'You do not have permission to use this workspace. Contact your administrator.';
+    case 'MEMBERSHIP_VERIFICATION_FAILED':
+    case 'TENANT_CONFIG_INVALID':
+      return "We can't confirm workspace access right now. Please try again shortly.";
+    case 'AUTH_REQUIRED':
+    case 'AUTH_INVALID':
+    case 'ORG_ID_CONFLICT':
+      return 'Your session has expired. Please sign in again.';
+    default:
+      return error.status === 401
+        ? 'Your session has expired. Please sign in again.'
+        : error.message;
+  }
+}
+
 const MAX_RETRIES = 3;
 const RETRY_BASE_MS = 300;
 
-function sleep(ms: number): Promise<void> {
-  return new Promise((resolve) => setTimeout(resolve, ms));
+function sleep(ms: number, signal?: AbortSignal): Promise<void> {
+  return new Promise((resolve, reject) => {
+    if (signal?.aborted) {
+      reject(new DOMException('The operation was aborted.', 'AbortError'));
+      return;
+    }
+    const timer = setTimeout(() => {
+      signal?.removeEventListener('abort', onAbort);
+      resolve();
+    }, ms);
+    const onAbort = () => {
+      clearTimeout(timer);
+      reject(new DOMException('The operation was aborted.', 'AbortError'));
+    };
+    signal?.addEventListener('abort', onAbort, { once: true });
+  });
+}
+
+function isAbortError(error: unknown): boolean {
+  return error instanceof DOMException && error.name === 'AbortError';
+}
+
+function shouldRetryStatus(status: number): boolean {
+  return status >= 500;
 }
 
 async function request<T>(path: string, token: string | null, init: RequestInit = {}): Promise<T> {
   const headers = new Headers(init.headers);
   if (token) headers.set('Authorization', `Bearer ${token}`);
+  const method = (init.method ?? 'GET').toUpperCase();
+  const canRetry = method === 'GET' || method === 'HEAD';
 
   let lastError: Error | null = null;
   for (let attempt = 0; attempt < MAX_RETRIES; attempt++) {
@@ -52,76 +131,58 @@ async function request<T>(path: string, token: string | null, init: RequestInit 
       const res = await fetch(`${API_URL}${path}`, { ...init, headers });
       const json = (await res.json().catch(() => ({}))) as T & ApiErrorBody;
 
-      // 401 means session expired — do not retry, surface to caller
-      if (res.status === 401) {
-        const err = new Error(json.error?.message ?? 'Session expired') as Error & {
-          status?: number;
-          code?: string;
-          details?: unknown;
-        };
-        err.status = 401;
-        err.code = json.error?.code;
-        err.details = json.error?.details;
-        throw err;
-      }
-
       if (!res.ok) {
-        // Retry on 5xx server errors only
-        if (res.status >= 500 && attempt < MAX_RETRIES - 1) {
-          const err = new Error(json.error?.message ?? `Request failed (${res.status})`) as Error & {
-            status?: number;
-            code?: string;
-            details?: unknown;
-            retryable?: boolean;
-          };
-          err.status = res.status;
-          err.code = json.error?.code;
-          err.details = json.error?.details;
-          err.retryable = true;
-          lastError = err;
-          await sleep(RETRY_BASE_MS * (attempt + 1));
+        const message = json.error?.message ?? `Request failed (${res.status})`;
+        if (canRetry && shouldRetryStatus(res.status) && attempt < MAX_RETRIES - 1) {
+          lastError = new ApiRequestError(message, { status: res.status, code: json.error?.code, details: json.error?.details });
+          await sleep(RETRY_BASE_MS * (attempt + 1), init.signal ?? undefined);
           continue;
         }
-        const err = new Error(json.error?.message ?? `Request failed (${res.status})`) as Error & {
-          status?: number;
-          code?: string;
-          details?: unknown;
-        };
-        err.status = res.status;
-        err.code = json.error?.code;
-        err.details = json.error?.details;
-        throw err;
+        throw new ApiRequestError(message, { status: res.status, code: json.error?.code, details: json.error?.details });
       }
       return json;
     } catch (err) {
-      const e = err as Error & { retryable?: boolean; status?: number };
-      if (e.status === 401) throw err;
-      if (!e.retryable && !(err as Error).message.includes('fetch')) throw err;
-      lastError = err as Error;
-      if (attempt < MAX_RETRIES - 1) {
-        await sleep(RETRY_BASE_MS * (attempt + 1));
+      if (isAbortError(err)) throw err;
+      if (err instanceof ApiRequestError) {
+        if (canRetry && shouldRetryStatus(err.status ?? 0) && attempt < MAX_RETRIES - 1) {
+          lastError = err;
+          await sleep(RETRY_BASE_MS * (attempt + 1), init.signal ?? undefined);
+          continue;
+        }
+        throw err;
+      }
+      // Network/fetch errors are retryable only for safe methods.
+      if (canRetry && attempt < MAX_RETRIES - 1) {
+        lastError = err instanceof Error ? err : new Error(String(err));
+        await sleep(RETRY_BASE_MS * (attempt + 1), init.signal ?? undefined);
         continue;
       }
       throw err;
     }
   }
-  throw lastError ?? new Error('Request failed');
+  throw lastError ?? new ApiRequestError('Request failed');
 }
 
-export async function listAnalyses(token: string): Promise<PublicAnalysisSummary[]> {
-  const res = await request<{ data: PublicAnalysisSummary[] }>('/api/analyses', token);
-  return res.data ?? [];
-}
-
-export async function getAnalysis(token: string, runId: string): Promise<PublicAnalysisRun> {
-  const res = await request<{ data: PublicAnalysisRun }>(`/api/analyses/${encodeURIComponent(runId)}`, token);
+export async function getWorkspaceAccess(token: string, signal?: AbortSignal): Promise<WorkspaceAccess> {
+  const res = await request<{ data: WorkspaceAccess }>('/api/access', token, { signal });
   return res.data;
 }
 
-export async function uploadAnalysis(token: string, form: FormData): Promise<PublicAnalysisRun> {
+export async function listAnalyses(token: string, signal?: AbortSignal): Promise<PublicAnalysisSummary[]> {
+  const res = await request<{ data: PublicAnalysisSummary[] }>('/api/analyses', token, { signal });
+  return res.data ?? [];
+}
+
+export async function getAnalysis(token: string, runId: string, signal?: AbortSignal): Promise<PublicAnalysisRun> {
+  const res = await request<{ data: PublicAnalysisRun }>(`/api/analyses/${encodeURIComponent(runId)}`, token, { signal });
+  return res.data;
+}
+
+export async function uploadAnalysis(token: string, form: FormData, signal?: AbortSignal): Promise<PublicAnalysisRun> {
   const res = await request<{ data: PublicAnalysisRun }>('/api/analyses', token, {
     method: 'POST',
     body: form,
+    signal,
   });
   return res.data;
 }

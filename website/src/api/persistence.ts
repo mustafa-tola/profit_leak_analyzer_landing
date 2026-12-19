@@ -42,6 +42,7 @@ export interface PersistedCountVerification {
 export interface PersistedAnalysisRun {
   persistence_version: typeof PERSISTENCE_VERSION;
   run_id: string;
+  tenant_id: string;
   seller_id: string;
   created_at: string;
   as_of_date: string | null;
@@ -71,6 +72,7 @@ export interface PersistedAnalysisRun {
 export interface PersistedAnalysisSummary {
   persistence_version: typeof PERSISTENCE_VERSION;
   run_id: string;
+  tenant_id: string;
   seller_id: string;
   created_at: string;
   as_of_date: string | null;
@@ -90,6 +92,7 @@ export function summarizeRun(run: PersistedAnalysisRun): PersistedAnalysisSummar
   return {
     persistence_version: run.persistence_version,
     run_id: run.run_id,
+    tenant_id: run.tenant_id,
     seller_id: run.seller_id,
     created_at: run.created_at,
     as_of_date: run.as_of_date,
@@ -108,43 +111,51 @@ export function summarizeRun(run: PersistedAnalysisRun): PersistedAnalysisSummar
 
 export interface AnalysisRepository {
   save(run: PersistedAnalysisRun): Promise<void>;
-  findById(sellerId: string, runId: string): Promise<PersistedAnalysisRun | null>;
-  list(sellerId: string): Promise<PersistedAnalysisRun[]>;
-  listSummaries(sellerId: string): Promise<PersistedAnalysisSummary[]>;
+  findById(tenantId: string, runId: string): Promise<PersistedAnalysisRun | null>;
+  list(tenantId: string): Promise<PersistedAnalysisRun[]>;
+  listSummaries(tenantId: string): Promise<PersistedAnalysisSummary[]>;
 }
 
 /**
- * Phase 2 repository. It enforces seller scoping and immutability in-process.
- * Phase 3 can implement the same interface with Prisma/PostgreSQL.
+ * Test/dev repository. It enforces tenant scoping and immutability in-process.
+ * Production uses Prisma/PostgreSQL.
  */
 export class InMemoryAnalysisRepository implements AnalysisRepository {
-  private readonly bySeller = new Map<string, Map<string, PersistedAnalysisRun>>();
+  private readonly byTenant = new Map<string, Map<string, PersistedAnalysisRun>>();
 
   async save(run: PersistedAnalysisRun): Promise<void> {
-    let sellerRuns = this.bySeller.get(run.seller_id);
-    if (!sellerRuns) {
-      sellerRuns = new Map();
-      this.bySeller.set(run.seller_id, sellerRuns);
+    const tenantId = run.tenant_id.trim();
+    if (!tenantId) {
+      throw new Error('Analysis run tenant_id is required');
     }
-    if (sellerRuns.has(run.run_id)) {
+    let tenantRuns = this.byTenant.get(tenantId);
+    if (!tenantRuns) {
+      tenantRuns = new Map();
+      this.byTenant.set(tenantId, tenantRuns);
+    }
+    if (tenantRuns.has(run.run_id)) {
       throw new Error(`Analysis run ${run.run_id} already exists`);
     }
-    sellerRuns.set(run.run_id, structuredClone(run));
+    tenantRuns.set(run.run_id, structuredClone(run));
   }
 
-  async findById(sellerId: string, runId: string): Promise<PersistedAnalysisRun | null> {
-    const run = this.bySeller.get(sellerId)?.get(runId);
+  async findById(tenantId: string, runId: string): Promise<PersistedAnalysisRun | null> {
+    const normalizedTenant = tenantId.trim();
+    if (!normalizedTenant) return null;
+    const run = this.byTenant.get(normalizedTenant)?.get(runId);
     return run ? structuredClone(run) : null;
   }
 
-  async list(sellerId: string): Promise<PersistedAnalysisRun[]> {
-    return Array.from(this.bySeller.get(sellerId)?.values() ?? []).map((run) =>
+  async list(tenantId: string): Promise<PersistedAnalysisRun[]> {
+    const normalizedTenant = tenantId.trim();
+    if (!normalizedTenant) return [];
+    return Array.from(this.byTenant.get(normalizedTenant)?.values() ?? []).map((run) =>
       structuredClone(run),
     );
   }
 
-  async listSummaries(sellerId: string): Promise<PersistedAnalysisSummary[]> {
-    return (await this.list(sellerId)).map(summarizeRun);
+  async listSummaries(tenantId: string): Promise<PersistedAnalysisSummary[]> {
+    return (await this.list(tenantId)).map(summarizeRun);
   }
 }
 

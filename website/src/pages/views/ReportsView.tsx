@@ -9,11 +9,13 @@ import type { PublicAnalysisRun } from '../../lib/api';
 interface ReportsViewProps {
   run: PublicAnalysisRun | null;
   isDark?: boolean;
+  canExport?: boolean;
+  onExportDenied?: () => void;
 }
 
 const EXPORT_KINDS: RunExportKind[] = ['summary', 'exceptions', 'settlements'];
 
-export function ReportsView({ run, isDark = false }: ReportsViewProps) {
+export function ReportsView({ run, isDark = false, canExport = true, onExportDenied }: ReportsViewProps) {
   if (!run) {
     return (
       <div className="empty-state">
@@ -43,12 +45,20 @@ export function ReportsView({ run, isDark = false }: ReportsViewProps) {
     ? run.created_at
     : new Date(run.created_at).toLocaleString();
 
+  const handleExport = (kind: RunExportKind) => {
+    if (!canExport) {
+      onExportDenied?.();
+      return;
+    }
+    downloadRunCsv(run, kind);
+  };
+
   return (
     <div className="space-y-4">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h2 className="font-display text-lg font-semibold text-ink sm:text-xl">Report</h2>
-          <p className="mt-1 text-sm text-muted">Reconciliation report for run {run.run_id.slice(0, 8)} · {run.analysis_quality}.</p>
+          <p className="mt-1 text-sm text-muted">Reconciliation report for run {run.run_id.slice(0, 8)} · Quality: {run.analysis_quality}.</p>
         </div>
         <div className="flex flex-wrap gap-2">
           {EXPORT_KINDS.map((kind) => (
@@ -57,7 +67,7 @@ export function ReportsView({ run, isDark = false }: ReportsViewProps) {
               variant={kind === 'summary' ? 'primary' : 'secondary'}
               size="sm"
               leftIcon={<Download className="h-4 w-4" aria-hidden="true" />}
-              onClick={() => downloadRunCsv(run, kind)}
+              onClick={() => handleExport(kind)}
             >
               {RUN_EXPORT_LABELS[kind]} CSV
             </Button>
@@ -68,7 +78,7 @@ export function ReportsView({ run, isDark = false }: ReportsViewProps) {
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border border-line bg-surface px-4 py-3 text-xs text-muted shadow-sm">
         <span className="font-mono font-semibold tracking-wide text-ink">RUN {run.run_id.slice(0, 8)}</span>
         <span>Account <strong className="font-semibold text-ink">{run.seller_id}</strong></span>
-        <span>As of <strong className="font-semibold text-ink">{run.as_of_date ?? '—'}</strong></span>
+        <span>As of <strong className="font-semibold text-ink">{run.as_of_date ?? 'Not available'}</strong></span>
         <span>Engine <strong className="font-semibold text-ink">v{run.engine_version}</strong></span>
         <Badge variant={qualityVariant}>{qualityText}</Badge>
         <span className="ml-auto tabular-nums">Created {created}</span>
@@ -83,7 +93,7 @@ export function ReportsView({ run, isDark = false }: ReportsViewProps) {
         embedded
         isDark={isDark}
         data={toDashboardData(run)}
-        onExport={() => downloadRunCsv(run, 'summary')}
+        onExport={() => handleExport('summary')}
       />
     </div>
   );

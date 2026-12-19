@@ -1,6 +1,7 @@
 import React from 'react';
 import { useLocation } from 'react-router-dom';
-import { SignedIn, SignedOut, SignIn, useAuth } from '@clerk/clerk-react';
+import { SignedIn, SignedOut, SignIn } from '@clerk/clerk-react';
+import { OrganizationGate } from '../../components/auth/OrganizationGate';
 import { SignInBrandPanel } from '../../components/auth/SignInBrandPanel';
 import { Footer } from '../../components/Footer';
 import { Navbar } from '../../components/Navbar';
@@ -78,13 +79,16 @@ export function FreightPage({
         <Footer />
       </SignedOut>
       <SignedIn>
-        <FreightSessionGate isDark={isDark} />
+        <OrganizationGate
+          eyebrow="Marginovia freight preview"
+          heading="Choose your workspace"
+          description="Select an organization you belong to. If you do not see it, ask an administrator to add you."
+        >
+          {({ sessionId, orgId }) => (
+            <FreightWorkspace key={JSON.stringify([sessionId, orgId])} isDark={isDark} />
+          )}
+        </OrganizationGate>
       </SignedIn>
     </main>
   );
-}
-
-function FreightSessionGate({ isDark }: { isDark: boolean }) {
-  const { sessionId, orgId, orgSlug } = useAuth();
-  return <FreightWorkspace key={JSON.stringify([sessionId, orgId, orgSlug])} isDark={isDark} />;
 }

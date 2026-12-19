@@ -20,6 +20,7 @@ import type { Jsonified } from './serialization';
 export type UploadFiles = Partial<Record<SourceName, File>>;
 
 export interface AnalyzeUploadInput {
+  tenantId: string;
   sellerId: string;
   options: AnalyzeOptions;
   files: UploadFiles;
@@ -39,7 +40,7 @@ export interface AnalyzeUploadResult {
 
 /**
  * Seller ids are case-insensitive business codes. Authentication preserves the
- * provider's raw id; every seller-scoped storage query must use this form.
+ * tenant's org id; only the provisioned business seller code is normalized.
  */
 export function normalizeSellerId(value: string): string {
   return value.trim().toUpperCase();
@@ -82,6 +83,11 @@ export class AnalysisService {
   }
 
   async analyzeUpload(input: AnalyzeUploadInput): Promise<AnalyzeUploadResult> {
+    const tenantId = input.tenantId.trim();
+    if (tenantId === '') {
+      throw new ApiError(403, 'TENANT_NOT_PROVISIONED', 'Tenant identity is required');
+    }
+
     const sellerId = normalizeSellerId(input.sellerId);
     if (sellerId === '') {
       throw new RequestValidationError('seller_id is required');
@@ -120,6 +126,7 @@ export class AnalysisService {
     const inputFingerprint = await sha256Hex(
       new TextEncoder().encode(
         stableStringify({
+          tenant_id: tenantId,
           seller_id: sellerId,
           as_of_date: input.options.asOfDate ?? null,
           courier_rules: input.options.courierRules,
@@ -165,6 +172,7 @@ export class AnalysisService {
     const run: PersistedAnalysisRun = {
       persistence_version: PERSISTENCE_VERSION,
       run_id: runId,
+      tenant_id: tenantId,
       seller_id: sellerId,
       created_at: this.now().toISOString(),
       as_of_date: result.as_of_date,
@@ -190,7 +198,7 @@ export class AnalysisService {
     }
     await this.repository.save(run);
 
-    const stored = await this.repository.findById(sellerId, runId);
+    const stored = await this.repository.findById(tenantId, runId);
     if (!stored) {
       throw new ApiError(500, 'PERSISTENCE_READ_FAILED', 'The analysis run could not be read back');
     }
