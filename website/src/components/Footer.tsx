@@ -1,66 +1,69 @@
 import { Link } from 'react-router-dom';
 import { Logo } from './Logo';
-import { navLinks } from '../data/navigation';
+import { ThemeToggle } from './ThemeToggle';
+import { footerLinks } from '../data/navigation';
 
 const linkClass =
-  'text-sm text-muted transition-colors duration-150 ease-out hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm';
+  'text-sm text-muted hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm';
 
-export function Footer() {
+type FooterProps = { theme: 'light' | 'dark'; onToggleTheme: () => void };
+
+function targetFor(href: string) {
+  return href.startsWith('#') ? `/${href}` : href;
+}
+
+export function Footer({ theme, onToggleTheme }: FooterProps) {
   return (
     <footer className="border-t border-line bg-surface">
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 sm:px-6 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1.2fr_0.8fr]">
-        <div>
-          <Logo />
-          <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted">
-            Financial reconciliation and profit-leak intelligence for B2B and B2C businesses. Track expected
-            versus verified amounts, outstanding balances, and evidence-backed exceptions in one workspace.
-          </p>
-        </div>
+      <div className="mx-auto max-w-6xl px-5 py-14 sm:px-6">
+        <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
+          <div>
+            <Logo />
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">
+              Marginovia reconciles expected and recorded amounts, surfaces provisional exceptions, and keeps the
+              source rows attached for review.
+            </p>
+            <p className="mt-5 text-xs leading-relaxed text-muted">
+              Invitation-only onboarding. Existing accounts can sign in; new customers request a demo.
+            </p>
+          </div>
 
-        <nav aria-label="Product">
-          <h2 className="text-sm font-semibold text-ink">Product</h2>
-          <ul className="mt-4 space-y-3">
-            {navLinks.map((l) => (
-              <li key={l.href}>
-                <Link to={l.href.startsWith('#') ? `/${l.href}` : `/${l.href}`} className={linkClass}>
-                  {l.label}
+          <nav aria-label="Site">
+            <h2 className="text-sm font-semibold text-ink">Site</h2>
+            <ul className="mt-4 space-y-3">
+              {footerLinks.map((link) => (
+                <li key={link.href}>
+                  <Link to={targetFor(link.href)} className={linkClass}>
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <nav aria-label="Legal">
+            <h2 className="text-sm font-semibold text-ink">Legal</h2>
+            <ul className="mt-4 space-y-3">
+              <li>
+                <Link to="/privacy" className={linkClass}>
+                  Privacy Policy
                 </Link>
               </li>
-            ))}
-          </ul>
-        </nav>
-
-        <div>
-          <h2 className="text-sm font-semibold text-ink">Get started</h2>
-          <p className="mt-4 text-sm leading-relaxed text-muted">
-            Upload the exports you already have to generate a reconciliation run with clear, auditable results.
-          </p>
-          <Link to="/industries" className="mt-4 inline-block text-sm font-semibold text-accent-ink underline-offset-4 hover:underline">
-            Choose your workspace
-          </Link>
+              <li>
+                <Link to="/terms" className={linkClass}>
+                  Terms of Service
+                </Link>
+              </li>
+            </ul>
+          </nav>
         </div>
 
-        <nav aria-label="Legal">
-          <h2 className="text-sm font-semibold text-ink">Legal</h2>
-          <ul className="mt-4 space-y-3">
-            <li>
-              <Link to="/privacy" className={linkClass}>
-                Privacy Policy
-              </Link>
-            </li>
-            <li>
-              <Link to="/terms" className={linkClass}>
-                Terms of Service
-              </Link>
-            </li>
-          </ul>
-        </nav>
-      </div>
-
-      <div className="border-t border-line">
-        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-6 text-[12px] text-muted sm:px-6 md:flex-row md:justify-between">
+        <div className="mt-12 flex flex-col gap-4 border-t border-line pt-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>© 2026 Marginovia. All rights reserved.</p>
-          <p>Sample dashboard figures are illustrative. Flagged discrepancies are provisional and not confirmed losses.</p>
+          <div className="flex items-center gap-4">
+            <p>Sample figures are synthetic and provisional findings are not confirmed losses.</p>
+            <ThemeToggle theme={theme} onToggle={onToggleTheme} />
+          </div>
         </div>
       </div>
     </footer>

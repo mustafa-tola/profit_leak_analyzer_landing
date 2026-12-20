@@ -1,0 +1,222 @@
+[
+  {
+    "asset": "exception-detail-420-dark.webp",
+    "viewport": 494,
+    "dpr": 1.0,
+    "pixels": [
+      420,
+      1028
+    ],
+    "bytes": 22126
+  },
+  {
+    "asset": "exception-detail-420-light.webp",
+    "viewport": 494,
+    "dpr": 1.0,
+    "pixels": [
+      420,
+      1028
+    ],
+    "bytes": 22644
+  },
+  {
+    "asset": "exception-detail-840-dark.webp",
+    "viewport": 494,
+    "dpr": 2.0,
+    "pixels": [
+      840,
+      2056
+    ],
+    "bytes": 56088
+  },
+  {
+    "asset": "exception-detail-840-light.webp",
+    "viewport": 494,
+    "dpr": 2.0,
+    "pixels": [
+      840,
+      2056
+    ],
+    "bytes": 57580
+  },
+  {
+    "asset": "exception-detail-1260-dark.webp",
+    "viewport": 494,
+    "dpr": 3.0,
+    "pixels": [
+      1260,
+      3084
+    ],
+    "bytes": 87266
+  },
+  {
+    "asset": "exception-detail-1260-light.webp",
+    "viewport": 494,
+    "dpr": 3.0,
+    "pixels": [
+      1260,
+      3084
+    ],
+    "bytes": 89004
+  },
+  {
+    "asset": "exception-detail-720-dark.webp",
+    "viewport": 810,
+    "dpr": 1.0,
+    "pixels": [
+      720,
+      869
+    ],
+    "bytes": 24950
+  },
+  {
+    "asset": "exception-detail-720-light.webp",
+    "viewport": 810,
+    "dpr": 1.0,
+    "pixels": [
+      720,
+      869
+    ],
+    "bytes": 25804
+  },
+  {
+    "asset": "exception-detail-1440-dark.webp",
+    "viewport": 810,
+    "dpr": 2.0,
+    "pixels": [
+      1440,
+      1738
+    ],
+    "bytes": 63376
+  },
+  {
+    "asset": "exception-detail-1440-light.webp",
+    "viewport": 810,
+    "dpr": 2.0,
+    "pixels": [
+      1440,
+      1738
+    ],
+    "bytes": 65048
+  },
+  {
+    "asset": "exception-detail-2160-dark.webp",
+    "viewport": 810,
+    "dpr": 3.0,
+    "pixels": [
+      2160,
+      2607
+    ],
+    "bytes": 100762
+  },
+  {
+    "asset": "exception-detail-2160-light.webp",
+    "viewport": 810,
+    "dpr": 3.0,
+    "pixels": [
+      2160,
+      2607
+    ],
+    "bytes": 102630
+  },
+  {
+    "asset": "sample-report-768-dark.webp",
+    "viewport": 1280,
+    "dpr": 1.5,
+    "pixels": [
+      768,
+      486
+    ],
+    "bytes": 17686
+  },
+  {
+    "asset": "sample-report-768-light.webp",
+    "viewport": 1280,
+    "dpr": 1.5,
+    "pixels": [
+      768,
+      486
+    ],
+    "bytes": 18372
+  },
+  {
+    "asset": "sample-report-dark.webp",
+    "viewport": 1280,
+    "dpr": 1.0,
+    "pixels": [
+      512,
+      324
+    ],
+    "bytes": 11094
+  },
+  {
+    "asset": "sample-report-light.webp",
+    "viewport": 1280,
+    "dpr": 1.0,
+    "pixels": [
+      512,
+      324
+    ],
+    "bytes": 11692
+  },
+  {
+    "asset": "sample-report-1024-dark.webp",
+    "viewport": 1280,
+    "dpr": 2.0,
+    "pixels": [
+      1024,
+      648
+    ],
+    "bytes": 22506
+  },
+  {
+    "asset": "sample-report-1024-light.webp",
+    "viewport": 1280,
+    "dpr": 2.0,
+    "pixels": [
+      1024,
+      648
+    ],
+    "bytes": 23212
+  },
+  {
+    "asset": "sample-report-1536-dark.webp",
+    "viewport": 1280,
+    "dpr": 3.0,
+    "pixels": [
+      1536,
+      972
+    ],
+    "bytes": 32398
+  },
+  {
+    "asset": "sample-report-1536-light.webp",
+    "viewport": 1280,
+    "dpr": 3.0,
+    "pixels": [
+      1536,
+      972
+    ],
+    "bytes": 32858
+  },
+  {
+    "asset": "sample-report-2304-dark.webp",
+    "viewport": 1280,
+    "dpr": 4.5,
+    "pixels": [
+      2304,
+      1458
+    ],
+    "bytes": 48720
+  },
+  {
+    "asset": "sample-report-2304-light.webp",
+    "viewport": 1280,
+    "dpr": 4.5,
+    "pixels": [
+      2304,
+      1458
+    ],
+    "bytes": 49228
+  }
+]

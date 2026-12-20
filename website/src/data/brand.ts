@@ -1,19 +1,16 @@
 export const brand = {
   name: 'Marginovia',
-  descriptor: 'Financial reconciliation & profit-leak intelligence',
-  audience: 'B2B and B2C businesses',
-  tagline: 'Discover leaks. Recover revenue. Protect profits.',
+  descriptor: 'Financial reconciliation and margin intelligence',
+  audience: 'E-commerce sellers and freight forwarders',
   hero: {
-    eyebrow: 'Financial reconciliation for B2B and B2C businesses',
-    heading: 'Every rupee, reconciled and accounted for.',
-    body: 'Marginovia brings orders, jobs, invoices, payments and settlements into one workspace — so finance and operations teams can see expected versus verified amounts, outstanding balances, and evidence-backed exceptions.',
-    supporting:
-      'No new integrations required — upload the exports you already have and get results in minutes.',
+    eyebrow: 'Settlement reconciliation',
+    heading: 'Know where your money goes.',
+    body: 'Marginovia matches orders and shipments to courier payments. See what has been paid, what is overdue and which charges need a closer look.',
+    supporting: 'Invitation-only onboarding. Upload the CSV exports you already have.',
   },
   cta: {
-    primary: 'Get started free',
-    demo: 'See live demo',
-    workspace: 'Open workspace',
-    chooseWorkspace: 'Choose your workspace',
+    primary: 'Explore sample report',
+    signIn: 'Sign in',
+    workspace: 'Workspace',
   },
 } as const;

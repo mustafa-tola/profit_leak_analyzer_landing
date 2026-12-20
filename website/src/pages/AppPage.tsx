@@ -88,7 +88,7 @@ export function AppPage({ isDark, theme, setTheme }: { isDark: boolean; theme: '
   return (
     <main className="min-h-screen bg-[rgb(var(--canvas))]">
       <SignedOut>
-        <Navbar theme={theme} onToggleTheme={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))} />
+        <Navbar />
         <div className="mx-auto grid max-w-6xl gap-8 px-5 py-12 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(22rem,0.9fr)] lg:items-start lg:gap-12 lg:py-16">
           <SignInBrandPanel
             eyebrow="Marginovia · E-commerce workspace"
@@ -99,7 +99,7 @@ export function AppPage({ isDark, theme, setTheme }: { isDark: boolean; theme: '
             <SignIn routing="hash" signUpUrl="/app#/sign-up" forceRedirectUrl="/app" signUpForceRedirectUrl="/app" />
           </section>
         </div>
-        <Footer />
+        <Footer theme={theme} onToggleTheme={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))} />
       </SignedOut>
       <SignedIn>
         <WorkspaceSession isDark={isDark} />

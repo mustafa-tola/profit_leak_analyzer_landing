@@ -44,13 +44,12 @@ const PAGES = [
   {
     path: '/',
     title: 'Financial Reconciliation & Profit Leak Detection | Marginovia',
-    heading: 'Every rupee, reconciled and accounted for.',
-    chart: true,
+    heading: 'Know where your money goes.',
   },
   {
     path: '/industries',
     title: 'Freight & E-commerce Reconciliation | Marginovia',
-    heading: 'Built for your business',
+    heading: 'Built for the way money moves',
   },
   {
     path: '/privacy',
@@ -63,6 +62,12 @@ const PAGES = [
     heading: 'Terms of Service',
   },
 ];
+
+const DEMO_PAGE = {
+  path: '/demo',
+  title: 'Sample reconciliation report — Marginovia',
+  heading: 'Sample reconciliation report',
+};
 
 const results = [];
 function record(name, condition, detail = '') {
@@ -344,23 +349,6 @@ async function main() {
 
   for (const page of PAGES) {
     await goto(page.path);
-    if (page.chart) {
-      await evaluate('document.fonts.ready.then(() => true)');
-      await sleep(500);
-      const deferred = await evaluate(`(() => {
-        window.__demo = document.getElementById('demo');
-        window.__demoHeight = window.__demo.offsetHeight;
-        return !!document.querySelector('#expenses-heading')?.closest('section').querySelector('table') && !document.querySelector('.recharts-wrapper') &&
-          !performance.getEntriesByType('resource').some(r => r.name.includes('ChartLayer'));
-      })()`);
-      record('home defers the chart above the demo', deferred);
-      await evaluate(`window.__demo.scrollIntoView({ behavior: 'instant' })`);
-      await waitFor(`document.querySelectorAll('.recharts-wrapper').length > 0`, 20000);
-      await sleep(500);
-      record('chart activation preserves demo height', await evaluate('window.__demo.offsetHeight === window.__demoHeight'));
-      record('home keeps the original demo anchor', await evaluate("window.__demo === document.getElementById('demo')"));
-      await evaluate("window.scrollTo({ top: 0, behavior: 'instant' })");
-    }
     if (page.path === '/') {
       await evaluate('document.fonts.ready.then(() => true)');
       hydratedLayout = await evaluate(GEOMETRY);
@@ -382,9 +370,8 @@ async function main() {
     record(`${page.path} stays indexable with no keywords`, state.robots === 'index, follow' && state.keywords === 0, state.robots);
     record(`${page.path} keeps one navigation and footer`, state.navs === 1 && state.footers === 1, `${state.navs}/${state.footers}`);
 
-    if (page.chart) {
-      record('home renders the lazy chart after hydration', state.chart > 0, state.chart);
-      record('home removes the loading fallback', !state.loadingFallback);
+    if (page.path === '/') {
+      record('homepage has a static preview without charts', state.chart === 0 && !state.loadingFallback);
     }
   }
 
@@ -397,14 +384,14 @@ async function main() {
       `header ${staticLayout.header.top}→${hydratedLayout.header.top}, h1 ${staticLayout.h1.top}→${hydratedLayout.h1.top}`,
     );
     record(
-      'home: everything above the chart stays put during hydration',
+      'home: everything above the preview stays put during hydration',
       Math.abs(staticLayout.demo.top - hydratedLayout.demo.top) <= 2,
       `demo top ${staticLayout.demo.top}→${hydratedLayout.demo.top}`,
     );
     record(
-      'home: the chart region keeps its prerendered height',
+      'home: the preview keeps its prerendered height',
       Math.abs(hydratedLayout.demo.height - staticLayout.demo.height) <= 1,
-      `demo height ${staticLayout.demo.height}→${hydratedLayout.demo.height} (skeleton → live chart)`,
+      `demo height ${staticLayout.demo.height}→${hydratedLayout.demo.height}`,
     );
     record(
       'home: cumulative layout shift stays in the good range',
@@ -418,7 +405,7 @@ async function main() {
   await clientNavigate('/industries');
   await waitFor(`document.title === 'Freight & E-commerce Reconciliation | Marginovia'`, 12000);
   let state = await snapshot();
-  record('client nav: industries heading renders', state.h1.includes('Built for your business'), state.h1);
+  record('client nav: industries heading renders', state.h1.includes('Built for the way money moves'), state.h1);
   record('client nav: marketing title updates', state.title === 'Freight & E-commerce Reconciliation | Marginovia', state.title);
   record(
     'client nav: canonical updates with the route',
@@ -428,15 +415,17 @@ async function main() {
   record('client nav: og:url follows the canonical', state.ogUrl === 'https://marginovia.com/industries', state.ogUrl);
   record('client nav: still one h1 after route change', state.h1Count === 1, state.h1Count);
 
-  // Home's chart is imported from an effect rather than React.lazy; make sure
-  // it still mounts when the user returns to home without a full reload.
-  await clientNavigate('/#demo');
-  const chartAfterClientNav = await waitFor(
-    `document.querySelectorAll('.recharts-wrapper').length > 0`,
-    20000,
-  );
+  await clientNavigate(DEMO_PAGE.path);
+  await waitFor(`document.title === '${DEMO_PAGE.title}'`, 12000);
   state = await snapshot();
-  record('client nav: returning home renders the chart again', chartAfterClientNav, state.chart);
+  record('sample report is noindex', state.robots?.includes('noindex'), state.robots);
+  record('sample report heading', state.h1.includes(DEMO_PAGE.heading), state.h1);
+  await clientNavigate('/#demo');
+  await waitFor(`!!document.querySelector('#demo a[href="/demo"]')`, 12000);
+  state = await snapshot();
+  record('homepage preview avoids chart execution', await evaluate(
+    `!document.querySelector('.recharts-wrapper') && !!document.querySelector('#demo a[href="/demo"]')`
+  ));
   record('client nav: home keeps one h1 after returning', state.h1Count === 1, state.h1Count);
   await clientNavigate('/industries');
   await waitFor(`document.title === 'Freight & E-commerce Reconciliation | Marginovia'`, 12000);
@@ -450,7 +439,7 @@ async function main() {
   record('client nav: private shell is noindex', (state.robots ?? '').includes('noindex'), state.robots);
   record(
     'client nav: private shell shows no marketing headline',
-    !/(Every rupee, reconciled|Built for your business|Privacy Policy|Terms of Service)/.test(state.text),
+    !/(Know where your money goes|Built for the way money moves|Privacy Policy|Terms of Service)/.test(state.text),
     state.text.slice(0, 120).replace(/\s+/g, ' '),
   );
   record('client nav: private shell removes all social tags', state.ogCount === 0, state.ogCount);
@@ -501,7 +490,7 @@ async function main() {
   record('direct load: private title is applied', state.title === 'Marginovia workspace', state.title);
   record('direct load: private shell is noindex', (state.robots ?? '').includes('noindex'), state.robots);
   record('direct load: private shell keeps no canonical', state.canonical === null, state.canonical);
-  record('direct load: private shell shows no marketing headline', !state.h1.includes('Every rupee'), state.h1);
+  record('direct load: private shell shows no marketing headline', !state.h1.includes('Know where your money goes'), state.h1);
 
   // ── Direct 404 for an unknown workspace path ─────────────────────────────
   await goto('/app/nonexistent-test?direct=1');

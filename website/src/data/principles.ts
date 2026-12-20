@@ -1,27 +1,20 @@
-export type PrincipleIcon = 'source' | 'provisional' | 'precision' | 'privacy';
-
-export type Principle = { icon: PrincipleIcon; title: string; description: string };
+export type Principle = { title: string; description: string };
 
 export const principles: Principle[] = [
   {
-    icon: 'source',
-    title: 'Every number shows its source',
-    description: 'Each finding cites the rule applied and the exact upload rows behind it.',
+    title: 'Deterministic calculations',
+    description: 'The same inputs and rules produce the same result. Amounts are kept precise to the paisa.',
   },
   {
-    icon: 'provisional',
-    title: 'Provisional until proven',
-    description: 'Missing fees or settlement terms keep results provisional — never auto-labeled as losses.',
+    title: 'Source rows stay attached',
+    description: 'Findings show references back to the uploaded rows used to raise them.',
   },
   {
-    icon: 'precision',
-    title: 'PKR-precise calculations',
-    description: 'Decimal arithmetic to the paisa, reproducible every time you re-run an analysis.',
+    title: 'Provisional by default',
+    description: 'Exceptions are prompts to investigate, not confirmed losses or recovery claims.',
   },
   {
-    icon: 'privacy',
-    title: 'Your data stays yours',
-    description:
-      'Designed around account-isolated storage, encrypted transfer and masked customer details.',
+    title: 'Scoped access',
+    description: 'E-commerce runs are stored for the signed-in account. The freight preview stays in the browser.',
   },
 ];

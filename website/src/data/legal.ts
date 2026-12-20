@@ -28,7 +28,7 @@ export const privacyPolicy: LegalDocument = {
     bullets: [
     'E-commerce workspace — uploaded CSVs and generated runs are stored so you can reopen and export them. Access is scoped to your signed-in business account.',
     'Freight preview — the sample dataset is loaded in your browser only. No freight file is uploaded, transmitted or stored.',
-    'Demo form — the email address, transaction volume and plan you enter are held only in your browser’s memory to demonstrate validation. They are not sent to a server or shared.',
+    'Demo form — no verified destination is configured, so the form is disabled and does not send, store or simulate a request. A verified owner-provided endpoint would be required before submission is enabled.',
     'No analytics or advertising — the site does not use analytics, tracking pixels, advertising cookies or similar technologies.']
 
   },
@@ -43,7 +43,7 @@ export const privacyPolicy: LegalDocument = {
     id: 'how-we-use',
     heading: 'How information is used',
     paragraphs: [
-    'Demo form information is used only in the browser to show required-field and email-format validation. E-commerce uploads are used only to generate your reconciliation runs and exports. Neither is used to train any model.']
+    'No demo form information is currently transmitted or retained. E-commerce uploads are used only to generate your reconciliation runs and exports. Neither is used to train any model.']
 
   },
   {
@@ -57,14 +57,14 @@ export const privacyPolicy: LegalDocument = {
     id: 'retention',
     heading: 'Retention and deletion',
     paragraphs: [
-    'Demo form entries are never transmitted, so there is no server-side record of them to retain or delete. E-commerce workspace runs are retained so you can reopen and export them; review your deployment’s retention settings before using production data. Freight preview data is held in browser memory only and clears when you reload or leave the page.']
+    'Demo form entries are not transmitted, so there is no server-side record of them to retain or delete. E-commerce workspace runs are retained so you can reopen and export them; review your deployment’s retention settings before using production data. Freight preview data is held in browser memory only and clears when you reload or leave the page.']
 
   },
   {
     id: 'security',
     heading: 'Security',
     paragraphs: [
-    'This is a demonstration service and no production security programme or compliance certification is claimed. The e-commerce workspace uses account-scoped access and encrypted transfer, but you should not rely on it for regulated or confidential data without your own review. Do not enter real customer or payment data into the demo form.']
+    'This is a demonstration service and no production security programme or compliance certification is claimed. The e-commerce workspace uses account-scoped access, but you should not rely on it for regulated or confidential data without your own review. Do not enter real customer or payment data into any public form.']
 
   },
   {
@@ -107,7 +107,7 @@ export const termsOfService: LegalDocument = {
     id: 'demo-form',
     heading: 'Demo request form',
     paragraphs: [
-    'The request form validates the email address and transaction volume in your browser and then displays a demo result. It does not create, send or store a request, and no response will follow. Do not enter confidential or third-party personal data.']
+    'The request form is disabled because no verified destination has been provided. It does not create, send, store or simulate a request, and no response will follow. Do not enter confidential or third-party personal data.']
 
   },
   {

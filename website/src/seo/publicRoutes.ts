@@ -7,8 +7,8 @@
  * after client-side navigation.
  *
  * Only the four approved marketing and legal pages belong here. Authenticated
- * workspaces, API endpoints, preview deployments, redirects and error pages
- * must never be added.
+ * workspaces, the noindex sample report, API endpoints, preview deployments,
+ * redirects and error pages must never be added.
  */
 
 export const SITE_ORIGIN = 'https://marginovia.com';
@@ -52,7 +52,7 @@ export const PUBLIC_ROUTES: readonly PublicRoute[] = [
     title: 'Financial Reconciliation & Profit Leak Detection | Marginovia',
     description:
       'Detect profit leaks, reconcile payments and uncover financial discrepancies with Marginovia. Built for freight forwarders and e-commerce businesses.',
-    heading: 'Every rupee, reconciled and accounted for.',
+    heading: 'Know where your money goes.',
   },
   {
     path: '/industries',
@@ -60,7 +60,7 @@ export const PUBLIC_ROUTES: readonly PublicRoute[] = [
     title: 'Freight & E-commerce Reconciliation | Marginovia',
     description:
       "Reconcile freight job finances, courier settlements and outstanding payments. Discover Marginovia's reconciliation solutions for your industry.",
-    heading: 'Built for your business',
+    heading: 'Built for the way money moves',
   },
   {
     path: '/privacy',
@@ -131,6 +131,24 @@ export const APP_METADATA: DocumentMetadata = {
   metas: [...BASE_META],
 };
 
+/**
+ * Metadata for the public sample report. It is a real client route but is
+ * deliberately outside the indexable registry: no canonical and no social tags.
+ */
+export const DEMO_METADATA: DocumentMetadata = {
+  title: 'Sample reconciliation report — Marginovia',
+  robots: 'noindex, nofollow',
+  metas: [
+    ...BASE_META,
+    {
+      attr: 'name',
+      key: 'description',
+      content:
+        'A synthetic e-commerce reconciliation report showing provisional findings, outstanding balances and sample source references.',
+    },
+  ],
+};
+
 /** Metadata for unknown paths, matching `public/404.html`. */
 export const NOT_FOUND_METADATA: DocumentMetadata = {
   title: 'Page not found — Marginovia',
@@ -148,6 +166,11 @@ export function getPublicRoute(pathname: string): PublicRoute | undefined {
 
 export function isAppPath(pathname: string): boolean {
   return pathname === '/app' || pathname.startsWith('/app/');
+}
+
+/** The sample report is public but never indexable or part of the sitemap. */
+export function isDemoPath(pathname: string): boolean {
+  return pathname === '/demo';
 }
 
 /**

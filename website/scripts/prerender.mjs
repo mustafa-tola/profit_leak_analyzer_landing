@@ -159,11 +159,22 @@ async function main() {
   });
   await writeFile(join(distDir, 'app.html'), appHtml, 'utf8');
 
+  // The sample report is a real public page but a noindex shell: an empty root
+  // avoids a homepage→demo hydration mismatch while keeping it out of the
+  // sitemap and the indexable route registry.
+  const demoHtml = renderDocument(prerender.DEMO_METADATA, {
+    body: '',
+    prerendered: false,
+    assets,
+  });
+  await writeFile(join(distDir, 'demo.html'), demoHtml, 'utf8');
+
   const sitemap = prerender.renderSitemapXml();
   await writeFile(join(distDir, 'sitemap.xml'), sitemap, 'utf8');
 
   report(written);
   console.log(`prerendered private shell -> dist/app.html (${Buffer.byteLength(appHtml)} bytes)`);
+  console.log(`emitted noindex sample shell -> dist/demo.html (${Buffer.byteLength(demoHtml)} bytes)`);
   console.log(`generated sitemap -> dist/sitemap.xml (${Buffer.byteLength(sitemap)} bytes)`);
 
   await rm(join(distDir, '.vite'), { recursive: true, force: true });

@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { IndustryCard } from '../components/IndustryCard';
-import { futureIndustries, industries, industriesIntro } from '../data/industries';
+import { industries, industriesIntro } from '../data/industries';
 
 export function IndustriesPage() {
   return (
@@ -9,41 +9,29 @@ export function IndustriesPage() {
         {industriesIntro.eyebrow}
       </p>
       <h1 className="mt-3 font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
-        Built for your business
+        {industriesIntro.title}
       </h1>
-      <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted">
-        Marginovia reconciles money for B2B and B2C businesses. Pick the workspace that matches how
-        your business earns and settles — each keeps its own data and results separate.
-      </p>
+      <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted">{industriesIntro.description}</p>
 
-      <div className="mt-10 grid gap-5 md:grid-cols-2">
+      <div className="mt-10 grid gap-8 md:grid-cols-2">
         {industries.map((industry) => (
-          <IndustryCard key={industry.id} industry={industry} headingLevel="h2" stretch />
+          <IndustryCard key={industry.id} industry={industry} headingLevel="h2" />
         ))}
       </div>
 
-      <section aria-labelledby="future-industries-heading" className="mt-10 rounded-[14px] border border-line bg-surface p-5 sm:p-6">
-        <h2 id="future-industries-heading" className="font-display text-lg font-semibold text-ink">
-          More industries, one evidence-first model
+      <section aria-labelledby="workflow-limits-heading" className="mt-10 border-t border-line pt-8">
+        <h2 id="workflow-limits-heading" className="font-display text-lg font-semibold text-ink">
+          Supported workflows only
         </h2>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
-          The same reconciliation approach fits any business that matches many transactions against
-          orders, invoices or jobs. We are exploring:
+          These are the two workflows available in this prototype. We do not claim support for other industries or a
+          product roadmap beyond them.
         </p>
-        <ul className="mt-4 flex flex-wrap gap-2">
-          {futureIndustries.map((industry) => (
-            <li
-              key={industry}
-              className="rounded-full border border-line bg-canvas px-3 py-1.5 text-sm font-medium text-ink/80">
-              {industry}
-            </li>
-          ))}
-        </ul>
         <p className="mt-4 text-sm text-muted">
-          <Link to="/#get-started" className="font-semibold text-accent-ink underline-offset-4 hover:underline">
-            Tell us about your business
+          <Link to="/#request-demo" className="font-semibold text-accent-ink underline-offset-4 hover:underline">
+            Tell us which workflow you need
           </Link>{' '}
-          and what you would want reconciled first.
+          before an invitation is issued.
         </p>
       </section>
 

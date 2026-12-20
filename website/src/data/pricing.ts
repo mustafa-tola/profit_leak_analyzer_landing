@@ -6,7 +6,6 @@ export type PricingTier = {
   price: string;
   description: string;
   cta: string;
-  featured?: boolean;
   features: string[];
 };
 
@@ -15,43 +14,42 @@ export const pricingTiers: PricingTier[] = [
     id: 'free',
     name: 'Free',
     price: 'PKR 0',
-    description: 'Run your first reconciliation and see where your money stands.',
-    cta: 'Start free',
+    description: 'Evaluate one reconciliation run.',
+    cta: 'Request access',
     features: [
-      'Upload the exports you already have',
+      'Upload the CSV exports you already have',
       'Expected vs verified payment summary',
-      'Outstanding balances & exceptions view',
+      'Outstanding balances and exception view',
       'Account-scoped run history',
-      'CSV export-ready results',
     ],
   },
   {
     id: 'growth',
     name: 'Growth',
     price: 'PKR 3,500',
-    description: 'For growing operations handling more parcels or jobs each month.',
-    cta: 'Request Growth demo',
-    featured: true,
+    description: 'Review settlements every month.',
+    cta: 'Request demo',
     features: [
-      'Higher monthly transaction volumes',
-      'Unlimited reconciliation runs',
-      'Settlement tracking & overdue visibility',
-      'Detailed exception evidence and filters',
-      'Priority onboarding support',
+      'Everything in Free',
+      'Monthly volume confirmed at onboarding',
+      'Continued settlement tracking',
+      'Same source-row evidence on each finding',
     ],
   },
   {
     id: 'business',
     name: 'Business',
     price: 'PKR 7,500',
-    description: 'For high-volume brands, forwarders and finance teams that need control and visibility.',
-    cta: 'Talk to sales',
+    description: 'Discuss higher transaction volumes.',
+    cta: 'Request demo',
     features: [
-      'Large-volume reconciliation workflows',
       'Everything in Growth',
-      'Team access and review workflows',
-      'Advanced reporting & audit-friendly history',
-      'Dedicated support and rollout assistance',
+      'Higher volume reviewed before invitation',
+      'Access and support scope agreed at onboarding',
+      'Transaction limits confirmed before access',
     ],
   },
 ];
+
+export const pricingNote =
+  'Prices and features are indicative. All plans require invitation-only onboarding.';

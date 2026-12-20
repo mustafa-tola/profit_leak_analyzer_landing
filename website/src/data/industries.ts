@@ -2,13 +2,10 @@ export type IndustryId = 'ecommerce' | 'freight';
 
 export type IndustryStatus = 'available' | 'preview';
 
-export type IndustryIconKey = 'ecommerce' | 'freight';
-
 export type Industry = {
   id: IndustryId;
   name: string;
   shortName: string;
-  model: 'B2C' | 'B2B';
   status: IndustryStatus;
   statusLabel: string;
   summary: string;
@@ -16,7 +13,6 @@ export type Industry = {
   examples: string[];
   cta: string;
   href: string;
-  icon: IndustryIconKey;
 };
 
 export const industries: Industry[] = [
@@ -24,47 +20,33 @@ export const industries: Industry[] = [
     id: 'ecommerce',
     name: 'E-commerce sellers',
     shortName: 'E-commerce',
-    model: 'B2C',
     status: 'available',
-    statusLabel: 'Available now',
-    summary: 'COD reconciliation and settlement intelligence',
+    statusLabel: 'Available',
+    summary: 'COD settlement reconciliation',
     description:
-      'Reconcile orders, shipments and courier settlements to see expected COD, verified payments, outstanding balances and the items that need a person to check.',
-    examples: [
-      'Order-to-settlement matching',
-      'RTO and return-cost visibility',
-      'Outstanding COD and overdue payouts',
-    ],
-    cta: 'Open e-commerce workspace',
-    href: '/app',
-    icon: 'ecommerce',
+      'Match orders and shipments to courier settlements. Review expected cash, verified payments, outstanding balances and exceptions in the e-commerce workspace.',
+    examples: ['Order-to-settlement matching', 'Return and fee visibility', 'Outstanding and overdue payouts'],
+    cta: 'Explore sample report',
+    href: '/demo',
   },
   {
     id: 'freight',
     name: 'Freight forwarders',
     shortName: 'Freight forwarding',
-    model: 'B2B',
     status: 'preview',
-    statusLabel: 'Preview · sample data only',
-    summary: 'Job profitability and transaction reconciliation',
+    statusLabel: 'Preview · sample data',
+    summary: 'Job margin and balance review',
     description:
-      'Compare approved and recorded revenue and cost per job, track customer and supplier balances, and review exceptions with the rows behind them.',
-    examples: [
-      'Job-level margin and variance',
-      'Customer and supplier balances',
-      'Underbilling and duplicate-invoice checks',
-    ],
+      'Compare approved and recorded revenue and cost per job, then review customer receivables and supplier payables. The freight workspace currently runs on a built-in fictional dataset.',
+    examples: ['Job-level margin variance', 'Customer and supplier balances', 'Evidence-backed exceptions'],
     cta: 'Open freight preview',
     href: '/app/freight',
-    icon: 'freight',
   },
 ];
 
 export const industriesIntro = {
-  eyebrow: 'One platform, two ways to start',
-  title: 'Built for your business model',
+  eyebrow: 'Two supported workflows',
+  title: 'Built for the way money moves',
   description:
-    'Marginovia is industry-ready, not industry-locked. Start with e-commerce or freight forwarding today — the same evidence-first model extends to other transaction-heavy businesses.',
+    'E-commerce settlements and freight jobs have different data shapes. Marginovia keeps the workflows separate so each result is easy to trace.',
 };
-
-export const futureIndustries = ['Distribution', 'Logistics', 'Professional services'];
