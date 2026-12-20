@@ -12,10 +12,12 @@ export function FindingsList({
   items = sampleFindings,
   totalFindings = items.length,
   label = '47 orders · provisional until verified',
+  id,
 }: {
   items?: Finding[];
   totalFindings?: number;
   label?: string;
+  id?: string;
 }) {
   const [query, setQuery] = useState('');
   const [status, setStatus] = useState<FindingStatus | 'All'>('All');
@@ -49,6 +51,7 @@ export function FindingsList({
 
   return (
     <section
+      id={id}
       aria-labelledby="findings-heading"
       className="min-w-0 overflow-hidden rounded-[14px] border border-line bg-surface shadow-sm"
     >

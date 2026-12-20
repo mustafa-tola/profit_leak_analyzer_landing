@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 
-type LogoProps = { inverted?: boolean; };
+type LogoProps = { inverted?: boolean; compact?: boolean; };
 
 const MARK_PATHS = [
   { d: 'M0 100 L37 43 H65 L28 100 Z', fill: '#0B1F44' },
@@ -8,7 +8,7 @@ const MARK_PATHS = [
   { d: 'M80 100 L137 0 H165 L108 100 Z', fill: '#10B981' },
 ];
 
-export function Logo({ inverted = false }: LogoProps) {
+export function Logo({ inverted = false, compact = false }: LogoProps) {
   const textColor = inverted ? 'text-white' : 'text-ink';
 
   return (
@@ -19,7 +19,7 @@ export function Logo({ inverted = false }: LogoProps) {
       
       <LogoMark size={28} inverted={inverted} />
       <span
-        className={`font-display font-bold tracking-tight whitespace-nowrap ${textColor} text-xl`}
+        className={`font-display font-bold tracking-tight whitespace-nowrap ${textColor} ${compact ? "hidden min-[380px]:inline text-base sm:text-xl" : "text-xl"}`}
       >
         marginovia
       </span>

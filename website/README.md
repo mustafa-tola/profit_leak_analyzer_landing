@@ -72,10 +72,21 @@ npm.cmd run api:smoke
 
 ## Prototype scope
 
-- The public marketing dashboard uses fictional sample data. The signed-in e-commerce workspace displays your account's uploaded runs. The freight preview runs on a built-in fixture in the browser and uploads nothing.
-- The demo request form validates entries in the browser only. It does not transmit or store anything.
+- The public sample report at `/demo` uses fictional e-commerce data and is excluded from the sitemap and search indexing. The signed-in e-commerce workspace displays your account's uploaded runs. The freight preview runs on a built-in fixture in the browser and uploads nothing.
+- New customers join by invitation only; **Sign in** is for existing accounts. The short demo-request form asks for work email, company, workflow, monthly volume and plan of interest.
+- No verified business destination has been supplied for demo requests. Booking is disabled in LeadForm even if an endpoint is configured. Enabling requests requires owner approval and a verified HTTPS destination.
 - The API stores source rows as audit evidence in PostgreSQL. A retention/deletion policy is still pending.
-- A potential discrepancy in the dashboard is not a confirmed loss.
-- The theme toggle applies to the current session and resets on reload.
+- A potential discrepancy in the dashboard is provisional, not a confirmed loss or recovery claim.
+- The theme toggle lives in the footer, applies to the current session and resets on reload.
+
+Local verification helpers (all drive the built `dist/` output with headless Chrome):
+
+```powershell
+node scripts/capture-screenshots.mjs artifacts/screenshots/after /
+node scripts/accessibility-check.mjs / /demo
+node scripts/performance-check.mjs /
+npm.cmd run seo:smoke
+npm.cmd run seo:browser
+```
 
 Review the in-app Privacy Policy and Terms of Service for the full prototype disclosures.

@@ -3,6 +3,7 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
   APPROVED_PUBLIC_PATHS,
+  DEMO_METADATA,
   OG_IMAGE_HEIGHT,
   OG_IMAGE_WIDTH,
   PUBLIC_ROUTES,
@@ -10,6 +11,7 @@ import {
   buildPublicMetadata,
   canonicalFor,
   isAppPath,
+  isDemoPath,
   type PublicRoutePath,
 } from '../seo/publicRoutes';
 import { renderSitemapXml } from '../seo/sitemap';
@@ -197,6 +199,63 @@ describe('M2 SEO: public route registry', () => {
       expect(metadata.metas.find((meta) => meta.key === 'og:url')?.content).toBe(metadata.canonical);
       expect(metadata.metas.find((meta) => meta.key === 'og:title')?.content).toBe(metadata.title);
     }
+  });
+});
+
+describe('redesign SEO: isolated sample report', () => {
+  const sitemap = renderSitemapXml();
+
+  it('keeps /demo outside the indexable registry and sitemap', () => {
+    expect(PUBLIC_ROUTES.map((route) => route.path)).not.toContain('/demo');
+    expect(PUBLIC_SOURCES).not.toContain('/demo');
+    expect(sitemap).not.toContain('/demo');
+    expect(isDemoPath('/demo')).toBe(true);
+    expect(isDemoPath('/demo/')).toBe(false);
+    expect(isDemoPath('/app')).toBe(false);
+    expect(isDemoPath('/')).toBe(false);
+  });
+
+  it('applies noindex metadata without a canonical or social tags', () => {
+    const keys = DEMO_METADATA.metas.map((meta) => meta.key);
+
+    expect(DEMO_METADATA.title).toBe('Sample reconciliation report — Marginovia');
+    expect(DEMO_METADATA.robots).toBe('noindex, nofollow');
+    expect(DEMO_METADATA.canonical).toBeUndefined();
+    expect(keys).toContain('description');
+    expect(keys.some((key) => key.startsWith('og:'))).toBe(false);
+    expect(keys.some((key) => key.startsWith('twitter:'))).toBe(false);
+    expect(keys).not.toContain('keywords');
+    expect(DEMO_METADATA.metas.find((meta) => meta.key === 'description')?.content).toContain('synthetic');
+  });
+
+  it('rewrites /demo to its own document rather than the private shell', () => {
+    expect(rewriteDestination('/demo')).toBe('/demo.html');
+    expect(rewriteDestination('/demo')).not.toBe('/app.html');
+    expect(rewriteDestination('/demo.html')).toBeUndefined();
+  });
+
+  it('marks both /demo and its static document noindex', () => {
+    expect(matchingHeaderValues('/demo', 'X-Robots-Tag')).toContain('noindex');
+    expect(matchingHeaderValues('/demo.html', 'X-Robots-Tag')).toContain('noindex');
+  });
+
+  it('mirrors the sample route in the static-host fallback', () => {
+    const lines = read('public/_redirects')
+      .split(/\r?\n/)
+      .map((line) => line.trim())
+      .filter((line) => line && !line.startsWith('#'));
+
+    const demoRule = lines.find((line) => line.split(/\s+/)[0] === '/demo');
+    expect(demoRule?.split(/\s+/).slice(0, 3)).toEqual(['/demo', '/demo.html', '200']);
+    expect(lines.some((line) => line.startsWith('/demo/'))).toBe(false);
+  });
+
+  it('emits the sample shell without adding a sitemap entry', () => {
+    const prerenderer = read('scripts/prerender.mjs');
+
+    expect(prerenderer).toContain("writeFile(join(distDir, 'demo.html')");
+    expect(prerenderer).toContain('DEMO_METADATA');
+    expect(prerenderer).toContain('renderSitemapXml()');
   });
 });
 

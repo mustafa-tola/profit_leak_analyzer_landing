@@ -19,7 +19,7 @@ export const leaks: Leak[] = [
     title: 'Returns that erase the margin',
     problem:
       'Refused and returned parcels add forward, return and handling costs without revenue. Without reconciliation, the true impact stays hidden across couriers and cities.',
-    sampleValue: '27.1%',
+    sampleValue: '19.2%',
     sampleCaption: 'RTO rate · sample cohort',
     detection:
       'Track RTO and outcome patterns from shipment data so returns and unresolved parcels are visible with context.',
@@ -53,7 +53,7 @@ export const leaks: Leak[] = [
     problem:
       'A job can look profitable on the quote and still lose money once recorded costs and approved recovery are applied.',
     sampleValue: 'PKR 12,460',
-    sampleCaption: 'Negative-margin exposure · sample',
+    sampleCaption: 'Payout variance · provisional sample',
     detection:
       'Compare approved versus recorded revenue and cost, and flag negative-margin jobs with the rows behind them.',
   },

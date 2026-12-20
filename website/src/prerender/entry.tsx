@@ -7,6 +7,7 @@ import type { PublicRoutePath } from '../seo/publicRoutes';
 
 export {
   APP_METADATA,
+  DEMO_METADATA,
   NOT_FOUND_METADATA,
   PUBLIC_ROUTES,
   buildPublicMetadata,

@@ -59,7 +59,7 @@ export function FreightPage({
   return (
     <main className="min-h-screen bg-canvas text-ink">
       <SignedOut>
-        <Navbar theme={theme} onToggleTheme={() => setTheme((current) => (current === 'dark' ? 'light' : 'dark'))} />
+        <Navbar />
         <div className="mx-auto grid max-w-6xl gap-8 px-5 py-12 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(22rem,0.9fr)] lg:items-start lg:gap-12 lg:py-16">
           <SignInBrandPanel
             eyebrow="Marginovia freight preview"
@@ -75,7 +75,7 @@ export function FreightPage({
             />
           </section>
         </div>
-        <Footer />
+        <Footer theme={theme} onToggleTheme={() => setTheme((current) => (current === 'dark' ? 'light' : 'dark'))} />
       </SignedOut>
       <SignedIn>
         <FreightSessionGate isDark={isDark} />

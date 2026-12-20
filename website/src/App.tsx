@@ -6,6 +6,7 @@ import { Footer } from './components/Footer';
 import { DocumentMetadata } from './components/DocumentMetadata';
 import { ScrollManager } from './components/ScrollManager';
 import { Home } from './pages/Home';
+import { DemoPage } from './pages/DemoPage';
 import { IndustriesPage } from './pages/IndustriesPage';
 import { PrivacyPolicy } from './pages/PrivacyPolicy';
 import { TermsOfService } from './pages/TermsOfService';
@@ -74,7 +75,8 @@ export function AppShell({
   // immediate history updates. Only workspace routes need a lazy fallback.
   const routes = (
     <Routes>
-      <Route path="/" element={<Home isDark={isDark} />} />
+      <Route path="/" element={<Home theme={theme} />} />
+      <Route path="/demo" element={<DemoPage isDark={isDark} />} />
       <Route path="/industries" element={<IndustriesPage />} />
       <Route path="/app/freight" element={<FreightPage isDark={isDark} theme={theme} setTheme={setTheme} />} />
       <Route path="/app/freight/import" element={<FreightPage isDark={isDark} theme={theme} setTheme={setTheme} />} />
@@ -91,14 +93,11 @@ export function AppShell({
 
   return (
     <div className="min-h-screen w-full bg-canvas font-sans text-ink antialiased">
-      {!isAppRoute && (
-        <Navbar
-          theme={theme}
-          onToggleTheme={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-        />
-      )}
+      {!isAppRoute && <Navbar />}
       {isAppRoute ? <Suspense fallback={<PageFallback />}>{routes}</Suspense> : routes}
-      {!isAppRoute && <Footer />}
+      {!isAppRoute && (
+        <Footer theme={theme} onToggleTheme={() => setTheme(theme === 'dark' ? 'light' : 'dark')} />
+      )}
     </div>
   );
 }

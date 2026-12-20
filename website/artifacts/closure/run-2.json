@@ -1,0 +1,60 @@
+{
+  "route": "/",
+  "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+  "width": 390,
+  "height": 844,
+  "dpr": 2,
+  "fcpMs": 1476,
+  "lcpMs": 1476,
+  "docBytes": 48249,
+  "fontStatus": "loaded",
+  "assets": [
+    [
+      "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Display:wght@500;600;700&display=swap",
+      0,
+      233
+    ],
+    [
+      "http://127.0.0.1:54153/assets/index-Llew0ikf.css",
+      54631,
+      454
+    ],
+    [
+      "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Display:wght@500;600;700&display=swap",
+      0,
+      245
+    ],
+    [
+      "http://127.0.0.1:54153/images/sample-report-light.webp",
+      12052,
+      175
+    ],
+    [
+      "http://127.0.0.1:54153/assets/index-TKzNxAUS.js",
+      354028,
+      2012
+    ],
+    [
+      "http://127.0.0.1:54153/images/exception-detail-light.webp",
+      26314,
+      281
+    ],
+    [
+      "http://127.0.0.1:54153/favicon.svg",
+      699,
+      20
+    ]
+  ],
+  "disabled": true,
+  "cls": 0,
+  "longTaskCount": 2,
+  "longestTaskMs": 145,
+  "scriptRequests": 1,
+  "scriptBytes": 354028,
+  "totalRequests": 7,
+  "totalBytes": 447724,
+  "domNodes": 524,
+  "domContentLoadedMs": 2853,
+  "loadMs": 2867,
+  "horizontalOverflow": 0
+}

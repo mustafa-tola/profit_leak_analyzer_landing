@@ -96,7 +96,8 @@ export const findings: Finding[] = [
   courier: 'TCS',
   orders: 18,
   amount: 16830,
-  status: 'Overdue'
+  status: 'Overdue',
+  evidence: { order_id: 'SAMPLE-ORD-118', settlement_id: 'SAMPLE-SET-042' }
 },
 {
   ruleId: 'PV-07',
@@ -104,7 +105,8 @@ export const findings: Finding[] = [
   courier: 'Leopards',
   orders: 14,
   amount: 12460,
-  status: 'Provisional'
+  status: 'Provisional',
+  evidence: { order_id: 'SAMPLE-ORD-204', settlement_id: 'SAMPLE-SET-061' }
 },
 {
   ruleId: 'CH-03',
@@ -112,7 +114,8 @@ export const findings: Finding[] = [
   courier: 'PostEx',
   orders: 9,
   amount: 4050,
-  status: 'Needs review'
+  status: 'Needs review',
+  evidence: { order_id: 'SAMPLE-ORD-331', shipment_id: 'SAMPLE-SHP-331' }
 },
 {
   ruleId: 'CH-05',
@@ -120,7 +123,8 @@ export const findings: Finding[] = [
   courier: 'Trax',
   orders: 6,
   amount: 4900,
-  status: 'Needs review'
+  status: 'Needs review',
+  evidence: { shipment_id: 'SAMPLE-SHP-407', tracking_number: 'SAMPLE-TRK-407' }
 }];
 
 export interface DashboardData {

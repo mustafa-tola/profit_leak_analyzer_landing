@@ -19,6 +19,9 @@ export type DashboardPreviewProps = {
   data?: DashboardData;
   embedded?: boolean;
   onExport?: () => void;
+  /** Stable hook for the public sample-report screenshot capture. */
+  screenshotId?: string;
+  findingsId?: string;
 };
 
 export function DashboardLayout({
@@ -28,13 +31,15 @@ export function DashboardLayout({
   data = sampleDashboardData,
   embedded = false,
   onExport,
+  screenshotId,
+  findingsId,
 }: DashboardPreviewProps & Pick<React.ComponentProps<typeof ExpenseChart>, 'Layer' | 'status'>) {
   const live = data.source === 'live';
   const rtoDefinition = data.rtoDefinition ?? sampleRtoDefinition;
   const costDefinition = data.costDefinition ?? sampleCostDefinition;
 
   return (
-    <article className={`min-w-0 overflow-hidden rounded-[14px] border border-line bg-surface ${embedded ? 'shadow-soft' : 'shadow-lift ring-1 ring-white/10'}`}>
+    <article id={screenshotId} className={`min-w-0 overflow-hidden rounded-[14px] border border-line bg-surface ${embedded ? 'shadow-soft' : 'shadow-lift ring-1 ring-white/10'}`}>
       <header className="border-b border-line bg-surface px-4 py-4 sm:px-6 sm:py-5">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
           <div className="min-w-0">
@@ -102,27 +107,29 @@ export function DashboardLayout({
       ) : null}
 
       <div className="min-w-0 space-y-6 bg-canvas p-4 sm:p-5 lg:p-6">
-        <section aria-labelledby={live ? 'financial-heading-live' : 'financial-heading-sample'}>
-          <SectionIntro
-            id={live ? 'financial-heading-live' : 'financial-heading-sample'}
-            title="Financial overview"
-            description="Expected, verified, and outstanding amounts first; provisional discrepancies are shown separately."
-          />
-          <KpiRow items={data.kpis} />
-        </section>
+        <div id={live ? undefined : 'sample-report-overview'} className="space-y-6">
+          <section aria-labelledby={live ? 'financial-heading-live' : 'financial-heading-sample'}>
+            <SectionIntro
+              id={live ? 'financial-heading-live' : 'financial-heading-sample'}
+              title="Financial overview"
+              description="Expected, verified, and outstanding amounts first; provisional discrepancies are shown separately."
+            />
+            <KpiRow items={data.kpis} />
+          </section>
 
-        <section aria-labelledby={live ? 'settlement-heading-live' : 'settlement-heading-sample'}>
-          <SectionIntro
-            id={live ? 'settlement-heading-live' : 'settlement-heading-sample'}
-            title="Settlement health"
-            description="Shipment counts and settlement amounts for the selected cohort."
-          />
-          <SettlementBreakdown
-            slices={data.settlementStatus}
-            label={data.settlementLabel}
-            progress={data.settlementProgress}
-          />
-        </section>
+          <section aria-labelledby={live ? 'settlement-heading-live' : 'settlement-heading-sample'}>
+            <SectionIntro
+              id={live ? 'settlement-heading-live' : 'settlement-heading-sample'}
+              title="Settlement health"
+              description="Shipment counts and settlement amounts for the selected cohort."
+            />
+            <SettlementBreakdown
+              slices={data.settlementStatus}
+              label={data.settlementLabel}
+              progress={data.settlementProgress}
+            />
+          </section>
+        </div>
 
         <section aria-labelledby={live ? 'operations-heading-live' : 'operations-heading-sample'}>
           <SectionIntro
@@ -161,6 +168,7 @@ export function DashboardLayout({
             items={data.findings}
             totalFindings={data.totalFindings ?? data.findings.length}
             label={data.findingsLabel}
+            id={findingsId}
           />
         </section>
 

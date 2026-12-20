@@ -2,6 +2,7 @@
 # are kept in sync so any plain static host serves the same documents.
 /index.html    /    308
 
+/demo          /demo.html         200
 /industries    /industries.html    200
 /privacy       /privacy.html       200
 /terms         /terms.html         200

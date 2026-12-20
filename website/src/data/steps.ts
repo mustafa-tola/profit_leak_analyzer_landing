@@ -1,34 +1,31 @@
-export type StepIcon = 'upload' | 'analyze' | 'identify' | 'download';
-
 export type Step = {
-  icon: StepIcon;
   title: string;
   description: string;
+  detail: string;
+  artifactTitle: string;
+  artifactLines: string[];
 };
 
 export const steps: Step[] = [
   {
-    icon: 'upload',
-    title: 'Upload your exports',
-    description:
-      'Add the files you already export: orders, shipments and settlements for e-commerce, or jobs and transactions for freight.',
+    title: 'Upload',
+    description: 'Add the CSV exports you already have. Required fields are validated before any calculation runs.',
+    detail: 'E-commerce: orders, shipments, settlements. Freight preview: jobs and customer/supplier transactions.',
+    artifactTitle: 'Accepted inputs',
+    artifactLines: ['orders.csv', 'shipments.csv', 'settlements.csv'],
   },
   {
-    icon: 'analyze',
-    title: 'Validate and reconcile',
-    description:
-      'Marginovia checks required fields, matches records, and computes expected versus verified outcomes.',
+    title: 'Reconcile',
+    description: 'Expected amounts are matched to recorded payments, costs and charges using deterministic rules.',
+    detail: 'Precision is kept to the paisa. Incomplete or invalid inputs are labelled, never silently ignored.',
+    artifactTitle: 'Matching output',
+    artifactLines: ['Expected vs verified', 'Source row references', 'Quality status'],
   },
   {
-    icon: 'identify',
-    title: 'Review exceptions',
-    description:
-      'See outstanding balances and evidence-backed exceptions flagged for investigation, with clear quality labels.',
-  },
-  {
-    icon: 'download',
-    title: 'Track run history',
-    description:
-      'Reopen previous runs to compare results, follow up on findings and keep an audit-friendly trail.',
+    title: 'Review',
+    description: 'Open exceptions, outstanding balances and margin differences with the evidence attached.',
+    detail: 'Findings stay provisional until someone verifies them against statements and source records.',
+    artifactTitle: 'Review queue',
+    artifactLines: ['Overdue settlement', 'Payout variance', 'Unsupported surcharge'],
   },
 ];

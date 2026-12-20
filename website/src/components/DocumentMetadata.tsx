@@ -3,10 +3,12 @@ import { useLocation } from 'react-router-dom';
 import { applyDocumentMetadata } from '../seo/applyMetadata';
 import {
   APP_METADATA,
+  DEMO_METADATA,
   NOT_FOUND_METADATA,
   buildPublicMetadata,
   getPublicRoute,
   isAppPath,
+  isDemoPath,
 } from '../seo/publicRoutes';
 
 /**
@@ -26,7 +28,9 @@ export function DocumentMetadata() {
       ? buildPublicMetadata(route)
       : isAppPath(pathname)
         ? APP_METADATA
-        : NOT_FOUND_METADATA;
+        : isDemoPath(pathname)
+          ? DEMO_METADATA
+          : NOT_FOUND_METADATA;
     applyDocumentMetadata(metadata);
   }, [pathname]);
 
