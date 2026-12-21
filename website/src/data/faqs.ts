@@ -1,34 +1,34 @@
-export type Faq = { question: string; answer: string };
+﻿export type Faq = { question: string; answer: string };
 
 export const faqs: Faq[] = [
   {
     question: 'Who is Marginovia for?',
     answer:
-      'E-commerce sellers reconciling courier settlements and freight forwarders reviewing job margin and balances. Those are the two supported workflows today.',
+      'E-commerce sellers who need to check courier settlements, and freight forwarders who need to review job margin and balances. Those are the two workflows supported today.',
   },
   {
     question: 'What files do I need?',
     answer:
-      'The e-commerce workspace uses orders, shipments and settlements CSVs, with an optional allocations file. The freight preview uses a built-in fictional dataset and requires no upload.',
+      'For e-commerce: orders, shipments, and settlements CSV files. An allocations file is optional. The freight preview uses built-in sample data, so no upload is needed.',
   },
   {
-    question: 'How are discrepancies labelled?',
+    question: 'What does a flagged finding mean?',
     answer:
-      'A finding means expected and verified evidence do not align. It is provisional until reviewed, and is never presented as a confirmed financial loss.',
+      'It means the expected amount and the recorded amount do not match. The finding stays marked for review until someone checks the source records. It is not shown as a confirmed loss.',
   },
   {
     question: 'How are amounts calculated?',
     answer:
-      'Reconciliation uses deterministic rules and keeps amounts precise to the paisa. Metric definitions are shown with the sample report, and incomplete inputs are labelled.',
+      'Marginovia uses fixed reconciliation rules and keeps amounts to the paisa. When input data is missing or invalid, the report labels that clearly.',
   },
   {
     question: 'How is business data handled?',
     answer:
-      'E-commerce runs are stored for your signed-in account only. The freight preview stays in your browser.',
+      'E-commerce runs are stored for the signed-in account that created them. The freight preview runs in your browser and uses sample data.',
   },
   {
     question: 'How do I get access?',
     answer:
-      'Access is invitation-only. Sign in is for existing accounts; new customers request a demo so workspace and volume can be confirmed before an invitation is issued.',
+      'New accounts are onboarded by invitation. You can review the sample report now, then request access so the workflow and volume can be confirmed.',
   },
 ];

@@ -218,7 +218,7 @@ describe('redesign SEO: isolated sample report', () => {
   it('applies noindex metadata without a canonical or social tags', () => {
     const keys = DEMO_METADATA.metas.map((meta) => meta.key);
 
-    expect(DEMO_METADATA.title).toBe('Sample reconciliation report — Marginovia');
+    expect(DEMO_METADATA.title).toBe('Sample reconciliation report - Marginovia');
     expect(DEMO_METADATA.robots).toBe('noindex, nofollow');
     expect(DEMO_METADATA.canonical).toBeUndefined();
     expect(keys).toContain('description');

@@ -1,5 +1,4 @@
-import { useState } from 'react';
-import { SectionHeader } from './SectionHeader';
+﻿import { useState } from 'react';
 import { PlusIcon } from 'lucide-react';
 import { faqs } from '../data/faqs';
 
@@ -7,13 +6,17 @@ export function FaqSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section id="faqs" aria-labelledby="faqs-heading" className="border-t border-line py-10 sm:py-14 lg:py-20">
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 sm:px-6 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
-        <SectionHeader
-          id="faqs-heading"
-          title="Frequently asked questions"
-          description="Supported workflows, required files, provisional findings and invitation-only access."
-        />
+    <section id="faqs" aria-labelledby="faqs-heading" className="border-b border-line bg-surface py-14 sm:py-18 lg:py-24">
+      <div className="mx-auto grid max-w-6xl gap-10 px-5 sm:px-6 lg:grid-cols-[0.38fr_0.62fr] lg:gap-16">
+        <div>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">Questions</p>
+          <h2 id="faqs-heading" className="mt-4 font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+            Before you request access
+          </h2>
+          <p className="mt-5 max-w-sm text-[15px] leading-7 text-muted">
+            What the product supports today, what files it needs, and how findings should be read.
+          </p>
+        </div>
 
         <ul className="border-t border-line">
           {faqs.map((faq, index) => {
@@ -29,11 +32,11 @@ export function FaqSection() {
                     aria-expanded={isOpen}
                     aria-controls={panelId}
                     onClick={() => setOpenIndex(isOpen ? null : index)}
-                    className="flex w-full items-center justify-between gap-5 py-4 text-left text-[15px] font-semibold text-ink"
+                    className="flex w-full items-start justify-between gap-6 py-5 text-left text-[15px] font-medium text-ink"
                   >
-                    {faq.question}
+                    <span className="max-w-2xl">{faq.question}</span>
                     <PlusIcon
-                      className={`h-4 w-4 shrink-0 text-muted ${isOpen ? 'rotate-45' : ''}`}
+                      className={`mt-0.5 h-4 w-4 shrink-0 text-muted transition-transform ${isOpen ? 'rotate-45' : ''}`}
                       aria-hidden="true"
                     />
                   </button>
@@ -43,7 +46,7 @@ export function FaqSection() {
                     id={panelId}
                     role="region"
                     aria-labelledby={buttonId}
-                    className="pb-5 text-sm leading-relaxed text-muted"
+                    className="max-w-2xl pb-6 text-sm leading-7 text-muted"
                   >
                     {faq.answer}
                   </div>

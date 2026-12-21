@@ -1,4 +1,4 @@
-import { renderToStaticMarkup } from 'react-dom/server';
+﻿import { renderToStaticMarkup } from 'react-dom/server';
 import { StaticRouter } from 'react-router-dom/server';
 import { describe, expect, it } from 'vitest';
 import { AppShell } from '../../App';
@@ -25,18 +25,17 @@ describe('approved marketing redesign', () => {
     const markup = render(<Hero />, '/');
 
     expect(markup).toContain(brand.hero.heading);
-    expect(brand.hero.heading).toBe('Know where your money goes.');
-    expect(markup).toContain('Marginovia matches orders and shipments to courier payments');
-    expect(markup).toContain('href="/#how-it-works"');
-    expect(markup).not.toContain('Book a demo');
-    expect(markup).toContain('expected PKR 3,520,640, settled PKR 2,846,300, outstanding PKR 674,340');
-    expect(markup).toContain('Includes PKR 38,240 in provisional discrepancies');
+    expect(brand.hero.heading).toBe('See what was paid, what is missing, and why.');
+    expect(markup).toContain('Marginovia compares your orders, shipments, jobs, and settlement records.');
     expect(markup).toContain('href="/demo"');
-    expect(markup).toContain('Explore sample report');
+    expect(markup).toContain('href="/#request-demo"');
+    expect(markup).not.toContain('Book a demo');
+    expect(markup).toContain('Real product screen. Figures shown are sample data.');
+    expect(markup).toContain('Flagged items are provisional until reviewed.');
+    expect(markup).toContain('View sample report');
     expect(markup).toContain('src="/images/sample-report-light.webp"');
     expect(render(<Hero theme="dark" />, '/')).toContain('sample-report-dark.webp');
-    expect(markup).toContain('synthetic data');
-    expect(markup).toContain('provisional, not confirmed losses');
+    expect(markup).toContain('Synthetic data');
   });
 
   it('renders the approved homepage section order with navigation and footer around it', () => {
@@ -73,10 +72,9 @@ describe('approved marketing redesign', () => {
     expect(header).toContain('>Industries</a>');
     expect(header).toContain('>Pricing</a>');
     expect(header).toContain('>Sign in</a>');
-    expect(header).toContain('>Explore sample report</a>');
+    expect(header).toContain('>Request access</a>');
     expect(header).not.toContain('Switch to dark mode');
-    expect(header).not.toContain('#request-demo');
-    expect(markup).not.toMatch(/<a[^>]*(?:href="\/#request-demo"[^>]*action-fill|action-fill[^>]*href="\/#request-demo")/);
+    expect(header).toContain('#request-demo');
 
     expect(footer).toContain('Switch to dark mode');
     expect(footer).toContain('>Sample report</a>');
@@ -86,30 +84,30 @@ describe('approved marketing redesign', () => {
   it('shows Upload, Reconcile and Review with distinct availability states', () => {
     const markup = shell('/');
 
-    for (const title of ['Upload', 'Reconcile', 'Review']) {
+    for (const title of ['Upload your records', 'Match amounts', 'Review what needs attention']) {
       expect(markup).toContain(`>${title}</h3>`);
     }
     expect(markup).toContain('orders.csv');
     expect(markup).toContain('settlements.csv');
-    expect(markup).toContain('Expected vs verified');
-    expect(markup).toContain('Reconciliation');
-    expect(markup).toContain('Discrepancy detection');
+    expect(markup).toContain('Expected vs. recorded');
+    expect(markup).toContain('Settlement reconciliation');
+    expect(markup).toContain('Findings to review');
     expect(markup).toContain('Outstanding balances');
-    expect(markup).toContain('Margin analysis');
-    expect(markup).toContain('Available · e-commerce');
-    expect(markup).toContain('Preview · sample data');
+    expect(markup).toContain('Job margin review');
+    expect(markup).toContain('Available for e-commerce');
+    expect(markup).toContain('Preview with sample data');
   });
 
   it('describes the two supported workflows without unsupported industry claims', () => {
     const section = render(<IndustriesPage />, '/industries');
     const home = shell('/');
 
-    expect(section).toContain('Built for the way money moves');
+    expect(section).toContain('Built for your business');
     expect(section).toContain('E-commerce sellers');
     expect(section).toContain('Freight forwarders');
     expect(section).toContain('Available');
-    expect(section).toContain('Preview · sample data');
-    expect(section).toContain('Supported workflows only');
+    expect(section).toContain('Preview');
+    expect(section).not.toContain('and more industries');
     expect(section).not.toContain('seller workspace');
     expect(home).not.toContain('Every rupee, reconciled and accounted for.');
     expect(home).not.toMatch(/built for cod/i);
@@ -118,9 +116,9 @@ describe('approved marketing redesign', () => {
   it('routes every pricing CTA to invitation-only onboarding', () => {
     const markup = shell('/');
 
-    expect(markup).toContain('E-commerce plans and pricing');
-    expect(markup).toContain('indicative');
-    expect(markup).toContain('invitation-only onboarding');
+    expect(markup).toContain('Plans for e-commerce settlement review');
+    expect(markup).toContain('confirmed before onboarding');
+    expect(markup).toContain('Access is by invitation');
     expect(markup).not.toContain('Most popular');
     expect(markup).not.toContain('featured');
     expect((markup.match(/href="\/#request-demo"/g) ?? []).length).toBeGreaterThanOrEqual(3);
@@ -129,11 +127,11 @@ describe('approved marketing redesign', () => {
   it('keeps the demo-request form unavailable without a verified destination', () => {
     const markup = shell('/');
 
-    expect(markup).toContain('Request an invitation');
+    expect(markup).toContain('Ask for an invitation.');
     expect(markup).toContain('Work email');
     expect(markup).toContain('Company');
-    expect(markup).toContain('Monthly transaction volume');
-    expect(markup).toContain('Demo requests are temporarily unavailable');
+    expect(markup).toContain('Monthly volume');
+    expect(markup).toContain('Online requests are not open yet.');
     expect(markup).toContain('disabled=""');
     expect(markup).not.toContain('Request sent');
     expect(markup).not.toMatch(/mailto:sales@/i);

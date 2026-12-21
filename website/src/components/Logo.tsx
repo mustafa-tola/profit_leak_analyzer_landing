@@ -1,6 +1,6 @@
-import { Link } from 'react-router-dom';
+﻿import { Link } from 'react-router-dom';
 
-type LogoProps = { inverted?: boolean; compact?: boolean; };
+type LogoProps = { inverted?: boolean; compact?: boolean };
 
 const MARK_PATHS = [
   { d: 'M0 100 L37 43 H65 L28 100 Z', fill: '#0B1F44' },
@@ -15,18 +15,17 @@ export function Logo({ inverted = false, compact = false }: LogoProps) {
     <Link
       to="/"
       className="inline-flex items-center gap-2.5 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-      aria-label="Marginovia home">
-      
-      <LogoMark size={28} inverted={inverted} />
-      <span
-        className={`font-display font-bold tracking-tight whitespace-nowrap ${textColor} ${compact ? "hidden min-[380px]:inline text-base sm:text-xl" : "text-xl"}`}
-      >
+      aria-label="Marginovia home"
+    >
+      <LogoMark size={compact ? 24 : 28} inverted={inverted} />
+      <span className={`font-display text-[1.2rem] font-semibold tracking-[-0.02em] whitespace-nowrap ${textColor}`}>
         marginovia
       </span>
-    </Link>);
+    </Link>
+  );
 }
 
-export function LogoMark({ size = 28, inverted = false }: {size?: number; inverted?: boolean}) {
+export function LogoMark({ size = 28, inverted = false }: { size?: number; inverted?: boolean }) {
   return (
     <svg
       width={size}
@@ -34,7 +33,8 @@ export function LogoMark({ size = 28, inverted = false }: {size?: number; invert
       viewBox="0 0 220 160"
       role="img"
       aria-label="Marginovia mark"
-      className="shrink-0">
+      className="shrink-0"
+    >
       <g transform="translate(27 30)">
         {MARK_PATHS.map((path, i) => (
           <path key={i} d={path.d} fill={inverted ? '#FFFFFF' : path.fill} />

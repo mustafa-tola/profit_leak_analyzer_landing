@@ -1,4 +1,4 @@
-export type IndustryId = 'ecommerce' | 'freight';
+﻿export type IndustryId = 'ecommerce' | 'freight';
 
 export type IndustryStatus = 'available' | 'preview';
 
@@ -22,11 +22,11 @@ export const industries: Industry[] = [
     shortName: 'E-commerce',
     status: 'available',
     statusLabel: 'Available',
-    summary: 'COD settlement reconciliation',
+    summary: 'Settlement reconciliation',
     description:
-      'Match orders and shipments to courier settlements. Review expected cash, verified payments, outstanding balances and exceptions in the e-commerce workspace.',
-    examples: ['Order-to-settlement matching', 'Return and fee visibility', 'Outstanding and overdue payouts'],
-    cta: 'Explore sample report',
+      'Match orders and shipments to courier settlements. Review expected payments, recorded payments, outstanding balances, and items that need review.',
+    examples: ['Order-to-settlement matching', 'Charges and return visibility', 'Outstanding and overdue payouts'],
+    cta: 'View sample report',
     href: '/demo',
   },
   {
@@ -34,11 +34,11 @@ export const industries: Industry[] = [
     name: 'Freight forwarders',
     shortName: 'Freight forwarding',
     status: 'preview',
-    statusLabel: 'Preview · sample data',
+    statusLabel: 'Preview (sample data)',
     summary: 'Job margin and balance review',
     description:
-      'Compare approved and recorded revenue and cost per job, then review customer receivables and supplier payables. The freight workspace currently runs on a built-in fictional dataset.',
-    examples: ['Job-level margin variance', 'Customer and supplier balances', 'Evidence-backed exceptions'],
+      'Compare approved and recorded revenue and cost for each job. Review customer receivables and supplier payables. The freight preview uses a built-in sample dataset.',
+    examples: ['Job-level margin differences', 'Customer and supplier balances', 'Source-backed findings'],
     cta: 'Open freight preview',
     href: '/app/freight',
   },
@@ -46,7 +46,7 @@ export const industries: Industry[] = [
 
 export const industriesIntro = {
   eyebrow: 'Two supported workflows',
-  title: 'Built for the way money moves',
+  title: 'Built for your business',
   description:
-    'E-commerce settlements and freight jobs have different data shapes. Marginovia keeps the workflows separate so each result is easy to trace.',
+    'E-commerce settlements and freight jobs use different records. Marginovia keeps the workflows separate so each result is easy to trace.',
 };

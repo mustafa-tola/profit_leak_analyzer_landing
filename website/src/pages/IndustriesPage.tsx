@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+﻿import { Link } from 'react-router-dom';
 import { IndustryCard } from '../components/IndustryCard';
 import { industries, industriesIntro } from '../data/industries';
 
@@ -21,11 +21,10 @@ export function IndustriesPage() {
 
       <section aria-labelledby="workflow-limits-heading" className="mt-10 border-t border-line pt-8">
         <h2 id="workflow-limits-heading" className="font-display text-lg font-semibold text-ink">
-          Supported workflows only
+          Only these workflows are supported
         </h2>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
-          These are the two workflows available in this prototype. We do not claim support for other industries or a
-          product roadmap beyond them.
+          These are the two workflows available now. Marginovia does not claim support for other industries or future workflows.
         </p>
         <p className="mt-4 text-sm text-muted">
           <Link to="/#request-demo" className="font-semibold text-accent-ink underline-offset-4 hover:underline">

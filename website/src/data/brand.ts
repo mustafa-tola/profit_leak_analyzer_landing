@@ -1,15 +1,16 @@
-export const brand = {
+﻿export const brand = {
   name: 'Marginovia',
-  descriptor: 'Financial reconciliation and margin intelligence',
+  descriptor: 'Reconciliation software for e-commerce and freight operations',
   audience: 'E-commerce sellers and freight forwarders',
   hero: {
-    eyebrow: 'Settlement reconciliation',
-    heading: 'Know where your money goes.',
-    body: 'Marginovia matches orders and shipments to courier payments. See what has been paid, what is overdue and which charges need a closer look.',
-    supporting: 'Invitation-only onboarding. Upload the CSV exports you already have.',
+    eyebrow: 'For e-commerce sellers and freight forwarders',
+    heading: 'See what was paid, what is missing, and why.',
+    body: 'Marginovia compares your orders, shipments, jobs, and settlement records. It shows where money matches, where it does not, and which rows need review.',
+    supporting: 'Works from CSV exports you already have. New accounts are onboarded by invitation.',
   },
   cta: {
-    primary: 'Explore sample report',
+    primary: 'View sample report',
+    secondary: 'Request access',
     signIn: 'Sign in',
     workspace: 'Workspace',
   },

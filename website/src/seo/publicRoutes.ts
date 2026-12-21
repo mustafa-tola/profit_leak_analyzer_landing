@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Single source of truth for every publicly indexable page.
  *
  * The build-time prerenderer, the client-side metadata updater, the sitemap
@@ -18,7 +18,7 @@ export const SITE_NAME = 'Marginovia';
 export const OG_IMAGE_PATH = '/og-image.png';
 export const OG_IMAGE_URL = `${SITE_ORIGIN}${OG_IMAGE_PATH}`;
 export const OG_IMAGE_ALT =
-  'Marginovia — financial reconciliation and profit-leak detection for B2B and B2C businesses';
+  'Marginovia â€” financial reconciliation and profit-leak detection for B2B and B2C businesses';
 export const OG_IMAGE_WIDTH = 1200;
 export const OG_IMAGE_HEIGHT = 630;
 
@@ -52,7 +52,7 @@ export const PUBLIC_ROUTES: readonly PublicRoute[] = [
     title: 'Financial Reconciliation & Profit Leak Detection | Marginovia',
     description:
       'Detect profit leaks, reconcile payments and uncover financial discrepancies with Marginovia. Built for freight forwarders and e-commerce businesses.',
-    heading: 'Know where your money goes.',
+    heading: 'See what was paid, what is missing, and why.',
   },
   {
     path: '/industries',
@@ -136,7 +136,7 @@ export const APP_METADATA: DocumentMetadata = {
  * deliberately outside the indexable registry: no canonical and no social tags.
  */
 export const DEMO_METADATA: DocumentMetadata = {
-  title: 'Sample reconciliation report — Marginovia',
+  title: 'Sample reconciliation report - Marginovia',
   robots: 'noindex, nofollow',
   metas: [
     ...BASE_META,
@@ -151,7 +151,7 @@ export const DEMO_METADATA: DocumentMetadata = {
 
 /** Metadata for unknown paths, matching `public/404.html`. */
 export const NOT_FOUND_METADATA: DocumentMetadata = {
-  title: 'Page not found — Marginovia',
+  title: 'Page not found â€” Marginovia',
   robots: 'noindex, nofollow',
   metas: [...BASE_META],
 };
@@ -281,3 +281,5 @@ export function assertValidPublicRoutes(routes: readonly PublicRoute[] = PUBLIC_
 // Fail fast at import time: every build and test that touches the registry
 // should stop on a conflicting canonical or duplicate route.
 assertValidPublicRoutes();
+
+
