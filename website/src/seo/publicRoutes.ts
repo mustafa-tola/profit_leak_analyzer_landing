@@ -52,7 +52,7 @@ export const PUBLIC_ROUTES: readonly PublicRoute[] = [
     title: 'Financial Reconciliation & Profit Leak Detection | Marginovia',
     description:
       'Detect profit leaks, reconcile payments and uncover financial discrepancies with Marginovia. Built for freight forwarders and e-commerce businesses.',
-    heading: 'Know where your money goes.',
+    heading: 'See what was paid, what is missing, and why.',
   },
   {
     path: '/industries',
@@ -60,7 +60,7 @@ export const PUBLIC_ROUTES: readonly PublicRoute[] = [
     title: 'Freight & E-commerce Reconciliation | Marginovia',
     description:
       "Reconcile freight job finances, courier settlements and outstanding payments. Discover Marginovia's reconciliation solutions for your industry.",
-    heading: 'Built for the way money moves',
+    heading: 'Built for your business',
   },
   {
     path: '/privacy',
@@ -281,3 +281,5 @@ export function assertValidPublicRoutes(routes: readonly PublicRoute[] = PUBLIC_
 // Fail fast at import time: every build and test that touches the registry
 // should stop on a conflicting canonical or duplicate route.
 assertValidPublicRoutes();
+
+

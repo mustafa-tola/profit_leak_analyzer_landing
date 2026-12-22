@@ -1,4 +1,4 @@
-﻿import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { analyze } from '../analyze';
 import type { EngineInput } from '../types';
 import { readCsvFixture, readFixture } from './support/csv';

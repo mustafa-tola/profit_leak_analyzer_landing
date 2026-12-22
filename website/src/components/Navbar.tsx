@@ -27,8 +27,8 @@ export function Navbar() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-surface" aria-label="Primary navigation">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-3 sm:gap-4 sm:px-6">
+    <header className="sticky top-0 z-50 border-b border-line bg-surface/95 backdrop-blur-sm" aria-label="Primary navigation">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-6">
         <Logo compact />
 
         <nav aria-label="Primary" className="hidden items-center gap-7 lg:flex">
@@ -36,7 +36,7 @@ export function Navbar() {
             <Link
               key={link.href}
               to={targetFor(link.href)}
-              className="rounded-sm text-sm font-medium text-muted hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="rounded-sm text-sm text-muted hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               {link.label}
             </Link>
@@ -46,12 +46,12 @@ export function Navbar() {
         <div className="ml-auto flex items-center gap-4 lg:ml-0">
           <Link
             to="/app"
-            className="hidden lg:inline rounded-sm text-sm font-semibold text-ink underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="hidden rounded-sm text-sm font-medium text-muted hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent lg:inline"
           >
             {brand.cta.signIn}
           </Link>
-          <ButtonLink href="/demo" size="md" onClick={() => setOpen(false)}>
-            {brand.cta.primary}
+          <ButtonLink href="/#request-demo" size="md" variant="secondary" onClick={() => setOpen(false)}>
+            {brand.cta.secondary}
           </ButtonLink>
         </div>
 
@@ -80,7 +80,7 @@ export function Navbar() {
                 <Link
                   to={targetFor(link.href)}
                   onClick={() => setOpen(false)}
-                  className="block py-3 text-[15px] font-medium text-ink"
+                  className="block py-3 text-[15px] text-ink"
                 >
                   {link.label}
                 </Link>
@@ -90,13 +90,12 @@ export function Navbar() {
               <Link
                 to="/app"
                 onClick={() => setOpen(false)}
-                className="block py-3 text-[15px] font-medium text-ink"
+                className="block py-3 text-[15px] text-ink"
               >
                 {brand.cta.signIn}
               </Link>
             </li>
           </ul>
-
         </nav>
       ) : null}
     </header>

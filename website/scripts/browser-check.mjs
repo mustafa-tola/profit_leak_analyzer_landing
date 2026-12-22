@@ -44,12 +44,12 @@ const PAGES = [
   {
     path: '/',
     title: 'Financial Reconciliation & Profit Leak Detection | Marginovia',
-    heading: 'Know where your money goes.',
+    heading: 'See what was paid, what is missing, and why.',
   },
   {
     path: '/industries',
     title: 'Freight & E-commerce Reconciliation | Marginovia',
-    heading: 'Built for the way money moves',
+    heading: 'Built for your business',
   },
   {
     path: '/privacy',
@@ -405,7 +405,7 @@ async function main() {
   await clientNavigate('/industries');
   await waitFor(`document.title === 'Freight & E-commerce Reconciliation | Marginovia'`, 12000);
   let state = await snapshot();
-  record('client nav: industries heading renders', state.h1.includes('Built for the way money moves'), state.h1);
+  record('client nav: industries heading renders', state.h1.includes('Built for your business'), state.h1);
   record('client nav: marketing title updates', state.title === 'Freight & E-commerce Reconciliation | Marginovia', state.title);
   record(
     'client nav: canonical updates with the route',
@@ -439,7 +439,7 @@ async function main() {
   record('client nav: private shell is noindex', (state.robots ?? '').includes('noindex'), state.robots);
   record(
     'client nav: private shell shows no marketing headline',
-    !/(Know where your money goes|Built for the way money moves|Privacy Policy|Terms of Service)/.test(state.text),
+    !/(See what was paid, what is missing, and why|Built for your business|Privacy Policy|Terms of Service)/.test(state.text),
     state.text.slice(0, 120).replace(/\s+/g, ' '),
   );
   record('client nav: private shell removes all social tags', state.ogCount === 0, state.ogCount);
@@ -490,7 +490,7 @@ async function main() {
   record('direct load: private title is applied', state.title === 'Marginovia workspace', state.title);
   record('direct load: private shell is noindex', (state.robots ?? '').includes('noindex'), state.robots);
   record('direct load: private shell keeps no canonical', state.canonical === null, state.canonical);
-  record('direct load: private shell shows no marketing headline', !state.h1.includes('Know where your money goes'), state.h1);
+  record('direct load: private shell shows no marketing headline', !state.h1.includes('See what was paid, what is missing, and why'), state.h1);
 
   // ── Direct 404 for an unknown workspace path ─────────────────────────────
   await goto('/app/nonexistent-test?direct=1');

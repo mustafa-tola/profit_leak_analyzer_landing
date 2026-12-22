@@ -14,42 +14,42 @@ export const pricingTiers: PricingTier[] = [
     id: 'free',
     name: 'Free',
     price: 'PKR 0',
-    description: 'Evaluate one reconciliation run.',
+    description: 'For a first review of one reconciliation run.',
     cta: 'Request access',
     features: [
       'Upload the CSV exports you already have',
-      'Expected vs verified payment summary',
-      'Outstanding balances and exception view',
-      'Account-scoped run history',
+      'Expected vs. recorded payment summary',
+      'Outstanding balances and review list',
+      'Runs stored for your signed-in account',
     ],
   },
   {
     id: 'growth',
     name: 'Growth',
     price: 'PKR 3,500',
-    description: 'Review settlements every month.',
-    cta: 'Request demo',
+    description: 'For teams reviewing settlements every month.',
+    cta: 'Request access',
     features: [
       'Everything in Free',
-      'Monthly volume confirmed at onboarding',
+      'Monthly volume confirmed during onboarding',
       'Continued settlement tracking',
-      'Same source-row evidence on each finding',
+      'Source-row references for each finding',
     ],
   },
   {
     id: 'business',
     name: 'Business',
     price: 'PKR 7,500',
-    description: 'Discuss higher transaction volumes.',
-    cta: 'Request demo',
+    description: 'For higher volumes and a defined access scope.',
+    cta: 'Request access',
     features: [
       'Everything in Growth',
       'Higher volume reviewed before invitation',
-      'Access and support scope agreed at onboarding',
+      'Access and support scope agreed during onboarding',
       'Transaction limits confirmed before access',
     ],
   },
 ];
 
 export const pricingNote =
-  'Prices and features are indicative. All plans require invitation-only onboarding.';
+  'Prices are shown in PKR. Access is by invitation. Volume, scope, and available features are confirmed before onboarding.';

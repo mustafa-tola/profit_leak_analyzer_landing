@@ -10,5 +10,4 @@ export const footerLinks: NavLink[] = [
   ...navLinks.map(link => link.href === '#industries' ? { ...link, href: '/industries' } : link),
   { label: 'How it works', href: '#how-it-works' },
   { label: 'Sample report', href: '/demo' },
-  { label: 'Request a demo', href: '#request-demo' },
 ];

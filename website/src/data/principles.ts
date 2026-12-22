@@ -2,19 +2,19 @@ export type Principle = { title: string; description: string };
 
 export const principles: Principle[] = [
   {
-    title: 'Deterministic calculations',
-    description: 'The same inputs and rules produce the same result. Amounts are kept precise to the paisa.',
+    title: 'The same inputs give the same result',
+    description: 'Calculations follow fixed rules. Amounts are kept to the paisa so you can rerun a file and get the same answer.',
   },
   {
-    title: 'Source rows stay attached',
-    description: 'Findings show references back to the uploaded rows used to raise them.',
+    title: 'Every finding keeps its source row',
+    description: 'When an amount does not match, the finding points back to the uploaded row it came from.',
   },
   {
-    title: 'Provisional by default',
-    description: 'Exceptions are prompts to investigate, not confirmed losses or recovery claims.',
+    title: 'Findings are marked for review',
+    description: 'A flagged item means the numbers do not line up. It stays provisional until someone checks the records.',
   },
   {
-    title: 'Scoped access',
-    description: 'E-commerce runs are stored for the signed-in account. The freight preview stays in the browser.',
+    title: 'Access is limited to the right account',
+    description: 'E-commerce runs are stored for the signed-in account. The freight preview runs in your browser.',
   },
 ];
