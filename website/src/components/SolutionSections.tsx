@@ -31,9 +31,9 @@ export function EcommerceSolution() {
           <div className="min-w-0 border-t border-line pt-6 lg:border-t-0 lg:pt-0">
             <div className="flex flex-wrap items-baseline justify-between gap-3">
               <p className="text-sm font-semibold text-ink">Sample settlement summary</p>
-              <p className="text-xs text-muted">September 2026, synthetic data</p>
+              <p className="text-xs text-muted">September 2026 · synthetic data</p>
             </div>
-            <table className="mt-5 w-full border-collapse text-left text-sm">
+            <table className="mt-4 w-full border-collapse text-left text-sm">
               <caption className="sr-only">Sample e-commerce settlement amounts by status</caption>
               <thead>
                 <tr className="border-b border-line text-[11px] uppercase tracking-[0.12em] text-muted">

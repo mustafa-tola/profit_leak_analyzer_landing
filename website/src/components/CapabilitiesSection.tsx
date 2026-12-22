@@ -28,8 +28,8 @@ const capabilities = [
 export function CapabilitiesSection({ theme }: { theme: 'light' | 'dark' }) {
   return (
     <section id="capabilities" aria-labelledby="capabilities-heading" className="border-b border-line bg-surface">
-      <div className="mx-auto max-w-6xl px-5 py-14 sm:px-6 sm:py-18 lg:py-24">
-        <div className="grid gap-10 lg:grid-cols-[0.42fr_0.58fr] lg:gap-16">
+      <div className="mx-auto max-w-6xl px-5 py-12 sm:px-6 sm:py-16 lg:py-20">
+        <div className="grid gap-8 lg:grid-cols-[0.42fr_0.58fr] lg:gap-14">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">What the product shows</p>
             <h2 id="capabilities-heading" className="mt-4 max-w-md font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
@@ -60,7 +60,7 @@ export function CapabilitiesSection({ theme }: { theme: 'light' | 'dark' }) {
 
           <div className="border-t border-line">
             {capabilities.map((capability) => (
-              <article key={capability.id} className="grid gap-3 border-b border-line py-7 sm:grid-cols-[3rem_minmax(0,1fr)] sm:gap-6">
+              <article key={capability.id} className="grid gap-3 border-b border-line py-6 sm:grid-cols-[3rem_minmax(0,1fr)] sm:gap-6">
                 <p className="font-display text-sm tabular-nums text-muted">{capability.id}</p>
                 <div>
                   <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">

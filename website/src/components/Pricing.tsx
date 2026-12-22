@@ -10,7 +10,7 @@ type PricingProps = {
 
 export function Pricing({ onSelectPlan }: PricingProps) {
   return (
-    <section id="pricing" aria-labelledby="pricing-heading" className="border-b border-line bg-surface py-14 sm:py-18 lg:py-24">
+    <section id="pricing" aria-labelledby="pricing-heading" className="border-b border-line bg-surface py-12 sm:py-16 lg:py-20">
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
         <SectionHeader
           id="pricing-heading"
@@ -19,7 +19,7 @@ export function Pricing({ onSelectPlan }: PricingProps) {
           description="Start with a sample report. If the workflow fits, we confirm volume and access before sending an invitation."
         />
 
-        <div className="mt-10 grid gap-px border border-line bg-line lg:grid-cols-3">
+        <div className="mt-8 grid gap-px border border-line bg-line lg:grid-cols-3">
           {pricingTiers.map((tier) => (
             <PricingCard key={tier.id} tier={tier} onSelect={() => onSelectPlan(tier.id)} />
           ))}

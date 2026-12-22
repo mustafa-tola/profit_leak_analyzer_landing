@@ -12,9 +12,9 @@ import { PrivacyPolicy } from './pages/PrivacyPolicy';
 import { TermsOfService } from './pages/TermsOfService';
 import { NotFoundPage } from './pages/NotFoundPage';
 
-// The four public pages above are imported eagerly so the build-time
-// prerenderer can render their real content. Authenticated workspaces stay
-// lazy: they must never be part of a prerendered document.
+// The public pages above are imported eagerly so the build-time prerenderer
+// can render their real content. Authenticated workspaces and Clerk stay lazy:
+// they must never be part of a prerendered document or a marketing load.
 const AppPage = lazy(() =>
   import('./pages/AppPage').then((module) => ({
     default: module.AppPage,
@@ -23,6 +23,11 @@ const AppPage = lazy(() =>
 const FreightPage = lazy(() =>
   import('./pages/freight/FreightPage').then((module) => ({
     default: module.FreightPage,
+  }))
+);
+const ClerkProvider = lazy(() =>
+  import('@clerk/clerk-react').then((module) => ({
+    default: module.ClerkProvider,
   }))
 );
 
@@ -70,9 +75,9 @@ export function AppShell({
 }) {
   const location = useLocation();
   const isAppRoute = location.pathname.startsWith('/app');
+  const publishableKey = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY;
 
-  // Public routes are eager. A dehydrated boundary here can be interrupted by
-  // immediate history updates. Only workspace routes need a lazy fallback.
+  // Public routes are eager. Only workspace routes need a lazy fallback.
   const routes = (
     <Routes>
       <Route path="/" element={<Home theme={theme} />} />
@@ -91,10 +96,19 @@ export function AppShell({
     </Routes>
   );
 
+  const page = isAppRoute ? <Suspense fallback={<PageFallback />}>{routes}</Suspense> : routes;
+  const content = isAppRoute && publishableKey ? (
+    <Suspense fallback={<PageFallback />}>
+      <ClerkProvider publishableKey={publishableKey} afterSignOutUrl="/">
+        {page}
+      </ClerkProvider>
+    </Suspense>
+  ) : page;
+
   return (
     <div className="min-h-screen w-full bg-canvas font-sans text-ink antialiased">
       {!isAppRoute && <Navbar />}
-      {isAppRoute ? <Suspense fallback={<PageFallback />}>{routes}</Suspense> : routes}
+      {content}
       {!isAppRoute && (
         <Footer theme={theme} onToggleTheme={() => setTheme(theme === 'dark' ? 'light' : 'dark')} />
       )}
