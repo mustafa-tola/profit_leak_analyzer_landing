@@ -1,4 +1,4 @@
-﻿import { Link } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { SampleFindingsTable } from './SampleFindingsTable';
 import { sampleReportNotice } from '../data/sampleReport';
 
@@ -13,14 +13,9 @@ export function ProductDemoSection() {
               Follow a difference back to the source row.
             </h2>
             <p className="mt-5 max-w-md text-[15px] leading-7 text-muted">
-              The sample report shows the amount, the reason it was flagged, and the row reference behind it. You can open the full report without signing in.
+              The sample report shows the amount, the reason it was flagged, and the row reference behind it.{' '}
+              <Link to="/demo" className="font-medium text-accent-ink underline decoration-line underline-offset-4 hover:text-ink">Open the full sample report</Link> without signing in.
             </p>
-            <Link
-              to="/demo"
-              className="mt-8 inline-flex min-h-11 items-center justify-center rounded-md action-fill px-5 text-sm font-semibold"
-            >
-              View sample report
-            </Link>
           </div>
 
           <div className="min-w-0">

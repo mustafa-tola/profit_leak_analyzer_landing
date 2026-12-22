@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Single source of truth for every publicly indexable page.
  *
  * The build-time prerenderer, the client-side metadata updater, the sitemap
@@ -18,7 +18,7 @@ export const SITE_NAME = 'Marginovia';
 export const OG_IMAGE_PATH = '/og-image.png';
 export const OG_IMAGE_URL = `${SITE_ORIGIN}${OG_IMAGE_PATH}`;
 export const OG_IMAGE_ALT =
-  'Marginovia â€” financial reconciliation and profit-leak detection for B2B and B2C businesses';
+  'Marginovia — financial reconciliation and profit-leak detection for B2B and B2C businesses';
 export const OG_IMAGE_WIDTH = 1200;
 export const OG_IMAGE_HEIGHT = 630;
 
@@ -60,7 +60,7 @@ export const PUBLIC_ROUTES: readonly PublicRoute[] = [
     title: 'Freight & E-commerce Reconciliation | Marginovia',
     description:
       "Reconcile freight job finances, courier settlements and outstanding payments. Discover Marginovia's reconciliation solutions for your industry.",
-    heading: 'Built for the way money moves',
+    heading: 'Built for your business',
   },
   {
     path: '/privacy',
@@ -136,7 +136,7 @@ export const APP_METADATA: DocumentMetadata = {
  * deliberately outside the indexable registry: no canonical and no social tags.
  */
 export const DEMO_METADATA: DocumentMetadata = {
-  title: 'Sample reconciliation report - Marginovia',
+  title: 'Sample reconciliation report — Marginovia',
   robots: 'noindex, nofollow',
   metas: [
     ...BASE_META,
@@ -151,7 +151,7 @@ export const DEMO_METADATA: DocumentMetadata = {
 
 /** Metadata for unknown paths, matching `public/404.html`. */
 export const NOT_FOUND_METADATA: DocumentMetadata = {
-  title: 'Page not found â€” Marginovia',
+  title: 'Page not found — Marginovia',
   robots: 'noindex, nofollow',
   metas: [...BASE_META],
 };

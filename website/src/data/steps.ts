@@ -1,4 +1,4 @@
-﻿export type Step = {
+export type Step = {
   title: string;
   description: string;
   detail: string;

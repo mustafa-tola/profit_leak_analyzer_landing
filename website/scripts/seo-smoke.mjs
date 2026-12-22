@@ -23,8 +23,8 @@ const root = resolve(websiteRoot, 'dist');
 const vercelConfig = JSON.parse(await readFile(join(websiteRoot, 'vercel.json'), 'utf8'));
 
 const PUBLIC_PAGES = [
-  { path: '/', file: 'index.html', title: 'Financial Reconciliation & Profit Leak Detection | Marginovia', heading: 'Know where your money goes.' },
-  { path: '/industries', file: 'industries.html', title: 'Freight & E-commerce Reconciliation | Marginovia', heading: 'Built for the way money moves' },
+  { path: '/', file: 'index.html', title: 'Financial Reconciliation & Profit Leak Detection | Marginovia', heading: 'See what was paid, what is missing, and why.' },
+  { path: '/industries', file: 'industries.html', title: 'Freight & E-commerce Reconciliation | Marginovia', heading: 'Built for your business' },
   { path: '/privacy', file: 'privacy.html', title: 'Privacy Policy | Marginovia', heading: 'Privacy Policy' },
   { path: '/terms', file: 'terms.html', title: 'Terms of Service | Marginovia', heading: 'Terms of Service' },
 ];

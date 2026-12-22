@@ -1,4 +1,4 @@
-﻿export const brand = {
+export const brand = {
   name: 'Marginovia',
   descriptor: 'Reconciliation software for e-commerce and freight operations',
   audience: 'E-commerce sellers and freight forwarders',

@@ -1,4 +1,4 @@
-﻿import { steps } from '../data/steps';
+import { steps } from '../data/steps';
 
 export function HowItWorks() {
   return (

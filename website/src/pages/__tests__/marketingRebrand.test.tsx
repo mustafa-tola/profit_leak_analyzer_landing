@@ -1,4 +1,4 @@
-﻿import { renderToStaticMarkup } from 'react-dom/server';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { StaticRouter } from 'react-router-dom/server';
 import { describe, expect, it } from 'vitest';
 import { AppShell } from '../../App';
@@ -78,7 +78,8 @@ describe('approved marketing redesign', () => {
 
     expect(footer).toContain('Switch to dark mode');
     expect(footer).toContain('>Sample report</a>');
-    expect(footer).toContain('>Request a demo</a>');
+    expect(footer).not.toContain('>Request access</a>');
+    expect(footer).toContain('New accounts are onboarded by invitation.');
   });
 
   it('shows Upload, Reconcile and Review with distinct availability states', () => {

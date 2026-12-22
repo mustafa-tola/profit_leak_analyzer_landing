@@ -1,4 +1,4 @@
-﻿import { principles } from '../data/principles';
+import { principles } from '../data/principles';
 
 export function TrustSection() {
   return (

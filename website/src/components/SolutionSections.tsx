@@ -1,4 +1,4 @@
-﻿import { Link } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { ecommerceSettlementSample, freightSample, reportTotals } from '../data/sampleReport';
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
@@ -18,14 +18,13 @@ export function EcommerceSolution() {
             <p className="mt-5 max-w-xl text-[15px] leading-7 text-muted">
               Upload orders, shipments, and settlement files. Marginovia shows which payments arrived, which are still outstanding, and which charges need a second look.
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-5">
+            <div className="mt-8">
               <Link
                 to="/demo"
                 className="inline-flex min-h-11 items-center justify-center rounded-md action-fill px-5 text-sm font-semibold"
               >
                 View sample report
               </Link>
-              <p className="text-sm text-muted">Available by invitation.</p>
             </div>
           </div>
 
@@ -63,7 +62,7 @@ export function EcommerceSolution() {
               </tfoot>
             </table>
             <p className="mt-4 text-xs leading-6 text-muted">
-              "Needs review" means the amount does not match the records yet. It is not a confirmed loss.
+              "Needs review" means the amount does not match the records yet.
             </p>
           </div>
         </div>
@@ -85,14 +84,13 @@ export function FreightSolution() {
             <p className="mt-5 max-w-xl text-[15px] leading-7 text-muted">
               Compare approved and recorded revenue and cost for each job. The preview also shows customer and supplier balances from the same sample records.
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-5">
+            <div className="mt-8">
               <Link
                 to="/app/freight"
                 className="inline-flex min-h-11 items-center justify-center rounded-md border border-line bg-surface px-5 text-sm font-semibold text-ink hover:bg-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 Open freight preview
               </Link>
-              <p className="text-sm text-muted">Preview uses sample data only.</p>
             </div>
           </div>
 

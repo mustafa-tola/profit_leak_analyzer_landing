@@ -1,4 +1,4 @@
-﻿import { Link } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { Logo } from './Logo';
 import { ThemeToggle } from './ThemeToggle';
 import { footerLinks } from '../data/navigation';
@@ -49,12 +49,9 @@ export function Footer({ theme, onToggleTheme }: FooterProps) {
             <h2 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">Contact</h2>
             <ul className="mt-4 space-y-3 text-sm text-muted">
               <li>
-                <Link to="/#request-demo" className={linkClass}>Request access</Link>
-              </li>
-              <li>
                 <Link to="/demo" className={linkClass}>View sample report</Link>
               </li>
-              <li className="leading-6">For onboarding questions, use the request form.</li>
+              <li className="leading-6">New accounts are onboarded by invitation.</li>
             </ul>
           </div>
         </div>

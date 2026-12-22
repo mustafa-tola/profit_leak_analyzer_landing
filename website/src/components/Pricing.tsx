@@ -1,4 +1,4 @@
-﻿import { CheckIcon } from 'lucide-react';
+import { CheckIcon } from 'lucide-react';
 import { SectionHeader } from './SectionHeader';
 import { ButtonLink } from './ButtonLink';
 import { pricingNote, pricingTiers } from '../data/pricing';

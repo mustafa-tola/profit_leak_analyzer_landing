@@ -1,4 +1,4 @@
-﻿export type PlanId = 'free' | 'growth' | 'business';
+export type PlanId = 'free' | 'growth' | 'business';
 
 export type PricingTier = {
   id: PlanId;

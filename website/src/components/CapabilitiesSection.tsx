@@ -1,4 +1,4 @@
-﻿const capabilities = [
+const capabilities = [
   {
     id: '01',
     title: 'Settlement reconciliation',

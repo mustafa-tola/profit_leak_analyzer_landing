@@ -1,4 +1,4 @@
-﻿export type IndustryId = 'ecommerce' | 'freight';
+export type IndustryId = 'ecommerce' | 'freight';
 
 export type IndustryStatus = 'available' | 'preview';
 

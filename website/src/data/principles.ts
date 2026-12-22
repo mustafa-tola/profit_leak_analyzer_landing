@@ -1,4 +1,4 @@
-﻿export type Principle = { title: string; description: string };
+export type Principle = { title: string; description: string };
 
 export const principles: Principle[] = [
   {

@@ -1,4 +1,4 @@
-﻿import { ArrowRightIcon } from 'lucide-react';
+import { ArrowRightIcon } from 'lucide-react';
 import { ButtonLink } from './ButtonLink';
 import { brand } from '../data/brand';
 

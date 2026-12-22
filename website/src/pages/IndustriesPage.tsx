@@ -1,4 +1,4 @@
-﻿import { Link } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { IndustryCard } from '../components/IndustryCard';
 import { industries, industriesIntro } from '../data/industries';
 
