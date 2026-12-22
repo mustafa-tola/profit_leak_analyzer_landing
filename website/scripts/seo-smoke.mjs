@@ -17,6 +17,7 @@ import { assetMimeMatches } from './lib/asset-mime.mjs';
 import { readFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { headerValues, startStaticServer } from './lib/vercel-static-server.mjs';
+import { APP_ROUTES, UNKNOWN_APP_ROUTES } from './lib/private-routes.mjs';
 
 const websiteRoot = process.cwd();
 const root = resolve(websiteRoot, 'dist');
@@ -27,22 +28,6 @@ const PUBLIC_PAGES = [
   { path: '/industries', file: 'industries.html', title: 'Freight & E-commerce Reconciliation | Marginovia', heading: 'Built for your business' },
   { path: '/privacy', file: 'privacy.html', title: 'Privacy Policy | Marginovia', heading: 'Privacy Policy' },
   { path: '/terms', file: 'terms.html', title: 'Terms of Service | Marginovia', heading: 'Terms of Service' },
-];
-
-const APP_ROUTES = [
-  '/app',
-  '/app/upload',
-  '/app/exceptions',
-  '/app/settlements',
-  '/app/reports',
-  '/app/history',
-  '/app/settings',
-  '/app/help',
-  '/app/freight',
-  '/app/freight/import',
-  '/app/freight/dashboard',
-  '/app/freight/jobs',
-  '/app/freight/findings',
 ];
 
 const results = [];
@@ -210,14 +195,7 @@ try {
   }
 
   // ── Real 404s ─────────────────────────────────────────────────────────────
-  for (const path of [
-    '/this-page-does-not-exist-xyz',
-    '/app/nonexistent-test',
-    '/app/nonexistent-test/nested',
-    '/app/freight/nonexistent-test',
-    '/app/freight/jobs/extra',
-    '/app/freightx',
-  ]) {
+  for (const path of ['/this-page-does-not-exist-xyz', ...UNKNOWN_APP_ROUTES]) {
     const response = await fetch(`${base}${path}`);
     check(`GET ${path} returns a real 404`, response.status === 404, String(response.status));
   }
@@ -341,6 +319,16 @@ try {
     .map((line) => line.trim())
     .filter((line) => line && !line.startsWith('#'));
   const redirectSources = redirectLines.map((line) => line.split(/\s+/)[0]);
+  check(
+    'Registered app routes parity: vercel rewrites == _redirects == allowlist (no extras)',
+    (() => {
+      const rewriteApp = (vercelConfig.rewrites ?? []).filter((r) => r.destination === '/app.html').map((r) => r.source).sort();
+      const redirectApp = redirectLines.filter((l) => l.split(/\s+/)[1] === '/app.html').map((l) => l.split(/\s+/)[0]).sort();
+      const allow = [...APP_ROUTES].sort();
+      return JSON.stringify(rewriteApp) === JSON.stringify(allow) && JSON.stringify(redirectApp) === JSON.stringify(allow);
+    })(),
+    'see vercel.json rewrites and public/_redirects app entries'
+  );
   check(
     '_redirects fallback uses no wildcard or splat app routes',
     !redirectSources.some((source) => source.startsWith('/app') && (source.includes('*') || source.includes(':splat')))

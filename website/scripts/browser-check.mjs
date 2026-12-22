@@ -20,6 +20,7 @@ import { mkdtemp, readFile, rm, stat } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { extname, join, resolve } from 'node:path';
 import { MIME_TYPES, resolveRequest } from './lib/vercel-static-server.mjs';
+import { APP_ROUTES } from './lib/private-routes.mjs';
 
 const websiteRoot = process.cwd();
 const root = resolve(websiteRoot, 'dist');
@@ -482,15 +483,19 @@ async function main() {
   record('invalid workspace path: renders the existing NotFoundPage', sawWorkspaceNotFound && state.h1Count === 1, state.h1);
   record('invalid workspace path: is canonical-free', state.canonical === null, state.canonical);
 
-  // ── Direct load of the private shell ─────────────────────────────────────
-  await goto('/app/upload');
-  const mounted = await waitFor(`document.getElementById('root')?.childElementCount > 0`, 25000);
-  state = await snapshot();
-  record('direct load: private shell mounts its client content', mounted, state.rootChildren);
-  record('direct load: private title is applied', state.title === 'Marginovia workspace', state.title);
-  record('direct load: private shell is noindex', (state.robots ?? '').includes('noindex'), state.robots);
-  record('direct load: private shell keeps no canonical', state.canonical === null, state.canonical);
-  record('direct load: private shell shows no marketing headline', !state.h1.includes('See what was paid, what is missing, and why'), state.h1);
+  // Direct load of registered private routes (must serve app.html shell, not prerendered homepage).
+  for (const route of APP_ROUTES) {
+    await goto(route);
+    const mounted = await waitFor(`document.getElementById('root')?.childElementCount > 0`, 25000);
+    state = await snapshot();
+    record(`direct load ${route}: serves private shell (not prerendered)`, state.prerendered === false, state.prerendered);
+    record(`direct load ${route}: mounts client content`, mounted, state.rootChildren);
+    record(`direct load ${route}: private title is applied`, state.title === 'Marginovia workspace', state.title);
+    record(`direct load ${route}: private shell is noindex`, (state.robots ?? '').includes('noindex'), state.robots);
+    record(`direct load ${route}: keeps no canonical`, state.canonical === null, state.canonical);
+    record(`direct load ${route}: shows no marketing headline`, !state.h1.includes('See what was paid, what is missing, and why') && !state.h1.includes('Built for your business'), state.h1);
+  }
+
 
   // ── Direct 404 for an unknown workspace path ─────────────────────────────
   await goto('/app/nonexistent-test?direct=1');
