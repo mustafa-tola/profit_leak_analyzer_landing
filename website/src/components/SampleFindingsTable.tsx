@@ -3,7 +3,7 @@ import { sourceTraceSample } from '../data/sampleReport';
 export function SampleFindingsTable() {
   return (
     <table className="mt-5 w-full table-fixed border-collapse border border-line bg-surface text-left text-sm">
-      <caption className="sr-only">Sample findings with example references, sources and provisional group totals</caption>
+      <caption className="sr-only">Example findings with sample references and amounts that need review</caption>
       <thead className="bg-canvas text-xs uppercase tracking-wide text-muted">
         <tr>
           <th scope="col" className="px-3 py-3">Finding and source</th>

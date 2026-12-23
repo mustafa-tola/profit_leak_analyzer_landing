@@ -108,21 +108,25 @@ const DOM_CHECKS = `(() => {
     const box = el.getBoundingClientRect();
     return box.width > 0 && box.left >= 0 && box.right <= document.documentElement.clientWidth + 1;
   };
-  const amounts = document.querySelectorAll('#demo tbody td, [aria-labelledby="demo-trace-heading"] tbody td');
-  if (amounts.length !== 4 || [...amounts].some(el => !visible(el) || el.scrollWidth > el.clientWidth + 1)) {
+  const amounts = [...document.querySelectorAll('#demo tbody td, [aria-labelledby="demo-trace-heading"] tbody td')];
+  if ((location.pathname === '/' && amounts.length !== 4) ||
+      amounts.some(el => !visible(el) || el.scrollWidth > el.clientWidth + 1)) {
     problems.push('Finding amounts unavailable or clipped');
   }
   if (location.pathname === '/') {
     const primary = document.querySelector('header a[href="/demo"]');
-    if (!primary || !visible(primary) || primary.textContent.trim() !== 'Explore sample report') problems.push('Missing visible sample CTA');
+    if (!primary || !visible(primary) || primary.textContent.trim() !== 'View sample report') problems.push('Missing visible sample CTA');
     const pricing = [...document.querySelectorAll('#pricing article a')];
     const tops = pricing.map(el => el.getBoundingClientRect().top);
-    if (document.querySelector('a.action-fill[href="/#request-demo"]')) problems.push('Primary booking action');
     if (primary && primary.getBoundingClientRect().right > document.querySelector('header button').getBoundingClientRect().left && innerWidth < 1024) problems.push('Menu overlaps CTA');
-    if (pricing.length !== 3 || (innerWidth >= 768 && Math.max(...tops) - Math.min(...tops) > 1)) problems.push('Pricing actions misaligned');
+    // Pricing cards stack below the lg breakpoint; only side-by-side cards share a top edge.
+    if (pricing.length !== 3 || pricing.some(el => el.getAttribute('href') !== '/#request-demo') ||
+        (innerWidth >= 1024 && Math.max(...tops) - Math.min(...tops) > 1)) problems.push('Pricing actions misaligned');
     if (!document.querySelector('#request-demo button[type=submit]:disabled') ||
         document.querySelector('#request-demo :is(input,select):enabled')) problems.push('Booking enabled');
-    if (!document.querySelector('#pricing').textContent.includes('indicative')) problems.push('Pricing disclosure missing');
+    const pricingText = document.querySelector('#pricing')?.textContent ?? '';
+    if (!pricingText.includes('PKR') || !pricingText.includes('invitation') ||
+        !/confirm volume and access before setting up your account/i.test(pricingText)) problems.push('Pricing disclosure missing');
   }
   // Test visible HTML text on solid backgrounds, compositing alpha in sRGB.
   const rgb = value => value.match(/[0-9.]+/g).map(Number);

@@ -21,16 +21,10 @@ export function IndustriesPage() {
 
       <section aria-labelledby="workflow-limits-heading" className="mt-10 border-t border-line pt-8">
         <h2 id="workflow-limits-heading" className="font-display text-lg font-semibold text-ink">
-          Only these workflows are supported
+          Only these workflows for now
         </h2>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
-          These are the two workflows available now. Marginovia does not claim support for other industries or future workflows.
-        </p>
-        <p className="mt-4 text-sm text-muted">
-          <Link to="/#request-demo" className="font-semibold text-accent-ink underline-offset-4 hover:underline">
-            Tell us which workflow you need
-          </Link>{' '}
-          before an invitation is issued.
+          Marginovia supports these two workflows today. Other industries are not supported yet.
         </p>
       </section>
 

@@ -50,8 +50,8 @@ export function Navbar() {
           >
             {brand.cta.signIn}
           </Link>
-          <ButtonLink href="/#request-demo" size="md" variant="secondary" onClick={() => setOpen(false)}>
-            {brand.cta.secondary}
+          <ButtonLink href="/demo" size="md" variant="secondary" onClick={() => setOpen(false)}>
+            {brand.cta.primary}
           </ButtonLink>
         </div>
 

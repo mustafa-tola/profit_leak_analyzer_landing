@@ -1,6 +1,5 @@
 import { CheckIcon } from 'lucide-react';
 import { SectionHeader } from './SectionHeader';
-import { ButtonLink } from './ButtonLink';
 import { pricingNote, pricingTiers } from '../data/pricing';
 import type { PlanId, PricingTier } from '../data/pricing';
 
@@ -15,8 +14,8 @@ export function Pricing({ onSelectPlan }: PricingProps) {
         <SectionHeader
           id="pricing-heading"
           eyebrow="Pricing"
-          title="Plans for e-commerce settlement review"
-          description="Start with a sample report. If the workflow fits, we confirm volume and access before sending an invitation."
+          title="Simple plans for e-commerce sellers"
+          description="Start with the free sample report. We confirm volume and access before setting up your account."
         />
 
         <div className="mt-8 grid gap-px border border-line bg-line lg:grid-cols-3">
@@ -45,9 +44,15 @@ function PricingCard({ tier, onSelect }: { tier: PricingTier; onSelect: () => vo
       </div>
 
       <div className="mt-7">
-        <ButtonLink href="/#request-demo" variant={tier.id === 'growth' ? 'primary' : 'secondary'} fullWidth onClick={onSelect}>
-          {tier.cta}
-        </ButtonLink>
+        <a
+          href="/#request-demo"
+          onClick={onSelect}
+          className={`inline-flex min-h-11 w-full items-center justify-center rounded-md px-4 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+            tier.id === 'growth' ? 'action-fill' : 'border border-line bg-surface text-ink hover:bg-subtle'
+          }`}
+        >
+          Choose {tier.name}
+        </a>
       </div>
 
       <ul className="mt-8 space-y-3 border-t border-line pt-6">

@@ -3,7 +3,7 @@ import type { FormEvent } from 'react';
 import { Input } from './ui/Input';
 import { Select } from './ui/Select';
 import { Button } from './ui/Button';
-import { demoExpectations, volumeOptions } from '../data/leadForm';
+import { volumeOptions } from '../data/leadForm';
 import { pricingTiers } from '../data/pricing';
 import type { PlanId } from '../data/pricing';
 
@@ -83,22 +83,11 @@ export function LeadForm({ plan, onPlanChange }: LeadFormProps) {
               Ask for an invitation.
             </h2>
             <p className="mt-5 max-w-md text-[15px] leading-7 text-muted">
-              New accounts are onboarded by invitation. If you want to review the product first, the sample report is open.
+              New accounts are by invitation. You can see the sample report first.
             </p>
 
-            <div className="mt-8 border-t border-line pt-6">
-              <h3 className="text-sm font-semibold text-ink">What happens next</h3>
-              <ol className="mt-4 space-y-4 text-sm leading-6 text-muted">
-                {demoExpectations.map((item, index) => (
-                  <li key={item} className="grid grid-cols-[2rem_minmax(0,1fr)] gap-3">
-                    <span className="font-display tabular-nums text-muted" aria-hidden="true">0{index + 1}</span>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ol>
-            </div>
             <p className="mt-6 text-xs leading-6 text-muted">
-              Do not include customer records, settlement files, or account passwords in this form.
+              Do not share passwords or customer files in this form.
             </p>
           </div>
 
@@ -115,14 +104,14 @@ export function LeadForm({ plan, onPlanChange }: LeadFormProps) {
               <form onSubmit={handleSubmit} noValidate className="space-y-5">
                 <div>
                   <h3 className="font-display text-xl font-semibold tracking-tight text-ink">Business details</h3>
-                  <p className="mt-2 text-sm leading-6 text-muted">This request does not create an account.</p>
+                  <p className="mt-2 text-sm leading-6 text-muted">This does not create an account.</p>
                 </div>
 
                 {!requestAvailable ? (
                   <div role="status" className="border border-line bg-canvas px-4 py-4 text-sm leading-6 text-muted">
                     <p className="font-medium text-ink">Online requests are not open yet.</p>
                     <p className="mt-2">
-                      You can still review the <a href="/demo" className="font-medium text-accent-ink underline underline-offset-4">sample report</a> now. When invitations open, this form will send requests directly.
+                      You can <a href="/demo" className="font-medium text-accent-ink underline underline-offset-4">view the sample report</a> now. This form will open when invitations open.
                     </p>
                   </div>
                 ) : null}

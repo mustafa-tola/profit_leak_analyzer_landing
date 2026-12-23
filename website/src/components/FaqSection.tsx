@@ -11,10 +11,10 @@ export function FaqSection() {
         <div>
           <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">Questions</p>
           <h2 id="faqs-heading" className="mt-4 font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
-            Before you request access
+            Common questions
           </h2>
           <p className="mt-5 max-w-sm text-[15px] leading-7 text-muted">
-            What the product supports today, what files it needs, and how findings should be read.
+            A few quick answers before you request access.
           </p>
         </div>
 

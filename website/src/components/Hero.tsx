@@ -3,9 +3,9 @@ import { ButtonLink } from './ButtonLink';
 import { brand } from '../data/brand';
 
 const proofPoints = [
-  { label: 'Inputs', value: 'Orders, shipments, settlements, jobs' },
-  { label: 'Checks', value: 'Expected amount vs. recorded amount' },
-  { label: 'Result', value: 'A review list with source rows' },
+  { label: 'You add', value: 'Orders, shipments, settlements, or job files' },
+  { label: 'We check', value: 'Expected money vs. recorded money' },
+  { label: 'You get', value: 'A clear list of what to review' },
 ];
 
 export function Hero({ theme = 'light' }: { theme?: 'light' | 'dark' }) {
@@ -48,24 +48,23 @@ export function Hero({ theme = 'light' }: { theme?: 'light' | 'dark' }) {
           <figure className="min-w-0 lg:pt-4">
             <div className="overflow-hidden border border-line bg-canvas shadow-[0_24px_60px_-40px_rgba(11,31,68,0.35)]">
               <div className="flex items-center justify-between gap-4 border-b border-line bg-surface px-4 py-3">
-                <p className="text-xs font-medium text-muted">Sample reconciliation report</p>
-                <p className="text-xs text-muted">Synthetic data</p>
+                <p className="text-xs font-medium text-muted">Sample report</p>
+                <p className="text-xs text-muted">Example data</p>
               </div>
               <img
                 src={`/images/sample-report-${theme}.webp`}
                 srcSet={`/images/sample-report-${theme}.webp 512w, ` +
                   [768, 1024, 1536, 2304].map(width => `/images/sample-report-${width}-${theme}.webp ${width}w`).join(', ')}
                 sizes="(min-width: 1024px) 560px, (min-width: 640px) calc(100vw - 50px), calc(100vw - 42px)"
-                alt="Sample Marginovia report showing expected amounts, settled amounts, outstanding balances, and findings that need review."
+                alt="Sample Marginovia report showing expected amounts, recorded amounts, and items to review."
                 width={1024}
                 height={648}
                 className="block h-auto w-full"
                 loading="eager"
               />
             </div>
-            <figcaption className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs leading-5 text-muted">
-              <span>Real product screen. Figures shown are sample data.</span>
-              <span>Flagged items are provisional until reviewed.</span>
+            <figcaption className="mt-3 text-xs leading-5 text-muted">
+              Real product screen. Figures are examples. Flagged items need review.
             </figcaption>
           </figure>
         </div>

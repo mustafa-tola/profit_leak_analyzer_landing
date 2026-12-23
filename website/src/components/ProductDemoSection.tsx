@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
 import { SampleFindingsTable } from './SampleFindingsTable';
-import { sampleReportNotice } from '../data/sampleReport';
 
 export function ProductDemoSection() {
   return (
@@ -10,21 +9,20 @@ export function ProductDemoSection() {
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">Sample report</p>
             <h2 id="demo-preview-heading" className="mt-4 max-w-md font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
-              Follow a difference back to the source row.
+              See the problem and the source row.
             </h2>
             <p className="mt-5 max-w-md text-[15px] leading-7 text-muted">
-              The sample report shows the amount, the reason it was flagged, and the row reference behind it.{' '}
-              <Link to="/demo" className="font-medium text-accent-ink underline decoration-line underline-offset-4 hover:text-ink">Open the full sample report</Link> without signing in.
+              Each finding shows the amount, why it was flagged, and where it came from.{' '}
+              <Link to="/demo" className="font-medium text-accent-ink underline decoration-line underline-offset-4 hover:text-ink">Open the full sample report</Link>.
             </p>
+            <p className="mt-4 text-xs leading-6 text-muted">Figures are examples. Flagged items need review before action.</p>
           </div>
 
           <div className="min-w-0">
-            <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-line pb-4">
-              <h3 className="font-display text-xl font-semibold tracking-tight text-ink">Findings in the sample report</h3>
-              <p className="text-xs text-muted">Synthetic source references</p>
+            <div className="border-b border-line pb-4">
+              <h3 className="font-display text-xl font-semibold tracking-tight text-ink">Example findings</h3>
             </div>
             <SampleFindingsTable />
-            <p className="mt-4 text-xs leading-6 text-muted">{sampleReportNotice}</p>
           </div>
         </div>
       </div>

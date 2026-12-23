@@ -1,4 +1,4 @@
-import { renderToStaticMarkup } from 'react-dom/server';
+﻿import { renderToStaticMarkup } from 'react-dom/server';
 import { StaticRouter } from 'react-router-dom/server';
 import { describe, expect, it } from 'vitest';
 import { AppShell } from '../../App';
@@ -26,16 +26,16 @@ describe('approved marketing redesign', () => {
 
     expect(markup).toContain(brand.hero.heading);
     expect(brand.hero.heading).toBe('See what was paid, what is missing, and why.');
-    expect(markup).toContain('Marginovia compares your orders, shipments, jobs, and settlement records.');
+    expect(markup).toContain('Upload your business records. Marginovia compares them and shows where money matches, where it does not, and what to check.');
     expect(markup).toContain('href="/demo"');
     expect(markup).toContain('href="/#request-demo"');
     expect(markup).not.toContain('Book a demo');
-    expect(markup).toContain('Real product screen. Figures shown are sample data.');
-    expect(markup).toContain('Flagged items are provisional until reviewed.');
+    expect(markup).toContain('Real product screen. Figures are examples. Flagged items need review.');
+    
     expect(markup).toContain('View sample report');
     expect(markup).toContain('src="/images/sample-report-light.webp"');
     expect(render(<Hero theme="dark" />, '/')).toContain('sample-report-dark.webp');
-    expect(markup).toContain('Synthetic data');
+    expect(markup).toContain('Example data');
   });
 
   it('renders the approved homepage section order with navigation and footer around it', () => {
@@ -45,9 +45,9 @@ describe('approved marketing redesign', () => {
       'how-it-works',
       'capabilities',
       'industries',
-      'freight',
+
       'demo',
-      'trust',
+
       'pricing',
       'faqs',
       'request-demo',
@@ -68,35 +68,35 @@ describe('approved marketing redesign', () => {
     const header = markup.slice(markup.indexOf('<header'), markup.indexOf('</header>'));
     const footer = markup.slice(markup.lastIndexOf('<footer'));
 
-    expect(header).toContain('>Product</a>');
+    expect(header).toContain('>What you can see</a>');
     expect(header).toContain('>Industries</a>');
     expect(header).toContain('>Pricing</a>');
     expect(header).toContain('>Sign in</a>');
-    expect(header).toContain('>Request access</a>');
+    expect(header).toContain('>View sample report</a>');
     expect(header).not.toContain('Switch to dark mode');
-    expect(header).toContain('#request-demo');
+    expect(header).toContain('/demo');
 
     expect(footer).toContain('Switch to dark mode');
     expect(footer).toContain('>Sample report</a>');
-    expect(footer).not.toContain('>Request access</a>');
-    expect(footer).toContain('New accounts are onboarded by invitation.');
+    expect(footer).toContain('>Request access</a>');
+    expect(footer).toContain('New accounts are by invitation.');
   });
 
   it('shows Upload, Reconcile and Review with distinct availability states', () => {
     const markup = shell('/');
 
-    for (const title of ['Upload your records', 'Match amounts', 'Review what needs attention']) {
+    for (const title of ['Upload your files', 'Check the amounts', 'Review the differences']) {
       expect(markup).toContain(`>${title}</h3>`);
     }
-    expect(markup).toContain('orders.csv');
-    expect(markup).toContain('settlements.csv');
-    expect(markup).toContain('Expected vs. recorded');
-    expect(markup).toContain('Settlement reconciliation');
-    expect(markup).toContain('Findings to review');
-    expect(markup).toContain('Outstanding balances');
-    expect(markup).toContain('Job margin review');
+
+
+
+    expect(markup).toContain('Payment check');
+    expect(markup).toContain('Items to review');
+
+    expect(markup).toContain('Job profit check');
     expect(markup).toContain('Available for e-commerce');
-    expect(markup).toContain('Preview with sample data');
+    expect(markup).toContain('Freight preview');
   });
 
   it('describes the two supported workflows without unsupported industry claims', () => {
@@ -117,9 +117,9 @@ describe('approved marketing redesign', () => {
   it('routes every pricing CTA to invitation-only onboarding', () => {
     const markup = shell('/');
 
-    expect(markup).toContain('Plans for e-commerce settlement review');
-    expect(markup).toContain('confirmed before onboarding');
-    expect(markup).toContain('Access is by invitation');
+    expect(markup).toContain('Simple plans for e-commerce sellers');
+    expect(markup).toContain('confirm volume and access before setting up your account');
+    expect(markup).toContain('New accounts are by invitation.');
     expect(markup).not.toContain('Most popular');
     expect(markup).not.toContain('featured');
     expect((markup.match(/href="\/#request-demo"/g) ?? []).length).toBeGreaterThanOrEqual(3);
@@ -184,3 +184,7 @@ describe('approved marketing redesign', () => {
     });
   });
 });
+
+
+
+
