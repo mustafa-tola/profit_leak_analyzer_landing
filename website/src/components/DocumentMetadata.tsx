@@ -5,11 +5,11 @@ import {
   APP_METADATA,
   DEMO_METADATA,
   NOT_FOUND_METADATA,
-  buildPublicMetadata,
   getPublicRoute,
   isAppPath,
   isDemoPath,
 } from '../seo/publicRoutes';
+import { buildLocaleMetadata } from '../i18n/localeUrlRules';
 
 /**
  * Owns every document-level metadata tag for the single-page app.
@@ -25,7 +25,7 @@ export function DocumentMetadata() {
   useEffect(() => {
     const route = getPublicRoute(pathname);
     const metadata = route
-      ? buildPublicMetadata(route)
+      ? buildLocaleMetadata(route)
       : isAppPath(pathname)
         ? APP_METADATA
         : isDemoPath(pathname)

@@ -1,4 +1,5 @@
-import { PUBLIC_ROUTES, assertValidPublicRoutes, canonicalFor } from './publicRoutes';
+import { assertValidPublicRoutes } from './publicRoutes';
+import { sitemapUrls } from '../i18n/localeUrlRules';
 
 export const SITEMAP_FILENAME = 'sitemap.xml';
 
@@ -22,9 +23,9 @@ function escapeXml(value: string): string {
 export function renderSitemapXml(): string {
   assertValidPublicRoutes();
 
-  const urls = PUBLIC_ROUTES.map(
-    (route) => `  <url>\n    <loc>${escapeXml(canonicalFor(route))}</loc>\n  </url>`,
-  ).join('\n');
+  const urls = sitemapUrls()
+    .map((loc) => `  <url>\n    <loc>${escapeXml(loc)}</loc>\n  </url>`)
+    .join('\n');
 
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',

@@ -1,0 +1,124 @@
+import { describe, expect, it } from 'vitest';
+import {
+  DEFAULT_LOCALE,
+  LOCALES,
+  LOCALE_CODES,
+  LOCALE_STORAGE_KEY,
+  directionFor,
+  getLocaleDefinition,
+  htmlLangFor,
+  isLocaleCode,
+  ogLocaleFor,
+} from '../locales';
+import { enMessages } from '../enMessages';
+import {
+  APPROVED_TRANSLATIONS,
+  assertTranslationGate,
+  getMessages,
+  isPublishedLocale,
+  publishedLocales,
+  translationProblems,
+} from '../translations';
+import { FINANCIAL_GLOSSARY, assertProtectedTokensPreserved, protectedTokens } from '../glossary';
+import { brand } from '../../data/brand';
+import { pricingNote } from '../../data/pricing';
+import { steps } from '../../data/steps';
+
+describe('locale registry', () => {
+  it('registers all seven Pakistani languages with unique codes and BCP-47 tags', () => {
+    expect(LOCALE_CODES).toEqual(['en', 'ur', 'urr', 'sd', 'pa', 'ps', 'br']);
+    expect(new Set(LOCALES.map((locale) => locale.htmlLang)).size).toBe(LOCALES.length);
+    expect(new Set(LOCALES.map((locale) => locale.ogLocale)).size).toBe(6);
+    expect(LOCALES.every((locale) => locale.status === 'published' ? locale.code === 'en' : true)).toBe(true);
+    expect(LOCALE_STORAGE_KEY).toBe('marginovia.locale');
+  });
+
+  it('sets the correct writing direction for each script', () => {
+    expect(directionFor('en')).toBe('ltr');
+    expect(directionFor('urr')).toBe('ltr');
+    for (const code of ['ur', 'sd', 'pa', 'ps', 'br'] as const) {
+      expect(directionFor(code)).toBe('rtl');
+    }
+    expect(htmlLangFor('urr')).toBe('ur-Latn-PK');
+    expect(getLocaleDefinition('ur')?.nativeName).toBe('اردو');
+    expect(ogLocaleFor('en')).toBe('en_US');
+    expect(isLocaleCode('ur')).toBe(true);
+    expect(isLocaleCode('xx')).toBe(false);
+  });
+});
+
+describe('English source of truth and approval gate', () => {
+  it('sources the shared English catalog from the approved content modules', () => {
+    expect(DEFAULT_LOCALE).toBe('en');
+    expect(enMessages.brand.heroHeading).toBe(brand.hero.heading);
+    expect(enMessages.qualifications.pricingAndAccess).toBe(pricingNote);
+    expect(enMessages.howItWorks.steps[0].title).toBe(steps[0].title);
+    expect(translationProblems(enMessages)).toEqual([]);
+  });
+
+  it('publishes only English and falls back to English for every other locale', () => {
+    expect(publishedLocales()).toEqual(['en']);
+    expect(Object.keys(APPROVED_TRANSLATIONS)).toEqual(['en']);
+    for (const code of LOCALE_CODES) {
+      expect(getMessages(code)).toBe(enMessages);
+      expect(isPublishedLocale(code)).toBe(code === 'en');
+    }
+    expect(getMessages('xx')).toBe(enMessages);
+  });
+
+  it('rejects unapproved or incomplete translation catalogs without weakening the gate', () => {
+    expect(() => assertTranslationGate({ en: enMessages, ur: enMessages })).toThrow(/unapproved locale "ur"/);
+    const incomplete = { ...enMessages, faqs: { items: [] } } as unknown as typeof enMessages;
+    expect(() => assertTranslationGate({ en: incomplete })).toThrow(/empty|missing/);
+    expect(() => assertTranslationGate({})).toThrow(/published locale "en" has no approved catalog/);
+  });
+
+  it('rejects empty strings inside array entries', () => {
+    const withEmptyArrayEntry = structuredClone(enMessages);
+    withEmptyArrayEntry.howItWorks.steps[0].title = '';
+    expect(translationProblems(withEmptyArrayEntry)).toContain('empty translation howItWorks.steps[0].title');
+    expect(() => assertTranslationGate({ en: withEmptyArrayEntry })).toThrow(
+      /empty translation howItWorks\.steps\[0\]\.title/,
+    );
+  });
+
+  it('rejects catalogs that alter protected financial tokens', () => {
+    const withChangedToken = structuredClone(enMessages);
+    withChangedToken.pricing.tiers[1].price = 'PKR 4,500';
+    expect(translationProblems(withChangedToken)).toEqual(
+      expect.arrayContaining([expect.stringContaining('Protected financial tokens changed')]),
+    );
+    expect(() => assertTranslationGate({ en: withChangedToken })).toThrow(/Protected financial tokens changed/);
+  });
+});
+
+describe('shared financial terminology glossary', () => {
+  it('defines plain meanings and required qualifications', () => {
+    const ids = FINANCIAL_GLOSSARY.map((term) => term.id);
+    expect(ids).toEqual(
+      expect.arrayContaining([
+        'flagged-item',
+        'needs-review',
+        'not-confirmed-loss',
+        'example-data',
+        'pkr',
+        'csv',
+        'reference-id',
+        'invitation-only',
+        'volume-and-access',
+      ]),
+    );
+    expect(FINANCIAL_GLOSSARY.find((term) => term.id === 'pkr')?.treatment).toBe('do_not_translate');
+    expect(FINANCIAL_GLOSSARY.find((term) => term.id === 'reference-id')?.treatment).toBe('do_not_translate');
+  });
+
+  it('detects any change to protected amounts, currency codes or reference numbers', () => {
+    const source = 'PKR 3,500 — SAMPLE-ORD-204 (19.2%) CSV';
+    expect(protectedTokens(source)).toEqual(['PKR 3,500', 'SAMPLE-ORD-204', '19.2%', 'CSV']);
+    expect(() => assertProtectedTokensPreserved(source, source)).not.toThrow();
+    expect(() => assertProtectedTokensPreserved(source, 'PKR 4,500 — SAMPLE-ORD-204 (19.2%) CSV')).toThrow(
+      /Protected financial tokens changed/,
+    );
+    expect(() => assertProtectedTokensPreserved(source, 'PKR 3,500 — SAMPLE-ORD-999 (19.2%) CSV')).toThrow();
+  });
+});

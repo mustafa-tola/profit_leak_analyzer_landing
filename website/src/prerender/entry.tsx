@@ -13,6 +13,10 @@ export {
   buildPublicMetadata,
 } from '../seo/publicRoutes';
 export { renderSitemapXml } from '../seo/sitemap';
+export { buildLocaleMetadata } from '../i18n/localeUrlRules';
+export { DEFAULT_LOCALE } from '../i18n/locales';
+export { publishedLocales } from '../i18n/translations';
+export { documentLocaleAttributes } from '../i18n/storage';
 
 /**
  * Renders one public page through the exact same shell the browser hydrates.

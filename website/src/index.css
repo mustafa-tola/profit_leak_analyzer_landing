@@ -333,3 +333,38 @@ button:is(.btn-primary, .action-fill):disabled {
   color: rgb(var(--muted));
   opacity: 1;
 }
+
+/* ── Localization / RTL foundation ─────────────────────────────────────────
+   Only [dir="rtl"] rules are added here so English (LTR) layout is untouched.
+   Financial amounts, currency codes and reference IDs stay LTR-isolated in
+   both directions so numbers and identifiers never reverse. */
+.money,
+[data-locale-token='financial'] {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-variant-numeric: tabular-nums;
+}
+
+[dir='rtl'] .table {
+  text-align: right;
+}
+
+[dir='rtl'] .form-select {
+  background-position: left 12px center;
+  padding-right: 0.75rem;
+  padding-left: 2.75rem;
+}
+
+[dir='rtl'] .sidebar {
+  border-right-width: 0;
+  border-left-width: 1px;
+}
+
+[dir='rtl'] #skip-link {
+  left: auto;
+  right: -9999px;
+}
+
+[dir='rtl'] :is(input, select, textarea, .alert) {
+  text-align: start;
+}

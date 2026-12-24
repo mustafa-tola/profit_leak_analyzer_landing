@@ -5,6 +5,7 @@ import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { DocumentMetadata } from './components/DocumentMetadata';
 import { ScrollManager } from './components/ScrollManager';
+import { LocaleProvider } from './i18n/LocaleProvider';
 import { Home } from './pages/Home';
 import { DemoPage } from './pages/DemoPage';
 import { IndustriesPage } from './pages/IndustriesPage';
@@ -106,13 +107,15 @@ export function AppShell({
   ) : page;
 
   return (
-    <div className="min-h-screen w-full bg-canvas font-sans text-ink antialiased">
-      {!isAppRoute && <Navbar />}
-      {content}
-      {!isAppRoute && (
-        <Footer theme={theme} onToggleTheme={() => setTheme(theme === 'dark' ? 'light' : 'dark')} />
-      )}
-    </div>
+    <LocaleProvider>
+      <div className="min-h-screen w-full bg-canvas font-sans text-ink antialiased">
+        {!isAppRoute && <Navbar />}
+        {content}
+        {!isAppRoute && (
+          <Footer theme={theme} onToggleTheme={() => setTheme(theme === 'dark' ? 'light' : 'dark')} />
+        )}
+      </div>
+    </LocaleProvider>
   );
 }
 

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Logo } from './Logo';
 import { ThemeToggle } from './ThemeToggle';
+import { LanguageSelector } from './LanguageSelector';
 import { footerLinks } from '../data/navigation';
 
 const linkClass =
@@ -58,8 +59,9 @@ export function Footer({ theme, onToggleTheme }: FooterProps) {
 
         <div className="mt-6 flex flex-col gap-4 text-xs leading-6 text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>Copyright 2026 Marginovia. All rights reserved.</p>
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center gap-4">
             <p>Figures shown on this site are examples.</p>
+            <LanguageSelector />
             <ThemeToggle theme={theme} onToggle={onToggleTheme} />
           </div>
         </div>
