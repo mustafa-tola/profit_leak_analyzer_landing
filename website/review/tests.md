@@ -1,4 +1,4 @@
-# R4-03B regression results
+# R4-03B.1 production regression results
 
 ## accessibility-check.log
 
@@ -181,7 +181,7 @@ dist/assets/index-Cut5DWws.js        113.56 kB │ gzip:  31.47 kB
 dist/assets/FreightPage-Gr18oZof.js  136.68 kB │ gzip:  32.76 kB
 dist/assets/index-sqLjduVe.js        346.34 kB │ gzip: 102.43 kB
 dist/assets/ChartLayer-Dr7MrZUj.js   374.85 kB │ gzip: 104.16 kB
-✓ built in 7.54s
+✓ built in 13.98s
 prerendered /            -> dist/index.html (39955 bytes)
 prerendered /industries  -> dist/industries.html (13701 bytes)
 prerendered /privacy     -> dist/privacy.html (20307 bytes)
@@ -249,14 +249,14 @@ PASS  @1280: RTL test content mirrors layout and isolates financial tokens ({"di
   "route": "/",
   "cls": 0,
   "longTaskCount": 2,
-  "longestTaskMs": 220,
+  "longestTaskMs": 289,
   "scriptRequests": 1,
   "scriptBytes": 346782,
   "totalRequests": 6,
   "totalBytes": 448282,
   "domNodes": 429,
-  "domContentLoadedMs": 183,
-  "loadMs": 324,
+  "domContentLoadedMs": 209,
+  "loadMs": 413,
   "horizontalOverflow": 0
 }
 PASS: performance thresholds met.
@@ -372,44 +372,44 @@ PASS  _redirects points public routes at their own documents
 
  RUN  v2.1.9 .
 
- ✓ src/__tests__/seo.test.ts (50 tests) 43ms
- ✓ src/api/__tests__/analysis-api.test.ts (18 tests) 300ms
- ✓ src/freight/__tests__/validation.test.ts (14 tests) 75ms
- ✓ src/pages/freight/__tests__/freightDashboardPresentation.test.ts (6 tests) 10ms
- ✓ src/pages/__tests__/marketingRebrand.test.tsx (9 tests) 308ms
- ✓ src/pages/freight/__tests__/freightState.test.ts (12 tests) 7ms
- ✓ src/freight/__tests__/rules.test.ts (8 tests) 82ms
- ✓ src/engine/__tests__/regression.test.ts (13 tests) 42ms
- ✓ src/i18n/__tests__/localizedRouting.test.ts (8 tests) 62ms
- ✓ src/i18n/__tests__/locales.test.ts (10 tests) 162ms
- ✓ src/pages/freight/__tests__/freightViewModels.test.ts (6 tests) 6ms
- ✓ src/freight/__tests__/reliability.test.ts (5 tests) 64ms
- ✓ src/api/__tests__/prisma-repository.test.ts (4 tests) 10ms
- ✓ src/ingestion/__tests__/ingestion.test.ts (10 tests) 19ms
- ✓ src/freight/__tests__/settlement.test.ts (4 tests) 45ms
- ✓ src/freight/__tests__/golden-fixture.test.ts (4 tests) 39ms
- ✓ src/freight/__tests__/determinism.test.ts (5 tests) 49ms
- ✓ src/freight/__tests__/exports.test.ts (6 tests) 44ms
- ✓ src/i18n/__tests__/useTranslation.test.tsx (4 tests) 12ms
- ✓ src/lib/__tests__/export.test.ts (6 tests) 5ms
- ✓ src/freight/__tests__/evidence.test.ts (4 tests) 43ms
- ✓ src/api/__tests__/clerk-auth.test.ts (6 tests) 12ms
- ✓ src/pages/freight/__tests__/freightFormat.test.ts (10 tests) 8ms
- ✓ src/i18n/__tests__/localeUrlRules.test.ts (4 tests) 90ms
- ✓ src/freight/__tests__/cohort.test.ts (2 tests) 27ms
- ✓ src/freight/__tests__/limits.test.ts (3 tests) 112ms
- ✓ src/i18n/__tests__/selector.test.tsx (2 tests) 122ms
- ✓ src/engine/__tests__/money.test.ts (8 tests) 10ms
- ✓ src/pages/freight/__tests__/freightRouting.test.tsx (3 tests) 383ms
-   ✓ freight route fallback > renders the freight screen, not the not-found page, for every valid freight route 369ms
+ ✓ src/__tests__/seo.test.ts (50 tests) 64ms
+ ✓ src/api/__tests__/analysis-api.test.ts (18 tests) 657ms
+ ✓ src/freight/__tests__/validation.test.ts (14 tests) 239ms
+ ✓ src/pages/freight/__tests__/freightDashboardPresentation.test.ts (6 tests) 22ms
+ ✓ src/pages/__tests__/marketingRebrand.test.tsx (9 tests) 550ms
+ ✓ src/pages/freight/__tests__/freightState.test.ts (12 tests) 17ms
+ ✓ src/freight/__tests__/rules.test.ts (8 tests) 136ms
+ ✓ src/engine/__tests__/regression.test.ts (13 tests) 77ms
+ ✓ src/i18n/__tests__/localizedRouting.test.ts (8 tests) 113ms
+ ✓ src/i18n/__tests__/locales.test.ts (10 tests) 263ms
+ ✓ src/pages/freight/__tests__/freightViewModels.test.ts (6 tests) 9ms
+ ✓ src/freight/__tests__/reliability.test.ts (5 tests) 83ms
+ ✓ src/api/__tests__/prisma-repository.test.ts (4 tests) 32ms
+ ✓ src/ingestion/__tests__/ingestion.test.ts (10 tests) 35ms
+ ✓ src/freight/__tests__/settlement.test.ts (4 tests) 88ms
+ ✓ src/freight/__tests__/golden-fixture.test.ts (4 tests) 69ms
+ ✓ src/freight/__tests__/determinism.test.ts (5 tests) 179ms
+ ✓ src/freight/__tests__/exports.test.ts (6 tests) 127ms
+ ✓ src/i18n/__tests__/useTranslation.test.tsx (4 tests) 28ms
+ ✓ src/lib/__tests__/export.test.ts (6 tests) 19ms
+ ✓ src/freight/__tests__/evidence.test.ts (4 tests) 50ms
+ ✓ src/api/__tests__/clerk-auth.test.ts (6 tests) 18ms
+ ✓ src/pages/freight/__tests__/freightFormat.test.ts (10 tests) 15ms
+ ✓ src/i18n/__tests__/localeUrlRules.test.ts (4 tests) 149ms
+ ✓ src/freight/__tests__/cohort.test.ts (2 tests) 36ms
+ ✓ src/freight/__tests__/limits.test.ts (3 tests) 183ms
+ ✓ src/i18n/__tests__/selector.test.tsx (2 tests) 235ms
+ ✓ src/engine/__tests__/money.test.ts (8 tests) 19ms
+ ✓ src/pages/freight/__tests__/freightRouting.test.tsx (3 tests) 684ms
+   ✓ freight route fallback > renders the freight screen, not the not-found page, for every valid freight route 661ms
  ↓ src/api/__tests__/prisma-repository.integration.test.ts (1 test | 1 skipped)
- ✓ src/pages/freight/__tests__/freightExport.test.ts (1 test) 30ms
- ✓ src/pages/freight/__tests__/freightDashboard.test.tsx (1 test) 36ms
- ✓ src/api/__tests__/cors.test.ts (2 tests) 3ms
- ✓ src/engine/__tests__/dates.test.ts (4 tests) 6ms
+ ✓ src/pages/freight/__tests__/freightExport.test.ts (1 test) 29ms
+ ✓ src/pages/freight/__tests__/freightDashboard.test.tsx (1 test) 137ms
+ ✓ src/api/__tests__/cors.test.ts (2 tests) 9ms
+ ✓ src/engine/__tests__/dates.test.ts (4 tests) 10ms
 
  Test Files  33 passed | 1 skipped (34)
       Tests  252 passed | 1 skipped (253)
-   Start at  12:56:57
-   Duration  21.65s (transform 1.57s, setup 0ms, collect 7.60s, tests 2.27s, environment 9ms, prepare 3.87s)
+   Start at  13:14:09
+   Duration  38.58s (transform 3.23s, setup 0ms, collect 12.58s, tests 4.38s, environment 16ms, prepare 7.52s)
 ```

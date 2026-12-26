@@ -26,8 +26,8 @@ const messages = {
   ],
   "footer.description": [
     "For e-commerce and freight businesses. Compare expected and recorded money, then review the differences.",
-    "آن لائن کاروبار اور فریٹ کے لیے۔ متوقع اور درج رقم ملائیں۔ پھر فرق چیک کریں۔",
-    "Online karobar aur freight ke liye. Mutawaqqa aur darj raqam milayein. Phir farq check karein."
+    "آن لائن کاروبار اور فریٹ کے لیے۔ متوقع رقم کو ریکارڈ میں درج رقم سے ملائیں اور فرق چیک کریں۔",
+    "Online karobar aur freight ke liye. Jo raqam banti thi usay record mein darj raqam se milayein aur farq check karein."
   ],
   "footer.ariaSite": [
     "Site",
@@ -71,8 +71,8 @@ const messages = {
   ],
   "footer.invitationOnly": [
     "New accounts are by invitation.",
-    "نیا اکاؤنٹ دعوت پر کھلتا ہے۔",
-    "Naya account dawat par khulta hai."
+    "نیا اکاؤنٹ صرف دعوت پر کھلتا ہے۔",
+    "Naya account sirf dawat par khulta hai."
   ],
   "footer.copyright": [
     "Copyright 2026 Marginovia. All rights reserved.",
@@ -81,8 +81,8 @@ const messages = {
   ],
   "footer.exampleFigures": [
     "Figures shown on this site are examples.",
-    "ویب سائٹ پر دکھائے گئے اعداد و شمار مثال ہیں۔",
-    "Website par dikhaye gaye aankray misaal hain."
+    "یہاں دیے گئے اعداد و شمار صرف مثال کے لیے ہیں۔",
+    "Yahan diye gaye aankray sirf misaal ke liye hain."
   ],
   "footer.languageLabel": [
     "Language",
@@ -101,18 +101,18 @@ const messages = {
   ],
   "footer.switchToDark": [
     "Switch to dark mode",
-    "گہرا رنگ چنیں",
-    "Gehra rang chunein"
+    "ڈارک موڈ آن کریں",
+    "Dark mode on karein"
   ],
   "footer.switchToLight": [
     "Switch to light mode",
-    "ہلکا رنگ چنیں",
-    "Halka rang chunein"
+    "لائٹ موڈ آن کریں",
+    "Light mode on karein"
   ],
   "hero.proofPoints[0].label": [
     "You add",
-    "آپ دیتے ہیں",
-    "Aap dete hain"
+    "آپ فائلیں دیتے ہیں",
+    "Aap files dete hain"
   ],
   "hero.proofPoints[0].value": [
     "Orders, shipments, settlements, or job files",
@@ -121,13 +121,13 @@ const messages = {
   ],
   "hero.proofPoints[1].label": [
     "We check",
-    "ہم ملاتے ہیں",
-    "Hum milate hain"
+    "ہم حساب ملاتے ہیں",
+    "Hum hisaab milate hain"
   ],
   "hero.proofPoints[1].value": [
     "Expected money vs. recorded money",
-    "متوقع اور درج رقم",
-    "Mutawaqqa aur darj raqam"
+    "متوقع رقم اور ریکارڈ میں درج رقم",
+    "Jo raqam banti thi aur jo darj hui"
   ],
   "hero.proofPoints[2].label": [
     "You get",
@@ -136,18 +136,18 @@ const messages = {
   ],
   "hero.proofPoints[2].value": [
     "A clear list of what to review",
-    "چیک کرنے والی انٹریوں کی صاف فہرست",
-    "Check karne wali entries ki saaf fehrist"
+    "ان انٹریوں کی فہرست جنہیں چیک کرنا ہے",
+    "Un entries ki list jinhein check karna hai"
   ],
   "hero.sampleReport": [
     "Sample report",
-    "نمونے کی رپورٹ",
-    "Namoonay ki report"
+    "نمونہ رپورٹ",
+    "Sample report"
   ],
   "hero.reportAlt": [
     "Sample Marginovia report showing expected amounts, recorded amounts, and items to review.",
-    "Marginovia کی اس نمونہ رپورٹ میں متوقع اور درج رقمیں اور جانچ کے لیے نشان زد انٹریاں دیکھیں۔",
-    "Marginovia ki is namoona report mein mutawaqqa aur darj raqmein aur jaanch ke liye nishan wali entries dekhein."
+    "Marginovia کی نمونہ رپورٹ میں متوقع رقم، درج رقم اور جانچ کے لیے منتخب انٹریاں دیکھیں۔",
+    "Marginovia ki sample report mein dekhein ke kitni raqam banti thi, kitni darj hui aur kaun si entries check karni hain."
   ],
   "hero.summaryCard.ariaLabel": [
     "Sample reconciliation summary",
@@ -157,12 +157,12 @@ const messages = {
   "hero.summaryCard.runLine": [
     "Sample run · 1,486 transactions",
     "نمونے کی جانچ · 1,486 لین دین",
-    "Namoonay ki jaanch · 1,486 lain dain"
+    "Namoonay ki jaanch · 1,486 len den"
   ],
   "hero.summaryCard.potentialDiscrepancies": [
     "Potential settlement discrepancies",
-    "ادائیگی کے حساب میں ممکن فرق",
-    "Adaigi ke hisaab mein mumkin farq"
+    "ادائیگیوں کے حساب میں ممکنہ فرق",
+    "Adaigiyon ke hisaab mein mumkin farq"
   ],
   "hero.summaryCard.headlineAmount": [
     "PKR 38,240",
@@ -181,13 +181,13 @@ const messages = {
   ],
   "hero.summaryCard.evidenceTitle": [
     "Evidence attached",
-    "ثبوت ساتھ ہے",
-    "Saboot saath hai"
+    "ثبوت ساتھ لگے ہیں",
+    "Saboot saath lagay hain"
   ],
   "hero.summaryCard.evidenceBody": [
     "Traceable to source rows",
-    "اصل قطار تک جا سکتے ہیں",
-    "Asal row tak ja sakte hain"
+    "اصل فائل میں متعلقہ قطاریں دیکھیں",
+    "Asal file mein mutaliqa rows dekhein"
   ],
   "hero.summaryCard.footerStats[0].label": [
     "Fees & deductions",
@@ -226,13 +226,13 @@ const messages = {
   ],
   "capabilities.title": [
     "Clear numbers. Clear source.",
-    "رقم اور اصل ریکارڈ صاف دیکھیں۔",
-    "Raqam aur asal record saaf dekhein."
+    "رقم بھی دیکھیں اور اصل ریکارڈ بھی۔",
+    "Raqam bhi dekhein aur asal record bhi."
   ],
   "capabilities.description": [
     "See what was expected, what was recorded, what is missing, and which row it came from.",
-    "دیکھیں کتنی رقم متوقع تھی، کتنی درج ہوئی، کیا نہیں ملا اور اصل قطار کون سی تھی۔",
-    "Dekhein kitni raqam mutawaqqa thi, kitni darj hui, kya nahi mila aur asal row kaun si thi."
+    "دیکھیں کتنی رقم بنتی تھی، کتنی درج ہوئی اور کیا غائب ہے۔ ساتھ ہی اصل فائل کی متعلقہ قطار دیکھیں۔",
+    "Dekhein kitni raqam banti thi, kitni darj hui aur kya nahi mila. Saath hi asal file ki row dekhein."
   ],
   "capabilities.figureAlt": [
     "Sample item showing the amount, status, and source row for a difference.",
@@ -261,8 +261,8 @@ const messages = {
   ],
   "capabilities.items[0].description": [
     "Compare what you should receive with what was paid. See matched, missing, and different amounts.",
-    "جو رقم ملنی تھی اسے ادا شدہ رقم سے ملائیں۔ دیکھیں کہاں رقم ملی، کہاں نہیں ملی اور کہاں فرق ہے۔",
-    "Jo raqam milni thi usay ada shuda raqam se milayein. Dekhein kahan raqam mili, kahan nahi mili aur kahan farq hai."
+    "جو رقم آپ کو ملنی تھی اسے ادا کی گئی رقم سے ملائیں۔ دیکھیں کہاں حساب ملتا ہے، کہاں ادائیگی کا ریکارڈ نہیں اور کہاں رقم میں فرق ہے۔",
+    "Jo raqam milni thi usay ada ki gayi raqam se milayein. Dekhein kahan hisaab milta hai, kahan payment ka record nahi aur kahan raqam mein farq hai."
   ],
   "capabilities.items[1].id": [
     "02",
@@ -281,8 +281,8 @@ const messages = {
   ],
   "capabilities.items[1].description": [
     "Late, partial, or unexpected charges are listed with the original row so you can check them.",
-    "دیر سے لگے، جزوی یا غیر متوقع چارجز اصل قطار کے ساتھ دیکھیں اور چیک کریں۔",
-    "Dair se lage, juzwi ya ghair mutawaqqa charges asal row ke saath dekhein aur check karein."
+    "دیر سے لگنے والے، جزوی یا غیر متوقع چارجز کے ساتھ اصل فائل کی قطار بھی دی گئی ہے۔ اسے دیکھ کر رقم چیک کریں۔",
+    "Dair se lagne walay, juzwi ya ghair mutawaqqa charges ke saath asal file ki row bhi dekhein aur raqam check karein."
   ],
   "capabilities.items[2].id": [
     "03",
@@ -301,8 +301,8 @@ const messages = {
   ],
   "capabilities.items[2].description": [
     "Compare expected and recorded money for each freight job. See balances from the same records.",
-    "ہر فریٹ جاب کی متوقع اور درج رقم ملائیں۔ انہی ریکارڈ سے بقایا دیکھیں۔",
-    "Har freight job ki mutawaqqa aur darj raqam milayein. Inhi record se baqaya dekhein."
+    "ہر فریٹ جاب کی متوقع رقم اور درج رقم ملائیں۔ اسی ریکارڈ سے بقایا بھی دیکھیں۔",
+    "Har freight job ki mutawaqqa aur darj raqam milayein. Isi record se baqaya bhi dekhein."
   ],
   "solutions.eyebrow": [
     "Two workflows",
@@ -321,8 +321,8 @@ const messages = {
   ],
   "solutions.items[0].label": [
     "E-commerce sellers",
-    "آن لائن بیچنے والے",
-    "Online bechnay walay"
+    "آن لائن فروخت کرنے والے",
+    "Online sellers"
   ],
   "solutions.items[0].title": [
     "Check courier payments against your orders.",
@@ -371,8 +371,8 @@ const messages = {
   ],
   "productDemo.eyebrow": [
     "Sample report",
-    "نمونے کی رپورٹ",
-    "Namoonay ki report"
+    "نمونہ رپورٹ",
+    "Sample report"
   ],
   "productDemo.title": [
     "See the problem and the source row.",
@@ -381,8 +381,8 @@ const messages = {
   ],
   "productDemo.findingIntro": [
     "Each finding shows the amount, why it was flagged, and where it came from.",
-    "ہر نتیجے میں رقم، جانچ کی وجہ اور اصل ریکارڈ دیکھیں۔",
-    "Har nateeje mein raqam, jaanch ki wajah aur asal record dekhein."
+    "ہر نتیجے کے ساتھ رقم، نشان لگانے کی وجہ اور اصل ریکارڈ دیا گیا ہے۔",
+    "Har nateeje ke saath raqam, nishan lagane ki wajah aur asal record dekhein."
   ],
   "productDemo.openFullReport": [
     "Open the full sample report",
@@ -421,13 +421,13 @@ const messages = {
   ],
   "leadForm.title": [
     "Ask for an invitation.",
-    "دعوت کی درخواست دیں۔",
-    "Dawat ki darkhwast dein."
+    "اکاؤنٹ کے لیے دعوت مانگیں۔",
+    "Account ke liye dawat ki darkhwast dein."
   ],
   "leadForm.description": [
     "New accounts are by invitation. You can see the sample report first.",
-    "نیا اکاؤنٹ دعوت پر کھلتا ہے۔ آپ پہلے نمونے کی رپورٹ دیکھ سکتے ہیں۔",
-    "Naya account dawat par khulta hai. Aap pehle namoonay ki report dekh sakte hain."
+    "نیا اکاؤنٹ دعوت پر کھلتا ہے۔ آپ پہلے نمونہ رپورٹ دیکھ سکتے ہیں۔",
+    "Naya account dawat par khulta hai. Aap pehle sample report dekh sakte hain."
   ],
   "leadForm.privacyNotice": [
     "Do not share passwords or customer files in this form.",
@@ -441,8 +441,8 @@ const messages = {
   ],
   "leadForm.receivedBody": [
     "Your request was sent. We will use the details you provided to confirm the workflow and next steps.",
-    "درخواست بھیج دی گئی۔ آپ کی دی ہوئی معلومات سے ہم کام کا طریقہ اور اگلے قدم طے کریں گے۔",
-    "Darkhwast bhej di gayi. Aap ki di hui maloomat se hum kaam ka tareeqa aur aglay qadam tay karein ge."
+    "درخواست بھیج دی گئی ہے۔ آپ کی دی ہوئی معلومات سے ہم کام کے طریقے اور اگلے مراحل کی تصدیق کریں گے۔",
+    "Darkhwast bhej di gayi hai. Aap ki di hui maloomat se hum kaam ke tareeqay aur aglay marhalon ki tasdeeq karein ge."
   ],
   "leadForm.detailsTitle": [
     "Business details",
@@ -456,8 +456,8 @@ const messages = {
   ],
   "leadForm.closedTitle": [
     "Online requests are not open yet.",
-    "آن لائن درخواستیں ابھی بند ہیں۔",
-    "Online darkhwastein abhi band hain."
+    "آن لائن درخواستیں ابھی قبول نہیں کی جا رہیں۔",
+    "Online darkhwastein abhi qabool nahi ki ja raheen."
   ],
   "leadForm.closedBeforeLink": [
     "You can ",
@@ -466,18 +466,18 @@ const messages = {
   ],
   "leadForm.closedLink": [
     "view the sample report",
-    "نمونے کی رپورٹ",
-    "namoonay ki report"
+    "نمونہ رپورٹ",
+    "sample report"
   ],
   "leadForm.closedAfterLink": [
     " now. This form will open when invitations open.",
-    " دیکھ سکتے ہیں۔ دعوت کا سلسلہ شروع ہونے پر فارم کھلے گا۔",
-    " dekh sakte hain. Dawat ka silsila shuru hone par form khulay ga."
+    " دیکھ سکتے ہیں۔ دعوتیں دینا شروع ہوں گی تو یہ فارم کھل جائے گا۔",
+    " dekh sakte hain. Jab dawat dena shuru karein ge to yeh form khul jaye ga."
   ],
   "leadForm.fields.email": [
     "Work email",
-    "دفتر کا ای‌میل",
-    "Daftar ka email"
+    "کاروباری ای میل",
+    "Karobari email"
   ],
   "leadForm.fields.emailPlaceholder": [
     "name@company.com",
@@ -502,7 +502,7 @@ const messages = {
   "leadForm.fields.volume": [
     "Monthly volume",
     "ماہانہ لین دین کی تعداد",
-    "Mahana lain dain ki tadaad"
+    "Mahana len den ki tadaad"
   ],
   "leadForm.fields.plan": [
     "Plan of interest",
@@ -526,8 +526,8 @@ const messages = {
   ],
   "leadForm.options.volumePlaceholder": [
     "Select a range",
-    "حد چنیں",
-    "Had chunein"
+    "تعداد کی حد منتخب کریں",
+    "Tadaad ki range chunein"
   ],
   "leadForm.options.planOption": [
     "{name} - {price} / month",
@@ -537,32 +537,32 @@ const messages = {
   "leadForm.volumeOptions[0]": [
     "Under 500 transactions",
     "500 سے کم لین دین",
-    "500 se kam lain dain"
+    "500 se kam len den"
   ],
   "leadForm.volumeOptions[1]": [
     "500 - 2,000 transactions",
     "500 - 2,000 لین دین",
-    "500 - 2,000 lain dain"
+    "500 - 2,000 len den"
   ],
   "leadForm.volumeOptions[2]": [
     "2,001 - 10,000 transactions",
     "2,001 - 10,000 لین دین",
-    "2,001 - 10,000 lain dain"
+    "2,001 - 10,000 len den"
   ],
   "leadForm.volumeOptions[3]": [
     "More than 10,000 transactions",
     "10,000 سے زیادہ لین دین",
-    "10,000 se zyada lain dain"
+    "10,000 se zyada len den"
   ],
   "leadForm.validation.emailRequired": [
     "Enter your work email.",
-    "دفتر کا ای‌میل لکھیں۔",
-    "Daftar ka email likhein."
+    "اپنا کاروباری ای میل درج کریں۔",
+    "Apna karobari email likhein."
   ],
   "leadForm.validation.emailInvalid": [
     "Enter a valid email address.",
-    "صحیح ای‌میل پتہ لکھیں۔",
-    "Sahi email pata likhein."
+    "درست ای میل ایڈریس درج کریں۔",
+    "Sahi email address likhein."
   ],
   "leadForm.validation.companyRequired": [
     "Enter your company name.",
@@ -577,12 +577,12 @@ const messages = {
   "leadForm.validation.volumeRequired": [
     "Select your monthly transaction volume.",
     "ماہانہ لین دین کی تعداد چنیں۔",
-    "Mahana lain dain ki tadaad chunein."
+    "Mahana len den ki tadaad chunein."
   ],
   "leadForm.validation.submitError": [
     "The request could not be sent. Please try again later.",
-    "درخواست نہیں جا سکی۔ کچھ دیر بعد دوبارہ کوشش کریں۔",
-    "Darkhwast nahi ja saki. Kuch dair baad dobara koshish karein."
+    "درخواست نہیں بھیجی جا سکی۔ کچھ دیر بعد دوبارہ کوشش کریں۔",
+    "Darkhwast nahi bheji ja saki. Kuch dair baad dobara koshish karein."
   ],
   "leadForm.sending": [
     "Sending request...",
@@ -606,8 +606,8 @@ const messages = {
   ],
   "legal.notice": [
     "Academic prototype notice. This document describes the current demo only and is not a commercial policy.",
-    "تعلیمی نمونہ۔ یہ تحریر صرف موجودہ ڈیمو کے لیے ہے۔ یہ تجارتی پالیسی نہیں ہے۔",
-    "Taleemi namoona. Yeh tehreer sirf mojooda demo ke liye hai. Yeh tijarati policy nahi hai."
+    "یہ تعلیمی منصوبے کا نمونہ ہے۔ اس دستاویز میں صرف موجودہ ڈیمو کی تفصیل ہے۔ یہ کسی تجارتی سروس کی پالیسی نہیں ہے۔",
+    "Yeh taleemi project ka namoona hai. Is mein sirf mojooda demo ki tafseel hai. Yeh tijarati service ki policy nahi hai."
   ],
   "legal.onThisPage": [
     "On this page",
@@ -801,8 +801,8 @@ const messages = {
   ],
   "legal.documents.privacy.sections[9].paragraphs[0]": [
     "This academic prototype does not publish a live support email, phone number or business address. Any questions should be directed to the project owner or institution through the channel provided for the demonstration.",
-    "اس تعلیمی نمونے پر مدد کے لیے کوئی چلتا ہوا ای‌میل، فون نمبر یا کاروباری پتہ نہیں دیا گیا۔ سوال ڈیمو کے لیے دیے گئے ذریعے سے پروجیکٹ کے مالک یا ادارے کو بھیجیں۔",
-    "Is taleemi namoonay par madad ke liye koi chalta hua email, phone number ya karobari pata nahi diya gaya. Sawal demo ke liye diye gaye zariye se project ke maalik ya idaray ko bhejein."
+    "اس تعلیمی ڈیمو کے لیے مدد کا کوئی فعال ای میل، فون نمبر یا کاروباری پتہ شائع نہیں کیا گیا۔ سوال پوچھنے کے لیے ڈیمو میں دیے گئے طریقے سے منصوبے کے مالک یا ادارے سے رابطہ کریں۔",
+    "Is taleemi demo ke liye madad ka koi email, phone number ya karobari pata jari nahi kiya gaya. Sawal poochne ke liye demo mein diye gaye tareeqay se project ke maalik ya idaray se rabita karein."
   ],
   "legal.documents.terms.title": [
     "Terms of Service",
@@ -1001,8 +1001,8 @@ const messages = {
   ],
   "legal.documents.terms.sections[10].paragraphs[0]": [
     "This academic prototype does not publish a live support email, phone number or business address. Any questions should be directed to the project owner or institution through the channel provided for the demonstration.",
-    "اس تعلیمی نمونے پر مدد کے لیے کوئی چلتا ہوا ای‌میل، فون نمبر یا کاروباری پتہ نہیں دیا گیا۔ سوال ڈیمو کے لیے دیے گئے ذریعے سے پروجیکٹ کے مالک یا ادارے کو بھیجیں۔",
-    "Is taleemi namoonay par madad ke liye koi chalta hua email, phone number ya karobari pata nahi diya gaya. Sawal demo ke liye diye gaye zariye se project ke maalik ya idaray ko bhejein."
+    "اس تعلیمی ڈیمو کے لیے مدد کا کوئی فعال ای میل، فون نمبر یا کاروباری پتہ شائع نہیں کیا گیا۔ سوال پوچھنے کے لیے ڈیمو میں دیے گئے طریقے سے منصوبے کے مالک یا ادارے سے رابطہ کریں۔",
+    "Is taleemi demo ke liye madad ka koi email, phone number ya karobari pata jari nahi kiya gaya. Sawal poochne ke liye demo mein diye gaye tareeqay se project ke maalik ya idaray se rabita karein."
   ],
   "demo.eyebrow": [
     "September 2026 · Synthetic data",
@@ -1011,8 +1011,8 @@ const messages = {
   ],
   "demo.title": [
     "Sample reconciliation report",
-    "حساب ملانے کی نمونے کی رپورٹ",
-    "Hisaab milane ki namoonay ki report"
+    "حساب ملانے کی نمونہ رپورٹ",
+    "Hisaab milane ki sample report"
   ],
   "demo.body": [
     "A walkthrough of the e-commerce workspace using synthetic September 2026 data. Expected amounts, verified payments, outstanding balances and provisional findings are shown together, with the sample source rows behind each flagged item.",
@@ -1036,8 +1036,8 @@ const messages = {
   ],
   "demo.summaryLabels[1]": [
     "Settled",
-    "ادائیگی پوری ہوئی",
-    "Adaigi poori hui"
+    "ادا شدہ رقم",
+    "Ada shuda raqam"
   ],
   "demo.summaryLabels[2]": [
     "Outstanding",
@@ -1051,8 +1051,8 @@ const messages = {
   ],
   "demo.provisionalHint": [
     "Included in outstanding balances. Subject to review.",
-    "بقایا میں شامل ہے۔ جانچ باقی ہے۔",
-    "Baqaya mein shamil hai. Jaanch baqi hai."
+    "یہ رقم بقایا میں شامل ہے۔ ابھی جانچ باقی ہے۔",
+    "Yeh raqam baqaya mein shamil hai. Abhi jaanch baqi hai."
   ],
   "demo.ariaDashboard": [
     "Sample e-commerce dashboard",
@@ -1071,8 +1071,8 @@ const messages = {
   ],
   "demo.traceHeading": [
     "How to read a finding",
-    "نتیجہ کیسے پڑھیں",
-    "Nateeja kaise parhein"
+    "نتیجہ کیسے سمجھیں",
+    "Nateeja kaise samjhein"
   ],
   "demo.traceBody": [
     "Each row below maps a provisional finding to its synthetic source reference. No real customer, order or settlement record is included.",
@@ -1191,8 +1191,8 @@ const messages = {
   ],
   "brand.ctaPrimary": [
     "View sample report",
-    "نمونے کی رپورٹ دیکھیں",
-    "Namoonay ki report dekhein"
+    "نمونہ رپورٹ دیکھیں",
+    "Sample report dekhein"
   ],
   "brand.ctaSecondary": [
     "Request access",
@@ -1206,8 +1206,8 @@ const messages = {
   ],
   "brand.ctaWorkspace": [
     "Workspace",
-    "کام کی جگہ",
-    "Kaam ki jagah"
+    "ورک اسپیس",
+    "Workspace"
   ],
   "navigation.primary[0].label": [
     "What you can see",
@@ -1271,8 +1271,8 @@ const messages = {
   ],
   "navigation.footer[3].label": [
     "Sample report",
-    "نمونے کی رپورٹ",
-    "Namoonay ki report"
+    "نمونہ رپورٹ",
+    "Sample report"
   ],
   "navigation.footer[3].href": [
     "/demo",
@@ -1307,7 +1307,7 @@ const messages = {
   "howItWorks.steps[0].detail": [
     "E-commerce: orders, shipments, settlements. Freight: jobs and transactions.",
     "آن لائن کاروبار: آرڈرز، شپمنٹس اور ادائیگیاں۔ فریٹ: جابز اور لین دین۔",
-    "Online karobar: orders, shipments aur adaigiyan. Freight: jobs aur lain dain."
+    "Online karobar: orders, shipments aur adaigiyan. Freight: jobs aur len den."
   ],
   "howItWorks.steps[1].title": [
     "Check the amounts",
@@ -1396,8 +1396,8 @@ const messages = {
   ],
   "pricing.description": [
     "Start with the free sample report. We confirm volume and access before setting up your account.",
-    "مفت نمونے کی رپورٹ سے شروع کریں۔ اکاؤنٹ بنانے سے پہلے ہم لین دین کی تعداد اور رسائی کی تصدیق کرتے ہیں۔",
-    "Muft namoonay ki report se shuru karein. Account banane se pehle hum lain dain ki tadaad aur rasai ki tasdeeq karte hain."
+    "مفت نمونہ رپورٹ سے شروع کریں۔ اکاؤنٹ بنانے سے پہلے ہم لین دین کی تعداد اور رسائی کی تصدیق کرتے ہیں۔",
+    "Muft sample report se shuru karein. Account banane se pehle hum len den ki tadaad aur rasai ki tasdeeq karte hain."
   ],
   "pricing.currencyPeriod": [
     "PKR / month",
@@ -1476,8 +1476,8 @@ const messages = {
   ],
   "pricing.tiers[1].features[1]": [
     "Monthly volume confirmed when we set up your account",
-    "اکاؤنٹ بناتے وقت ماہانہ تعداد کی تصدیق",
-    "Account banate waqt mahana tadaad ki tasdeeq"
+    "اکاؤنٹ بناتے وقت ماہانہ لین دین کی تعداد کی تصدیق",
+    "Account banate waqt mahana len den ki tadaad ki tasdeeq"
   ],
   "pricing.tiers[1].features[2]": [
     "Track payments month by month",
@@ -1502,7 +1502,7 @@ const messages = {
   "pricing.tiers[2].description": [
     "For higher volume and a clear access plan.",
     "زیادہ لین دین اور رسائی کے واضح پلان کے لیے۔",
-    "Zyada lain dain aur rasai ke wazeh plan ke liye."
+    "Zyada len den aur rasai ke wazeh plan ke liye."
   ],
   "pricing.tiers[2].features[0]": [
     "Everything in Growth",
@@ -1512,7 +1512,7 @@ const messages = {
   "pricing.tiers[2].features[1]": [
     "Higher volume reviewed before invitation",
     "دعوت سے پہلے زیادہ لین دین کی جانچ",
-    "Dawat se pehle zyada lain dain ki jaanch"
+    "Dawat se pehle zyada len den ki jaanch"
   ],
   "pricing.tiers[2].features[2]": [
     "Access and support agreed when we set up your account",
@@ -1541,8 +1541,8 @@ const messages = {
   ],
   "faqs.items[0].question": [
     "Who is Marginovia for?",
-    "Marginovia کس کے لیے ہے؟",
-    "Marginovia kis ke liye hai?"
+    "Marginovia کن کاروباروں کے لیے ہے؟",
+    "Marginovia kin karobaron ke liye hai?"
   ],
   "faqs.items[0].answer": [
     "E-commerce sellers who check courier payments, and freight forwarders who check job profit and balances.",
@@ -1576,8 +1576,8 @@ const messages = {
   ],
   "faqs.items[3].answer": [
     "New accounts are by invitation. View the sample report, then request access so we can confirm your volume.",
-    "نیا اکاؤنٹ دعوت پر کھلتا ہے۔ نمونے کی رپورٹ دیکھیں۔ پھر رسائی کی درخواست دیں تاکہ ہم لین دین کی تعداد کی تصدیق کر سکیں۔",
-    "Naya account dawat par khulta hai. Namoonay ki report dekhein. Phir rasai ki darkhwast dein taake hum lain dain ki tadaad ki tasdeeq kar sakein."
+    "نیا اکاؤنٹ دعوت پر کھلتا ہے۔ نمونہ رپورٹ دیکھیں۔ پھر رسائی کی درخواست دیں تاکہ ہم لین دین کی تعداد کی تصدیق کر سکیں۔",
+    "Naya account dawat par khulta hai. Sample report dekhein. Phir rasai ki darkhwast dein taake hum len den ki tadaad ki tasdeeq kar sakein."
   ],
   "industries.intro.eyebrow": [
     "Two supported workflows",
@@ -1601,8 +1601,8 @@ const messages = {
   ],
   "industries.items[0].name": [
     "E-commerce sellers",
-    "آن لائن بیچنے والے",
-    "Online bechnay walay"
+    "آن لائن فروخت کرنے والے",
+    "Online sellers"
   ],
   "industries.items[0].shortName": [
     "E-commerce",
@@ -1641,8 +1641,8 @@ const messages = {
   ],
   "industries.items[0].cta": [
     "View sample report",
-    "نمونے کی رپورٹ دیکھیں",
-    "Namoonay ki report dekhein"
+    "نمونہ رپورٹ دیکھیں",
+    "Sample report dekhein"
   ],
   "industries.items[0].href": [
     "/demo",
@@ -1721,23 +1721,23 @@ const messages = {
   ],
   "dashboard.findings[0].title": [
     "Settlement past agreed 7-day term",
-    "ادائیگی کی طے شدہ 7 دن کی مدت گزر گئی",
-    "Adaigi ki tay shuda 7 din ki muddat guzar gayi"
+    "ادائیگی کے لیے طے شدہ 7 دن گزر گئے",
+    "Adaigi ke liye tay shuda 7 din guzar gaye"
   ],
   "dashboard.findings[1].title": [
     "Payout below expected net remittance",
-    "ادائیگی متوقع خالص رقم سے کم",
-    "Adaigi mutawaqqa khalis raqam se kam"
+    "کٹوتیوں کے بعد جتنی رقم ملنی تھی، اس سے کم ملی",
+    "Katotiyon ke baad jitni raqam milni thi us se kam mili"
   ],
   "dashboard.findings[2].title": [
     "Return fee on a delivered parcel",
-    "پہنچائے گئے پارسل پر واپسی کی فیس",
-    "Pohanchaye gaye parcel par wapsi ki fees"
+    "ڈیلیور کیے گئے پارسل پر واپسی کی فیس",
+    "Deliver kiye gaye parcel par wapsi ki fees"
   ],
   "dashboard.findings[3].title": [
     "Weight surcharge without weight evidence",
-    "وزن کے ثبوت کے بغیر وزن کا اضافی چارج",
-    "Wazan ke saboot ke baghair wazan ka izafi charge"
+    "وزن کے ثبوت کے بغیر اضافی چارج",
+    "Wazan ke saboot ke baghair izafi charge"
   ],
   "dashboard.kpis[0].label": [
     "Potential discrepancies",
@@ -1781,18 +1781,18 @@ const messages = {
   ],
   "dashboard.kpis[2].detail": [
     "273 returned ÷ 1,425 resolved parcels",
-    "273 واپس ÷ 1,425 پارسل جن کا فیصلہ ہو گیا",
-    "273 wapas ÷ 1,425 parcel jin ka faisla ho gaya"
+    "273 واپس آئے ÷ 1,425 ڈیلیور یا واپس ہو چکے پارسل",
+    "273 wapas aaye ÷ 1,425 parcel jo deliver ho gaye ya wapas aaye"
   ],
   "dashboard.kpis[2].note": [
     "61 in transit excluded until resolved",
-    "راستے میں 61 پارسل فیصلے تک شامل نہیں",
-    "Raastay mein 61 parcel faislay tak shamil nahi"
+    "راستے میں موجود 61 پارسل ڈیلیوری یا واپسی تک شامل نہیں ہیں",
+    "Raastay mein mojood 61 parcel delivery ya wapsi tak shamil nahi hain"
   ],
   "dashboard.kpis[3].label": [
     "Cost per delivered parcel",
-    "ہر پہنچائے گئے پارسل کا خرچہ",
-    "Har pohanchaye gaye parcel ka kharcha"
+    "فی ڈیلیور شدہ پارسل خرچ",
+    "Har deliver kiye gaye parcel ka kharcha"
   ],
   "dashboard.kpis[3].value": [
     "PKR 358",
@@ -1826,8 +1826,8 @@ const messages = {
   ],
   "qualifications.onlineRequestsClosed": [
     "Online requests are not open yet.",
-    "آن لائن درخواستیں ابھی بند ہیں۔",
-    "Online darkhwastein abhi band hain."
+    "آن لائن درخواستیں ابھی قبول نہیں کی جا رہیں۔",
+    "Online darkhwastein abhi qabool nahi ki ja raheen."
   ],
   "workspace.brand.wordmark": [
     "marginovia",
@@ -2291,8 +2291,8 @@ const messages = {
   ],
   "workspace.dashboard.sections.exceptionsDescription": [
     "Review evidence-backed items in severity order before raising a claim.",
-    "کلیم سے پہلے ثبوت والی انٹریاں چیک کریں۔ سب سے بڑا مسئلہ پہلے دیکھیں۔",
-    "Claim se pehle saboot wali entries check karein. Sab se bara masla pehle dekhein."
+    "کلیم کرنے سے پہلے ثبوت کے ساتھ درج انٹریاں چیک کریں۔ سب سے سنگین مسئلہ پہلے دیکھیں۔",
+    "Claim se pehle saboot wali entries check karein. Sab se sangeen masla pehle dekhein."
   ],
   "workspace.dashboard.metrics.aria": [
     "Metric definitions",
@@ -2311,18 +2311,18 @@ const messages = {
   ],
   "workspace.dashboard.metrics.costPerDeliveredParcel": [
     "Cost per delivered parcel",
-    "ہر پہنچائے گئے پارسل کا خرچہ",
-    "Har pohanchaye gaye parcel ka kharcha"
+    "فی ڈیلیور شدہ پارسل خرچ",
+    "Har deliver kiye gaye parcel ka kharcha"
   ],
   "workspace.dashboard.sample.rtoDefinition": [
     "RTO rate = returned parcels ÷ parcels with a final outcome (delivered + returned) in the September 2026 shipping cohort. Parcels still in transit are excluded from the denominator and reported separately until resolved. Orders cancelled before shipment are never counted as RTO.",
-    "واپسی کی شرح (RTO) = واپس آئے پارسل ÷ ستمبر 2026 میں بھیجے گئے وہ پارسل جن کا فیصلہ ہو گیا (پہنچ گئے + واپس آئے)۔ راستے کے پارسل فیصلے تک تقسیم میں شامل نہیں۔ انہیں الگ دکھاتے ہیں۔ بھیجنے سے پہلے منسوخ آرڈرز کبھی RTO میں شامل نہیں ہوتے۔",
-    "Wapsi ki sharah (RTO) = wapas aaye parcel ÷ September 2026 mein bheje gaye woh parcel jin ka faisla ho gaya (pohanch gaye + wapas aaye). Raastay ke parcel faislay tak taqseem mein shamil nahi. Inhein alag dikhate hain. Bhejne se pehle mansookh orders kabhi RTO mein shamil nahi hote."
+    "واپسی کی شرح (RTO) = واپس آنے والے پارسل ÷ ستمبر 2026 میں بھیجے گئے وہ پارسل جو ڈیلیور ہو گئے یا واپس آ گئے۔ راستے میں موجود پارسل الگ دکھائے جاتے ہیں۔ ڈیلیوری یا واپسی تک انہیں کل تعداد میں شامل نہیں کرتے۔ بھیجنے سے پہلے منسوخ ہونے والے آرڈر کبھی RTO میں شمار نہیں ہوتے۔",
+    "Wapsi ki sharah (RTO) = wapas aane walay parcel ÷ September 2026 mein bheje gaye woh parcel jo deliver ho gaye ya wapas aa gaye. Raastay mein mojood parcel alag dikhate hain. Delivery ya wapsi tak inhein kul tadaad mein shamil nahi karte. Bhejne se pehle cancel hone walay orders kabhi RTO mein shamil nahi hote."
   ],
   "workspace.dashboard.sample.costDefinition": [
     "Cost per delivered parcel = all forward and return freight for the cohort ÷ 1,152 delivered parcels.",
-    "ہر پہنچائے گئے پارسل کا خرچہ = گروپ کا بھیجنے اور واپسی کا کل کرایہ ÷ 1,152 پہنچائے گئے پارسل۔",
-    "Har pohanchaye gaye parcel ka kharcha = group ka bhejne aur wapsi ka kul kiraya ÷ 1,152 pohanchaye gaye parcel."
+    "فی ڈیلیور شدہ پارسل خرچ = اس گروپ کے تمام پارسل بھیجنے اور واپس لانے کا کرایہ ÷ 1,152 ڈیلیور شدہ پارسل۔",
+    "Har deliver kiye gaye parcel ka kharcha = is group ke tamam parcel bhejne aur wapas lane ka kiraya ÷ 1,152 deliver kiye gaye parcel."
   ],
   "workspace.dashboard.sample.monthlyExpensesLabel": [
     "Apr – Sep 2026 · PKR thousands",
@@ -2331,8 +2331,8 @@ const messages = {
   ],
   "workspace.dashboard.sample.courierComparisonLabel": [
     "September 2026 cohort · RTO calculated on resolved parcels only",
-    "ستمبر 2026 کا گروپ · RTO صرف ان پارسل پر جن کا فیصلہ ہو گیا",
-    "September 2026 ka group · RTO sirf un parcel par jin ka faisla ho gaya"
+    "ستمبر 2026 کا گروپ · RTO میں صرف ڈیلیور یا واپس ہو چکے پارسل شامل ہیں",
+    "September 2026 ka group · RTO mein sirf woh parcel shamil hain jo deliver ho gaye ya wapas aaye"
   ],
   "workspace.dashboard.sample.settlementLabel": [
     "PKR 3,520,640 across 1,152 delivered orders",
@@ -2416,8 +2416,8 @@ const messages = {
   ],
   "workspace.dashboard.courierTable.sampleLabel": [
     "September 2026 cohort · RTO calculated on resolved parcels only",
-    "ستمبر 2026 کا گروپ · RTO صرف ان پارسل پر جن کا فیصلہ ہو گیا",
-    "September 2026 ka group · RTO sirf un parcel par jin ka faisla ho gaya"
+    "ستمبر 2026 کا گروپ · RTO میں صرف ڈیلیور یا واپس ہو چکے پارسل شامل ہیں",
+    "September 2026 ka group · RTO mein sirf woh parcel shamil hain jo deliver ho gaye ya wapas aaye"
   ],
   "workspace.dashboard.courierTable.noRows": [
     "No courier-level rows were available in this run.",
@@ -2446,28 +2446,28 @@ const messages = {
   ],
   "workspace.dashboard.courierTable.rtoBreakdown": [
     "{returned} returned ÷ {resolved} resolved",
-    "{returned} واپس ÷ {resolved} طے شدہ نتائج",
-    "{returned} wapas ÷ {resolved} tay shuda nataij"
+    "{returned} واپس آئے ÷ {resolved} ڈیلیور یا واپس ہوئے",
+    "{returned} wapas aaye ÷ {resolved} deliver ya wapas hue"
   ],
   "workspace.dashboard.courierTable.rtoTitle": [
     "{returned} returned of {resolved} resolved parcels ({rate}% RTO rate)",
-    "{resolved} پارسل کا فیصلہ ہوا، {returned} واپس آئے (RTO {rate}%)",
-    "{resolved} parcel ka faisla hua, {returned} wapas aaye (RTO {rate}%)"
+    "ڈیلیور یا واپس ہونے والے {resolved} پارسل میں سے {returned} واپس آئے (RTO {rate}%)",
+    "Deliver ya wapas hone walay {resolved} parcel mein se {returned} wapas aaye (RTO {rate}%)"
   ],
   "workspace.dashboard.courierTable.rtoRateTitle": [
     "RTO rate = returned parcels ÷ resolved parcels",
-    "واپسی کی شرح (RTO) = واپس آئے پارسل ÷ وہ پارسل جن کا فیصلہ ہو گیا",
-    "Wapsi ki sharah (RTO) = wapas aaye parcel ÷ woh parcel jin ka faisla ho gaya"
+    "واپسی کی شرح (RTO) = واپس آنے والے پارسل ÷ ڈیلیور یا واپس ہونے والے تمام پارسل",
+    "Wapsi ki sharah (RTO) = wapas aane walay parcel ÷ deliver ya wapas hone walay tamam parcel"
   ],
   "workspace.dashboard.courierTable.rtoSingleDetail": [
     "Return to origin (RTO) · {returned} of {resolved} resolved parcels ({rate}%)",
-    "بھیجنے والے کو واپسی (RTO) · {resolved} پارسل کا فیصلہ ہوا، {returned} واپس آئے ({rate}%)",
-    "Bhejne walay ko wapsi (RTO) · {resolved} parcel ka faisla hua, {returned} wapas aaye ({rate}%)"
+    "بھیجنے والے کو واپسی (RTO) · ڈیلیور یا واپس ہونے والے {resolved} پارسل میں سے {returned} واپس آئے ({rate}%)",
+    "Bhejne walay ko wapsi (RTO) · deliver ya wapas hone walay {resolved} parcel mein se {returned} wapas aaye ({rate}%)"
   ],
   "workspace.dashboard.courierTable.rtoSingleNoReturn": [
     "Return to origin (RTO) · {resolved} resolved parcels",
-    "بھیجنے والے کو واپسی (RTO) · {resolved} پارسل کا فیصلہ ہوا",
-    "Bhejne walay ko wapsi (RTO) · {resolved} parcel ka faisla hua"
+    "بھیجنے والے کو واپسی (RTO) · {resolved} پارسل ڈیلیور یا واپس ہو چکے ہیں",
+    "Bhejne walay ko wapsi (RTO) · {resolved} parcel deliver ya wapas ho chuke hain"
   ],
   "workspace.dashboard.courierTable.columns.courier": [
     "Courier",
@@ -2516,13 +2516,13 @@ const messages = {
   ],
   "workspace.dashboard.settlement.outstandingReceivables": [
     "Outstanding receivables",
-    "وصول ہونے والی بقایا رقم",
-    "Wasool hone wali baqaya raqam"
+    "ابھی وصول کی جانے والی رقم",
+    "Abhi kitni raqam leni hai"
   ],
   "workspace.dashboard.settlement.otherAdjustments": [
     "Other adjustments",
-    "دوسری تبدیلیاں",
-    "Doosri tabdeeliyan"
+    "دیگر ایڈجسٹمنٹ",
+    "Doosri adjustments"
   ],
   "workspace.dashboard.settlement.valueDistributionAria": [
     "Settlement value distribution. {description}.",
@@ -2531,48 +2531,48 @@ const messages = {
   ],
   "workspace.dashboard.settlement.footnote": [
     "Shipment completeness uses record counts. Settlement value uses rupee amounts from the same run. Overdue labeling requires known settlement terms and sufficient coverage.",
-    "شپمنٹس کی تکمیل ریکارڈ کی تعداد سے پتہ چلتی ہے۔ ادائیگی کی رقم اسی جانچ کے روپوں سے لی جاتی ہے۔ دیر تب دکھاتے ہیں جب ادائیگی کی شرائط معلوم ہوں اور کافی ریکارڈ ہوں۔",
-    "Shipments ki takmeel record ki tadaad se pata chalti hai. Adaigi ki raqam isi jaanch ke rupayon se li jati hai. Dair tab dikhate hain jab adaigi ki sharaait maloom hon aur kaafi record hon."
+    "شپمنٹس کا حساب ریکارڈ کی تعداد سے ہوتا ہے۔ ادائیگی کا حساب اسی جانچ میں درج روپوں سے ہوتا ہے۔ ادائیگی میں تاخیر تبھی دکھائی جاتی ہے جب شرائط معلوم ہوں اور کافی ریکارڈ موجود ہو۔",
+    "Shipments ke liye record gine jate hain. Adaigi ke liye isi jaanch mein darj rupay dekhe jate hain. Adaigi mein dair tabhi dikhate hain jab sharaait maloom hon aur kaafi record mojood ho."
   ],
   "workspace.dashboard.settlement.sampleSlices[0].label": [
     "Settled",
-    "ادائیگی پوری ہوئی",
-    "Adaigi poori hui"
+    "ادا شدہ رقم",
+    "Ada shuda raqam"
   ],
   "workspace.dashboard.settlement.sampleSlices[1].label": [
     "Not yet due",
-    "ابھی وقت باقی ہے",
-    "Abhi waqt baqi hai"
+    "ادائیگی کی تاریخ ابھی نہیں آئی",
+    "Adaigi ki tareekh abhi nahi aayi"
   ],
   "workspace.dashboard.settlement.sampleSlices[2].label": [
     "Overdue",
-    "وقت گزر گیا",
-    "Waqt guzar gaya"
+    "ادائیگی کی تاریخ گزر گئی",
+    "Adaigi ki tareekh guzar gayi"
   ],
   "workspace.dashboard.settlement.sampleSlices[3].label": [
     "Disputed",
-    "اختلاف ہے",
-    "Ikhtilaf hai"
+    "رقم پر اختلاف ہے",
+    "Raqam par ikhtilaf hai"
   ],
   "workspace.dashboard.settlement.sampleSlices[4].label": [
     "Unmatched",
-    "جوڑ نہیں ملا",
-    "Jor nahi mila"
+    "متعلقہ ریکارڈ نہیں ملا",
+    "Mutaliqa record nahi mila"
   ],
   "workspace.dashboard.progress.availableLiveOnly": [
     "Shipment-count completeness is available for live runs only.",
-    "شپمنٹس کی تعداد سے تکمیل صرف اصل جانچ میں دیکھ سکتے ہیں۔",
-    "Shipments ki tadaad se takmeel sirf asal jaanch mein dekh sakte hain."
+    "شپمنٹس کی تعداد کے حساب سے ادائیگی کی تفصیل صرف اصل ڈیٹا کی جانچ میں دستیاب ہے۔",
+    "Shipments ki tadaad ke hisaab se adaigi ki tafseel sirf asal data ki jaanch mein milti hai."
   ],
   "workspace.dashboard.progress.noData": [
     "No shipment-count completeness data was recorded for this run.",
-    "اس جانچ میں شپمنٹس کی تعداد سے تکمیل کا ڈیٹا درج نہیں ہوا۔",
-    "Is jaanch mein shipments ki tadaad se takmeel ka data darj nahi hua."
+    "اس جانچ میں شپمنٹس کی تعداد کے لحاظ سے ادائیگی کی تفصیل درج نہیں ہوئی۔",
+    "Is jaanch mein shipments ki tadaad ke hisaab se adaigi ki tafseel darj nahi hui."
   ],
   "workspace.dashboard.progress.completenessTitle": [
     "Shipment completeness",
-    "شپمنٹس کی تکمیل",
-    "Shipments ki takmeel"
+    "شپمنٹس کے حساب سے ادائیگی کی صورت حال",
+    "Shipments ke hisaab se adaigi ki haalat"
   ],
   "workspace.dashboard.progress.shipmentCounts": [
     "Shipment counts",
@@ -2586,18 +2586,18 @@ const messages = {
   ],
   "workspace.dashboard.progress.completenessAria": [
     "Settlement completeness by shipment count. {description}.",
-    "شپمنٹس کی تعداد سے ادائیگی کی تکمیل۔ {description}۔",
-    "Shipments ki tadaad se adaigi ki takmeel. {description}."
+    "شپمنٹس کی تعداد کے حساب سے ادائیگی کی صورت حال۔ {description}۔",
+    "Shipments ki tadaad ke hisaab se adaigi ki haalat. {description}."
   ],
   "workspace.dashboard.progress.completenessCaption": [
     "Settlement completeness by shipment count.",
-    "شپمنٹس کی تعداد سے ادائیگی کی تکمیل۔",
-    "Shipments ki tadaad se adaigi ki takmeel."
+    "شپمنٹس کی تعداد کے حساب سے ادائیگی کی صورت حال۔",
+    "Shipments ki tadaad ke hisaab se adaigi ki haalat."
   ],
   "workspace.dashboard.progress.segments[0].label": [
     "Settled",
-    "ادائیگی پوری ہوئی",
-    "Adaigi poori hui"
+    "مکمل ادائیگی ہو گئی",
+    "Poori adaigi ho gayi"
   ],
   "workspace.dashboard.progress.segments[1].label": [
     "Partially settled",
@@ -2606,8 +2606,8 @@ const messages = {
   ],
   "workspace.dashboard.progress.segments[2].label": [
     "Oversettled",
-    "زیادہ رقم ادا ہوئی",
-    "Zyada raqam ada hui"
+    "واجب رقم سے زیادہ ادائیگی ہوئی",
+    "Jitni raqam deni thi us se zyada ada hui"
   ],
   "workspace.dashboard.progress.segments[3].label": [
     "Unsettled",
@@ -2631,8 +2631,8 @@ const messages = {
   ],
   "workspace.dashboard.statuses.overdue": [
     "Overdue",
-    "وقت گزر گیا",
-    "Waqt guzar gaya"
+    "ادائیگی کی تاریخ گزر گئی",
+    "Adaigi ki tareekh guzar gayi"
   ],
   "workspace.dashboard.statuses.title": [
     "Status: {status}",
@@ -2651,8 +2651,8 @@ const messages = {
   ],
   "workspace.dashboard.findings.filterFindings": [
     "Filter findings",
-    "نتائج چھانٹیں",
-    "Nataij chhaantein"
+    "نتائج فلٹر کریں",
+    "Nataij filter karein"
   ],
   "workspace.dashboard.findings.searchPlaceholder": [
     "Search findings or IDs",
@@ -2661,8 +2661,8 @@ const messages = {
   ],
   "workspace.dashboard.findings.filterByStatus": [
     "Filter by status",
-    "حالت کے مطابق چھانٹیں",
-    "Haalat ke mutabiq chhaantein"
+    "اسٹیٹس کے حساب سے فلٹر کریں",
+    "Status ke hisaab se filter karein"
   ],
   "workspace.dashboard.findings.allStatuses": [
     "All statuses",
@@ -2676,8 +2676,8 @@ const messages = {
   ],
   "workspace.dashboard.findings.matchLoaded": [
     "{matched} of {total} loaded findings match · severity order",
-    "کھلے ہوئے {total} نتائج میں سے {matched} ملے · بڑے مسئلے پہلے",
-    "Khulay hue {total} nataij mein se {matched} mile · baray maslay pehle"
+    "دکھائے گئے {total} نتائج میں سے {matched} ملے · سنگین مسئلے پہلے",
+    "Dikhaye gaye {total} nataij mein se {matched} mile · sangeen maslay pehle"
   ],
   "workspace.dashboard.findings.match": [
     "{matched} of {total} findings match · severity order",
@@ -2706,7 +2706,7 @@ const messages = {
   ],
   "workspace.dashboard.findings.tableAria": [
     "Exception findings table",
-    "مسئلوں کے نتائج کا ٹیبل",
+    "مسائل کے نتائج کا ٹیبل",
     "Maslon ke nataij ka table"
   ],
   "workspace.dashboard.findings.tableCaption": [
@@ -2836,18 +2836,18 @@ const messages = {
   ],
   "workspace.dashboard.analytics.title": [
     "Exception distribution",
-    "مسئلوں کی تقسیم",
+    "مسائل کی تقسیم",
     "Maslon ki taqseem"
   ],
   "workspace.dashboard.analytics.basedOnAll": [
     "Based on all {total} exceptions in this run.",
-    "اس جانچ کے تمام {total} مسئلوں کی بنیاد پر۔",
+    "اس جانچ کے تمام {total} مسائل کی بنیاد پر۔",
     "Is jaanch ke tamam {total} maslon ki bunyaad par."
   ],
   "workspace.dashboard.analytics.basedOnLoaded": [
     "Charts show only the {loaded} loaded findings. The full run flagged {total} exceptions.",
-    "چارٹ میں صرف {loaded} کھلے ہوئے نتائج ہیں۔ پوری جانچ میں {total} مسئلے سامنے آئے۔",
-    "Chart mein sirf {loaded} khulay hue nataij hain. Poori jaanch mein {total} maslay samne aaye."
+    "چارٹ میں صرف وہ {loaded} نتائج ہیں جو ابھی دکھائے گئے ہیں۔ پوری جانچ میں {total} انٹریوں پر نشان لگا ہے۔",
+    "Chart mein sirf woh {loaded} nataij hain jo abhi dikhaye gaye hain. Poori jaanch mein {total} entries par nishan laga hai."
   ],
   "workspace.dashboard.analytics.rulePrefix": [
     "Rule ",
@@ -2866,18 +2866,18 @@ const messages = {
   ],
   "workspace.dashboard.analytics.bySeverity": [
     "By severity",
-    "مسئلے کی شدت سے",
-    "Maslay ki shiddat se"
+    "مسئلے کی شدت کے مطابق",
+    "Maslay ki shiddat ke mutabiq"
   ],
   "workspace.dashboard.analytics.severityAria": [
     "Exception severity distribution across {loaded} loaded findings. {described}.",
-    "کھلے ہوئے {loaded} نتائج میں مسئلوں کی شدت۔ {described}۔",
-    "Khulay hue {loaded} nataij mein maslon ki shiddat. {described}."
+    "دکھائے گئے {loaded} نتائج میں مسائل کی شدت۔ {described}۔",
+    "Dikhaye gaye {loaded} nataij mein maslon ki shiddat. {described}."
   ],
   "workspace.dashboard.analytics.severitySegmentTitle": [
     "{label}: {count} of {loaded} loaded findings",
-    "{label}: کھلے ہوئے {loaded} نتائج میں سے {count}",
-    "{label}: khulay hue {loaded} nataij mein se {count}"
+    "{label} — دکھائے گئے {loaded} نتائج میں سے {count}",
+    "{label} — dikhaye gaye {loaded} nataij mein se {count}"
   ],
   "workspace.dashboard.analytics.topRuleGroups": [
     "Top rule groups",
@@ -2886,28 +2886,28 @@ const messages = {
   ],
   "workspace.dashboard.analytics.ofLoadedFindings": [
     " of {loaded} loaded findings",
-    " / {loaded} کھلے ہوئے نتائج",
-    " / {loaded} khulay hue nataij"
+    " / {loaded} دکھائے گئے نتائج",
+    " / {loaded} dikhaye gaye nataij"
   ],
   "workspace.dashboard.rules.adjustmentPresent.name": [
     "Settlement adjustment",
-    "ادائیگی میں تبدیلی",
-    "Adaigi mein tabdeeli"
+    "ادائیگی میں ایڈجسٹمنٹ",
+    "Adaigi mein adjustment"
   ],
   "workspace.dashboard.rules.adjustmentPresent.description": [
     "A payout adjustment was recorded in settlement cash.",
-    "نقد ادائیگی میں تبدیلی درج ہوئی۔",
-    "Naqad adaigi mein tabdeeli darj hui."
+    "نقد ادائیگی میں ایڈجسٹمنٹ درج کی گئی۔",
+    "Naqad adaigi mein adjustment darj ki gayi."
   ],
   "workspace.dashboard.rules.ambiguousRelationship.name": [
     "Ambiguous shipment match",
-    "شپمنٹ کی پہچان صاف نہیں",
-    "Shipment ki pehchan saaf nahi"
+    "متعلقہ شپمنٹ واضح نہیں",
+    "Yeh wazeh nahi ke raqam kis shipment ki hai"
   ],
   "workspace.dashboard.rules.ambiguousRelationship.description": [
     "The allocation matches multiple shipments.",
-    "بانٹی گئی رقم کئی شپمنٹس سے ملتی ہے۔",
-    "Baanti gayi raqam kai shipments se milti hai."
+    "رقم کا یہ حصہ ایک سے زیادہ شپمنٹس کے ریکارڈ سے ملتا ہے۔",
+    "Raqam ka yeh hissa ek se zyada shipments ke record se milta hai."
   ],
   "workspace.dashboard.rules.codMismatch.name": [
     "COD mismatch",
@@ -2916,13 +2916,13 @@ const messages = {
   ],
   "workspace.dashboard.rules.codMismatch.description": [
     "Recorded COD amounts differ.",
-    "درج COD رقمیں الگ ہیں۔",
-    "Darj COD raqmein alag hain."
+    "ریکارڈ میں درج COD کی رقموں میں فرق ہے۔",
+    "Record mein darj COD ki raqmon mein farq hai."
   ],
   "workspace.dashboard.rules.dueDateUnknown.name": [
     "Unknown due date",
-    "ادائیگی کی تاریخ معلوم نہیں",
-    "Adaigi ki tareekh maloom nahi"
+    "ادائیگی کی مقررہ تاریخ معلوم نہیں",
+    "Adaigi ki muqarrara tareekh maloom nahi"
   ],
   "workspace.dashboard.rules.dueDateUnknown.description": [
     "The available data cannot establish whether payment is overdue.",
@@ -2941,8 +2941,8 @@ const messages = {
   ],
   "workspace.dashboard.rules.feeAttributionExceedsSettlement.name": [
     "Excess fee attribution",
-    "تقسیم میں زیادہ فیس",
-    "Taqseem mein zyada fees"
+    "شپمنٹس کے نام زیادہ فیس درج ہوئی",
+    "Shipments ke naam zyada fees darj hui"
   ],
   "workspace.dashboard.rules.feeAttributionExceedsSettlement.description": [
     "Shipment fees exceed the settlement fee total.",
@@ -2961,8 +2961,8 @@ const messages = {
   ],
   "workspace.dashboard.rules.feeNotAttributable.name": [
     "Unattributed delivery fee",
-    "ڈیلیوری فیس شپمنٹ سے نہیں جڑی",
-    "Delivery fees shipment se nahi juri"
+    "ڈیلیوری فیس کی شپمنٹ معلوم نہیں",
+    "Delivery fees kis shipment ki hai, maloom nahi"
   ],
   "workspace.dashboard.rules.feeNotAttributable.description": [
     "A missing fee breakdown prevents attribution to this shipment.",
@@ -2981,13 +2981,13 @@ const messages = {
   ],
   "workspace.dashboard.rules.overAllocatedSettlement.name": [
     "Overallocated settlement",
-    "ادائیگی سے زیادہ رقم بانٹی گئی",
-    "Adaigi se zyada raqam baanti gayi"
+    "ادائیگی سے زیادہ رقم شپمنٹس کے نام درج ہوئی",
+    "Adaigi se zyada raqam shipments ke naam darj hui"
   ],
   "workspace.dashboard.rules.overAllocatedSettlement.description": [
     "Allocations exceed the net settlement amount.",
-    "بانٹی گئی رقم خالص ادائیگی سے زیادہ ہے۔",
-    "Baanti gayi raqam khalis adaigi se zyada hai."
+    "شپمنٹس کے نام درج رقم خالص ادائیگی سے زیادہ ہے۔",
+    "Shipments ke naam darj raqam khalis adaigi se zyada hai."
   ],
   "workspace.dashboard.rules.overdueSettlement.name": [
     "Overdue settlement",
@@ -3011,8 +3011,8 @@ const messages = {
   ],
   "workspace.dashboard.rules.partialSettlement.name": [
     "Partial settlement",
-    "جزوی ادائیگی",
-    "Juzwi adaigi"
+    "رقم کا کچھ حصہ ادا ہوا",
+    "Raqam ka kuch hissa ada hua"
   ],
   "workspace.dashboard.rules.partialSettlement.description": [
     "Verified payments cover only part of the expected receivable.",
@@ -3046,18 +3046,18 @@ const messages = {
   ],
   "workspace.dashboard.rules.settlementArithmeticMismatch.description": [
     "The recorded net payout differs from the calculated total.",
-    "درج خالص ادائیگی حساب کی کل رقم سے الگ ہے۔",
-    "Darj khalis adaigi hisaab ki kul raqam se alag hai."
+    "ریکارڈ میں درج خالص ادائیگی اور حساب سے نکلی کل رقم میں فرق ہے۔",
+    "Record mein darj khalis adaigi aur hisaab se nikli kul raqam mein farq hai."
   ],
   "workspace.dashboard.rules.unallocatedSettlement.name": [
     "Unallocated settlement",
-    "ادائیگی کی تقسیم باقی",
-    "Adaigi ki taqseem baqi"
+    "ادائیگی کو شپمنٹس سے ملانا باقی ہے",
+    "Adaigi ko shipments se milana baqi hai"
   ],
   "workspace.dashboard.rules.unallocatedSettlement.description": [
     "Part of the settlement remains unallocated.",
-    "ادائیگی کا کچھ حصہ بانٹنا باقی ہے۔",
-    "Adaigi ka kuch hissa baantna baqi hai."
+    "ادائیگی کا کچھ حصہ ابھی کسی شپمنٹ کے نام درج نہیں ہوا۔",
+    "Adaigi ka kuch hissa abhi kisi shipment ke naam darj nahi hua."
   ],
   "workspace.dashboard.rules.unexpectedPaymentOnNonDelivered.name": [
     "Payment on undelivered parcel",
@@ -3076,13 +3076,13 @@ const messages = {
   ],
   "workspace.dashboard.rules.unknownStatus.description": [
     "The courier status could not be recognized.",
-    "کوریئر کی دی ہوئی حالت سمجھ نہیں آئی۔",
-    "Courier ki di hui haalat samajh nahi aayi."
+    "کوریئر کا دیا ہوا اسٹیٹس پہچانا نہیں جا سکا۔",
+    "Courier ka diya hua status pehchana nahi ja saka."
   ],
   "workspace.dashboard.rules.unmatchedAllocation.name": [
     "Unmatched allocation",
-    "حصہ نہیں ملا",
-    "Hissa nahi mila"
+    "رقم کا حصہ کسی شپمنٹ سے نہیں ملا",
+    "Raqam ka hissa kisi shipment se nahi mila"
   ],
   "workspace.dashboard.rules.unmatchedAllocation.description": [
     "The allocation could not be applied to a shipment.",
@@ -3091,8 +3091,8 @@ const messages = {
   ],
   "workspace.dashboard.rules.unmatchedOrder.name": [
     "Unmatched order",
-    "آرڈر کا جوڑ نہیں ملا",
-    "Order ka jor nahi mila"
+    "آرڈر کی شپمنٹ نہیں ملی",
+    "Order ki shipment nahi mili"
   ],
   "workspace.dashboard.rules.unmatchedOrder.description": [
     "The order has no matching valid shipment.",
@@ -3101,8 +3101,8 @@ const messages = {
   ],
   "workspace.dashboard.rules.unmatchedShipment.name": [
     "Unmatched shipment",
-    "شپمنٹ کا جوڑ نہیں ملا",
-    "Shipment ka jor nahi mila"
+    "شپمنٹ کا آرڈر نہیں ملا",
+    "Shipment ka order nahi mila"
   ],
   "workspace.dashboard.rules.unmatchedShipment.description": [
     "The shipment references an order missing from the valid input.",
@@ -3136,8 +3136,8 @@ const messages = {
   ],
   "workspace.dashboard.rules.ch05.name": [
     "Unsupported weight surcharge",
-    "وزن کا اضافی چارج بغیر ثبوت",
-    "Wazan ka izafi charge baghair saboot"
+    "وزن کے ثبوت کے بغیر اضافی چارج",
+    "Wazan ke saboot ke baghair izafi charge"
   ],
   "workspace.dashboard.rules.fallbackName": [
     "Exception flagged",
@@ -3211,8 +3211,8 @@ const messages = {
   ],
   "workspace.dashboard.adapter.settlement.outstandingReceivables": [
     "Outstanding receivables",
-    "وصول ہونے والی بقایا رقم",
-    "Wasool hone wali baqaya raqam"
+    "ابھی وصول کی جانے والی رقم",
+    "Abhi kitni raqam leni hai"
   ],
   "workspace.dashboard.adapter.settlement.overpaid": [
     "Overpaid",
@@ -3226,8 +3226,8 @@ const messages = {
   ],
   "workspace.dashboard.adapter.settlement.statusCounts": [
     "Shipment status counts · Settled {settled} · Partially settled {partial} · Oversettled {oversettled} · Unsettled {unsettled} · Overdue {overdue} · Not due {notDue} · Unknown/NA {unknown}",
-    "شپمنٹس کی تعداد · چکتا {settled} · جزوی {partial} · زیادہ ادا {oversettled} · باقی {unsettled} · وقت گزر گیا {overdue} · وقت باقی {notDue} · معلوم یا لاگو نہیں {unknown}",
-    "Shipments ki tadaad · Chukta {settled} · Juzwi {partial} · Zyada ada {oversettled} · Baqi {unsettled} · Waqt guzar gaya {overdue} · Waqt baqi {notDue} · Maloom ya lagu nahi {unknown}"
+    "شپمنٹس کی تعداد · مکمل ادائیگی {settled} · کچھ رقم ادا ہوئی {partial} · زیادہ ادائیگی {oversettled} · ادائیگی باقی {unsettled} · تاریخ گزر گئی {overdue} · تاریخ ابھی نہیں آئی {notDue} · معلوم نہیں یا لاگو نہیں {unknown}",
+    "Shipments ki tadaad · Poori adaigi {settled} · Kuch raqam ada hui {partial} · Zyada adaigi {oversettled} · Adaigi baqi {unsettled} · Tareekh guzar gayi {overdue} · Tareekh abhi nahi aayi {notDue} · Maloom nahi ya lagu nahi {unknown}"
   ],
   "workspace.dashboard.adapter.findings.fallbackTitle": [
     "Exception flagged",
@@ -3261,8 +3261,8 @@ const messages = {
   ],
   "workspace.dashboard.adapter.rtoDefinitionLive": [
     "Live RTO metrics are derived from shipment statuses in the analyzed run. Returned/RTO rows are compared to resolved rows where available.",
-    "اصل RTO اس جانچ میں شپمنٹس کی حالت سے نکلتا ہے۔ جہاں ممکن ہو واپسی یا RTO کی قطاریں ان قطاروں سے ملاتے ہیں جن کا فیصلہ ہو گیا۔",
-    "Asal RTO is jaanch mein shipments ki haalat se nikalta hai. Jahan mumkin ho wapsi ya RTO ki rows un rows se milate hain jin ka faisla ho gaya."
+    "اصل ڈیٹا میں RTO کا حساب اسی جانچ کی شپمنٹس کے اسٹیٹس سے ہوتا ہے۔ جہاں ریکارڈ موجود ہو، واپس آنے والے پارسلوں (RTO) کا موازنہ ان تمام پارسلوں سے ہوتا ہے جو ڈیلیور ہو چکے ہیں یا واپس آ گئے ہیں۔",
+    "Asal data mein RTO ka hisaab isi jaanch ki shipments ke status se hota hai. Jahan record mojood ho, wapas aane walay parcel (RTO) un tamam parcel se milaye jate hain jo deliver ho gaye ya wapas aa gaye."
   ],
   "workspace.dashboard.adapter.costDefinitionLive": [
     "Live cost figures are derived from charged delivery/fee fields present in the analyzed run.",
@@ -3386,8 +3386,8 @@ const messages = {
   ],
   "workspace.views.helpView.intro": [
     "Find answers to common questions about Marginovia, reconciliation, and using the workspace effectively.",
-    "Marginovia، حساب ملانے اور کام کی جگہ کے بہتر استعمال پر عام سوالوں کے جواب دیکھیں۔",
-    "Marginovia, hisaab milane aur kaam ki jagah ke behtar istemal par aam sawalon ke jawab dekhein."
+    "Marginovia، حساب ملانے اور ورک اسپیس کے بہتر استعمال پر عام سوالوں کے جواب دیکھیں۔",
+    "Marginovia, hisaab milane aur workspace ke behtar istemal par aam sawalon ke jawab dekhein."
   ],
   "workspace.views.helpView.knowledgeBase": [
     "Knowledge Base",
@@ -3466,8 +3466,8 @@ const messages = {
   ],
   "workspace.views.helpView.prototypeWorkspace": [
     "Prototype workspace",
-    "کام کی جگہ کا نمونہ",
-    "Kaam ki jagah ka namoona"
+    "ورک اسپیس کا ڈیمو",
+    "Workspace ka demo"
   ],
   "workspace.views.helpView.platformStatusBody": [
     "Live results are produced by the deterministic engine for each selected run. No scheduled analysis or alerting service is running.",
@@ -3516,7 +3516,7 @@ const messages = {
   ],
   "workspace.views.helpView.articles[0].content[3]": [
     "Download summary, exception or settlement CSVs from the Reports screen or the Export button in the header.",
-    "رپورٹیں یا اوپر ڈاؤن لوڈ کے بٹن سے خلاصے، مسئلوں یا ادائیگی کی CSVs ڈاؤن لوڈ کریں۔",
+    "رپورٹیں یا اوپر ڈاؤن لوڈ کے بٹن سے خلاصے، مسائل یا ادائیگی کی CSVs ڈاؤن لوڈ کریں۔",
     "Reports ya upar download ke button se khulasay, maslon ya adaigi ki CSVs download karein."
   ],
   "workspace.views.helpView.articles[1].id": [
@@ -3666,8 +3666,8 @@ const messages = {
   ],
   "workspace.views.historyView.loadingRuns": [
     "Loading runs…",
-    "جانچ کھل رہی ہیں…",
-    "Jaanch khul rahi hain…"
+    "پچھلی جانچ کے نتائج کھل رہے ہیں…",
+    "Pichli jaanch ke nataij khul rahe hain…"
   ],
   "workspace.views.historyView.noRuns": [
     "No runs yet",
@@ -3751,7 +3751,7 @@ const messages = {
   ],
   "workspace.views.reportsView.exportButtons.exceptions": [
     "Exceptions CSV",
-    "مسئلوں کی CSV",
+    "مسائل کی CSV",
     "Maslon ki CSV"
   ],
   "workspace.views.reportsView.exportButtons.settlements": [
@@ -3796,8 +3796,8 @@ const messages = {
   ],
   "workspace.views.reportsView.mappingPrefix": [
     "Mapping ",
-    "کالم کا جوڑ ",
-    "Column ka jor "
+    "کالم کی میپنگ ",
+    "Column mapping "
   ],
   "workspace.views.settingsView.accountTitle": [
     "Account",
@@ -3846,8 +3846,8 @@ const messages = {
   ],
   "workspace.views.settingsView.securityDescription": [
     "Authentication and access control for your workspace.",
-    "کام کی جگہ کے لیے پہچان کی تصدیق اور رسائی کی اجازت۔",
-    "Kaam ki jagah ke liye pehchan ki tasdeeq aur rasai ki ijazat."
+    "ورک اسپیس میں شناخت کی تصدیق اور رسائی کی اجازت۔",
+    "Workspace mein pehchan ki tasdeeq aur rasai ki ijazat."
   ],
   "workspace.views.settingsView.authentication": [
     "Authentication",
@@ -3886,8 +3886,8 @@ const messages = {
   ],
   "workspace.views.settingsView.endSessionDescription": [
     "Sign out of this workspace on this device.",
-    "اس ڈیوائس پر کام کی جگہ سے لاگ آؤٹ کریں۔",
-    "Is device par kaam ki jagah se logout karein."
+    "اس ڈیوائس پر ورک اسپیس سے لاگ آؤٹ کریں۔",
+    "Is device par workspace se logout karein."
   ],
   "workspace.views.settingsView.signOut": [
     "Sign out",
@@ -3896,8 +3896,8 @@ const messages = {
   ],
   "workspace.views.settingsView.workspaceTitle": [
     "Workspace",
-    "کام کی جگہ",
-    "Kaam ki jagah"
+    "ورک اسپیس",
+    "Workspace"
   ],
   "workspace.views.settingsView.workspaceDescription": [
     "Live service configuration for this prototype.",
@@ -3931,8 +3931,8 @@ const messages = {
   ],
   "workspace.views.settingsView.prototypeNotice": [
     "This academic prototype does not provide editable profile fields, notification preferences or a workspace reset. Analysis runs and uploaded evidence are stored by the API; retention and deletion policies are still pending.",
-    "اس تعلیمی نمونے میں پروفائل، اطلاعات کی پسند یا کام کی جگہ کو دوبارہ شروع کرنے کی سیٹنگ نہیں۔ API جانچ اور اپ لوڈ کیے ہوئے ثبوت رکھتی ہے۔ ڈیٹا رکھنے اور مٹانے کی پالیسی ابھی طے نہیں ہوئی۔",
-    "Is taleemi namoonay mein profile, ittilaat ki pasand ya kaam ki jagah ko dobara shuru karne ki setting nahi. API jaanch aur upload kiye hue saboot rakhti hai. Data rakhne aur mitane ki policy abhi tay nahi hui."
+    "اس تعلیمی نمونے میں پروفائل، اطلاعات کی پسند یا ورک اسپیس کو دوبارہ شروع کرنے کی سیٹنگ نہیں۔ API جانچ اور اپ لوڈ کیے ہوئے ثبوت رکھتی ہے۔ ڈیٹا رکھنے اور مٹانے کی پالیسی ابھی طے نہیں ہوئی۔",
+    "Is taleemi namoonay mein profile, ittilaat ki pasand ya workspace ko dobara shuru karne ki setting nahi. API jaanch aur upload kiye hue saboot rakhti hai. Data rakhne aur mitane ki policy abhi tay nahi hui."
   ],
   "workspace.views.settingsView.alertsNote": [
     "Run status alerts appear in the notification menu in the header.",
@@ -3966,8 +3966,8 @@ const messages = {
   ],
   "workspace.views.settlementsView.kpiLabels.outstandingReceivables": [
     "Outstanding receivables",
-    "وصول ہونے والی بقایا رقم",
-    "Wasool hone wali baqaya raqam"
+    "ابھی وصول کی جانے والی رقم",
+    "Abhi kitni raqam leni hai"
   ],
   "workspace.views.settlementsView.kpiLabels.provisionalDiscrepancyEstimate": [
     "Provisional discrepancy estimate",
@@ -3976,18 +3976,18 @@ const messages = {
   ],
   "workspace.views.settlementsView.kpiLabels.netAdjustments": [
     "Net adjustments",
-    "خالص تبدیلیاں",
-    "Khalis tabdeeliyan"
+    "خالص ایڈجسٹمنٹ",
+    "Khalis adjustment"
   ],
   "workspace.views.settlementsView.kpiLabels.allocatedAdjustments": [
     "Allocated adjustments",
-    "بانٹی گئی تبدیلیاں",
-    "Baanti gayi tabdeeliyan"
+    "شپمنٹس کے نام درج ایڈجسٹمنٹ",
+    "Shipments ke naam darj adjustments"
   ],
   "workspace.views.settlementsView.kpiLabels.unallocatedAdjustments": [
     "Unallocated adjustments",
-    "بنا تقسیم کی تبدیلیاں",
-    "Bina taqseem ki tabdeeliyan"
+    "ایڈجسٹمنٹ جو کسی شپمنٹ کے نام درج نہیں ہوئیں",
+    "Adjustments jo kisi shipment ke naam darj nahi huin"
   ],
   "workspace.views.settlementsView.kpiLabels.verifiedPaymentsUndelivered": [
     "Verified payments on undelivered shipments",
@@ -4031,13 +4031,13 @@ const messages = {
   ],
   "workspace.views.uploadView.requirementsBeforeCode": [
     "Uploaded files must contain a ",
-    "اپ لوڈ کی ہوئی فائلیں میں ",
-    "Upload ki hui files mein "
+    "اپ لوڈ کی گئی فائلوں میں ",
+    "Upload ki gayi files mein "
   ],
   "workspace.views.uploadView.requirementsAfterCode": [
     " that matches your verified account (case-insensitive). Required: Orders, Shipments, Settlements. Optional: Allocations.",
-    " آپ کے تصدیق شدہ اکاؤنٹ سے ملنا چاہیے۔ بڑے چھوٹے حرف کا فرق نہیں۔ آرڈرز، شپمنٹس اور سیٹلمنٹس ضروری ہیں۔ ایلوکیشنز ضروری نہیں۔",
-    " aap ke tasdeeq shuda account se milna chahiye. Baray chhotay harf ka farq nahi. Orders, Shipments aur Settlements zaroori hain. Allocations zaroori nahi."
+    " آپ کے تصدیق شدہ اکاؤنٹ سے ملنا چاہیے۔ انگریزی کے بڑے یا چھوٹے حروف سے فرق نہیں پڑتا۔ Orders، Shipments اور Settlements ضروری ہیں۔ Allocations ضروری نہیں۔",
+    " aap ke tasdeeq shuda account se milna chahiye. Baray ya chhotay harf se farq nahi parta. Orders, Shipments aur Settlements zaroori hain. Allocations zaroori nahi."
   ],
   "workspace.views.uploadView.uploadErrorTitle": [
     "Upload error",
@@ -4256,8 +4256,8 @@ const messages = {
   ],
   "freight.nav.items[0]": [
     "Import",
-    "ڈیٹا لائیں",
-    "Data laayein"
+    "امپورٹ",
+    "Import"
   ],
   "freight.nav.items[1]": [
     "Dashboard",
@@ -4361,8 +4361,8 @@ const messages = {
   ],
   "freight.format.findingLabels.UNDERBILLING": [
     "Underbilling",
-    "کم بل بنانا",
-    "Kam bill banana"
+    "کم رقم کا بل بنا",
+    "Kam raqam ka bill bana"
   ],
   "freight.format.findingLabels.EXCESS_SUPPLIER_COST": [
     "Excess supplier charges",
@@ -4376,13 +4376,13 @@ const messages = {
   ],
   "freight.format.findingLabels.UNBILLED_REIMBURSEMENT": [
     "Unbilled reimbursements",
-    "واپس لینے والے خرچے جن کا بل نہیں بنا",
-    "Wapas lene walay kharchay jin ka bill nahi bana"
+    "قابل واپسی اخراجات جن کا بل نہیں بنا",
+    "Woh kharchay jo wapas lene hain magar bill mein shamil nahi hue"
   ],
   "freight.format.findingLabels.DUPLICATE_SUPPLIER_INVOICE": [
     "Duplicate supplier invoices",
-    "سپلائر کے دہرائے گئے بل",
-    "Supplier ke dohraye gaye bill"
+    "سپلائر کے بل ایک سے زیادہ بار درج ہوئے",
+    "Supplier ke bill ek se zyada baar darj hue"
   ],
   "freight.format.findingLabels.NEGATIVE_JOB_MARGIN": [
     "Negative job margin",
@@ -4391,18 +4391,18 @@ const messages = {
   ],
   "freight.format.dueStatusLabels.SETTLED": [
     "Settled",
-    "ادائیگی پوری ہوئی",
-    "Adaigi poori hui"
+    "مکمل ادائیگی ہو گئی",
+    "Poori adaigi ho gayi"
   ],
   "freight.format.dueStatusLabels.OVERDUE": [
     "Overdue",
-    "وقت گزر گیا",
-    "Waqt guzar gaya"
+    "ادائیگی کی تاریخ گزر گئی",
+    "Adaigi ki tareekh guzar gayi"
   ],
   "freight.format.dueStatusLabels.NOT_DUE": [
     "Not yet due",
-    "ابھی وقت باقی ہے",
-    "Abhi waqt baqi hai"
+    "ادائیگی کی تاریخ ابھی نہیں آئی",
+    "Adaigi ki tareekh abhi nahi aayi"
   ],
   "freight.format.dueStatusLabels.DUE_TODAY": [
     "Due today",
@@ -4411,8 +4411,8 @@ const messages = {
   ],
   "freight.format.dueStatusLabels.UNKNOWN_DUE_DATE": [
     "Due date unknown",
-    "ادائیگی کی تاریخ معلوم نہیں",
-    "Adaigi ki tareekh maloom nahi"
+    "ادائیگی کی مقررہ تاریخ معلوم نہیں",
+    "Adaigi ki muqarrara tareekh maloom nahi"
   ],
   "freight.format.reliabilityLabels.RELIABLE": [
     "Complete",
@@ -4706,13 +4706,13 @@ const messages = {
   ],
   "freight.dashboard.emptyDescription": [
     "Explore sample freight data to see the dashboard, or import your own CSV files.",
-    "ڈیش‌بورڈ کے لیے فریٹ کا نمونہ دیکھیں یا اپنی CSV فائلیں لائیں۔",
-    "Dashboard ke liye freight ka namoona dekhein ya apni CSV files laayein."
+    "ڈیش بورڈ دیکھنے کے لیے فریٹ کا نمونہ ڈیٹا کھولیں یا اپنی CSV فائلیں امپورٹ کریں۔",
+    "Dashboard dekhne ke liye freight ka sample data kholein ya apni CSV files import karein."
   ],
   "freight.dashboard.importCsv": [
     "Import CSV files",
-    "CSV فائلیں لائیں",
-    "CSV files laayein"
+    "CSV فائلیں امپورٹ کریں",
+    "CSV files import karein"
   ],
   "freight.dashboard.title": [
     "Freight financial overview",
@@ -4726,8 +4726,8 @@ const messages = {
   ],
   "freight.dashboard.recordedNote": [
     "Recorded figures include accepted records only. Comparable-job profitability is shown separately where noted.",
-    "درج اعداد و شمار میں صرف قبول شدہ ریکارڈ ہیں۔ جہاں لکھا ہے وہاں مقابلے والی جابز کا منافع الگ ہے۔",
-    "Darj aankron mein sirf qabool shuda record hain. Jahan likha hai wahan muqablay wali jobs ka munafa alag hai."
+    "صرف قبول کیے گئے ریکارڈ کی رقمیں دکھائی گئی ہیں۔ جن جابز کا موازنہ ممکن ہے، ان کا منافع جہاں بتایا گیا ہے وہاں الگ دکھایا گیا ہے۔",
+    "Sirf qabool kiye gaye record ki raqmein dikhayi hain. Jahan likha hai wahan un jobs ka munafa alag hai jin ka muqabla ho sakta hai."
   ],
   "freight.dashboard.balancesHeading": [
     "Portfolio outstanding balances",
@@ -4736,23 +4736,23 @@ const messages = {
   ],
   "freight.dashboard.receivables": [
     "Outstanding receivables",
-    "وصول ہونے والی بقایا رقم",
-    "Wasool hone wali baqaya raqam"
+    "ابھی وصول کی جانے والی رقم",
+    "Abhi kitni raqam leni hai"
   ],
   "freight.dashboard.payables": [
     "Outstanding payables",
-    "ادا کرنے والی بقایا رقم",
-    "Ada karne wali baqaya raqam"
+    "ابھی ادا کی جانے والی رقم",
+    "Abhi kitni raqam deni hai"
   ],
   "freight.dashboard.balancesPartial": [
     "Provisional totals from accepted records. Incomplete data may affect these balances.",
-    "قبول شدہ ریکارڈ کے ابتدائی جوڑ۔ ادھورا ڈیٹا بقایا پر اثر ڈال سکتا ہے۔",
-    "Qabool shuda record ke ibtidai jor. Adhoora data baqaya par asar dal sakta hai."
+    "یہ ابتدائی رقمیں قبول کیے گئے ریکارڈ سے نکالی گئی ہیں۔ ادھورے ڈیٹا سے بقایا بدل سکتا ہے۔",
+    "Yeh ibtidai raqmein qabool kiye gaye record se nikali gayi hain. Adhooray data se baqaya badal sakta hai."
   ],
   "freight.dashboard.balancesComplete": [
     "Totals reflect accepted records through the analysis date.",
-    "جوڑ میں جانچ کی تاریخ تک کے قبول شدہ ریکارڈ ہیں۔",
-    "Jor mein jaanch ki tareekh tak ke qabool shuda record hain."
+    "کل رقموں میں جانچ کی تاریخ تک کے قبول کیے گئے ریکارڈ شامل ہیں۔",
+    "Kul raqmon mein jaanch ki tareekh tak ke qabool kiye gaye record shamil hain."
   ],
   "freight.dashboard.reviewJobs": [
     "Review jobs",
@@ -4781,8 +4781,8 @@ const messages = {
   ],
   "freight.dashboard.kpi.grossAdverse": [
     "Gross adverse variance",
-    "منفی فرق کا کل جوڑ",
-    "Manfi farq ka kul jor"
+    "صرف منفی فرق کا مجموعہ",
+    "Sirf manfi farq ka kul hisaab"
   ],
   "freight.dashboard.kpi.grossAdverseContext": [
     "Unfavourable differences only",
@@ -4821,8 +4821,8 @@ const messages = {
   ],
   "freight.dashboard.kpi.reviewItemsNote": [
     "Candidates for review, not confirmed losses.",
-    "چیک کرنا باقی ہے۔ نقصان کی تصدیق نہیں ہوئی۔",
-    "Check karna baqi hai. Nuqsan ki tasdeeq nahi hui."
+    "ان انٹریوں کی جانچ باقی ہے۔ نقصان کی تصدیق نہیں ہوئی۔",
+    "Yeh entries abhi check karni hain. Nuqsan ki tasdeeq nahi hui."
   ],
   "freight.dashboard.completeness.heading": [
     "{complete} of {total} jobs have complete records",
@@ -4831,8 +4831,8 @@ const messages = {
   ],
   "freight.dashboard.completeness.footnote": [
     "Jobs with missing records are marked provisional in the job list.",
-    "ادھورے ریکارڈ والی جابز پر فہرست میں ابتدائی لکھا ہے۔",
-    "Adhooray record wali jobs par fehrist mein ibtidai likha hai."
+    "فہرست میں جن جابز کا ریکارڈ ادھورا ہے، ان کے نتائج کو ابتدائی کہا گیا ہے۔",
+    "List mein jin jobs ka record adhoora hai un ke nataij ko ibtidai kaha gaya hai."
   ],
   "freight.dashboard.completeness.seeDataChecks": [
     "See data checks",
@@ -4911,13 +4911,13 @@ const messages = {
   ],
   "freight.dashboard.comparison.grossAdverse": [
     "Gross adverse variance",
-    "منفی فرق کا کل جوڑ",
-    "Manfi farq ka kul jor"
+    "صرف منفی فرق کا مجموعہ",
+    "Sirf manfi farq ka kul hisaab"
   ],
   "freight.dashboard.comparison.favourableVariance": [
     "Favourable variance",
-    "فائدے کا فرق",
-    "Faiday ka farq"
+    "مثبت فرق",
+    "Faiday mein jane wala farq"
   ],
   "freight.dashboard.comparison.portfolioRevenueCost": [
     "Portfolio-wide billed revenue / direct cost",
@@ -5026,13 +5026,13 @@ const messages = {
   ],
   "freight.import.heading": [
     "Load freight data",
-    "فریٹ کا ڈیٹا لائیں",
-    "Freight ka data laayein"
+    "فریٹ کا ڈیٹا کھولیں",
+    "Freight ka data kholein"
   ],
   "freight.import.intro": [
     "Explore the built-in sample for a quick demo, or import your own synthetic CSV files below. Files stay in this browser.",
-    "فوری ڈیمو کے لیے نمونہ دیکھیں یا نیچے اپنی فرضی CSV فائلیں لائیں۔ فائلیں اسی براؤزر میں رہتی ہیں۔",
-    "Fori demo ke liye namoona dekhein ya neeche apni farzi CSV files laayein. Files isi browser mein rehti hain."
+    "ڈیمو کے لیے یہاں دیا گیا نمونہ دیکھیں یا نیچے اپنی فرضی CSV فائلیں امپورٹ کریں۔ فائلیں اسی براؤزر میں رہتی ہیں۔",
+    "Demo ke liye yahan diya gaya sample dekhein ya neeche apni farzi CSV files import karein. Files isi browser mein rehti hain."
   ],
   "freight.import.sampleEyebrow": [
     "Sample exploration",
@@ -5046,8 +5046,8 @@ const messages = {
   ],
   "freight.import.sampleBody": [
     "Loads the built-in demo dataset and analysis date. No CSV upload needed.",
-    "ڈیمو کا ڈیٹا اور جانچ کی تاریخ کھلتی ہے۔ CSV اپ لوڈ ضروری نہیں۔",
-    "Demo ka data aur jaanch ki tareekh khulti hai. CSV upload zaroori nahi."
+    "ڈیمو کا ڈیٹا اور جانچ کی تاریخ خود بخود آ جائیں گے۔ CSV فائل اپ لوڈ کرنے کی ضرورت نہیں۔",
+    "Demo ka data aur jaanch ki tareekh khud aa jayein ge. CSV file upload karne ki zaroorat nahi."
   ],
   "freight.import.sampleButton": [
     "Explore sample data",
@@ -5056,13 +5056,13 @@ const messages = {
   ],
   "freight.import.manualEyebrow": [
     "Manual import",
-    "خود فائلیں لائیں",
-    "Khud files laayein"
+    "اپنی فائلیں منتخب کریں",
+    "Apni files chunein"
   ],
   "freight.import.manualHeading": [
     "Import synthetic CSV files",
-    "فرضی CSV فائلیں لائیں",
-    "Farzi CSV files laayein"
+    "فرضی ڈیٹا والی CSV فائلیں امپورٹ کریں",
+    "Farzi data wali CSV files import karein"
   ],
   "freight.import.manualBody": [
     "Use this for your own test files. Choose the three CSV files below, then run the checks.",
@@ -5111,8 +5111,8 @@ const messages = {
   ],
   "freight.import.downloadTemplate": [
     "Download template",
-    "نمونہ ڈاؤن لوڈ کریں",
-    "Namoona download karein"
+    "فائل کا نمونہ ڈاؤن لوڈ کریں",
+    "File ka template download karein"
   ],
   "freight.import.expectedName": [
     "Expected name: {name}",
@@ -5126,8 +5126,8 @@ const messages = {
   ],
   "freight.import.checkData": [
     "Check data and analyse",
-    "ڈیٹا چیک کریں اور تجزیہ کریں",
-    "Data check karein aur tajziya karein"
+    "ڈیٹا چیک کریں اور تجزیہ چلائیں",
+    "Data check karein aur tajziya chalayein"
   ],
   "freight.import.startOver": [
     "Start over",
@@ -5151,13 +5151,13 @@ const messages = {
   ],
   "freight.import.emptyWithFilesDescription": [
     "Choose Check data and analyse when you are ready.",
-    "تیار ہوں تو ڈیٹا چیک کریں اور تجزیہ کریں چنیں۔",
-    "Tayyar hon to data check karein aur tajziya karein chunein."
+    "تیار ہوں تو «ڈیٹا چیک کریں اور تجزیہ چلائیں» پر کلک کریں۔",
+    "Tayyar hon to “Data check karein aur tajziya chalayein” par click karein."
   ],
   "freight.import.emptyNoFilesDescription": [
     "Explore the built-in sample data above, or choose your own CSV files in Manual import.",
-    "اوپر نمونہ دیکھیں یا خود فائلیں لائیں میں اپنی CSV فائلیں چنیں۔",
-    "Upar namoona dekhein ya khud files laayein mein apni CSV files chunein."
+    "اوپر دیا گیا نمونہ دیکھیں یا «اپنی فائلیں منتخب کریں» میں CSV فائلیں چنیں۔",
+    "Upar diya gaya sample dekhein ya “Apni files chunein” mein apni CSV files chunein."
   ],
   "freight.import.notesHeading": [
     "Before you start",
@@ -5201,8 +5201,8 @@ const messages = {
   ],
   "freight.jobs.goToImport": [
     "Go to import",
-    "ڈیٹا لائیں پر جائیں",
-    "Data laayein par jayein"
+    "امپورٹ پر جائیں",
+    "Import par jayein"
   ],
   "freight.jobs.heading": [
     "Jobs",
@@ -5216,8 +5216,8 @@ const messages = {
   ],
   "freight.jobs.ariaFilter": [
     "Filter jobs",
-    "جابز چھانٹیں",
-    "Jobs chhaantein"
+    "جابز فلٹر کریں",
+    "Jobs filter karein"
   ],
   "freight.jobs.jobReferenceLabel": [
     "Job reference",
@@ -5596,8 +5596,8 @@ const messages = {
   ],
   "freight.findings.goToImport": [
     "Go to import",
-    "ڈیٹا لائیں پر جائیں",
-    "Data laayein par jayein"
+    "امپورٹ پر جائیں",
+    "Import par jayein"
   ],
   "freight.findings.ariaTablist": [
     "Review sections",
@@ -5631,8 +5631,8 @@ const messages = {
   ],
   "freight.findings.ariaFilterReview": [
     "Filter review items",
-    "جانچ والی انٹریاں چھانٹیں",
-    "Jaanch wali entries chhaantein"
+    "جانچ کے لیے منتخب انٹریاں فلٹر کریں",
+    "Jaanch wali entries filter karein"
   ],
   "freight.findings.jobOrReference": [
     "Job or reference",
@@ -5716,8 +5716,8 @@ const messages = {
   ],
   "freight.findings.ariaFilterChecks": [
     "Filter data checks",
-    "ڈیٹا کی جانچ چھانٹیں",
-    "Data ki jaanch chhaantein"
+    "ڈیٹا کی جانچ کے نتائج فلٹر کریں",
+    "Data ki jaanch ke nataij filter karein"
   ],
   "freight.findings.resultLabel": [
     "Result",
@@ -5811,8 +5811,8 @@ const messages = {
   ],
   "freight.viewModels.signals.negativeProfit": [
     "Negative profit",
-    "منفی منافع",
-    "Manfi munafa"
+    "حساب میں منافع منفی ہے",
+    "Hisaab mein munafa manfi hai"
   ],
   "freight.viewModels.signals.noProfit": [
     "No profit",
@@ -5986,13 +5986,13 @@ const messages = {
   ],
   "metadata./app.title": [
     "Marginovia workspace",
-    "Marginovia میں کام کی جگہ",
-    "Marginovia mein kaam ki jagah"
+    "Marginovia ورک اسپیس",
+    "Marginovia workspace"
   ],
   "metadata./demo.title": [
     "Sample reconciliation report — Marginovia",
-    "حساب ملانے کی نمونے کی رپورٹ — Marginovia",
-    "Hisaab milane ki namoonay ki report — Marginovia"
+    "حساب ملانے کی نمونہ رپورٹ — Marginovia",
+    "Hisaab milane ki sample report — Marginovia"
   ],
   "metadata./demo.description": [
     "A synthetic e-commerce reconciliation report showing provisional findings, outstanding balances and sample source references.",
