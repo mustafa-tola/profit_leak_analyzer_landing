@@ -1,6 +1,7 @@
 import { LOCALES } from '../i18n/locales';
 import { useLocale } from '../i18n/localeContext';
 import { isPublishedLocale } from '../i18n/translations';
+import { useTranslation } from '../i18n/useTranslation';
 
 /**
  * Plain-language language selector for the footer.
@@ -11,14 +12,16 @@ import { isPublishedLocale } from '../i18n/translations';
  */
 export function LanguageSelector() {
   const { locale, setLocale } = useLocale();
+  const t = useTranslation();
 
   return (
     <div className="flex flex-col gap-1.5">
       <label htmlFor="language-select" className="text-xs font-medium text-muted">
-        Language
+        {t('footer.languageLabel')}
       </label>
       <select
         id="language-select"
+        data-locale-ui="language"
         value={locale}
         aria-describedby="language-help"
         onChange={(event) => setLocale(event.target.value)}
@@ -28,13 +31,13 @@ export function LanguageSelector() {
           const available = isPublishedLocale(option.code);
           return (
             <option key={option.code} value={option.code} disabled={!available}>
-              {available ? option.englishName : `${option.englishName} (coming soon)`}
+              {available ? option.englishName : `${option.englishName}${t('footer.languageComingSoon')}`}
             </option>
           );
         })}
       </select>
       <p id="language-help" className="text-xs text-muted">
-        More languages coming soon.
+        {t('footer.languageHelp')}
       </p>
     </div>
   );

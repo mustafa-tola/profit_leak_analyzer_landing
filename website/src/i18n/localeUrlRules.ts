@@ -28,22 +28,29 @@ export function canonicalUrlFor(route: PublicRoute, locale: LocaleCode = DEFAULT
   return `${SITE_ORIGIN}${localizedPath(route.path, locale)}`;
 }
 
-/** Intersects a caller-supplied list with the actual published-catalog approval gate. */
-function approvedLocales(locales: readonly LocaleCode[] = publishedLocales()): LocaleCode[] {
-  const approved = publishedLocales();
+/**
+ * Intersects a caller-supplied list with the approved catalog set.
+ * `approved` defaults to the production approval gate and can be injected in
+ * tests to simulate future approvals without mutating global registries.
+ */
+function approvedLocales(
+  locales: readonly LocaleCode[] = publishedLocales(),
+  approved: readonly LocaleCode[] = publishedLocales(),
+): LocaleCode[] {
   return locales.filter((code) => approved.includes(code));
 }
 
-/** One x-default plus one alternate per published locale; never unapproved ones. */
+/** One x-default plus one alternate per approved locale; never unapproved ones. */
 export function hreflangAlternatesFor(
   route: PublicRoute,
   locales: readonly LocaleCode[] = publishedLocales(),
+  approved: readonly LocaleCode[] = publishedLocales(),
 ): HreflangAlternate[] {
   return [
     { hreflang: X_DEFAULT, href: `${SITE_ORIGIN}${route.path}` },
-    ...approvedLocales(locales).flatMap((code) => {
+    ...approvedLocales(locales, approved).flatMap((code) => {
       const definition = getLocaleDefinition(code);
-      if (!definition || definition.status !== 'published') return [];
+      if (!definition) return [];
       return [{ hreflang: definition.htmlLang, href: canonicalUrlFor(route, code) }];
     }),
   ];
@@ -53,15 +60,16 @@ export function buildLocaleMetadata(
   route: PublicRoute,
   locale: LocaleCode = DEFAULT_LOCALE,
   locales: readonly LocaleCode[] = publishedLocales(),
+  approved: readonly LocaleCode[] = publishedLocales(),
 ): DocumentMetadata {
   const base = buildPublicMetadata(route);
-  const allowed = approvedLocales(locales);
+  const allowed = approvedLocales(locales, approved);
   const effectiveLocale = allowed.includes(locale) ? locale : DEFAULT_LOCALE;
   const canonical = canonicalUrlFor(route, effectiveLocale);
   return {
     ...base,
     canonical,
-    alternates: hreflangAlternatesFor(route, allowed),
+    alternates: hreflangAlternatesFor(route, allowed, approved),
     metas: base.metas.map((meta) => {
       if (meta.attr === 'property' && meta.key === 'og:url') return { ...meta, content: canonical };
       if (meta.attr === 'property' && meta.key === 'og:locale') {
@@ -72,8 +80,11 @@ export function buildLocaleMetadata(
   };
 }
 
-export function sitemapUrls(locales: readonly LocaleCode[] = publishedLocales()): string[] {
-  return approvedLocales(locales).flatMap((locale) =>
+export function sitemapUrls(
+  locales: readonly LocaleCode[] = publishedLocales(),
+  approved: readonly LocaleCode[] = publishedLocales(),
+): string[] {
+  return approvedLocales(locales, approved).flatMap((locale) =>
     PUBLIC_ROUTES.map((route) => canonicalUrlFor(route, locale)),
   );
 }
@@ -82,8 +93,9 @@ export function sitemapUrls(locales: readonly LocaleCode[] = publishedLocales())
 export function isPublishedLocalizedPath(
   pathname: string,
   locales: readonly LocaleCode[] = publishedLocales(),
+  approved: readonly LocaleCode[] = publishedLocales(),
 ): boolean {
-  for (const locale of approvedLocales(locales)) {
+  for (const locale of approvedLocales(locales, approved)) {
     if (locale === DEFAULT_LOCALE) continue;
     const prefix = `/${locale}`;
     if (pathname === prefix || pathname.startsWith(`${prefix}/`)) return true;

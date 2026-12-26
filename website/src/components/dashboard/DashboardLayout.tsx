@@ -7,12 +7,8 @@ import { RunAnalytics } from './RunAnalytics';
 import { SettlementBreakdown } from './SettlementBreakdown';
 import { CourierTable } from './CourierTable';
 import { FindingsList } from './FindingsList';
-import {
-  costDefinition as sampleCostDefinition,
-  rtoDefinition as sampleRtoDefinition,
-  sampleDashboardData,
-  type DashboardData,
-} from '../../data/dashboard';
+import { indexedKey, useTranslation, type Translate } from '../../i18n/useTranslation';
+import { sampleDashboardData, type DashboardData } from '../../data/dashboard';
 
 export type DashboardPreviewProps = {
   isDark: boolean;
@@ -34,9 +30,20 @@ export function DashboardLayout({
   screenshotId,
   findingsId,
 }: DashboardPreviewProps & Pick<React.ComponentProps<typeof ExpenseChart>, 'Layer' | 'status'>) {
+  const t = useTranslation();
   const live = data.source === 'live';
-  const rtoDefinition = data.rtoDefinition ?? sampleRtoDefinition;
-  const costDefinition = data.costDefinition ?? sampleCostDefinition;
+  const rtoDefinition = live
+    ? (data.rtoDefinition ?? t('workspace.dashboard.sample.rtoDefinition'))
+    : t('workspace.dashboard.sample.rtoDefinition');
+  const costDefinition = live
+    ? (data.costDefinition ?? t('workspace.dashboard.sample.costDefinition'))
+    : t('workspace.dashboard.sample.costDefinition');
+  const settlementSlices = live
+    ? data.settlementStatus
+    : data.settlementStatus.map((slice, index) => ({
+        ...slice,
+        label: t(indexedKey('workspace.dashboard.settlement.sampleSlices', index, '.label')),
+      }));
 
   return (
     <article id={screenshotId} className={`min-w-0 overflow-hidden rounded-[14px] border border-line bg-surface ${embedded ? 'shadow-soft' : 'shadow-lift ring-1 ring-white/10'}`}>
@@ -45,19 +52,17 @@ export function DashboardLayout({
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
               <h2 className="font-display text-lg font-semibold text-ink sm:text-xl">
-                Reconciliation overview
+                {t('workspace.dashboard.title')}
               </h2>
               {live && data.analysisQuality ? <QualityBadge quality={data.analysisQuality} /> : null}
-              <SampleBadge label={live ? (data.runId ? `Run ${data.runId.slice(0, 8)}` : 'Live run') : 'All figures are sample data'} />
+              <SampleBadge label={live ? (data.runId ? t('workspace.dashboard.badge.run', { run: data.runId.slice(0, 8) }) : t('workspace.dashboard.badge.liveRun')) : t('workspace.dashboard.badge.sampleData')} />
             </div>
             <p className="mt-1.5 max-w-3xl text-sm leading-relaxed text-muted">
-              {live
-                ? 'Verified amounts and evidence-backed exceptions for the selected analysis run. Provisional discrepancies require review before action.'
-                : 'A preview of the e-commerce reconciliation dashboard. All figures shown are sample data for illustration only.'}
+              {live ? t('workspace.dashboard.descriptionLive') : t('workspace.dashboard.descriptionSample')}
             </p>
             <div className="mt-3 flex flex-wrap items-center gap-2">
-              <MetaChip icon={<CalendarDays className="h-3.5 w-3.5" />} label={live ? (data.asOfDate ? `As of ${data.asOfDate}` : 'Live run') : 'Sep 2026 cohort'} />
-              <MetaChip icon={<Truck className="h-3.5 w-3.5" />} label={live ? (data.sellerId ? `Account ${data.sellerId}` : 'Business account') : 'All couriers'} />
+              <MetaChip icon={<CalendarDays className="h-3.5 w-3.5" />} label={live ? (data.asOfDate ? t('workspace.dashboard.meta.asOf', { date: data.asOfDate }) : t('workspace.dashboard.badge.liveRun')) : t('workspace.dashboard.meta.sampleCohort')} />
+              <MetaChip icon={<Truck className="h-3.5 w-3.5" />} label={live ? (data.sellerId ? t('workspace.dashboard.meta.account', { seller: data.sellerId }) : t('workspace.dashboard.meta.businessAccount')) : t('workspace.dashboard.meta.allCouriers')} />
             </div>
           </div>
           {live ? (
@@ -68,7 +73,7 @@ export function DashboardLayout({
                 className="inline-flex shrink-0 items-center gap-2 self-start rounded-[9px] action-fill px-3.5 py-2 text-sm font-semibold shadow-sm transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
               >
                 <Download className="h-4 w-4" />
-                Export summary CSV
+                {t('workspace.dashboard.exportSummaryCsv')}
               </button>
             ) : null
           ) : (
@@ -77,21 +82,24 @@ export function DashboardLayout({
               aria-hidden="true"
             >
               <Download className="h-4 w-4" />
-              Export report
+              {t('workspace.dashboard.exportReport')}
             </span>
           )}
         </div>
       </header>
 
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-line bg-canvas/40 px-4 py-2.5 text-xs sm:px-6">
-        <SignalDot tone={qualityTone(data.analysisQuality, live)} label="Data quality" value={qualityShortLabel(data.analysisQuality, live)} />
+        <SignalDot tone={qualityTone(data.analysisQuality, live)} label={t('workspace.dashboard.signals.dataQuality')} value={qualityShortLabel(data.analysisQuality, live, t)} />
         <SignalDot
           tone={(data.totalFindings ?? data.findings.length) > 0 ? 'warn' : 'good'}
-          label="Exceptions"
-          value={`${data.totalFindings ?? data.findings.length} total · ${data.findings.length} findings loaded`}
+          label={t('workspace.dashboard.signals.exceptions')}
+          value={t('workspace.dashboard.signals.exceptionsValue', {
+            total: data.totalFindings ?? data.findings.length,
+            loaded: data.findings.length,
+          })}
         />
-        <SignalDot tone={reconciliationTone(data.analysisQuality, data.findings.length, live)} label="Reconciliation" value={reconciliationLabel(data.analysisQuality, data.findings.length, live)} />
-        <span className="ml-auto hidden font-medium text-muted sm:inline">{live ? 'Evidence-backed view' : 'Illustrative sample'}</span>
+        <SignalDot tone={reconciliationTone(data.analysisQuality, data.findings.length, live)} label={t('workspace.dashboard.signals.reconciliation')} value={reconciliationLabel(data.analysisQuality, data.findings.length, live, t)} />
+        <span className="ms-auto hidden font-medium text-muted sm:inline">{live ? t('workspace.dashboard.signals.evidenceBackedView') : t('workspace.dashboard.signals.illustrativeSample')}</span>
       </div>
 
       {live && data.qualityMessage ? (
@@ -99,7 +107,7 @@ export function DashboardLayout({
           <p className="flex items-start gap-2 text-sm leading-relaxed">
             <Info className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
             <span>
-              <span className="font-semibold text-ink">{qualityLabel(data.analysisQuality)}:</span>{' '}
+              <span className="font-semibold text-ink">{qualityLabel(data.analysisQuality, t)}:</span>{' '}
               <span className="text-muted">{data.qualityMessage}</span>
             </span>
           </p>
@@ -111,8 +119,8 @@ export function DashboardLayout({
           <section aria-labelledby={live ? 'financial-heading-live' : 'financial-heading-sample'}>
             <SectionIntro
               id={live ? 'financial-heading-live' : 'financial-heading-sample'}
-              title="Financial overview"
-              description="Expected, verified, and outstanding amounts first; provisional discrepancies are shown separately."
+              title={t('workspace.dashboard.sections.financialOverview')}
+              description={t('workspace.dashboard.sections.financialOverviewDescription')}
             />
             <KpiRow items={data.kpis} />
           </section>
@@ -120,12 +128,12 @@ export function DashboardLayout({
           <section aria-labelledby={live ? 'settlement-heading-live' : 'settlement-heading-sample'}>
             <SectionIntro
               id={live ? 'settlement-heading-live' : 'settlement-heading-sample'}
-              title="Settlement health"
-              description="Shipment counts and settlement amounts for the selected cohort."
+              title={t('workspace.dashboard.sections.settlementHealth')}
+              description={t('workspace.dashboard.sections.settlementHealthDescription')}
             />
             <SettlementBreakdown
-              slices={data.settlementStatus}
-              label={data.settlementLabel}
+              slices={settlementSlices}
+              label={live ? data.settlementLabel : t('workspace.dashboard.sample.settlementLabel')}
               progress={data.settlementProgress}
             />
           </section>
@@ -134,8 +142,8 @@ export function DashboardLayout({
         <section aria-labelledby={live ? 'operations-heading-live' : 'operations-heading-sample'}>
           <SectionIntro
             id={live ? 'operations-heading-live' : 'operations-heading-sample'}
-            title="Operational insights"
-            description="Exception patterns and courier performance for the selected cohort."
+            title={t('workspace.dashboard.sections.operationalInsights')}
+            description={t('workspace.dashboard.sections.operationalInsightsDescription')}
           />
           <div className="grid min-w-0 items-start gap-4 sm:gap-5 xl:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
             {live ? (
@@ -150,37 +158,40 @@ export function DashboardLayout({
                 status={status}
                 isDark={isDark}
                 data={data.monthlyExpenses}
-                label={data.monthlyExpensesLabel}
-                sampleLabel="sample"
+                label={live ? data.monthlyExpensesLabel : t('workspace.dashboard.sample.monthlyExpensesLabel')}
+                sampleLabel={t('workspace.dashboard.chart.sampleLabel')}
               />
             )}
-            <CourierTable rows={data.courierComparison} label={data.courierComparisonLabel} />
+            <CourierTable
+              rows={data.courierComparison}
+              label={live ? data.courierComparisonLabel : t('workspace.dashboard.sample.courierComparisonLabel')}
+            />
           </div>
         </section>
 
         <section aria-labelledby={live ? 'exceptions-heading-live' : 'exceptions-heading-sample'}>
           <SectionIntro
             id={live ? 'exceptions-heading-live' : 'exceptions-heading-sample'}
-            title="Exceptions"
-            description="Review evidence-backed items in severity order before raising a claim."
+            title={t('workspace.dashboard.sections.exceptions')}
+            description={t('workspace.dashboard.sections.exceptionsDescription')}
           />
           <FindingsList
             items={data.findings}
             totalFindings={data.totalFindings ?? data.findings.length}
-            label={data.findingsLabel}
+            label={live ? data.findingsLabel : t('workspace.dashboard.findings.defaultLabel')}
             id={findingsId}
           />
         </section>
 
-        <aside aria-label="Metric definitions" className="rounded-[14px] border border-dashed border-line bg-surface p-4 sm:p-5">
-          <h3 className="font-display text-base font-semibold text-ink">How metrics are calculated</h3>
+        <aside aria-label={t('workspace.dashboard.metrics.aria')} className="rounded-[14px] border border-dashed border-line bg-surface p-4 sm:p-5">
+          <h3 className="font-display text-base font-semibold text-ink">{t('workspace.dashboard.metrics.title')}</h3>
           <dl className="mt-3 grid gap-4 text-sm leading-relaxed md:grid-cols-2">
             <div className="rounded-xl bg-canvas p-4 ring-1 ring-line/60">
-              <dt className="font-semibold text-ink">RTO rate</dt>
+              <dt className="font-semibold text-ink">{t('workspace.dashboard.metrics.rtoRate')}</dt>
               <dd className="mt-1 text-muted">{rtoDefinition}</dd>
             </div>
             <div className="rounded-xl bg-canvas p-4 ring-1 ring-line/60">
-              <dt className="font-semibold text-ink">Cost per delivered parcel</dt>
+              <dt className="font-semibold text-ink">{t('workspace.dashboard.metrics.costPerDeliveredParcel')}</dt>
               <dd className="mt-1 text-muted">{costDefinition}</dd>
             </div>
           </dl>
@@ -200,12 +211,12 @@ function qualityTone(quality?: string, live = true): SignalTone {
   return 'neutral';
 }
 
-function qualityShortLabel(quality?: string, live = true): string {
-  if (!live) return 'Sample cohort';
-  if (quality === 'CLEAN') return 'Complete';
-  if (quality === 'PARTIAL_DATA') return 'Partial';
-  if (quality === 'NO_VALID_SETTLEMENTS') return 'Evidence gap';
-  return quality ?? 'Pending';
+function qualityShortLabel(quality: string | undefined, live: boolean, t: Translate): string {
+  if (!live) return t('workspace.dashboard.qualityShort.sampleCohort');
+  if (quality === 'CLEAN') return t('workspace.dashboard.qualityShort.complete');
+  if (quality === 'PARTIAL_DATA') return t('workspace.dashboard.qualityShort.partial');
+  if (quality === 'NO_VALID_SETTLEMENTS') return t('workspace.dashboard.qualityShort.evidenceGap');
+  return quality ?? t('workspace.dashboard.qualityShort.pending');
 }
 
 function reconciliationTone(quality: string | undefined, findings: number, live: boolean): SignalTone {
@@ -215,11 +226,11 @@ function reconciliationTone(quality: string | undefined, findings: number, live:
   return 'warn';
 }
 
-function reconciliationLabel(quality: string | undefined, findings: number, live: boolean): string {
-  if (!live) return 'Preview only';
-  if (quality === 'NO_VALID_SETTLEMENTS') return 'Evidence gap';
-  if (quality === 'CLEAN' && findings === 0) return 'Ready to review';
-  return 'Review required';
+function reconciliationLabel(quality: string | undefined, findings: number, live: boolean, t: Translate): string {
+  if (!live) return t('workspace.dashboard.reconciliation.previewOnly');
+  if (quality === 'NO_VALID_SETTLEMENTS') return t('workspace.dashboard.reconciliation.evidenceGap');
+  if (quality === 'CLEAN' && findings === 0) return t('workspace.dashboard.reconciliation.readyToReview');
+  return t('workspace.dashboard.reconciliation.reviewRequired');
 }
 
 function SectionIntro({ id, title, description }: { id: string; title: string; description: string }) {
@@ -228,7 +239,7 @@ function SectionIntro({ id, title, description }: { id: string; title: string; d
       <h3 id={id} className="font-display text-base font-semibold text-ink sm:shrink-0 sm:text-lg">
         {title}
       </h3>
-      <p className="max-w-xl text-xs leading-relaxed text-muted sm:text-right sm:text-sm">{description}</p>
+      <p className="max-w-xl text-xs leading-relaxed text-muted sm:text-end sm:text-sm">{description}</p>
     </div>
   );
 }
@@ -249,11 +260,11 @@ function SignalDot({ tone, label, value }: { tone: SignalTone; label: string; va
   );
 }
 
-function qualityLabel(quality?: string): string {
-  if (quality === 'CLEAN') return 'Clean analysis';
-  if (quality === 'PARTIAL_DATA') return 'Partial data';
-  if (quality === 'NO_VALID_SETTLEMENTS') return 'No valid settlements';
-  return quality ?? 'Analysis status';
+function qualityLabel(quality: string | undefined, t: Translate): string {
+  if (quality === 'CLEAN') return t('workspace.dashboard.quality.clean');
+  if (quality === 'PARTIAL_DATA') return t('workspace.dashboard.quality.partial');
+  if (quality === 'NO_VALID_SETTLEMENTS') return t('workspace.dashboard.quality.evidenceGap');
+  return quality ?? t('workspace.dashboard.quality.analysisStatus');
 }
 
 function qualityMessageClass(quality?: string): string {
@@ -273,7 +284,7 @@ function QualityBadge({ quality }: { quality: string }) {
           ? 'border-danger/30 bg-danger-soft text-danger'
           : 'border-line bg-subtle text-muted';
   return (
-    <span className={`inline-flex max-w-full items-center rounded-full border px-2.5 py-1 text-xs font-semibold tracking-wide ${cls}`} title={qualityLabel(quality)}>
+    <span className={`inline-flex max-w-full items-center rounded-full border px-2.5 py-1 text-xs font-semibold tracking-wide ${cls}`} title={qualityLabel(quality, useTranslation())}>
       {quality}
     </span>
   );

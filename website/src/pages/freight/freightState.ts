@@ -1,3 +1,4 @@
+import type { MessageKey } from '../../i18n/useTranslation';
 import type {
   DiagnosticSeverity,
   FindingCode,
@@ -41,7 +42,8 @@ export interface FreightState {
   diagnosticSeverity: FreightDiagnosticSeverityFilter;
   tabs: FreightTab;
   resetToken: number;
-  notice: string | null;
+  /** Key in the shared catalog (`freight.state.notices.*`), resolved at render time. */
+  notice: MessageKey | null;
 }
 
 export type FreightAction =
@@ -91,7 +93,7 @@ export function createInitialFreightState(): FreightState {
   };
 }
 
-function invalidateAnalysis(state: FreightState, notice: string): FreightState {
+function invalidateAnalysis(state: FreightState, notice: MessageKey): FreightState {
   return {
     ...state,
     lastValidResult: null,
@@ -114,12 +116,12 @@ export function freightReducer(state: FreightState, action: FreightAction): Frei
   switch (action.type) {
     case 'SET_CUTOFF':
       return {
-        ...invalidateAnalysis(state, 'The analysis date changed. Run the checks again.'),
+        ...invalidateAnalysis(state, 'freight.state.notices.cutoffChanged'),
         cutoff: action.cutoff,
       };
     case 'LOAD_SAMPLE':
       return {
-        ...invalidateAnalysis(state, 'Sample data loaded. Run the checks when you are ready.'),
+        ...invalidateAnalysis(state, 'freight.state.notices.sampleLoaded'),
         files: action.files,
         inputNames: action.inputNames,
         cutoff: action.cutoff,
@@ -127,7 +129,7 @@ export function freightReducer(state: FreightState, action: FreightAction): Frei
       };
     case 'SET_FILE':
       return {
-        ...invalidateAnalysis(state, 'Files changed. Run the checks again.'),
+        ...invalidateAnalysis(state, 'freight.state.notices.filesChanged'),
         files: { ...state.files, [action.key]: action.bytes },
         inputNames: { ...state.inputNames, [action.key]: action.name },
         source: 'upload',
@@ -141,7 +143,7 @@ export function freightReducer(state: FreightState, action: FreightAction): Frei
           lastValidResult: state.lastValidResult,
           blocked: action.outcome,
           loading: false,
-          notice: 'Nothing was analysed. Review the checks and try again.',
+          notice: 'freight.state.notices.blockedNotice',
         };
       }
       return {
@@ -151,8 +153,8 @@ export function freightReducer(state: FreightState, action: FreightAction): Frei
         loading: false,
         notice:
           action.outcome.status === 'PARTIAL_DATA'
-            ? 'Some records were not used. Figures are provisional.'
-            : 'Checks passed. You can review the dashboard.',
+            ? 'freight.state.notices.partialNotice'
+            : 'freight.state.notices.successNotice',
       };
     case 'SELECT_JOB':
       return { ...state, selectedJobId: action.jobId };

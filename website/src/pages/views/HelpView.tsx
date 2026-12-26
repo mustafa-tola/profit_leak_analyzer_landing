@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { ChevronRight, Download, FileText, ShieldCheck, Upload } from 'lucide-react';
 import { Button } from '../../components/ui/Button';
 import { Card, CardBody } from '../../components/ui/Card';
+import { indexedKey, useTranslation, type Translate } from '../../i18n/useTranslation';
+import type { MessageKey } from '../../i18n/useTranslation';
 
 interface HelpViewProps {
   onViewChange: (id: string) => void;
@@ -11,73 +13,58 @@ interface HelpViewProps {
 
 interface HelpArticle {
   id: string;
-  title: string;
-  description: string;
-  content: string[];
+  index: number;
+  titleKey: MessageKey;
+  descriptionKey: MessageKey;
+  contentCount: number;
   icon: ReactNode;
 }
 
 const articles: HelpArticle[] = [
   {
     id: 'getting-started',
-    title: 'Getting Started with Marginovia',
-    description: 'Learn how to upload e-commerce files, run reconciliation, and review results.',
+    index: 0,
+    titleKey: 'workspace.views.helpView.articles[0].title',
+    descriptionKey: 'workspace.views.helpView.articles[0].description',
+    contentCount: 4,
     icon: <Upload className="h-4 w-4" aria-hidden="true" />,
-    content: [
-      'Open Upload & Analyze and choose Orders, Shipments and Settlements CSVs. Allocations are optional and are used only when a batch remittance needs shipment-level attribution.',
-      'Every row must carry your account identifier matching your verified organization claim. The engine normalizes and validates rows before reconciliation; rejected rows are reported and excluded from totals.',
-      'Open the resulting run from Overview or Previous analyses. Financial totals come from matched evidence; exceptions are provisional findings that need review.',
-      'Download summary, exception or settlement CSVs from the Reports screen or the Export button in the header.',
-    ],
   },
   {
     id: 'exceptions',
-    title: 'Understanding Exceptions',
-    description: 'How to interpret and act on flagged discrepancies and mismatches.',
+    index: 1,
+    titleKey: 'workspace.views.helpView.articles[1].title',
+    descriptionKey: 'workspace.views.helpView.articles[1].description',
+    contentCount: 3,
     icon: <ShieldCheck className="h-4 w-4" aria-hidden="true" />,
-    content: [
-      'Exceptions are rule-generated findings such as partial settlement, unallocated settlement, fee discrepancy or unknown due date. Each finding keeps its rule code, amount and evidence fields.',
-      'A finding is not a confirmed loss. Verify it against courier statements and settlement records before taking action.',
-      'An outstanding balance can simply mean a remittance is not yet due. Unknown due dates are never treated as overdue without evidenced terms.',
-    ],
   },
   {
     id: 'formats',
-    title: 'File Format Requirements',
-    description: 'CSV column layouts for orders, shipments, and settlements exports.',
+    index: 2,
+    titleKey: 'workspace.views.helpView.articles[2].title',
+    descriptionKey: 'workspace.views.helpView.articles[2].description',
+    contentCount: 4,
     icon: <FileText className="h-4 w-4" aria-hidden="true" />,
-    content: [
-      'Orders: seller_id, order_id, order_date, cod_amount_pkr and order_status are required; customer_ref and notes are optional.',
-      'Shipments: seller_id, shipment_id, order_id, tracking_number, courier, booked_date and status are required. Dates, collected COD and contracted fees may be supplied when available.',
-      'Settlements: seller_id, settlement_id, courier, settlement_date, entry_type, gross_cod_pkr, delivery_fees_pkr, rto_fees_pkr, other_deductions_pkr and net_paid_pkr are required.',
-      'Allocations: seller_id, allocation_id, settlement_id, tracking_number and allocated_net_pkr are required. Common header aliases are accepted by the configured mapping.',
-    ],
   },
   {
     id: 'isolation',
-    title: 'Account Isolation & Security',
-    description: 'How your data is kept separate from other business accounts.',
+    index: 3,
+    titleKey: 'workspace.views.helpView.articles[3].title',
+    descriptionKey: 'workspace.views.helpView.articles[3].description',
+    contentCount: 3,
     icon: <ShieldCheck className="h-4 w-4" aria-hidden="true" />,
-    content: [
-      'Your account identity is taken from a verified session token, not from the upload form or client-supplied IDs.',
-      'Every run, read and export is scoped to that identity in the API and database. A run belonging to another account is not discoverable even when its ID is known.',
-      'Raw source rows retained as audit evidence are never returned by the read API.',
-    ],
   },
   {
     id: 'findings',
-    title: 'Provisional vs Confirmed Findings',
-    description: 'Why discrepancy amounts are estimates until verified against evidence.',
+    index: 4,
+    titleKey: 'workspace.views.helpView.articles[4].title',
+    descriptionKey: 'workspace.views.helpView.articles[4].description',
+    contentCount: 3,
     icon: <FileText className="h-4 w-4" aria-hidden="true" />,
-    content: [
-      'The financial engine only uses exact references and explicit allocations. Unmatched or ambiguous items remain unresolved instead of being assigned heuristically.',
-      'Overpayments are reported separately and cannot hide another shipment’s shortfall; signed adjustments are preserved as submitted.',
-      'Confirmation requires sufficient evidence and human review. The export includes the run ID and output hash so results can be reproduced.',
-    ],
   },
 ];
 
 export function HelpView({ onViewChange, onExport }: HelpViewProps) {
+  const t = useTranslation();
   const [openArticle, setOpenArticle] = useState<string | null>(null);
 
   const openFormats = () => {
@@ -89,13 +76,13 @@ export function HelpView({ onViewChange, onExport }: HelpViewProps) {
     <div className="grid gap-5 lg:grid-cols-[1fr_340px] lg:gap-6">
       <div className="space-y-5">
         <div className="rounded-lg border border-line bg-surface shadow-soft p-5 sm:p-6">
-          <h1 className="font-display text-2xl font-semibold text-ink sm:text-3xl">Help &amp; Support</h1>
+          <h1 className="font-display text-2xl font-semibold text-ink sm:text-3xl">{t('workspace.nav.help')}</h1>
           <p className="mt-2 text-sm leading-relaxed text-muted">
-            Find answers to common questions about Marginovia, reconciliation, and using the workspace effectively.
+            {t('workspace.views.helpView.intro')}
           </p>
         </div>
 
-        <h2 className="font-display text-lg font-semibold text-ink sm:text-xl">Knowledge Base</h2>
+        <h2 className="font-display text-lg font-semibold text-ink sm:text-xl">{t('workspace.views.helpView.knowledgeBase')}</h2>
         <div className="space-y-3">
           {articles.map((article) => (
             <ArticleCard
@@ -103,25 +90,26 @@ export function HelpView({ onViewChange, onExport }: HelpViewProps) {
               article={article}
               open={openArticle === article.id}
               onToggle={() => setOpenArticle((current) => (current === article.id ? null : article.id))}
+              t={t}
             />
           ))}
         </div>
 
         <Card>
           <CardBody className="pb-4">
-            <h3 className="font-display text-base font-semibold text-ink sm:text-lg">Still need help?</h3>
+            <h3 className="font-display text-base font-semibold text-ink sm:text-lg">{t('workspace.views.helpView.stillNeedHelp')}</h3>
             <p className="mt-1 text-sm text-muted">
-              Review the prototype’s privacy and terms, or open the CSV format guide above. No live support channel is published for this academic prototype.
+              {t('workspace.views.helpView.stillNeedHelpBody')}
             </p>
             <div className="mt-4 flex flex-wrap items-center gap-3">
               <Link
                 to="/privacy"
                 className="inline-flex items-center justify-center gap-2 rounded-[9px] action-fill px-4 py-2.5 text-sm font-semibold shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
               >
-                Privacy &amp; terms
+                {t('workspace.views.helpView.privacyTerms')}
               </Link>
               <Button variant="ghost" size="sm" onClick={openFormats}>
-                File format guide
+                {t('workspace.views.helpView.fileFormatGuide')}
               </Button>
             </div>
           </CardBody>
@@ -131,24 +119,24 @@ export function HelpView({ onViewChange, onExport }: HelpViewProps) {
       <aside className="space-y-5">
         <Card>
           <CardBody>
-            <h2 className="font-display text-base font-semibold text-ink sm:text-lg">Quick Actions</h2>
+            <h2 className="font-display text-base font-semibold text-ink sm:text-lg">{t('workspace.views.helpView.quickActions')}</h2>
             <div className="mt-4 space-y-3">
-              <QuickAction label="Upload & Analyze" hint="Start a new reconciliation run" icon={<Upload className="h-4 w-4" aria-hidden="true" />} onClick={() => onViewChange('upload')} />
-              <QuickAction label="View Run History" hint="Browse previous analyses" icon={<FileText className="h-4 w-4" aria-hidden="true" />} onClick={() => onViewChange('history')} />
-              <QuickAction label="Export Report" hint="Download the selected run as CSV" icon={<Download className="h-4 w-4" aria-hidden="true" />} onClick={onExport} />
-              <QuickAction label="Settings" hint="Review account and API configuration" icon={<ShieldCheck className="h-4 w-4" aria-hidden="true" />} onClick={() => onViewChange('settings')} />
+              <QuickAction label={t('workspace.views.helpView.quickUploadLabel')} hint={t('workspace.views.helpView.quickUploadHint')} icon={<Upload className="h-4 w-4" aria-hidden="true" />} onClick={() => onViewChange('upload')} />
+              <QuickAction label={t('workspace.views.helpView.quickHistoryLabel')} hint={t('workspace.views.helpView.quickHistoryHint')} icon={<FileText className="h-4 w-4" aria-hidden="true" />} onClick={() => onViewChange('history')} />
+              <QuickAction label={t('workspace.views.helpView.quickExportLabel')} hint={t('workspace.views.helpView.quickExportHint')} icon={<Download className="h-4 w-4" aria-hidden="true" />} onClick={onExport} />
+              <QuickAction label={t('workspace.views.helpView.quickSettingsLabel')} hint={t('workspace.views.helpView.quickSettingsHint')} icon={<ShieldCheck className="h-4 w-4" aria-hidden="true" />} onClick={() => onViewChange('settings')} />
             </div>
           </CardBody>
         </Card>
 
         <Card>
           <CardBody>
-            <h2 className="font-display text-base font-semibold text-ink sm:text-lg">Platform Status</h2>
+            <h2 className="font-display text-base font-semibold text-ink sm:text-lg">{t('workspace.views.helpView.platformStatus')}</h2>
             <div className="mt-3 flex items-center gap-2">
               <span className="h-2 w-2 rounded-full bg-[#0B1F44]" aria-hidden="true" />
-              <span className="text-xs font-medium text-ink">Prototype workspace</span>
+              <span className="text-xs font-medium text-ink">{t('workspace.views.helpView.prototypeWorkspace')}</span>
             </div>
-            <p className="mt-2 text-xs text-muted">Live results are produced by the deterministic engine for each selected run. No scheduled analysis or alerting service is running.</p>
+            <p className="mt-2 text-xs text-muted">{t('workspace.views.helpView.platformStatusBody')}</p>
           </CardBody>
         </Card>
       </aside>
@@ -160,33 +148,41 @@ function ArticleCard({
   article,
   open,
   onToggle,
+  t,
 }: {
   article: HelpArticle;
   open: boolean;
   onToggle: () => void;
+  t: Translate;
 }) {
+  const title = t(article.titleKey);
   return (
     <div id={`help-${article.id}`} className="rounded-lg border border-line bg-surface p-3 transition hover:bg-[#F1F5F9]">
       <div className="flex items-start gap-3">
         <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#E2E8F0] text-[#0B1F44]">{article.icon}</div>
         <div className="min-w-0 flex-1">
-          <h4 className="font-semibold text-ink">{article.title}</h4>
-          <p className="mt-0.5 text-sm text-muted">{article.description}</p>
+          <h4 className="font-semibold text-ink">{title}</h4>
+          <p className="mt-0.5 text-sm text-muted">{t(article.descriptionKey)}</p>
         </div>
         <button
           type="button"
           onClick={onToggle}
           className="rounded-md p-1 text-[#B8CBD4] transition hover:text-[#0B1F44] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
-          aria-label={`${open ? 'Close' : 'Read'} ${article.title}`}
+          aria-label={t('workspace.views.helpView.readArticleAria', { title })}
           aria-expanded={open}
           aria-controls={`help-content-${article.id}`}
         >
-          <ChevronRight className={`h-4 w-4 transition-transform ${open ? 'rotate-90' : ''}`} aria-hidden="true" />
+          <ChevronRight
+            className={`h-4 w-4 transition-transform rtl:-scale-x-100 ${open ? 'rotate-90 rtl:-rotate-90' : ''}`}
+            aria-hidden="true"
+          />
         </button>
       </div>
       {open ? (
-        <ul id={`help-content-${article.id}`} className="mt-3 list-disc space-y-2 border-t border-line pt-3 pl-8 text-sm leading-relaxed text-muted">
-          {article.content.map((line) => <li key={line}>{line}</li>)}
+        <ul id={`help-content-${article.id}`} className="mt-3 list-disc space-y-2 border-t border-line pt-3 ps-8 text-sm leading-relaxed text-muted">
+          {Array.from({ length: article.contentCount }, (_, index) => (
+            <li key={index}>{t(indexedKey(`workspace.views.helpView.articles[${article.index}].content`, index))}</li>
+          ))}
         </ul>
       ) : null}
     </div>
@@ -208,7 +204,7 @@ function QuickAction({
     <button
       type="button"
       onClick={onClick}
-      className="flex w-full items-center gap-3 rounded-lg border border-line bg-surface p-3 text-left transition hover:bg-[#F1F5F9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
+      className="flex w-full items-center gap-3 rounded-lg border border-line bg-surface p-3 text-start transition hover:bg-[#F1F5F9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
     >
       <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#E2E8F0] text-[#0B1F44]">{icon}</div>
       <div>

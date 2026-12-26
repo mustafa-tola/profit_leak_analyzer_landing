@@ -16,9 +16,9 @@ Source of truth in code: `src/i18n/locales.ts`, `src/i18n/localeUrlRules.ts`, `s
 | `ps` | Pashto (پښتو) | `ps-PK` | `rtl` | `ps_PK` | registered, not published |
 | `br` | Balochi (بلوچی) | `br-PK` | `rtl` | `br_PK` | registered, not published |
 
-Note on Roman Urdu: it is Urdu written in Latin script. The registry uses the BCP-47 script subtag `ur-Latn-PK` with `dir="ltr"` so its `hreflang` is distinct from Urdu's `ur-PK`; `og:locale` follows the `ur_PK` territory convention because Open Graph locales do not carry script subtags. Confirm this choice with the owner before publishing.
+Note on Roman Urdu (`urr`): Roman Urdu is Urdu written in Latin script, registered as `ur-Latn-PK` with `dir="ltr"`. This gives it a distinct `hreflang` from Urdu (`ur`, `ur-PK`, `rtl`), while `og:locale` is `ur_PK` for both because Open Graph locales do not carry script subtags. Confirm this choice with the owner before publishing.
 
-Note on Punjabi: Pakistani Punjabi is normally Shahmukhi (right-to-left), so `pa-PK` is registered as `rtl`. If Gurmukhi (`pa-Guru-PK`, `ltr`) is also required, add a separate script-specific locale rather than flipping direction on `pa`.
+Note on Punjabi (`pa`): Pakistani Punjabi is Shahmukhi (Arabic script), so `pa` is registered as `pa-PK` with `dir="rtl"` and `og:locale` `pa_PK`. If Gurmukhi (`pa-Guru-PK`, `ltr`) is also required, add a separate script-specific locale rather than flipping direction on `pa`.
 
 ## 2. URL strategy
 

@@ -1,0 +1,15 @@
+{
+  "description": "Intentional non-catalog strings in R4-03A. Every entry needs a concrete reason; unapproved translated copy is never allowlisted.",
+  "entries": [
+    { "pattern": "^marginovia$", "reason": "SVG wordmark brand text (protected token; never translated)" },
+    { "pattern": "^seller_id$", "reason": "Protected CSV column identifier in requirements notice" },
+    { "pattern": "^KB\\)$", "reason": "File-size unit suffix for numeric upload size (protected token)" },
+    { "pattern": "^n8n/sample-data/PLA_Realistic_Mixed_Stress/$", "reason": "Protected filesystem path to sample CSV fixtures" },
+    { "pattern": "^(?:1|2|3|4|5|6|7|8|9|10)$", "reason": "Step numerals and ordinal markers" },
+    { "pattern": "^PKR$", "reason": "Protected currency code (never translated)" },
+    { "pattern": "^(?:KB|MB|CSV|PKR|ID|URL|API|RTO|COD|N/A|ALL|OK|v[0-9.]+)$", "reason": "Protected technical/currency token" },
+    { "pattern": "^[0-9.,%\\s+–-]+$", "reason": "Numeric or currency-only display" },
+    { "pattern": "Marginovia", "reason": "Brand name (protected token)" },
+    { "pattern": "SAMPLE-ORD-204|ORD-2041|SHP-3310", "reason": "Protected reference number" }
+  ]
+}

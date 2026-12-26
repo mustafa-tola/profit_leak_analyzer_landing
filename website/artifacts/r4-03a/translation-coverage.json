@@ -1,0 +1,200 @@
+{
+  "generatedAt": "2026-12-26T07:36:40.385Z",
+  "summary": {
+    "scannedSourceFiles": 211,
+    "catalogLeafCount": 1018,
+    "catalogGroupKeyCounts": {
+      "src/i18n/catalog/data.ts": 47,
+      "src/i18n/catalog/freight.ts": 350,
+      "src/i18n/catalog/public.ts": 153,
+      "src/i18n/catalog/workspace.ts": 468
+    },
+    "catalogCallSites": 769,
+    "unknownCatalogKeys": 0,
+    "publicFacingStringsFound": 10,
+    "allowlistedStrings": 10,
+    "untranslatedStrings": 0,
+    "publishedLocales": [
+      "en"
+    ],
+    "untranslatedLocales": [
+      "ur",
+      "urr",
+      "sd",
+      "pa",
+      "ps",
+      "br"
+    ],
+    "shahmukhiPunjabi": {
+      "code": "pa",
+      "name": "Punjabi (پنجابی, Shahmukhi)",
+      "lang": "pa-PK",
+      "dir": "rtl",
+      "published": false
+    },
+    "romanUrdu": {
+      "code": "urr",
+      "name": "Roman Urdu",
+      "lang": "ur-Latn-PK",
+      "dir": "ltr",
+      "published": false
+    }
+  },
+  "locales": [
+    {
+      "code": "en",
+      "name": "English",
+      "lang": "en",
+      "dir": "ltr",
+      "published": true
+    },
+    {
+      "code": "ur",
+      "name": "Urdu (اردو)",
+      "lang": "ur-PK",
+      "dir": "rtl",
+      "published": false
+    },
+    {
+      "code": "urr",
+      "name": "Roman Urdu",
+      "lang": "ur-Latn-PK",
+      "dir": "ltr",
+      "published": false
+    },
+    {
+      "code": "sd",
+      "name": "Sindhi (سنڌي)",
+      "lang": "sd-PK",
+      "dir": "rtl",
+      "published": false
+    },
+    {
+      "code": "pa",
+      "name": "Punjabi (پنجابی, Shahmukhi)",
+      "lang": "pa-PK",
+      "dir": "rtl",
+      "published": false
+    },
+    {
+      "code": "ps",
+      "name": "Pashto (پښتو)",
+      "lang": "ps-PK",
+      "dir": "rtl",
+      "published": false
+    },
+    {
+      "code": "br",
+      "name": "Balochi (بلوچی)",
+      "lang": "br-PK",
+      "dir": "rtl",
+      "published": false
+    }
+  ],
+  "allowlistRules": [
+    {
+      "pattern": "^marginovia$",
+      "reason": "SVG wordmark brand text (protected token; never translated)"
+    },
+    {
+      "pattern": "^seller_id$",
+      "reason": "Protected CSV column identifier in requirements notice"
+    },
+    {
+      "pattern": "^KB\\)$",
+      "reason": "File-size unit suffix for numeric upload size (protected token)"
+    },
+    {
+      "pattern": "^n8n/sample-data/PLA_Realistic_Mixed_Stress/$",
+      "reason": "Protected filesystem path to sample CSV fixtures"
+    },
+    {
+      "pattern": "^(?:1|2|3|4|5|6|7|8|9|10)$",
+      "reason": "Step numerals and ordinal markers"
+    },
+    {
+      "pattern": "^PKR$",
+      "reason": "Protected currency code (never translated)"
+    },
+    {
+      "pattern": "^(?:KB|MB|CSV|PKR|ID|URL|API|RTO|COD|N/A|ALL|OK|v[0-9.]+)$",
+      "reason": "Protected technical/currency token"
+    },
+    {
+      "pattern": "^[0-9.,%\\s+–-]+$",
+      "reason": "Numeric or currency-only display"
+    },
+    {
+      "pattern": "Marginovia",
+      "reason": "Brand name (protected token)"
+    },
+    {
+      "pattern": "SAMPLE-ORD-204|ORD-2041|SHP-3310",
+      "reason": "Protected reference number"
+    }
+  ],
+  "unknownKeys": [],
+  "uncovered": [],
+  "allowlisted": [
+    {
+      "file": "src/components/Logo.tsx",
+      "line": 24,
+      "text": "marginovia",
+      "reason": "SVG wordmark brand text (protected token; never translated)"
+    },
+    {
+      "file": "src/components/Logo.tsx",
+      "line": 37,
+      "text": "Marginovia mark",
+      "reason": "Brand name (protected token)"
+    },
+    {
+      "file": "src/components/auth/SignInBrandPanel.tsx",
+      "line": 22,
+      "text": "marginovia",
+      "reason": "SVG wordmark brand text (protected token; never translated)"
+    },
+    {
+      "file": "src/components/dashboard/ChartLayer.tsx",
+      "line": 57,
+      "text": "PKR",
+      "reason": "Protected currency code (never translated)"
+    },
+    {
+      "file": "src/components/dashboard/ChartLayer.tsx",
+      "line": 62,
+      "text": "PKR",
+      "reason": "Protected currency code (never translated)"
+    },
+    {
+      "file": "src/components/dashboard/SettlementBreakdown.tsx",
+      "line": 67,
+      "text": "PKR",
+      "reason": "Protected currency code (never translated)"
+    },
+    {
+      "file": "src/components/ui/Logo.tsx",
+      "line": 41,
+      "text": "marginovia",
+      "reason": "SVG wordmark brand text (protected token; never translated)"
+    },
+    {
+      "file": "src/pages/views/UploadView.tsx",
+      "line": 139,
+      "text": "seller_id",
+      "reason": "Protected CSV column identifier in requirements notice"
+    },
+    {
+      "file": "src/pages/views/UploadView.tsx",
+      "line": 168,
+      "text": "KB)",
+      "reason": "File-size unit suffix for numeric upload size (protected token)"
+    },
+    {
+      "file": "src/pages/views/UploadView.tsx",
+      "line": 224,
+      "text": "n8n/sample-data/PLA_Realistic_Mixed_Stress/",
+      "reason": "Protected filesystem path to sample CSV fixtures"
+    }
+  ]
+}

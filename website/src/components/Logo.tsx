@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { useTranslation } from '../i18n/useTranslation';
 
 type LogoProps = { inverted?: boolean; compact?: boolean };
 
@@ -9,13 +10,14 @@ const MARK_PATHS = [
 ];
 
 export function Logo({ inverted = false, compact = false }: LogoProps) {
+  const t = useTranslation();
   const textColor = inverted ? 'text-white' : 'text-ink';
 
   return (
     <Link
       to="/"
       className="inline-flex items-center gap-2.5 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-      aria-label="Marginovia home"
+      aria-label={t('workspace.brand.logoAria')}
     >
       <LogoMark size={compact ? 24 : 28} inverted={inverted} />
       <span className={`font-display text-[1.2rem] font-semibold tracking-[-0.02em] whitespace-nowrap ${textColor}`}>

@@ -1,5 +1,6 @@
 import { UploadCloud } from 'lucide-react';
 import { Button } from '../../../components/ui/Button';
+import { useTranslation } from '../../../i18n/useTranslation';
 
 export interface FreightFilePickerProps {
   id: string;
@@ -24,6 +25,7 @@ export function FreightFilePicker({
   onSelect,
   onRemove,
 }: FreightFilePickerProps) {
+  const t = useTranslation();
   const hintId = `${id}-hint`;
 
   return (
@@ -35,7 +37,11 @@ export function FreightFilePicker({
         id={id}
         type="file"
         accept=".csv,text/csv"
-        aria-label={`${label}: ${selected ? `Replace ${displayName}` : 'Choose file'}`}
+        aria-label={
+          selected
+            ? t('freight.filePicker.ariaReplace', { label, name: displayName })
+            : t('freight.filePicker.ariaChoose', { label })
+        }
         aria-describedby={hintId}
         className="peer sr-only"
         onChange={(event) => {
@@ -50,7 +56,9 @@ export function FreightFilePicker({
       >
         <span className="inline-flex min-w-0 items-center gap-2 font-medium">
           <UploadCloud className="h-4 w-4 shrink-0 text-accent-ink" aria-hidden="true" />
-          <span className="truncate">{selected ? 'Replace file' : 'Choose file'}</span>
+          <span className="truncate">
+            {selected ? t('freight.filePicker.replace') : t('freight.filePicker.choose')}
+          </span>
         </span>
         {selected && (
           <span className="money shrink-0 text-xs text-muted">{sizeText}</span>
@@ -65,7 +73,7 @@ export function FreightFilePicker({
               {sizeText !== '' && <span className="money text-muted"> · {sizeText}</span>}
             </p>
             <Button variant="text" size="sm" onClick={onRemove}>
-              Remove
+              {t('freight.filePicker.remove')}
             </Button>
           </>
         ) : (

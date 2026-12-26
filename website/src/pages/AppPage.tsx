@@ -15,6 +15,7 @@ import { ReportsView } from './views/ReportsView';
 import { HistoryView } from './views/HistoryView';
 import { SettingsView } from './views/SettingsView';
 import { HelpView } from './views/HelpView';
+import { useTranslation, type MessageKey } from '../i18n/useTranslation';
 import { getAnalysis, listAnalyses, uploadAnalysis, type PublicAnalysisRun, type PublicAnalysisSummary } from '../lib/api';
 import { downloadRunCsv } from '../lib/export';
 import { NotFoundPage } from './NotFoundPage';
@@ -55,6 +56,7 @@ const PATH_VIEWS: Record<string, AppView> = {
 
 export function AppPage({ isDark, theme, setTheme }: { isDark: boolean; theme: 'light' | 'dark'; setTheme: React.Dispatch<React.SetStateAction<'light' | 'dark'>> }) {
   const { pathname } = useLocation();
+  const t = useTranslation();
 
   // The e-commerce workspace only has the routes listed above. Anything else
   // under `/app` is a real 404 at the HTTP layer, so a client-side transition
@@ -67,18 +69,17 @@ export function AppPage({ isDark, theme, setTheme }: { isDark: boolean; theme: '
       <main className="mx-auto max-w-3xl px-5 py-16 sm:px-6">
         <div className="card p-6 sm:p-8">
           <SignInBrandPanel
-            eyebrow="Marginovia · E-commerce workspace"
-            heading="Sign-in setup needed"
-            description="This demo workspace needs sign-in to be configured. Return to the home page if you are just exploring."
+            eyebrow={t('workspace.brand.eyebrow')}
+            heading={t('workspace.signIn.setupHeading')}
+            description={t('workspace.signIn.setupDescription')}
           >
             <details className="mt-5 border-t border-line pt-4">
-              <summary className="cursor-pointer text-sm font-semibold text-ink">Technical setup details</summary>
+              <summary className="cursor-pointer text-sm font-semibold text-ink">{t('workspace.signIn.setupDetails')}</summary>
               <p className="mt-2 text-sm text-muted">
-                Sign-in and API settings must be configured for this workspace, then the app needs a
-                restart.
+                {t('workspace.signIn.setupDetailsBody')}
               </p>
             </details>
-            <a href="/" className="mt-6 inline-flex items-center text-sm font-semibold text-accent-ink underline-offset-4 hover:underline">Back to home</a>
+            <a href="/" className="mt-6 inline-flex items-center text-sm font-semibold text-accent-ink underline-offset-4 hover:underline">{t('workspace.signIn.backToHome')}</a>
           </SignInBrandPanel>
         </div>
       </main>
@@ -91,11 +92,11 @@ export function AppPage({ isDark, theme, setTheme }: { isDark: boolean; theme: '
         <Navbar />
         <div className="mx-auto grid max-w-6xl gap-8 px-5 py-12 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(22rem,0.9fr)] lg:items-start lg:gap-12 lg:py-16">
           <SignInBrandPanel
-            eyebrow="Marginovia · E-commerce workspace"
-            heading="Sign in to see where your money stands"
-            description="Review expected amounts, recorded payments, outstanding balances and items that need a person to check."
+            eyebrow={t('workspace.brand.eyebrow')}
+            heading={t('workspace.signIn.heading')}
+            description={t('workspace.signIn.description')}
           />
-          <section aria-label="Sign in" className="card flex justify-center p-4 sm:p-6 lg:sticky lg:top-24">
+          <section aria-label={t('workspace.signIn.ariaSignIn')} className="card flex justify-center p-4 sm:p-6 lg:sticky lg:top-24">
             <SignIn routing="hash" signUpUrl="/app#/sign-up" forceRedirectUrl="/app" signUpForceRedirectUrl="/app" />
           </section>
         </div>
@@ -114,6 +115,7 @@ function WorkspaceSession({ isDark }: { isDark: boolean }) {
 }
 
 function LiveAnalysisApp({ isDark }: { isDark: boolean }) {
+  const t = useTranslation();
   const { getToken } = useAuth();
   const { user } = useUser();
   const location = useLocation();
@@ -142,10 +144,28 @@ function LiveAnalysisApp({ isDark }: { isDark: boolean }) {
   }, [location.pathname]);
 
   const token = useCallback(async () => {
-    const t = await getToken();
-    if (!t) throw new Error('No Clerk session token is available. Please sign in again.');
-    return t;
-  }, [getToken]);
+    const tokenValue = await getToken();
+    if (!tokenValue) throw new Error(t('workspace.signIn.noTokenError'));
+    return tokenValue;
+  }, [getToken, t]);
+
+  const handleApiError = useCallback((e: unknown): string => {
+    const err = e instanceof Error ? e : new Error(String(e));
+    const status = (err as Error & { status?: number }).status;
+    if (status === 401 || err.message.includes('Session expired')) {
+      setSelectedRun(null);
+      setSelectedRunId(null);
+      setRuns([]);
+      return t('workspace.signIn.sessionExpired');
+    }
+    if (status && err.message === `Request failed (${status})`) {
+      return t('workspace.errors.requestFailed', { status });
+    }
+    if (err.message === 'Request failed') {
+      return t('workspace.errors.requestFailedGeneric');
+    }
+    return err.message;
+  }, [t]);
 
   const loadRuns = useCallback(async (opts?: { selectFirst?: boolean; selectRunId?: string }) => {
     setLoadingList(true);
@@ -167,7 +187,7 @@ function LiveAnalysisApp({ isDark }: { isDark: boolean }) {
     } finally {
       setLoadingList(false);
     }
-  }, [token, selectedRunId]);
+  }, [token, selectedRunId, handleApiError]);
 
   const loadRunDetail = useCallback(async (runId: string) => {
     setLoadingRun(true);
@@ -181,7 +201,7 @@ function LiveAnalysisApp({ isDark }: { isDark: boolean }) {
     } finally {
       setLoadingRun(false);
     }
-  }, [token]);
+  }, [token, handleApiError]);
 
   useEffect(() => {
     void loadRuns({ selectFirst: true });
@@ -191,18 +211,6 @@ function LiveAnalysisApp({ isDark }: { isDark: boolean }) {
   useEffect(() => {
     if (selectedRunId) void loadRunDetail(selectedRunId);
   }, [selectedRunId, loadRunDetail]);
-
-  const handleApiError = (e: unknown): string => {
-    const err = e instanceof Error ? e : new Error(String(e));
-    const status = (err as Error & { status?: number }).status;
-    if (status === 401 || err.message.includes('Session expired')) {
-      setSelectedRun(null);
-      setSelectedRunId(null);
-      setRuns([]);
-      return 'Your session has expired. Please sign in again.';
-    }
-    return err.message;
-  };
 
   const onAnalyze = async (form: FormData) => {
     if (uploadInProgress.current) return;
@@ -238,8 +246,8 @@ function LiveAnalysisApp({ isDark }: { isDark: boolean }) {
     setMobileMenuOpen(false);
   };
 
-  const accountLabel = user?.primaryEmailAddress?.emailAddress ?? user?.id ?? 'Signed-in user';
-  const orgLabel = 'E-commerce workspace';
+  const accountLabel = user?.primaryEmailAddress?.emailAddress ?? user?.id ?? t('workspace.signIn.signedInUser');
+  const orgLabel = t('workspace.brand.orgLabel');
   const isDesktop = windowWidth >= 1024;
 
   const exportSelectedRun = () => {
@@ -277,9 +285,9 @@ function LiveAnalysisApp({ isDark }: { isDark: boolean }) {
         <aside className="sidebar w-72">
           <div className="sidebar-brand">
             <LogoMark />
-            <span className="font-display text-xl font-semibold tracking-tight text-ink dark:text-white">marginovia</span>
+            <span className="font-display text-xl font-semibold tracking-tight text-ink dark:text-white">{t('workspace.brand.wordmark')}</span>
           </div>
-          <nav className="sidebar-nav" aria-label="Main navigation">
+          <nav className="sidebar-nav" aria-label={t('workspace.nav.mainAria')}>
             {SIDEBAR_ITEMS.map((item) => {
               const active = view === item.id;
               const badge = item.id === 'exceptions' ? (selectedRun?.counts?.exceptions ?? item.badge) : item.badge;
@@ -288,7 +296,7 @@ function LiveAnalysisApp({ isDark }: { isDark: boolean }) {
                   key={item.id}
                   type="button"
                   onClick={() => handleViewChange(item.id)}
-                  className={`flex w-full items-center gap-3 rounded-[14px] px-3 py-2.5 text-left text-sm font-medium transition ${
+                  className={`flex w-full items-center gap-3 rounded-[14px] px-3 py-2.5 text-start text-sm font-medium transition ${
                     active
                       ? 'bg-accent-soft text-accent-ink dark:bg-accent/30 dark:text-accent shadow-sm'
                       : 'text-muted hover:bg-subtle hover:text-ink dark:text-muted/60 dark:hover:bg-white/10 dark:hover:text-white'
@@ -296,27 +304,27 @@ function LiveAnalysisApp({ isDark }: { isDark: boolean }) {
                   aria-current={active ? 'page' : undefined}
                 >
                   {item.icon}
-                  <span>{item.label}</span>
-                  {badge !== undefined && badge !== null && Number(badge) > 0 && <Badge variant="partial" className="ml-auto">{badge}</Badge>}
+                  <span>{t(item.labelKey)}</span>
+                  {badge !== undefined && badge !== null && Number(badge) > 0 && <Badge variant="partial" className="ms-auto">{badge}</Badge>}
                 </button>
               );
             })}
           </nav>
           <div className="sidebar-footer">
-            <button type="button" onClick={() => handleViewChange('settings')} className={`flex w-full items-center gap-3 rounded-[14px] px-3 py-2.5 text-left text-sm font-medium transition ${view === 'settings' ? 'bg-accent-soft text-accent-ink dark:bg-accent/30 dark:text-accent shadow-sm' : 'text-muted hover:bg-subtle hover:text-ink dark:text-muted/60 dark:hover:bg-white/10 dark:hover:text-white'}`}>
-              <SettingsIcon className="h-5 w-5" aria-hidden="true" />Settings
+            <button type="button" onClick={() => handleViewChange('settings')} className={`flex w-full items-center gap-3 rounded-[14px] px-3 py-2.5 text-start text-sm font-medium transition ${view === 'settings' ? 'bg-accent-soft text-accent-ink dark:bg-accent/30 dark:text-accent shadow-sm' : 'text-muted hover:bg-subtle hover:text-ink dark:text-muted/60 dark:hover:bg-white/10 dark:hover:text-white'}`}>
+              <SettingsIcon className="h-5 w-5" aria-hidden="true" />{t('workspace.nav.settings')}
             </button>
-            <button type="button" onClick={() => handleViewChange('help')} className={`flex w-full items-center gap-3 rounded-[14px] px-3 py-2.5 text-left text-sm font-medium transition ${view === 'help' ? 'bg-accent-soft text-accent-ink dark:bg-accent/30 dark:text-accent shadow-sm' : 'text-muted hover:bg-subtle hover:text-ink dark:text-muted/60 dark:hover:bg-white/10 dark:hover:text-white'}`}>
-              <HelpIcon className="h-5 w-5" aria-hidden="true" />Help & Support
+            <button type="button" onClick={() => handleViewChange('help')} className={`flex w-full items-center gap-3 rounded-[14px] px-3 py-2.5 text-start text-sm font-medium transition ${view === 'help' ? 'bg-accent-soft text-accent-ink dark:bg-accent/30 dark:text-accent shadow-sm' : 'text-muted hover:bg-subtle hover:text-ink dark:text-muted/60 dark:hover:bg-white/10 dark:hover:text-white'}`}>
+              <HelpIcon className="h-5 w-5" aria-hidden="true" />{t('workspace.nav.help')}
             </button>
           </div>
           <div className="px-3 pb-2">
             <Link
               to="/industries"
-              className="flex w-full items-center gap-3 rounded-[14px] px-3 py-2.5 text-left text-sm font-medium text-muted transition hover:bg-subtle hover:text-ink"
+              className="flex w-full items-center gap-3 rounded-[14px] px-3 py-2.5 text-start text-sm font-medium text-muted transition hover:bg-subtle hover:text-ink"
             >
-              <ArrowLeftRight className="h-5 w-5" aria-hidden="true" />
-              <span>All industries</span>
+              <ArrowLeftRight className="h-5 w-5 rtl:-scale-x-100" aria-hidden="true" />
+              <span>{t('workspace.nav.allIndustries')}</span>
             </Link>
           </div>
           <div className="border-t border-line/30 px-4 py-4">
@@ -366,13 +374,13 @@ function LiveAnalysisApp({ isDark }: { isDark: boolean }) {
   );
 }
 
-const SIDEBAR_ITEMS: Array<{ id: AppView; label: string; icon: React.ReactNode; badge?: number | string }> = [
-  { id: 'dashboard', label: 'Overview', icon: <LayoutDashboard className="h-5 w-5" aria-hidden="true" /> },
-  { id: 'upload', label: 'Upload & Analyze', icon: <UploadIcon className="h-5 w-5" aria-hidden="true" /> },
-  { id: 'exceptions', label: 'Exceptions', icon: <ShieldAlertIcon className="h-5 w-5" aria-hidden="true" /> },
-  { id: 'settlements', label: 'Settlements', icon: <FileCheckIcon className="h-5 w-5" aria-hidden="true" /> },
-  { id: 'reports', label: 'Reports', icon: <FileTextIcon className="h-5 w-5" aria-hidden="true" /> },
-  { id: 'history', label: 'Previous analyses', icon: <HistoryIcon className="h-5 w-5" aria-hidden="true" /> },
+const SIDEBAR_ITEMS: Array<{ id: AppView; labelKey: MessageKey; icon: React.ReactNode; badge?: number | string }> = [
+  { id: 'dashboard', labelKey: 'workspace.nav.dashboard', icon: <LayoutDashboard className="h-5 w-5" aria-hidden="true" /> },
+  { id: 'upload', labelKey: 'workspace.nav.upload', icon: <UploadIcon className="h-5 w-5" aria-hidden="true" /> },
+  { id: 'exceptions', labelKey: 'workspace.nav.exceptions', icon: <ShieldAlertIcon className="h-5 w-5" aria-hidden="true" /> },
+  { id: 'settlements', labelKey: 'workspace.nav.settlements', icon: <FileCheckIcon className="h-5 w-5" aria-hidden="true" /> },
+  { id: 'reports', labelKey: 'workspace.nav.reports', icon: <FileTextIcon className="h-5 w-5" aria-hidden="true" /> },
+  { id: 'history', labelKey: 'workspace.nav.history', icon: <HistoryIcon className="h-5 w-5" aria-hidden="true" /> },
 ];
 
 function UploadIcon({ className }: { className?: string }) {

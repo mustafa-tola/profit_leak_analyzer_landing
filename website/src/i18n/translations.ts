@@ -6,12 +6,12 @@
  * approved English catalog; partial or unapproved translations can never reach
  * the UI, metadata or URL generation.
  */
-import { enMessages, type Messages } from './enMessages';
-import { assertProtectedTokensPreserved } from './glossary';
+import { enMessages, type Catalog } from './enMessages';
+import { assertProtectedTokensPreserved, protectedTokens } from './glossary';
 import { DEFAULT_LOCALE, LOCALES, isLocaleCode, type LocaleCode } from './locales';
 
 /** Complete catalogs only. Adding a locale here is an explicit approval act. */
-export const APPROVED_TRANSLATIONS: Readonly<Partial<Record<LocaleCode, Messages>>> = Object.freeze({
+export const APPROVED_TRANSLATIONS: Readonly<Partial<Record<LocaleCode, Catalog>>> = Object.freeze({
   [DEFAULT_LOCALE]: enMessages,
 });
 
@@ -31,35 +31,88 @@ function valueAtPath(root: unknown, path: string): unknown {
   return path
     .split(/[.[\]]/)
     .filter(Boolean)
-    .reduce<unknown>(
-      (node, key) => (node as Record<string | number, unknown> | undefined)?.[/^\d+$/.test(key) ? Number(key) : key],
-      root,
-    );
+    .reduce<unknown>((node, key) => {
+      if (node === null || typeof node !== 'object') return undefined;
+      const property = /^\d+$/.test(key) ? Number(key) : key;
+      return Object.prototype.hasOwnProperty.call(node, property)
+        ? (node as Record<string | number, unknown>)[property]
+        : undefined;
+    }, root);
 }
 
-/** Reports structural gaps, empty entries or altered protected tokens against the English source. */
-export function translationProblems(catalog: Messages): string[] {
-  const problems: string[] = [];
-  const expectedPaths = collectPaths(enMessages);
-  const actualPaths = collectPaths(catalog);
+const PLACEHOLDER_PATTERN = /\{[a-zA-Z0-9_]+\}/g;
 
-  for (const path of expectedPaths) {
-    if (!actualPaths.includes(path)) problems.push(`missing key ${path}`);
+/** Multiset of `{param}` tokens; order does not matter, count and name do. */
+function interpolationPlaceholders(text: string): string[] {
+  return text.match(PLACEHOLDER_PATTERN)?.sort() ?? [];
+}
+
+function assertPlaceholderParity(source: string, candidate: string): void {
+  const expected = interpolationPlaceholders(source);
+  const actual = interpolationPlaceholders(candidate);
+  if (JSON.stringify(expected) !== JSON.stringify(actual)) {
+    throw new Error(
+      `Interpolation placeholders changed: expected [${expected.join(', ')}], got [${actual.join(', ')}]`,
+    );
+  }
+}
+
+/** Computed once at catalog load so validation never rescans the English tree. */
+const ENGLISH_PATHS: readonly string[] = collectPaths(enMessages);
+const ENGLISH_PATH_SET: ReadonlySet<string> = new Set(ENGLISH_PATHS);
+const ENGLISH_VALUES: ReadonlyMap<string, unknown> = new Map(
+  ENGLISH_PATHS.map((path) => [path, valueAtPath(enMessages, path)]),
+);
+
+function protectedTokensForCatalog(catalog: Catalog, paths: readonly string[]): string[] {
+  return paths
+    .flatMap((path) => {
+      const value = valueAtPath(catalog, path);
+      return typeof value === 'string' ? protectedTokens(value) : [];
+    })
+    .sort();
+}
+
+function placeholdersForCatalog(catalog: Catalog, paths: readonly string[]): string[] {
+  return paths
+    .flatMap((path) => {
+      const value = valueAtPath(catalog, path);
+      return typeof value === 'string' ? interpolationPlaceholders(value) : [];
+    })
+    .sort();
+}
+
+const ENGLISH_PROTECTED_TOKENS: readonly string[] = protectedTokensForCatalog(enMessages, ENGLISH_PATHS);
+const ENGLISH_PLACEHOLDERS: readonly string[] = placeholdersForCatalog(enMessages, ENGLISH_PATHS);
+
+/** Reports structural gaps, empty entries, altered protected tokens or placeholder drift. */
+export function translationProblems(catalog: Catalog): string[] {
+  const problems: string[] = [];
+  const actualPaths = collectPaths(catalog);
+  const actualPathSet = new Set(actualPaths);
+
+  for (const path of ENGLISH_PATHS) {
+    if (!actualPathSet.has(path)) problems.push(`missing key ${path}`);
   }
   for (const path of actualPaths) {
-    if (!expectedPaths.includes(path)) problems.push(`unexpected key ${path}`);
+    if (!ENGLISH_PATH_SET.has(path)) problems.push(`unexpected key ${path}`);
   }
 
-  for (const path of expectedPaths) {
+  for (const path of ENGLISH_PATHS) {
     const value = valueAtPath(catalog, path);
     if (typeof value !== 'string' || !value.trim()) {
       problems.push(`empty translation ${path}`);
       continue;
     }
-    const source = valueAtPath(enMessages, path);
+    const source = ENGLISH_VALUES.get(path);
     if (typeof source === 'string') {
       try {
         assertProtectedTokensPreserved(source, value);
+      } catch (error) {
+        problems.push(`${path}: ${(error as Error).message}`);
+      }
+      try {
+        assertPlaceholderParity(source, value);
       } catch (error) {
         problems.push(`${path}: ${(error as Error).message}`);
       }
@@ -69,24 +122,15 @@ export function translationProblems(catalog: Messages): string[] {
   return problems;
 }
 
-function leafText(catalog: Messages, paths: readonly string[]): string {
-  return paths
-    .map((path) => valueAtPath(catalog, path))
-    .filter((value): value is string => typeof value === 'string')
-    .join('\n');
-}
-
 /**
  * Throws if any catalog exists for a non-published locale, or if a published
  * locale has an incomplete catalog. Called on import so a bad approval fails
  * fast in builds and tests.
  */
 export function assertTranslationGate(
-  catalogs: Readonly<Partial<Record<LocaleCode, Messages>>> = APPROVED_TRANSLATIONS,
+  catalogs: Readonly<Partial<Record<LocaleCode, Catalog>>> = APPROVED_TRANSLATIONS,
 ): void {
   const errors: string[] = [];
-  const expectedPaths = collectPaths(enMessages);
-  const sourceText = leafText(enMessages, expectedPaths);
   const published = new Set(LOCALES.filter((locale) => locale.status === 'published').map((locale) => locale.code));
 
   for (const [code, catalog] of Object.entries(catalogs)) {
@@ -99,10 +143,19 @@ export function assertTranslationGate(
     }
     if (catalog) {
       for (const problem of translationProblems(catalog)) errors.push(`${code}: ${problem}`);
-      try {
-        assertProtectedTokensPreserved(sourceText, leafText(catalog, expectedPaths));
-      } catch (error) {
-        errors.push(`${code}: ${(error as Error).message}`);
+      // Aggregate per-path multisets: joining leaves with "\n" could mint a
+      // synthetic protected token across the separator.
+      const tokens = protectedTokensForCatalog(catalog, ENGLISH_PATHS);
+      if (JSON.stringify(tokens) !== JSON.stringify(ENGLISH_PROTECTED_TOKENS)) {
+        errors.push(
+          `${code}: Protected financial tokens changed: expected [${ENGLISH_PROTECTED_TOKENS.join(', ')}], got [${tokens.join(', ')}]`,
+        );
+      }
+      const placeholders = placeholdersForCatalog(catalog, ENGLISH_PATHS);
+      if (JSON.stringify(placeholders) !== JSON.stringify(ENGLISH_PLACEHOLDERS)) {
+        errors.push(
+          `${code}: Interpolation placeholders changed: expected [${ENGLISH_PLACEHOLDERS.join(', ')}], got [${placeholders.join(', ')}]`,
+        );
       }
     } else {
       errors.push(`published locale "${code}" has no catalog`);
@@ -118,7 +171,7 @@ export function assertTranslationGate(
 }
 
 export function publishedLocales(
-  catalogs: Readonly<Partial<Record<LocaleCode, Messages>>> = APPROVED_TRANSLATIONS,
+  catalogs: Readonly<Partial<Record<LocaleCode, Catalog>>> = APPROVED_TRANSLATIONS,
 ): LocaleCode[] {
   return LOCALES.filter((locale) => {
     if (locale.status !== 'published') return false;
@@ -133,8 +186,8 @@ export function isPublishedLocale(code: unknown): code is LocaleCode {
 
 export function getMessages(
   locale: unknown,
-  catalogs: Readonly<Partial<Record<LocaleCode, Messages>>> = APPROVED_TRANSLATIONS,
-): Messages {
+  catalogs: Readonly<Partial<Record<LocaleCode, Catalog>>> = APPROVED_TRANSLATIONS,
+): Catalog {
   const allowed = publishedLocales(catalogs);
   if (typeof locale === 'string' && allowed.includes(locale as LocaleCode)) {
     const catalog = catalogs[locale as LocaleCode];

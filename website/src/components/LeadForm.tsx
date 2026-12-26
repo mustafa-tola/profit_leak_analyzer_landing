@@ -6,6 +6,7 @@ import { Button } from './ui/Button';
 import { volumeOptions } from '../data/leadForm';
 import { pricingTiers } from '../data/pricing';
 import type { PlanId } from '../data/pricing';
+import { indexedKey, useTranslation } from '../i18n/useTranslation';
 
 type LeadFormProps = { plan: PlanId; onPlanChange: (plan: PlanId) => void };
 type Status = 'idle' | 'sending' | 'sent' | 'error';
@@ -27,6 +28,7 @@ const bookingApproved = false;
 const REQUEST_ENDPOINT = bookingApproved ? requestDestination(endpoint) : undefined;
 
 export function LeadForm({ plan, onPlanChange }: LeadFormProps) {
+  const t = useTranslation();
   const [email, setEmail] = useState('');
   const [company, setCompany] = useState('');
   const [workflow, setWorkflow] = useState('');
@@ -42,11 +44,11 @@ export function LeadForm({ plan, onPlanChange }: LeadFormProps) {
     if (!REQUEST_ENDPOINT) return;
 
     const next: Errors = {};
-    if (!email.trim()) next.email = 'Enter your work email.';
-    else if (!EMAIL_PATTERN.test(email.trim())) next.email = 'Enter a valid email address.';
-    if (!company.trim()) next.company = 'Enter your company name.';
-    if (!workflow) next.workflow = 'Select a workflow.';
-    if (!volume) next.volume = 'Select your monthly transaction volume.';
+    if (!email.trim()) next.email = t('leadForm.validation.emailRequired');
+    else if (!EMAIL_PATTERN.test(email.trim())) next.email = t('leadForm.validation.emailInvalid');
+    if (!company.trim()) next.company = t('leadForm.validation.companyRequired');
+    if (!workflow) next.workflow = t('leadForm.validation.workflowRequired');
+    if (!volume) next.volume = t('leadForm.validation.volumeRequired');
     setErrors(next);
     if (Object.keys(next).length > 0) return;
 
@@ -69,7 +71,7 @@ export function LeadForm({ plan, onPlanChange }: LeadFormProps) {
       setStatus('sent');
     } catch {
       setStatus('error');
-      setSubmitError('The request could not be sent. Please try again later.');
+      setSubmitError(t('leadForm.validation.submitError'));
     }
   };
 
@@ -78,40 +80,40 @@ export function LeadForm({ plan, onPlanChange }: LeadFormProps) {
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
         <div className="grid gap-10 lg:grid-cols-[0.42fr_0.58fr] lg:gap-16">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">Request access</p>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">{t('leadForm.eyebrow')}</p>
             <h2 id="request-heading" className="mt-4 max-w-md font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
-              Ask for an invitation.
+              {t('leadForm.title')}
             </h2>
             <p className="mt-5 max-w-md text-[15px] leading-7 text-muted">
-              New accounts are by invitation. You can see the sample report first.
+              {t('leadForm.description')}
             </p>
 
             <p className="mt-6 text-xs leading-6 text-muted">
-              Do not share passwords or customer files in this form.
+              {t('leadForm.privacyNotice')}
             </p>
           </div>
 
           <div className="border border-line bg-surface p-6 sm:p-8">
             {status === 'sent' ? (
               <div role="status" aria-live="polite" className="py-8">
-                <h3 className="font-display text-xl font-semibold text-ink">Request received</h3>
+                <h3 className="font-display text-xl font-semibold text-ink">{t('leadForm.receivedTitle')}</h3>
                 <p className="mt-3 text-sm leading-7 text-muted">
-                  Your request was sent. We will use the details you provided to confirm the workflow and next steps.
+                  {t('leadForm.receivedBody')}
                 </p>
                 <p className="mt-4 text-sm text-ink">{email}</p>
               </div>
             ) : (
               <form onSubmit={handleSubmit} noValidate className="space-y-5">
                 <div>
-                  <h3 className="font-display text-xl font-semibold tracking-tight text-ink">Business details</h3>
-                  <p className="mt-2 text-sm leading-6 text-muted">This does not create an account.</p>
+                  <h3 className="font-display text-xl font-semibold tracking-tight text-ink">{t('leadForm.detailsTitle')}</h3>
+                  <p className="mt-2 text-sm leading-6 text-muted">{t('leadForm.detailsSubtitle')}</p>
                 </div>
 
                 {!requestAvailable ? (
                   <div role="status" className="border border-line bg-canvas px-4 py-4 text-sm leading-6 text-muted">
-                    <p className="font-medium text-ink">Online requests are not open yet.</p>
+                    <p className="font-medium text-ink">{t('leadForm.closedTitle')}</p>
                     <p className="mt-2">
-                      You can <a href="/demo" className="font-medium text-accent-ink underline underline-offset-4">view the sample report</a> now. This form will open when invitations open.
+                      {t('leadForm.closedBeforeLink')}<a href="/demo" className="font-medium text-accent-ink underline underline-offset-4">{t('leadForm.closedLink')}</a>{t('leadForm.closedAfterLink')}
                     </p>
                   </div>
                 ) : null}
@@ -119,11 +121,11 @@ export function LeadForm({ plan, onPlanChange }: LeadFormProps) {
                 <fieldset className="space-y-5" disabled={!requestAvailable}>
                   <Input
                     id="demo-email"
-                    label="Work email"
+                    label={t('leadForm.fields.email')}
                     type="email"
                     autoComplete="email"
                     required
-                    placeholder="name@company.com"
+                    placeholder={t('leadForm.fields.emailPlaceholder')}
                     value={email}
                     onChange={(event) => {
                       setEmail(event.target.value);
@@ -134,11 +136,11 @@ export function LeadForm({ plan, onPlanChange }: LeadFormProps) {
 
                   <Input
                     id="demo-company"
-                    label="Company"
+                    label={t('leadForm.fields.company')}
                     type="text"
                     autoComplete="organization"
                     required
-                    placeholder="Company name"
+                    placeholder={t('leadForm.fields.companyPlaceholder')}
                     value={company}
                     onChange={(event) => {
                       setCompany(event.target.value);
@@ -150,7 +152,7 @@ export function LeadForm({ plan, onPlanChange }: LeadFormProps) {
                   <div className="grid gap-5 sm:grid-cols-2">
                     <Select
                       id="demo-workflow"
-                      label="Workflow"
+                      label={t('leadForm.fields.workflow')}
                       required
                       value={workflow}
                       onChange={(event) => {
@@ -159,14 +161,14 @@ export function LeadForm({ plan, onPlanChange }: LeadFormProps) {
                       }}
                       error={errors.workflow}
                     >
-                      <option value="" disabled>Select a workflow</option>
-                      <option value="ecommerce">E-commerce settlement reconciliation</option>
-                      <option value="freight">Freight forwarding (preview)</option>
+                      <option value="" disabled>{t('leadForm.options.workflowPlaceholder')}</option>
+                      <option value="ecommerce">{t('leadForm.options.ecommerce')}</option>
+                      <option value="freight">{t('leadForm.options.freight')}</option>
                     </Select>
 
                     <Select
                       id="demo-volume"
-                      label="Monthly volume"
+                      label={t('leadForm.fields.volume')}
                       required
                       value={volume}
                       onChange={(event) => {
@@ -175,21 +177,26 @@ export function LeadForm({ plan, onPlanChange }: LeadFormProps) {
                       }}
                       error={errors.volume}
                     >
-                      <option value="" disabled>Select a range</option>
-                      {volumeOptions.map((option) => (
-                        <option key={option} value={option}>{option}</option>
+                      <option value="" disabled>{t('leadForm.options.volumePlaceholder')}</option>
+                      {volumeOptions.map((option, index) => (
+                        <option key={option} value={option}>{t(indexedKey('leadForm.volumeOptions', index))}</option>
                       ))}
                     </Select>
                   </div>
 
                   <Select
                     id="demo-plan"
-                    label="Plan of interest"
+                    label={t('leadForm.fields.plan')}
                     value={plan}
                     onChange={(event) => onPlanChange(event.target.value as PlanId)}
                   >
-                    {pricingTiers.map((tier) => (
-                      <option key={tier.id} value={tier.id}>{tier.name} - {tier.price} / month</option>
+                    {pricingTiers.map((tier, index) => (
+                      <option key={tier.id} value={tier.id}>
+                        {t('leadForm.options.planOption', {
+                          name: t(indexedKey('pricing.tiers', index, '.name')),
+                          price: t(indexedKey('pricing.tiers', index, '.price')),
+                        })}
+                      </option>
                     ))}
                   </Select>
 
@@ -198,7 +205,7 @@ export function LeadForm({ plan, onPlanChange }: LeadFormProps) {
                   ) : null}
 
                   <Button type="submit" variant="primary" size="lg" fullWidth disabled={!requestAvailable || status === 'sending'}>
-                    {status === 'sending' ? 'Sending request...' : 'Request access'}
+                    {status === 'sending' ? t('leadForm.sending') : t('leadForm.submit')}
                   </Button>
                 </fieldset>
               </form>

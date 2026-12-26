@@ -170,7 +170,7 @@ body {
   /* Skip link for keyboard users */
   #skip-link {
     position: absolute;
-    left: -9999px;
+    inset-inline-start: -9999px;
     top: auto;
     width: 1px;
     height: 1px;
@@ -226,7 +226,7 @@ body {
     background-repeat: no-repeat;
     background-position: right 12px center;
     background-size: 16px;
-    padding-right: 2.75rem;
+    padding-inline-end: 2.75rem;
   }
   .form-hint {
     @apply mt-1 block text-xs text-muted;
@@ -249,7 +249,7 @@ body {
     @apply overflow-x-auto border border-line rounded-[14px] bg-surface shadow-soft;
   }
   .table {
-    @apply w-full text-left text-sm border-collapse;
+    @apply w-full text-start text-sm border-collapse;
   }
   .table th {
     @apply border-b border-line bg-canvas/70 px-4 py-3 text-xs font-semibold uppercase tracking-wide text-muted;
@@ -278,7 +278,7 @@ body {
 
 /* ── Layout helpers ─────────────────────────────────────────────────────── */
 .sidebar {
-  @apply flex-shrink-0 border-r border-line/30 bg-surface text-ink w-60 lg:w-64 flex flex-col;
+  @apply flex-shrink-0 border-e border-line/30 bg-surface text-ink w-60 lg:w-64 flex flex-col;
 }
 .dark .sidebar {
   @apply bg-[#0B1F44] text-white border-line/30;
@@ -335,9 +335,10 @@ button:is(.btn-primary, .action-fill):disabled {
 }
 
 /* ── Localization / RTL foundation ─────────────────────────────────────────
-   Only [dir="rtl"] rules are added here so English (LTR) layout is untouched.
-   Financial amounts, currency codes and reference IDs stay LTR-isolated in
-   both directions so numbers and identifiers never reverse. */
+   Logical properties handle spacing, borders and alignment in both directions.
+   CSS has no logical keyword for background-position, so select arrows are
+   mirrored explicitly under [dir="rtl"]. Financial amounts, currency codes and
+   reference IDs stay LTR-isolated so numbers and identifiers never reverse. */
 .money,
 [data-locale-token='financial'] {
   direction: ltr;
@@ -345,24 +346,10 @@ button:is(.btn-primary, .action-fill):disabled {
   font-variant-numeric: tabular-nums;
 }
 
-[dir='rtl'] .table {
-  text-align: right;
-}
-
 [dir='rtl'] .form-select {
   background-position: left 12px center;
-  padding-right: 0.75rem;
-  padding-left: 2.75rem;
-}
-
-[dir='rtl'] .sidebar {
-  border-right-width: 0;
-  border-left-width: 1px;
-}
-
-[dir='rtl'] #skip-link {
-  left: auto;
-  right: -9999px;
+  padding-inline-start: 2.75rem;
+  padding-inline-end: 0.75rem;
 }
 
 [dir='rtl'] :is(input, select, textarea, .alert) {

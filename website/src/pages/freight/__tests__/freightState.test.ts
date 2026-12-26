@@ -147,7 +147,7 @@ describe('freightReducer', () => {
       selectedJobId: 'FF-001',
       jobQuery: 'FF',
       tabs: 'checks' as const,
-      notice: 'Old notice',
+      notice: 'freight.state.notices.cutoffChanged' as const,
       resetToken: 4,
     };
     const next = freightReducer(start, { type: 'RESET' });

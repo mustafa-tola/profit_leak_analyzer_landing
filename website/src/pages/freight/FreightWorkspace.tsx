@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useReducer, useRef } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { analyzeFreight } from '../../freight/index';
+import { useTranslation } from '../../i18n/useTranslation';
 import { FreightNav } from './components/FreightNav';
 import { FreightPrototypeLabel } from './components/FreightPresentation';
 import { loadFreightSample } from './freightSamples';
@@ -27,6 +28,7 @@ function screenFromPath(pathname: string): FreightScreenKey {
 }
 
 export function FreightWorkspace({ isDark }: { isDark: boolean }) {
+  const t = useTranslation();
   const [state, dispatch] = useReducer(freightReducer, undefined, createInitialFreightState);
   const location = useLocation();
   const navigate = useNavigate();
@@ -90,15 +92,15 @@ export function FreightWorkspace({ isDark }: { isDark: boolean }) {
       <header className="border-b border-line bg-surface">
         <div className="mx-auto flex w-full max-w-7xl flex-wrap items-center gap-3 px-4 py-3 sm:px-6 lg:px-8">
           <Link to="/industries" className="font-display text-lg font-semibold tracking-tight text-ink">
-            marginovia
+            {t('freight.workspace.brand')}
           </Link>
           <span className="text-sm text-muted" aria-hidden="true">
             /
           </span>
-          <span className="text-sm font-medium text-ink">Freight forwarding</span>
+          <span className="text-sm font-medium text-ink">{t('freight.workspace.section')}</span>
           <FreightPrototypeLabel />
-          <Link to="/" className="ml-auto text-sm font-medium text-accent-ink underline-offset-4 hover:underline">
-            Back to home
+          <Link to="/" className="ms-auto text-sm font-medium text-accent-ink underline-offset-4 hover:underline">
+            {t('freight.workspace.backHome')}
           </Link>
         </div>
       </header>

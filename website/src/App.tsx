@@ -6,6 +6,7 @@ import { Footer } from './components/Footer';
 import { DocumentMetadata } from './components/DocumentMetadata';
 import { ScrollManager } from './components/ScrollManager';
 import { LocaleProvider } from './i18n/LocaleProvider';
+import { useTranslation } from './i18n/useTranslation';
 import { Home } from './pages/Home';
 import { DemoPage } from './pages/DemoPage';
 import { IndustriesPage } from './pages/IndustriesPage';
@@ -60,20 +61,31 @@ export function App({ initialTheme = 'light' }: AppProps) {
   );
 }
 
+export type AppShellProps = {
+  theme: 'light' | 'dark';
+  setTheme: React.Dispatch<React.SetStateAction<'light' | 'dark'>>;
+  isDark: boolean;
+};
+
 /**
  * Shared page shell for both the browser and the build-time prerenderer.
  * Keeping one implementation guarantees the prerendered markup and the
  * hydrated markup are identical.
  */
-export function AppShell({
-  theme,
-  setTheme,
-  isDark,
-}: {
-  theme: 'light' | 'dark';
-  setTheme: React.Dispatch<React.SetStateAction<'light' | 'dark'>>;
-  isDark: boolean;
-}) {
+export function AppShell(props: AppShellProps) {
+  return (
+    <LocaleProvider>
+      <AppShellContent {...props} />
+    </LocaleProvider>
+  );
+}
+
+/**
+ * Inner shell without the locale provider, so a test-only RTL harness can
+ * mount the real page tree inside `<LocaleContext.Provider value={testValue}>`
+ * without a hydration mismatch.
+ */
+export function AppShellContent({ theme, setTheme, isDark }: AppShellProps) {
   const location = useLocation();
   const isAppRoute = location.pathname.startsWith('/app');
   const publishableKey = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY;
@@ -107,18 +119,17 @@ export function AppShell({
   ) : page;
 
   return (
-    <LocaleProvider>
-      <div className="min-h-screen w-full bg-canvas font-sans text-ink antialiased">
-        {!isAppRoute && <Navbar />}
-        {content}
-        {!isAppRoute && (
-          <Footer theme={theme} onToggleTheme={() => setTheme(theme === 'dark' ? 'light' : 'dark')} />
-        )}
-      </div>
-    </LocaleProvider>
+    <div className="min-h-screen w-full bg-canvas font-sans text-ink antialiased">
+      {!isAppRoute && <Navbar />}
+      {content}
+      {!isAppRoute && (
+        <Footer theme={theme} onToggleTheme={() => setTheme(theme === 'dark' ? 'light' : 'dark')} />
+      )}
+    </div>
   );
 }
 
 function PageFallback() {
-  return <main aria-busy="true" aria-label="Loading page" className="min-h-[60vh]" />;
+  const t = useTranslation();
+  return <main aria-busy="true" aria-label={t('accessibility.loadingPage')} className="min-h-[60vh]" />;
 }

@@ -56,6 +56,8 @@ export const LOCALES: readonly LocaleDefinition[] = [
     status: 'registered',
   },
   {
+    // Roman Urdu: Latin-script Urdu (ur-Latn-PK, ltr). Its hreflang is distinct
+    // from Urdu's ur-PK (rtl); og:locale stays ur_PK (no script subtag in OG).
     code: 'urr',
     englishName: 'Roman Urdu',
     nativeName: 'Roman Urdu',
@@ -76,6 +78,8 @@ export const LOCALES: readonly LocaleDefinition[] = [
     status: 'registered',
   },
   {
+    // Punjabi: Pakistani Punjabi in Shahmukhi (Arabic) script, pa-PK / rtl.
+    // Gurmukhi would need a separate script-specific locale, not a dir flip.
     code: 'pa',
     englishName: 'Punjabi',
     nativeName: 'پنجابی',

@@ -1,0 +1,164 @@
+[
+  {
+    "dir": "ltr",
+    "overflow": 0,
+    "dark": false,
+    "viewport": 390,
+    "theme": "light",
+    "file": "C:\\Users\\Focus Computer\\Desktop\\profit_leak_analyzer\\website\\artifacts\\r4-03a\\rtl-screenshots\\matrix-390-light-ltr.png"
+  },
+  {
+    "dir": "rtl",
+    "overflow": 0,
+    "dark": false,
+    "viewport": 390,
+    "theme": "light",
+    "file": "C:\\Users\\Focus Computer\\Desktop\\profit_leak_analyzer\\website\\artifacts\\r4-03a\\rtl-screenshots\\matrix-390-light-rtl.png"
+  },
+  {
+    "dir": "ltr",
+    "overflow": 0,
+    "dark": true,
+    "viewport": 390,
+    "theme": "dark",
+    "file": "C:\\Users\\Focus Computer\\Desktop\\profit_leak_analyzer\\website\\artifacts\\r4-03a\\rtl-screenshots\\matrix-390-dark-ltr.png"
+  },
+  {
+    "dir": "rtl",
+    "overflow": 0,
+    "dark": true,
+    "viewport": 390,
+    "theme": "dark",
+    "file": "C:\\Users\\Focus Computer\\Desktop\\profit_leak_analyzer\\website\\artifacts\\r4-03a\\rtl-screenshots\\matrix-390-dark-rtl.png"
+  },
+  {
+    "dir": "rtl",
+    "tableAlign": "start",
+    "tokenDirection": "ltr",
+    "selectBackgroundPosition": "12px 50%",
+    "overflow": 0,
+    "viewport": 390,
+    "theme": "light",
+    "fixture": true,
+    "file": "C:\\Users\\Focus Computer\\Desktop\\profit_leak_analyzer\\website\\artifacts\\r4-03a\\rtl-screenshots\\rtl-fixture-390-light.png"
+  },
+  {
+    "dir": "rtl",
+    "tableAlign": "start",
+    "tokenDirection": "ltr",
+    "selectBackgroundPosition": "12px 50%",
+    "overflow": 0,
+    "viewport": 390,
+    "theme": "dark",
+    "fixture": true,
+    "file": "C:\\Users\\Focus Computer\\Desktop\\profit_leak_analyzer\\website\\artifacts\\r4-03a\\rtl-screenshots\\rtl-fixture-390-dark.png"
+  },
+  {
+    "dir": "ltr",
+    "overflow": 0,
+    "dark": false,
+    "viewport": 768,
+    "theme": "light",
+    "file": "C:\\Users\\Focus Computer\\Desktop\\profit_leak_analyzer\\website\\artifacts\\r4-03a\\rtl-screenshots\\matrix-768-light-ltr.png"
+  },
+  {
+    "dir": "rtl",
+    "overflow": 0,
+    "dark": false,
+    "viewport": 768,
+    "theme": "light",
+    "file": "C:\\Users\\Focus Computer\\Desktop\\profit_leak_analyzer\\website\\artifacts\\r4-03a\\rtl-screenshots\\matrix-768-light-rtl.png"
+  },
+  {
+    "dir": "ltr",
+    "overflow": 0,
+    "dark": true,
+    "viewport": 768,
+    "theme": "dark",
+    "file": "C:\\Users\\Focus Computer\\Desktop\\profit_leak_analyzer\\website\\artifacts\\r4-03a\\rtl-screenshots\\matrix-768-dark-ltr.png"
+  },
+  {
+    "dir": "rtl",
+    "overflow": 0,
+    "dark": true,
+    "viewport": 768,
+    "theme": "dark",
+    "file": "C:\\Users\\Focus Computer\\Desktop\\profit_leak_analyzer\\website\\artifacts\\r4-03a\\rtl-screenshots\\matrix-768-dark-rtl.png"
+  },
+  {
+    "dir": "rtl",
+    "tableAlign": "start",
+    "tokenDirection": "ltr",
+    "selectBackgroundPosition": "12px 50%",
+    "overflow": 0,
+    "viewport": 768,
+    "theme": "light",
+    "fixture": true,
+    "file": "C:\\Users\\Focus Computer\\Desktop\\profit_leak_analyzer\\website\\artifacts\\r4-03a\\rtl-screenshots\\rtl-fixture-768-light.png"
+  },
+  {
+    "dir": "rtl",
+    "tableAlign": "start",
+    "tokenDirection": "ltr",
+    "selectBackgroundPosition": "12px 50%",
+    "overflow": 0,
+    "viewport": 768,
+    "theme": "dark",
+    "fixture": true,
+    "file": "C:\\Users\\Focus Computer\\Desktop\\profit_leak_analyzer\\website\\artifacts\\r4-03a\\rtl-screenshots\\rtl-fixture-768-dark.png"
+  },
+  {
+    "dir": "ltr",
+    "overflow": 0,
+    "dark": false,
+    "viewport": 1280,
+    "theme": "light",
+    "file": "C:\\Users\\Focus Computer\\Desktop\\profit_leak_analyzer\\website\\artifacts\\r4-03a\\rtl-screenshots\\matrix-1280-light-ltr.png"
+  },
+  {
+    "dir": "rtl",
+    "overflow": 0,
+    "dark": false,
+    "viewport": 1280,
+    "theme": "light",
+    "file": "C:\\Users\\Focus Computer\\Desktop\\profit_leak_analyzer\\website\\artifacts\\r4-03a\\rtl-screenshots\\matrix-1280-light-rtl.png"
+  },
+  {
+    "dir": "ltr",
+    "overflow": 0,
+    "dark": true,
+    "viewport": 1280,
+    "theme": "dark",
+    "file": "C:\\Users\\Focus Computer\\Desktop\\profit_leak_analyzer\\website\\artifacts\\r4-03a\\rtl-screenshots\\matrix-1280-dark-ltr.png"
+  },
+  {
+    "dir": "rtl",
+    "overflow": 0,
+    "dark": true,
+    "viewport": 1280,
+    "theme": "dark",
+    "file": "C:\\Users\\Focus Computer\\Desktop\\profit_leak_analyzer\\website\\artifacts\\r4-03a\\rtl-screenshots\\matrix-1280-dark-rtl.png"
+  },
+  {
+    "dir": "rtl",
+    "tableAlign": "start",
+    "tokenDirection": "ltr",
+    "selectBackgroundPosition": "12px 50%",
+    "overflow": 0,
+    "viewport": 1280,
+    "theme": "light",
+    "fixture": true,
+    "file": "C:\\Users\\Focus Computer\\Desktop\\profit_leak_analyzer\\website\\artifacts\\r4-03a\\rtl-screenshots\\rtl-fixture-1280-light.png"
+  },
+  {
+    "dir": "rtl",
+    "tableAlign": "start",
+    "tokenDirection": "ltr",
+    "selectBackgroundPosition": "12px 50%",
+    "overflow": 0,
+    "viewport": 1280,
+    "theme": "dark",
+    "fixture": true,
+    "file": "C:\\Users\\Focus Computer\\Desktop\\profit_leak_analyzer\\website\\artifacts\\r4-03a\\rtl-screenshots\\rtl-fixture-1280-dark.png"
+  }
+]

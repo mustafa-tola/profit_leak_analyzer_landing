@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { AlertCircle, Clock3, TriangleAlert } from 'lucide-react';
 import type { FindingStatus } from '../../data/dashboard';
+import { useTranslation } from '../../i18n/useTranslation';
 import { Badge } from '../ui/Badge';
 
 const variantMap: Record<FindingStatus, 'clean' | 'partial' | 'error' | 'neutral' | 'info'> = {
@@ -15,11 +16,18 @@ const iconMap: Record<FindingStatus, ReactNode> = {
   Overdue: <TriangleAlert className="hidden h-3 w-3 shrink-0 sm:block" aria-hidden="true" />,
 };
 
+const statusKeyMap: Record<FindingStatus, 'workspace.dashboard.statuses.provisional' | 'workspace.dashboard.statuses.needsReview' | 'workspace.dashboard.statuses.overdue'> = {
+  Provisional: 'workspace.dashboard.statuses.provisional',
+  'Needs review': 'workspace.dashboard.statuses.needsReview',
+  Overdue: 'workspace.dashboard.statuses.overdue',
+};
+
 export function FindingStatusPill({ status }: { status: FindingStatus }) {
+  const t = useTranslation();
   return (
-    <Badge variant={variantMap[status]} className="max-w-full gap-1.5 !px-1.5 leading-tight sm:!px-2.5" title={`Status: ${status}`}>
+    <Badge variant={variantMap[status]} className="max-w-full gap-1.5 !px-1.5 leading-tight sm:!px-2.5" title={t('workspace.dashboard.statuses.title', { status: t(statusKeyMap[status]) })}>
       {iconMap[status]}
-      {status}
+      {t(statusKeyMap[status])}
     </Badge>
   );
 }

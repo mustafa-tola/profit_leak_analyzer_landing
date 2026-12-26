@@ -1,19 +1,21 @@
 import { Link, useLocation } from 'react-router-dom';
 import { ArrowLeftRight, LayoutDashboard, ListChecks, TableProperties, UploadCloud } from 'lucide-react';
+import { indexedKey, useTranslation } from '../../../i18n/useTranslation';
 
 const FREIGHT_NAV_ITEMS = [
-  { to: '/app/freight/import', label: 'Import', icon: UploadCloud },
-  { to: '/app/freight/dashboard', label: 'Dashboard', icon: LayoutDashboard },
-  { to: '/app/freight/jobs', label: 'Jobs', icon: TableProperties },
-  { to: '/app/freight/findings', label: 'Findings', icon: ListChecks },
+  { to: '/app/freight/import', icon: UploadCloud },
+  { to: '/app/freight/dashboard', icon: LayoutDashboard },
+  { to: '/app/freight/jobs', icon: TableProperties },
+  { to: '/app/freight/findings', icon: ListChecks },
 ] as const;
 
 export function FreightNav() {
+  const t = useTranslation();
   const { pathname } = useLocation();
   return (
-    <nav aria-label="Freight workspace sections" className="border-b border-line bg-surface">
+    <nav aria-label={t('freight.nav.ariaSections')} className="border-b border-line bg-surface">
       <ul className="mx-auto flex w-full max-w-7xl flex-wrap justify-center gap-2 px-4 py-2 sm:justify-start sm:px-6 lg:px-8">
-        {FREIGHT_NAV_ITEMS.map((item) => {
+        {FREIGHT_NAV_ITEMS.map((item, index) => {
           const current = pathname === item.to;
           const Icon = item.icon;
           return (
@@ -26,18 +28,18 @@ export function FreightNav() {
                 }`}
               >
                 <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <span>{item.label}</span>
+                <span>{t(indexedKey('freight.nav.items', index))}</span>
               </Link>
             </li>
           );
         })}
-        <li className="sm:ml-auto">
+        <li className="sm:ms-auto">
           <Link
             to="/industries"
             className="inline-flex min-h-11 items-center gap-2 rounded-[9px] px-3 py-2 text-sm font-medium text-muted transition-colors hover:bg-subtle hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             <ArrowLeftRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-            <span>All industries</span>
+            <span>{t('freight.nav.allIndustries')}</span>
           </Link>
         </li>
       </ul>

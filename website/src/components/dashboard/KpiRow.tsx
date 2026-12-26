@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { Badge } from '../ui/Badge';
 import { kpis as sampleKpis, type Kpi } from '../../data/dashboard';
+import { indexedKey, useTranslation } from '../../i18n/useTranslation';
 
 const iconByKpi: Record<string, ReactNode> = {
   expected: <Wallet className="h-4 w-4" aria-hidden="true" />,
@@ -22,9 +23,15 @@ const iconByKpi: Record<string, ReactNode> = {
 };
 
 export function KpiRow({ items = sampleKpis }: { items?: Kpi[] }) {
+  const t = useTranslation();
+  const isSample = items === sampleKpis;
+
   return (
     <dl className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 2xl:grid-cols-4">
-      {items.map((k) => {
+      {items.map((k, index) => {
+        const label = isSample ? t(indexedKey('dashboard.kpis', index, '.label')) : k.label;
+        const detail = isSample ? t(indexedKey('dashboard.kpis', index, '.detail')) : k.detail;
+        const note = isSample && k.note ? t(indexedKey('dashboard.kpis', index, '.note')) : k.note;
         const provisional = Boolean(k.emphasis);
         const progress = k.progress;
         const barTone =
@@ -50,11 +57,11 @@ export function KpiRow({ items = sampleKpis }: { items?: Kpi[] }) {
                   {iconByKpi[k.id] ?? iconByKpi.expected}
                 </span>
                 <span className="min-w-0 pt-0.5 text-[11px] font-semibold uppercase leading-snug tracking-[0.09em] text-muted">
-                  {k.label}
+                  {label}
                 </span>
               </span>
               <Badge variant={provisional ? 'partial' : 'neutral'} className="shrink-0">
-                {provisional ? 'Provisional' : 'Reported'}
+                {provisional ? t('workspace.dashboard.kpis.provisional') : t('workspace.dashboard.kpis.reported')}
               </Badge>
             </dt>
             <dd
@@ -63,14 +70,14 @@ export function KpiRow({ items = sampleKpis }: { items?: Kpi[] }) {
             >
               {k.value}
             </dd>
-            <dd className="mt-3 text-xs leading-relaxed text-muted sm:text-sm">{k.detail}</dd>
-            {k.note ? <dd className="mt-1 text-xs leading-relaxed text-muted">{k.note}</dd> : null}
+            <dd className="mt-3 text-xs leading-relaxed text-muted sm:text-sm">{detail}</dd>
+            {note ? <dd className="mt-1 text-xs leading-relaxed text-muted">{note}</dd> : null}
             {progress ? (
               <dd className="mt-4 border-t border-line/70 pt-3">
                 <div
                   className="h-1 w-full overflow-hidden rounded-full bg-subtle"
                   role="progressbar"
-                  aria-label={`${k.label}: ${progress.label}`}
+                  aria-label={t('workspace.dashboard.kpis.progressAria', { label, progress: progress.label })}
                   aria-valuemin={0}
                   aria-valuemax={100}
                   aria-valuenow={Math.max(0, Math.min(100, progress.value))}

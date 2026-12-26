@@ -249,7 +249,7 @@ async function main() {
       await sleep(350);
 
       if (route === '/' && viewport.width < 1024) {
-        await evaluate(`document.querySelector('button[aria-label="Open menu"]').click()`);
+        await evaluate(`document.querySelector('[data-locale-ui="menu-toggle"]').click()`);
         await sleep(100);
         const links = await evaluate(`Array.from(document.querySelectorAll('#mobile-primary-navigation a'), a => a.pathname + a.hash)`);
         for (const href of ['/#capabilities', '/#industries', '/#pricing', '/app']) {
@@ -257,13 +257,13 @@ async function main() {
         }
         await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape', code: 'Escape' });
         await sleep(100);
-        if (!await evaluate(`document.activeElement.matches('button[aria-label="Open menu"]')`)) {
+        if (!await evaluate(`document.activeElement.matches('[data-locale-ui="menu-toggle"]')`)) {
           failures.push('Escape did not return focus to the mobile menu button');
         }
       }
       for (const theme of ['light', 'dark']) {
         if (theme === 'dark') {
-          await evaluate(`document.querySelector('footer button[aria-label="Switch to dark mode"]').click()`);
+          await evaluate(`document.querySelector('footer [data-locale-ui="theme-toggle"]').click()`);
           // Sample the settled palette after the dashboard's 150ms color transitions.
           await sleep(400);
         }

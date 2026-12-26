@@ -208,7 +208,7 @@ try {
     });
     await navigate('/');
     const state = await evaluate(`(() => {
-      const select = document.querySelector('#language-select');
+      const select = document.querySelector('[data-locale-ui="language"]');
       const label = document.querySelector('label[for="language-select"]');
       const options = [...(select?.options ?? [])];
       const help = document.querySelector('#language-help');
@@ -245,7 +245,7 @@ try {
   await s('Emulation.setDeviceMetricsOverride', { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false });
   await navigate('/');
   const keyboard = await evaluate(`(() => {
-    const select = document.querySelector('#language-select');
+    const select = document.querySelector('[data-locale-ui="language"]');
     select.focus();
     window.__localeChangeEvents = 0;
     select.addEventListener('change', () => { window.__localeChangeEvents++; });
@@ -259,7 +259,7 @@ try {
   await s('Input.dispatchKeyEvent', { type: 'keyUp', key: 'ArrowDown', code: 'ArrowDown', windowsVirtualKeyCode: 40 });
   await sleep(100);
   const afterArrow = await evaluate(`({
-    value: document.querySelector('#language-select').value,
+    value: document.querySelector('[data-locale-ui="language"]').value,
     changes: window.__localeChangeEvents,
     stored: localStorage.getItem('marginovia.locale'),
   })`);
@@ -275,7 +275,7 @@ try {
     evaluate(`(() => ({
       lang: document.documentElement.lang,
       dir: document.documentElement.dir,
-      value: document.querySelector('#language-select')?.value,
+      value: document.querySelector('[data-locale-ui="language"]')?.value,
       stored: localStorage.getItem('marginovia.locale'),
     }))()`);
   const persistence = {};
@@ -323,6 +323,8 @@ try {
       const select = main.querySelector('.form-select');
       return {
         direction: getComputedStyle(document.documentElement).direction,
+        // Once .table switches to text-start, computed text-align may report
+        // 'start' instead of 'right' in RTL; both are correct.
         tableAlign: getComputedStyle(table).textAlign,
         tokenDirection: getComputedStyle(token).direction,
         selectBackgroundPosition: getComputedStyle(select).backgroundPosition,
@@ -332,7 +334,7 @@ try {
     check(
       `@${width}: RTL test content mirrors layout and isolates financial tokens`,
       rtl.direction === 'rtl' &&
-        rtl.tableAlign === 'right' &&
+        (rtl.tableAlign === 'start' || rtl.tableAlign === 'right') &&
         rtl.tokenDirection === 'ltr' &&
         rtl.selectBackgroundPosition === '12px 50%' &&
         rtl.overflow <= 1,

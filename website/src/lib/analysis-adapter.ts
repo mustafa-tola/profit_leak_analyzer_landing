@@ -1,6 +1,10 @@
 import type { DashboardData, Kpi, CourierRow, SettlementSlice, Finding } from '../data/dashboard';
 import { sampleDashboardData } from '../data/dashboard';
+import { enMessages } from '../i18n/enMessages';
+import { createTranslator, type Translate } from '../i18n/useTranslation';
 import type { PublicAnalysisRun, PublicAnalysisSummary } from './api';
+
+const defaultTranslate: Translate = createTranslator(enMessages);
 
 function num(value: unknown): number {
   if (typeof value === 'number') return Number.isFinite(value) ? value : 0;
@@ -34,7 +38,10 @@ function statusLabel(status: unknown): 'Provisional' | 'Needs review' | 'Overdue
   return 'Needs review';
 }
 
-function buildKpis(run: PublicAnalysisSummary | PublicAnalysisRun): Kpi[] {
+function buildKpis(
+  run: PublicAnalysisSummary | PublicAnalysisRun,
+  t: Translate,
+): Kpi[] {
   const counts = run.counts ?? {};
   const k = run.kpis_pkr ?? {};
   const exceptions = num(counts.exceptions);
@@ -54,36 +61,36 @@ function buildKpis(run: PublicAnalysisSummary | PublicAnalysisRun): Kpi[] {
   return [
     {
       id: 'expected',
-      label: 'Expected receivable',
+      label: t('workspace.views.settlementsView.kpiLabels.expectedReceivable'),
       value: expected,
-      detail: `${shipments} shipment${shipments === 1 ? '' : 's'} analyzed`,
+      detail: t(shipments === 1 ? 'workspace.dashboard.adapter.kpi.shipmentsAnalyzedOne' : 'workspace.dashboard.adapter.kpi.shipmentsAnalyzedMany', { count: shipments }),
     },
     {
       id: 'paid',
-      label: 'Verified payments',
+      label: t('workspace.views.settlementsView.kpiLabels.verifiedPayments'),
       value: paid,
-      detail: `As of ${run.as_of_date ?? 'analysis date'}`,
-      progress: { value: paidShare, label: `${paidShare}% of expected`, tone: 'accent' },
+      detail: t('workspace.dashboard.adapter.kpi.asOf', { date: run.as_of_date ?? t('workspace.dashboard.adapter.kpi.analysisDate') }),
+      progress: { value: paidShare, label: t('workspace.dashboard.adapter.kpi.progressOfExpected', { share: paidShare }), tone: 'accent' },
     },
     {
       id: 'outstanding',
-      label: 'Outstanding receivable',
+      label: t('workspace.dashboard.adapter.kpi.outstandingReceivable'),
       value: outstanding,
-      detail: run.quality_message || `${run.analysis_quality} run`,
-      progress: { value: outstandingShare, label: `${outstandingShare}% of expected`, tone: 'warn' },
+      detail: run.quality_message || t('workspace.dashboard.adapter.kpi.runQuality', { quality: run.analysis_quality }),
+      progress: { value: outstandingShare, label: t('workspace.dashboard.adapter.kpi.progressOfExpected', { share: outstandingShare }), tone: 'warn' },
     },
     {
       id: 'discrepancy',
-      label: 'Provisional discrepancies',
+      label: t('workspace.dashboard.adapter.kpi.provisionalDiscrepancies'),
       value: discrepancyValue,
-      detail: `${exceptions} exception${exceptions === 1 ? '' : 's'} · estimate, not a confirmed loss`,
+      detail: t(exceptions === 1 ? 'workspace.dashboard.adapter.kpi.exceptionsOne' : 'workspace.dashboard.adapter.kpi.exceptionsMany', { count: exceptions }),
       emphasis: true,
-      progress: { value: discrepancyShare, label: `${discrepancyShare}% of expected · provisional`, tone: 'warn' },
+      progress: { value: discrepancyShare, label: t('workspace.dashboard.adapter.kpi.progressOfExpectedProvisional', { share: discrepancyShare }), tone: 'warn' },
     },
   ];
 }
 
-function buildCourierRows(result: Record<string, unknown> | undefined): CourierRow[] {
+function buildCourierRows(result: Record<string, unknown> | undefined, t: Translate): CourierRow[] {
   const rows = asArray(result?.results);
   const byCourier = new Map<string, {
     shipped: number; inTransit: number; returned: number; delivered: number;
@@ -92,7 +99,7 @@ function buildCourierRows(result: Record<string, unknown> | undefined): CourierR
   for (const raw of rows) {
     const row = asRecord(raw);
     if (!row) continue;
-    const courier = String(row.courier ?? row.courier_name ?? 'Unknown');
+    const courier = String(row.courier ?? row.courier_name ?? t('workspace.dashboard.adapter.courierUnknown'));
     const entry = byCourier.get(courier) ?? {
       shipped: 0, inTransit: 0, returned: 0, delivered: 0, feeTotal: 0, settleDays: [], codTotal: 0, paidTotal: 0,
     };
@@ -118,7 +125,7 @@ function buildCourierRows(result: Record<string, unknown> | undefined): CourierR
   return mapped;
 }
 
-function buildSettlementSlices(run: PublicAnalysisRun): {
+function buildSettlementSlices(run: PublicAnalysisRun, t: Translate): {
   slices: SettlementSlice[];
   label: string;
   progress: { settled: number; partial: number; oversettled: number; unsettled: number; unknown: number };
@@ -137,14 +144,17 @@ function buildSettlementSlices(run: PublicAnalysisRun): {
   const paidR = paisaToRupees(kpis.verified_paid_paisa);
   const overpaidR = paisaToRupees(kpis.overpaid_paisa);
 
+  const verifiedPaidLabel = t('workspace.dashboard.adapter.settlement.verifiedPaid');
   const slices: SettlementSlice[] = [
-    { label: 'Verified paid', amount: Math.max(0, Math.round(paidR)), colorClass: 'bg-accent' },
-    { label: 'Outstanding receivables', amount: Math.max(0, Math.round(outstandingR)), colorClass: 'bg-amber-500' },
-    { label: 'Overpaid', amount: Math.max(0, Math.round(overpaidR)), colorClass: 'bg-orange-700 dark:bg-orange-400' },
-  ].filter((s) => s.amount > 0 || s.label === 'Verified paid');
+    { label: verifiedPaidLabel, amount: Math.max(0, Math.round(paidR)), colorClass: 'bg-accent' },
+    { label: t('workspace.dashboard.adapter.settlement.outstandingReceivables'), amount: Math.max(0, Math.round(outstandingR)), colorClass: 'bg-amber-500' },
+    { label: t('workspace.dashboard.adapter.settlement.overpaid'), amount: Math.max(0, Math.round(overpaidR)), colorClass: 'bg-orange-700 dark:bg-orange-400' },
+  ].filter((s) => s.amount > 0 || s.label === verifiedPaidLabel);
 
-  if (slices.length === 0) slices.push({ label: 'No settlement amounts', amount: 1, colorClass: 'bg-slate-400' });
-  const label = `Shipment status counts · Settled ${settled} · Partially settled ${partial} · Oversettled ${oversettled} · Unsettled ${unsettled} · Overdue ${overdue} · Not due ${notDue} · Unknown/NA ${unknown}`;
+  if (slices.length === 0) slices.push({ label: t('workspace.dashboard.adapter.settlement.noAmounts'), amount: 1, colorClass: 'bg-slate-400' });
+  const label = t('workspace.dashboard.adapter.settlement.statusCounts', {
+    settled, partial, oversettled, unsettled, overdue, notDue, unknown,
+  });
   const progress = {
     settled,
     partial,
@@ -155,7 +165,10 @@ function buildSettlementSlices(run: PublicAnalysisRun): {
   return { slices, label, progress };
 }
 
-function buildFindings(result: Record<string, unknown> | undefined): {
+function buildFindings(
+  result: Record<string, unknown> | undefined,
+  t: Translate,
+): {
   items: Finding[];
   total: number;
   label: string;
@@ -177,7 +190,7 @@ function buildFindings(result: Record<string, unknown> | undefined): {
     if (publicEvidence) evidence.evidence = publicEvidence;
     return {
       ruleId: String(ex.type ?? ex.exception_type ?? `EX-${index + 1}`),
-      title: String(ex.description ?? ex.message ?? ex.type ?? 'Exception flagged'),
+      title: String(ex.description ?? ex.message ?? ex.type ?? t('workspace.dashboard.adapter.findings.fallbackTitle')),
       courier: String(ex.courier ?? '—'),
       orders: 1,
       amount: Math.max(0, amount),
@@ -186,19 +199,23 @@ function buildFindings(result: Record<string, unknown> | undefined): {
     };
   });
   if (items.length === 0) {
-    return { items: [], total: 0, label: 'No exceptions flagged in this run' };
+    return { items: [], total: 0, label: t('workspace.dashboard.adapter.findings.none') };
   }
   return {
     items,
     total: exceptions.length,
-    label: `${exceptions.length} exception${exceptions.length === 1 ? '' : 's'} flagged · ${items.length} loaded · provisional, verify before action`,
+    label: t(exceptions.length === 1 ? 'workspace.dashboard.adapter.findings.summaryOne' : 'workspace.dashboard.adapter.findings.summaryMany', {
+      total: exceptions.length,
+      loaded: items.length,
+    }),
   };
 }
 
-export function toDashboardData(run: PublicAnalysisRun): DashboardData {
-  const courierComparison = buildCourierRows(run.result);
-  const settlement = buildSettlementSlices(run);
-  const findings = buildFindings(run.result);
+export function toDashboardData(run: PublicAnalysisRun, translate: Translate = defaultTranslate): DashboardData {
+  const t = translate;
+  const courierComparison = buildCourierRows(run.result, t);
+  const settlement = buildSettlementSlices(run, t);
+  const findings = buildFindings(run.result, t);
   return {
     source: 'live',
     runId: run.run_id,
@@ -206,22 +223,22 @@ export function toDashboardData(run: PublicAnalysisRun): DashboardData {
     analysisQuality: run.analysis_quality,
     qualityMessage: run.quality_message,
     asOfDate: run.as_of_date,
-    kpis: buildKpis(run),
+    kpis: buildKpis(run, t),
     monthlyExpenses: sampleDashboardData.monthlyExpenses,
-    monthlyExpensesLabel: 'Monthly trend is not available for a single live run · sample trend shown',
+    monthlyExpensesLabel: t('workspace.dashboard.adapter.monthlyTrendLive'),
     courierComparison,
-    courierComparisonLabel: 'Derived from live shipment results',
+    courierComparisonLabel: t('workspace.dashboard.adapter.courierComparisonLive'),
     settlementStatus: settlement.slices,
     settlementLabel: settlement.label,
     settlementProgress: settlement.progress,
     findings: findings.items,
     totalFindings: findings.total,
     findingsLabel: findings.label,
-    rtoDefinition: 'Live RTO metrics are derived from shipment statuses in the analyzed run. Returned/RTO rows are compared to resolved rows where available.',
-    costDefinition: 'Live cost figures are derived from charged delivery/fee fields present in the analyzed run.',
+    rtoDefinition: t('workspace.dashboard.adapter.rtoDefinitionLive'),
+    costDefinition: t('workspace.dashboard.adapter.costDefinitionLive'),
   };
 }
 
-export function summaryToKpis(run: PublicAnalysisSummary): Kpi[] {
-  return buildKpis(run);
+export function summaryToKpis(run: PublicAnalysisSummary, translate: Translate = defaultTranslate): Kpi[] {
+  return buildKpis(run, translate);
 }

@@ -1,3 +1,5 @@
+import { useTranslation } from '../../i18n/useTranslation';
+
 interface LogoProps {
   size?: 'sm' | 'md' | 'lg';
   inverted?: boolean;
@@ -16,6 +18,7 @@ const sizeStyles: Record<'sm' | 'md' | 'lg', { mark: string; text: string; svg: 
 };
 
 export function Logo({ size = 'md', inverted = false }: LogoProps) {
+  const t = useTranslation();
   const styles = sizeStyles[size];
   const textColor = inverted ? 'text-white' : 'text-ink';
 
@@ -26,7 +29,7 @@ export function Logo({ size = 'md', inverted = false }: LogoProps) {
         height={styles.svg}
         viewBox="0 0 220 160"
         role="img"
-        aria-label="Marginovia mark"
+        aria-label={t('workspace.ui.logoAria')}
         className={`shrink-0 ${styles.mark}`}>
         <g transform="translate(27 30)">
           {MARK_PATHS.map((path, i) => (

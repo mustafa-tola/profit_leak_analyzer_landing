@@ -7,11 +7,13 @@ import { EmptyState } from '../../../components/ui/EmptyState';
 import { Input } from '../../../components/ui/Input';
 import { Select } from '../../../components/ui/Select';
 import type { DiagnosticCode, FindingCode } from '../../../freight/index';
+import { useTranslation, type MessageKey } from '../../../i18n/useTranslation';
 import {
-  FREIGHT_DIAGNOSTIC_TITLES,
-  FREIGHT_FINDING_LABELS,
-  FREIGHT_SEVERITY_LABELS,
+  FINDING_LABEL_KEYS,
   formatFreightDate,
+  freightDiagnosticTitle,
+  freightFindingLabel,
+  freightSeverityLabel,
 } from '../freightFormat';
 import { FreightExportButtons } from '../components/FreightExportButtons';
 import { FreightFindingCard } from '../components/FreightFindingCard';
@@ -21,12 +23,13 @@ import {
   FreightStatusBadge,
 } from '../components/FreightPresentation';
 import { formatFreightSourceLabel } from '../components/freightViewModels';
+import { useLocale } from '../../../i18n/localeContext';
 import type { FreightAction, FreightState, FreightTab } from '../freightState';
 
-const FINDING_CATEGORIES = Object.keys(FREIGHT_FINDING_LABELS) as FindingCode[];
-const TABS: ReadonlyArray<{ id: FreightTab; label: string; panelId: string }> = [
-  { id: 'review', label: 'Review items', panelId: 'freight-panel-review' },
-  { id: 'checks', label: 'Data checks', panelId: 'freight-panel-checks' },
+const FINDING_CATEGORIES = Object.keys(FINDING_LABEL_KEYS) as FindingCode[];
+const TABS: ReadonlyArray<{ id: FreightTab; labelKey: MessageKey; panelId: string }> = [
+  { id: 'review', labelKey: 'freight.findings.tabs[0]', panelId: 'freight-panel-review' },
+  { id: 'checks', labelKey: 'freight.findings.tabs[1]', panelId: 'freight-panel-checks' },
 ];
 
 function toneForSeverity(severity: 'BLOCK' | 'ERROR' | 'WARNING' | 'INFO') {
@@ -42,7 +45,9 @@ export function FreightFindingsScreen({
   state: FreightState;
   dispatch: Dispatch<FreightAction>;
 }) {
+  const t = useTranslation();
   const result = state.lastValidResult;
+  const { dir } = useLocale();
   const navigate = useNavigate();
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const activeIndex = state.tabs === 'review' ? 0 : 1;
@@ -105,8 +110,11 @@ export function FreightFindingsScreen({
 
   const handleTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
     let next: number | null = null;
-    if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = (index + 1) % TABS.length;
-    if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = (index - 1 + TABS.length) % TABS.length;
+    // Horizontal arrow keys follow reading order: right advances in LTR, left in RTL.
+    const forwardKey = dir === 'rtl' ? 'ArrowLeft' : 'ArrowRight';
+    const backwardKey = dir === 'rtl' ? 'ArrowRight' : 'ArrowLeft';
+    if (event.key === forwardKey || event.key === 'ArrowDown') next = (index + 1) % TABS.length;
+    if (event.key === backwardKey || event.key === 'ArrowUp') next = (index - 1 + TABS.length) % TABS.length;
     if (event.key === 'Home') next = 0;
     if (event.key === 'End') next = TABS.length - 1;
     if (next !== null) {
@@ -128,28 +136,26 @@ export function FreightFindingsScreen({
 
       <section aria-labelledby="freight-findings-heading">
         <h2 id="freight-findings-heading" className="font-display text-xl font-semibold text-ink sm:text-2xl">
-          Review items and data checks
+          {t('freight.findings.heading')}
         </h2>
-        <p className="mt-1 text-sm text-muted">
-          Review items are candidates for a person to check. Data checks describe the quality of the input records.
-        </p>
+        <p className="mt-1 text-sm text-muted">{t('freight.findings.intro')}</p>
       </section>
 
       {result === null ? (
         !state.loading && state.blocked === null ? (
           <EmptyState
-            title="No analysis yet"
-            description="Load freight data and run the checks before reviewing items."
+            title={t('freight.findings.emptyTitle')}
+            description={t('freight.findings.emptyDescription')}
             action={
               <Link to="/app/freight/import" className="btn-secondary">
-                Go to import
+                {t('freight.findings.goToImport')}
               </Link>
             }
           />
         ) : null
       ) : (
         <>
-          <div role="tablist" aria-label="Review sections" className="flex flex-wrap gap-2 border-b border-line">
+          <div role="tablist" aria-label={t('freight.findings.ariaTablist')} className="flex flex-wrap gap-2 border-b border-line">
             {TABS.map((tab, index) => {
               const selected = index === activeIndex;
               return (
@@ -172,7 +178,7 @@ export function FreightFindingsScreen({
                       : 'border-transparent text-muted hover:text-ink'
                   }`}
                 >
-                  {tab.label}
+                  {t(tab.labelKey)}
                 </button>
               );
             })}
@@ -188,17 +194,18 @@ export function FreightFindingsScreen({
             >
               <div aria-labelledby="freight-categories-heading">
                 <h3 id="freight-categories-heading" className="font-display text-lg font-semibold text-ink">
-                  Review items by type
+                  {t('freight.findings.categoriesHeading')}
                 </h3>
                 <ul className="mt-3 flex flex-wrap gap-2">
                   {FINDING_CATEGORIES.map((code) => {
                     const selected = state.findingCategory === code;
+                    const label = freightFindingLabel(code, t);
                     return (
                       <li key={code}>
                         <button
                           type="button"
                           aria-pressed={selected}
-                          aria-label={`Show ${FREIGHT_FINDING_LABELS[code]} review items`}
+                          aria-label={t('freight.findings.showAria', { label })}
                           onClick={() =>
                             dispatch({
                               type: 'SET_FINDING_CATEGORY',
@@ -211,33 +218,31 @@ export function FreightFindingsScreen({
                               : 'border-line bg-surface text-muted hover:bg-subtle/60 hover:text-ink'
                           }`}
                         >
-                          <span>{FREIGHT_FINDING_LABELS[code]}</span>
+                          <span>{label}</span>
                           <span className="money font-semibold text-ink">{counts.get(code) ?? 0}</span>
                         </button>
                       </li>
                     );
                   })}
                 </ul>
-                <p className="mt-2 text-xs text-muted">
-                  These are item counts. Exposure appears on each item and is not a total loss.
-                </p>
+                <p className="mt-2 text-xs text-muted">{t('freight.findings.countsNote')}</p>
               </div>
 
-              <div aria-label="Filter review items" className="card p-4 sm:p-5">
+              <div aria-label={t('freight.findings.ariaFilterReview')} className="card p-4 sm:p-5">
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                   <Input
                     id="freight-finding-search"
-                    label="Job or reference"
+                    label={t('freight.findings.jobOrReference')}
                     type="search"
                     value={state.findingQuery}
-                    placeholder="Search"
+                    placeholder={t('freight.findings.searchPlaceholder')}
                     onChange={(event) =>
                       dispatch({ type: 'SET_FINDING_QUERY', value: event.target.value })
                     }
                   />
                   <Select
                     id="freight-finding-category"
-                    label="Type"
+                    label={t('freight.findings.typeLabel')}
                     value={state.findingCategory}
                     onChange={(event) =>
                       dispatch({
@@ -246,16 +251,16 @@ export function FreightFindingsScreen({
                       })
                     }
                   >
-                    <option value="ALL">All types</option>
+                    <option value="ALL">{t('freight.findings.allTypes')}</option>
                     {FINDING_CATEGORIES.map((code) => (
                       <option key={code} value={code}>
-                        {FREIGHT_FINDING_LABELS[code]}
+                        {freightFindingLabel(code, t)}
                       </option>
                     ))}
                   </Select>
                   <Select
                     id="freight-finding-status"
-                    label="Status"
+                    label={t('freight.findings.statusLabel')}
                     value={state.findingStatus}
                     onChange={(event) =>
                       dispatch({
@@ -264,12 +269,12 @@ export function FreightFindingsScreen({
                       })
                     }
                   >
-                    <option value="ALL">All statuses</option>
-                    <option value="CANDIDATE">Candidate for review</option>
+                    <option value="ALL">{t('freight.findings.allStatuses')}</option>
+                    <option value="CANDIDATE">{t('freight.findings.candidateForReview')}</option>
                   </Select>
                   <Select
                     id="freight-finding-sort"
-                    label="Sort by"
+                    label={t('freight.findings.sortBy')}
                     value={state.findingSort}
                     onChange={(event) =>
                       dispatch({
@@ -278,9 +283,9 @@ export function FreightFindingsScreen({
                       })
                     }
                   >
-                    <option value="exposure">Largest exposure</option>
-                    <option value="job">Job reference</option>
-                    <option value="severity">Most needs attention</option>
+                    <option value="exposure">{t('freight.findings.largestExposure')}</option>
+                    <option value="job">{t('freight.findings.jobReference')}</option>
+                    <option value="severity">{t('freight.findings.mostNeedsAttention')}</option>
                   </Select>
                 </div>
               </div>
@@ -289,19 +294,19 @@ export function FreightFindingsScreen({
                 <EmptyState
                   title={
                     result.findings.length === 0
-                      ? 'No review items in this analysis.'
-                      : 'No review items match these filters.'
+                      ? t('freight.findings.emptyFindingsTitle')
+                      : t('freight.findings.emptyFilteredFindingsTitle')
                   }
                   description={
                     result.findings.length === 0
-                      ? 'The checks did not raise anything that needs a person to review.'
-                      : 'Try a different job, type or status.'
+                      ? t('freight.findings.emptyFindingsDescription')
+                      : t('freight.findings.emptyFilteredDescription')
                   }
                   icon={<Search className="h-5 w-5 text-muted" aria-hidden="true" />}
                   action={
                     result.findings.length > 0 ? (
                       <Button variant="secondary" onClick={clearFindingFilters}>
-                        Clear filters
+                        {t('freight.findings.clearFilters')}
                       </Button>
                     ) : undefined
                   }
@@ -326,11 +331,11 @@ export function FreightFindingsScreen({
               tabIndex={0}
               className="space-y-4"
             >
-              <div aria-label="Filter data checks" className="card p-4 sm:p-5">
+              <div aria-label={t('freight.findings.ariaFilterChecks')} className="card p-4 sm:p-5">
                 <div className="sm:max-w-xs">
                   <Select
                     id="freight-diagnostic-severity"
-                    label="Result"
+                    label={t('freight.findings.resultLabel')}
                     value={state.diagnosticSeverity}
                     onChange={(event) =>
                       dispatch({
@@ -339,24 +344,27 @@ export function FreightFindingsScreen({
                       })
                     }
                   >
-                    <option value="ALL">All results</option>
-                    <option value="BLOCK">Stops the analysis</option>
-                    <option value="ERROR">Needs correction</option>
-                    <option value="WARNING">Needs attention</option>
-                    <option value="INFO">For information</option>
+                    <option value="ALL">{t('freight.findings.allResults')}</option>
+                    <option value="BLOCK">{t('freight.format.severityLabels.BLOCK')}</option>
+                    <option value="ERROR">{t('freight.format.severityLabels.ERROR')}</option>
+                    <option value="WARNING">{t('freight.format.severityLabels.WARNING')}</option>
+                    <option value="INFO">{t('freight.format.severityLabels.INFO')}</option>
                   </Select>
                 </div>
               </div>
 
               <p className="text-sm text-muted">
-                {filteredDiagnostics.length} of {result.diagnostics.length} data checks shown. Analysis date{' '}
-                {formatFreightDate(result.cutoff)}.
+                {t('freight.findings.checksShown', {
+                  shown: filteredDiagnostics.length,
+                  total: result.diagnostics.length,
+                  date: formatFreightDate(result.cutoff, { translate: t }),
+                })}
               </p>
 
               {filteredDiagnostics.length === 0 ? (
                 <EmptyState
-                  title="No data checks match this filter."
-                  description="Choose another result to see more checks."
+                  title={t('freight.findings.emptyChecksTitle')}
+                  description={t('freight.findings.emptyChecksDescription')}
                 />
               ) : (
                 <ul className="space-y-3">
@@ -367,21 +375,25 @@ export function FreightFindingsScreen({
                     >
                       <div className="flex flex-wrap items-center gap-2">
                         <h3 className="text-sm font-semibold text-ink">
-                          {FREIGHT_DIAGNOSTIC_TITLES[diagnostic.code as DiagnosticCode]}
+                          {freightDiagnosticTitle(diagnostic.code as DiagnosticCode, t)}
                         </h3>
                         <FreightStatusBadge tone={toneForSeverity(diagnostic.severity)}>
-                          {FREIGHT_SEVERITY_LABELS[diagnostic.severity]}
+                          {freightSeverityLabel(diagnostic.severity, t)}
                         </FreightStatusBadge>
                       </div>
                       <p className="mt-1 text-sm text-muted">{diagnostic.message}</p>
                       <details className="mt-3 border-t border-line pt-3">
                         <summary className="cursor-pointer text-xs font-semibold text-ink">
-                          Source location
+                          {t('freight.findings.sourceLocation')}
                         </summary>
                         <p className="mt-2 text-xs text-muted">
-                          {formatFreightSourceLabel(diagnostic.file)}
-                          {diagnostic.sourceRow !== null ? ` · row ${diagnostic.sourceRow}` : ''}
-                          {diagnostic.jobId !== undefined ? ` · job ${diagnostic.jobId}` : ''}
+                          {formatFreightSourceLabel(diagnostic.file, t)}
+                          {diagnostic.sourceRow !== null
+                            ? t('freight.findings.sourceRow', { row: diagnostic.sourceRow })
+                            : ''}
+                          {diagnostic.jobId !== undefined
+                            ? t('freight.findings.sourceJob', { jobId: diagnostic.jobId })
+                            : ''}
                         </p>
                       </details>
                     </li>
@@ -393,11 +405,9 @@ export function FreightFindingsScreen({
 
           <section aria-labelledby="freight-exports-heading" className="card p-4 sm:p-5">
             <h3 id="freight-exports-heading" className="font-display text-lg font-semibold text-ink">
-              Download results
+              {t('freight.findings.exportsHeading')}
             </h3>
-            <p className="mt-1 text-sm text-muted">
-              Exports contain only the successful analysis shown above.
-            </p>
+            <p className="mt-1 text-sm text-muted">{t('freight.findings.exportsBody')}</p>
             <div className="mt-4">
               <FreightExportButtons lastValidResult={result} />
             </div>

@@ -1,4 +1,5 @@
 import { monthlyExpenses as sampleExpenses, type MonthlyExpense } from '../../data/dashboard';
+import { useTranslation } from '../../i18n/useTranslation';
 
 type ExpenseChartProps = {
   Layer?: React.ComponentType<ChartLayerProps>;
@@ -20,9 +21,12 @@ export function ExpenseChart({
   status,
   isDark,
   data = sampleExpenses,
-  label = 'Apr – Sep 2026 · PKR thousands',
-  sampleLabel = 'sample',
+  label,
+  sampleLabel,
 }: ExpenseChartProps) {
+  const t = useTranslation();
+  const rangeLabel = label ?? t('workspace.dashboard.chart.sampleRange');
+  const badgeLabel = sampleLabel ?? t('workspace.dashboard.chart.sampleLabel');
   const c = isDark
     ? { forward: '#10B981', returns: '#14B8A6', grid: '#1F2A44', tick: '#94A3B8', cursor: 'rgba(255,255,255,0.04)' }
     : { forward: '#0B1F44', returns: '#10B981', grid: '#CBD5E1', tick: '#64748B', cursor: 'rgba(11,31,68,0.05)' };
@@ -31,25 +35,25 @@ export function ExpenseChart({
     <section aria-labelledby="expenses-heading" className="min-w-0 rounded-[14px] border border-line bg-surface p-4 shadow-sm sm:p-5 lg:col-span-2">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="min-w-0">
-          <h3 id="expenses-heading" className="font-display text-base font-semibold text-ink">Courier expenses by month</h3>
-          <p className="mt-0.5 text-sm text-muted">{label}</p>
+          <h3 id="expenses-heading" className="font-display text-base font-semibold text-ink">{t('workspace.dashboard.chart.title')}</h3>
+          <p className="mt-0.5 text-sm text-muted">{rangeLabel}</p>
         </div>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-medium text-muted">
-          <LegendDot color={c.forward} label="Forward freight" />
-          <LegendDot color={c.returns} label="Return freight" />
+          <LegendDot color={c.forward} label={t('workspace.dashboard.chart.forwardFreight')} />
+          <LegendDot color={c.returns} label={t('workspace.dashboard.chart.returnFreight')} />
         </div>
       </div>
       <div className="mt-4 h-56 min-h-[14rem] w-full min-w-0 sm:h-64">
         {Layer ? (
-          <Layer data={data} c={c} sampleLabel={sampleLabel} />
+          <Layer data={data} c={c} sampleLabel={badgeLabel} />
         ) : (
           <div className="flex h-full flex-col justify-center overflow-auto text-xs text-ink">
-            <table className="w-full text-right tabular-nums">
-              <thead><tr><th className="text-left">Month</th><th>Forward</th><th>Return</th></tr></thead>
+            <table className="w-full text-end tabular-nums">
+              <thead><tr><th className="text-start">{t('workspace.dashboard.chart.columns.month')}</th><th>{t('workspace.dashboard.chart.columns.forward')}</th><th>{t('workspace.dashboard.chart.columns.return')}</th></tr></thead>
               <tbody>
                 {data.map(({ month, forward, returns }) => (
                   <tr key={month} className="border-t border-line">
-                    <th scope="row" className="py-1 text-left">{month}</th>
+                    <th scope="row" className="py-1 text-start">{month}</th>
                     <td>{forward}</td><td>{returns}</td>
                   </tr>
                 ))}

@@ -1,0 +1,15 @@
+{
+  "generatedAt": "2026-12-26T07:36:07.899Z",
+  "summary": {
+    "physicalDirectionalTokens": 0,
+    "unexplainedTokens": 0,
+    "allowlistedTokens": 0,
+    "cssChecks": {
+      "rtlDirectionRules": true,
+      "logicalSelectArrow": true,
+      "moneyIsolation": true,
+      "bidiIsolate": true
+    }
+  },
+  "hits": []
+}

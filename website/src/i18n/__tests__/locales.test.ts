@@ -10,7 +10,7 @@ import {
   isLocaleCode,
   ogLocaleFor,
 } from '../locales';
-import { enMessages } from '../enMessages';
+import { enMessages, type Catalog } from '../enMessages';
 import {
   APPROVED_TRANSLATIONS,
   assertTranslationGate,
@@ -89,6 +89,16 @@ describe('English source of truth and approval gate', () => {
       expect.arrayContaining([expect.stringContaining('Protected financial tokens changed')]),
     );
     expect(() => assertTranslationGate({ en: withChangedToken })).toThrow(/Protected financial tokens changed/);
+  });
+
+  it('accepts a mutable Catalog copy and rejects mismatched interpolation placeholders', () => {
+    const catalog: Catalog = structuredClone(enMessages);
+    expect(translationProblems(catalog)).toEqual([]);
+    catalog.brand.heroEyebrow = 'Hello {name}';
+    expect(translationProblems(catalog)).toEqual(
+      expect.arrayContaining([expect.stringContaining('Interpolation placeholders changed')]),
+    );
+    expect(() => assertTranslationGate({ en: catalog })).toThrow(/Interpolation placeholders changed/);
   });
 });
 

@@ -1,12 +1,12 @@
 import { createContext, useContext } from 'react';
 import { DEFAULT_LOCALE, type LocaleCode, type TextDirection } from './locales';
-import { enMessages, type Messages } from './enMessages';
+import { enMessages, type Catalog } from './enMessages';
 import { publishedLocales } from './translations';
 
 export type LocaleContextValue = {
   locale: LocaleCode;
   dir: TextDirection;
-  messages: Messages;
+  messages: Catalog;
   availableLocales: readonly LocaleCode[];
   /** Returns false for unapproved locales so no incomplete translation can be selected. */
   setLocale: (code: string) => boolean;
