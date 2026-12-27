@@ -26,7 +26,7 @@ await withServer(async ({base}) => {
           await sleep(400);
           await evaluate(axe+';void 0');
           for(const theme of ['light','dark']) {
-            if(theme==='dark') {
+            if(await evaluate("document.documentElement.classList.contains('dark')") !== (theme==='dark')) {
               await evaluate("document.querySelector('[data-locale-ui=theme-toggle]').click()");
               await sleep(350);
             }

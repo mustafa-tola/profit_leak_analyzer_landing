@@ -20,7 +20,7 @@ export function Logo({ inverted = false, compact = false }: LogoProps) {
       aria-label={t('workspace.brand.logoAria')}
     >
       <LogoMark size={compact ? 24 : 28} inverted={inverted} />
-      <span className={`font-display text-[1.2rem] font-semibold tracking-[-0.02em] whitespace-nowrap ${textColor}`}>
+      <span className={`${compact ? 'hidden sm:inline' : ''} font-display text-[1.2rem] font-semibold tracking-[-0.02em] whitespace-nowrap ${textColor}`}>
         marginovia
       </span>
     </Link>

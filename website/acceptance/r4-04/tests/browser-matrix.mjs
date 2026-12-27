@@ -215,8 +215,8 @@ export async function runBrowserMatrix() {
             await waitReady();
             await sleep(180);
             for (const theme of THEMES) {
-              if (theme === 'dark') {
-                await evaluate("document.querySelector('footer [data-locale-ui=\"theme-toggle\"]').click()");
+              if (await evaluate("document.documentElement.classList.contains('dark')") !== (theme === 'dark')) {
+                await evaluate("document.querySelector('header [data-locale-ui=\"theme-toggle\"]').click()");
                 await sleep(350);
               }
               await recordCase({
@@ -242,7 +242,7 @@ export async function runBrowserMatrix() {
           await navigate(`${base}${url}`);
           await waitReady(`${locale.code} ${url}`);
           await sleep(200);
-          await recordCase({ locale, route, width: 1280, theme: 'light', url, noindex: true, screenshot: false });
+          await recordCase({ locale, route, width: 1280, theme: await evaluate("document.documentElement.classList.contains('dark')") ? 'dark' : 'light', url, noindex: true, screenshot: false });
         }
       }
 
@@ -251,7 +251,7 @@ export async function runBrowserMatrix() {
         const raw = await (await fetch(`${base}${locale.prefix}`)).text();
         add(`${locale.code} raw HTML first-paint <html lang/dir>`,
           raw.includes(`<html lang="${locale.lang}" dir="${locale.dir}">`));
-        add(locale.code+' no preference override in head', !raw.split('</head>')[0].includes('localStorage'));
+        add(locale.code+' no preference override in head', !raw.split('</head>')[0].includes('marginovia.locale'));
       }
 
       await send('Emulation.setScriptExecutionDisabled', { value: true });

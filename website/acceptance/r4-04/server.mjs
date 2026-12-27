@@ -2,7 +2,7 @@
 /**
  * Explicit loopback static server for the R4-04 local-only acceptance build.
  *
- * Serves `artifacts/r4-04/local-dist` on 127.0.0.1 with no wildcard locale
+ * Serves `artifacts/r4-04.1/local-dist` on 127.0.0.1 with no wildcard locale
  * catch-all: only `en`, `ur` and `urr` localized routes resolve to HTML;
  * `/sd`, `/pa`, `/ps`, `/br`, `/en` and unknown paths return 404.
  */
@@ -12,7 +12,7 @@ import { dirname, extname, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
-export const DIST_DIR = resolve(here, '..', '..', 'artifacts', 'r4-04', 'local-dist');
+export const DIST_DIR = resolve(here, '..', '..', 'artifacts', 'r4-04.1', 'local-dist');
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',

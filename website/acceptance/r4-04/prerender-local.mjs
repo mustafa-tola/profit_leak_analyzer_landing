@@ -4,7 +4,7 @@
  *
  * Builds a minified Vite client bundle plus SSR prerender bundle with the
  * in-memory `localAcceptancePlugin()`, then emits localized HTML documents for
- * `en`, `ur` and `urr` into `artifacts/r4-04/local-dist/`. No production source,
+ * `en`, `ur` and `urr` into `artifacts/r4-04.1/local-dist/`. No production source,
  * production `dist/`, or regional locale is touched.
  */
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
@@ -13,8 +13,8 @@ import { pathToFileURL } from 'node:url';
 import { build } from 'vite';
 
 const root = process.cwd();
-const distDir = join(root, 'artifacts', 'r4-04', 'local-dist');
-const ssrOutDir = join(root, 'artifacts', 'r4-04', '.prerender');
+const distDir = join(root, 'artifacts', 'r4-04.1', 'local-dist');
+const ssrOutDir = join(root, 'artifacts', 'r4-04.1', '.prerender');
 const manifestPath = join(distDir, '.vite', 'manifest.json');
 const configFile = join(root, 'acceptance', 'r4-04', 'vite.config.mjs');
 const ssrEntry = 'acceptance/r4-04/local/ssr-entry.tsx';
@@ -57,7 +57,7 @@ async function buildPrerenderBundle() {
     publicDir: false,
     build: {
       ssr: ssrEntry,
-      outDir: 'artifacts/r4-04/.prerender',
+      outDir: 'artifacts/r4-04.1/.prerender',
       emptyOutDir: true,
       minify: false,
       rollupOptions: {
@@ -106,6 +106,7 @@ function renderDocument(metadata, { body, prerendered, assets, localeAttributes 
 <html lang="${escapeHtml(localeAttributes.lang)}" dir="${escapeHtml(localeAttributes.dir)}">
   <head>
     <meta charset="UTF-8" />
+    <script>try{if(localStorage.getItem('marginovia.theme')==='dark')document.documentElement.classList.add('dark')}catch{}</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light dark" />
     <title>${escapeHtml(metadata.title)}</title>

@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useLayoutEffect, useState } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
 import { Navbar } from './components/Navbar';
@@ -40,11 +40,13 @@ interface AppProps {
 export function App({ initialTheme = 'light' }: AppProps) {
   const [theme, setTheme] = useState<'light' | 'dark'>(initialTheme);
 
-  useEffect(() => {
-    setTheme(initialTheme);
+  useLayoutEffect(() => {
+    // Keep the first client render identical to the light prerendered markup.
+    // The head script applies the saved palette before stylesheets load.
+    setTheme(document.documentElement.classList.contains('dark') ? 'dark' : initialTheme);
   }, [initialTheme]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.documentElement.classList.toggle('dark', theme === 'dark');
   }, [theme]);
 
@@ -120,10 +122,10 @@ export function AppShellContent({ theme, setTheme, isDark }: AppShellProps) {
 
   return (
     <div className="min-h-screen w-full bg-canvas font-sans text-ink antialiased">
-      {!isAppRoute && <Navbar />}
+      {!isAppRoute && <Navbar theme={theme} onToggleTheme={() => setTheme(theme === 'dark' ? 'light' : 'dark')} />}
       {content}
       {!isAppRoute && (
-        <Footer theme={theme} onToggleTheme={() => setTheme(theme === 'dark' ? 'light' : 'dark')} />
+        <Footer />
       )}
     </div>
   );

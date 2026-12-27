@@ -1,20 +1,17 @@
 import { Link } from 'react-router-dom';
 import { Logo } from './Logo';
-import { ThemeToggle } from './ThemeToggle';
-import { LanguageSelector } from './LanguageSelector';
 import { footerLinks } from '../data/navigation';
 import { indexedKey, useTranslation } from '../i18n/useTranslation';
 
 const linkClass =
   'text-sm text-muted hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm';
 
-type FooterProps = { theme: 'light' | 'dark'; onToggleTheme: () => void };
 
 function targetFor(href: string) {
   return href.startsWith('#') ? `/${href}` : href;
 }
 
-export function Footer({ theme, onToggleTheme }: FooterProps) {
+export function Footer() {
   const t = useTranslation();
 
   return (
@@ -62,11 +59,7 @@ export function Footer({ theme, onToggleTheme }: FooterProps) {
 
         <div className="mt-6 flex flex-col gap-4 text-xs leading-6 text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>{t('footer.copyright')}</p>
-          <div className="flex flex-wrap items-center gap-4">
-            <p>{t('footer.exampleFigures')}</p>
-            <LanguageSelector />
-            <ThemeToggle theme={theme} onToggle={onToggleTheme} />
-          </div>
+          <p>{t('footer.exampleFigures')}</p>
         </div>
       </div>
     </footer>

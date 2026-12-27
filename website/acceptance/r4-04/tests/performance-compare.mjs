@@ -106,11 +106,20 @@ function renderMarkdown(report) {
 }
 
 export async function runPerformanceCompare() {
+  const previous = process.argv.includes('--previous-header');
+  const output = previous ? 'performance-previous' : 'performance';
+  const serve = previous ? work => work({base:'http://127.0.0.1:5194'}) : withServer;
   const checks = [];
   const add = (name, pass, detail = '') => checks.push({ name, pass: Boolean(pass), detail });
   const runs = [];
 
-  await withServer(async ({ base }) => {
+  await serve(async ({ base }) => {
+    if (previous) {
+      const html = await (await fetch(base)).text();
+      if (!/<footer[^>]*>[\s\S]*?data-locale-ui="theme-toggle"/.test(html)) {
+        throw new Error('Expected the preserved R4-04 footer controls on port 5194');
+      }
+    }
     for (const locale of LOCALES) {
       for (let run = 1; run <= RUNS_PER_LOCALE; run += 1) {
         const chrome = await launchChrome();
@@ -197,8 +206,8 @@ export async function runPerformanceCompare() {
     summaries,
     checks,
   };
-  await writeResult('performance.json', report);
-  await writeFile(join(RESULTS, 'performance.md'), renderMarkdown(report), 'utf8');
+  await writeResult(output + '.json', report);
+  await writeFile(join(RESULTS, output + '.md'), renderMarkdown(report), 'utf8');
   console.log(`performance-compare: ${passed} passed, ${failed} failed (9 cold loads)`);
   if (failed) console.log(checks.filter((c) => !c.pass).map((c) => `- ${c.name}: ${c.detail}`).join('\n'));
   if (failed) process.exitCode = 1;

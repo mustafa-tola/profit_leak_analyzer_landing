@@ -63,7 +63,7 @@ describe('approved marketing redesign', () => {
     expect(markup.lastIndexOf('<footer')).toBeGreaterThan(positions[positions.length - 1]);
   });
 
-  it('keeps sign-in separate from the demo CTA and moves the theme toggle to the footer', () => {
+  it('keeps sign-in separate from the demo CTA and both preference controls in the header', () => {
     const markup = shell('/');
     const header = markup.slice(markup.indexOf('<header'), markup.indexOf('</header>'));
     const footer = markup.slice(markup.lastIndexOf('<footer'));
@@ -73,10 +73,15 @@ describe('approved marketing redesign', () => {
     expect(header).toContain('>Pricing</a>');
     expect(header).toContain('>Sign in</a>');
     expect(header).toContain('>View sample report</a>');
-    expect(header).not.toContain('Switch to dark mode');
+    expect(header).toContain('Switch to dark mode');
+    for (const control of ['language', 'theme-toggle']) {
+      const marker = `data-locale-ui="${control}"`;
+      expect(header.split(marker)).toHaveLength(2);
+      expect(footer).not.toContain(marker);
+    }
     expect(header).toContain('/demo');
 
-    expect(footer).toContain('Switch to dark mode');
+    expect(footer).not.toContain('Switch to dark mode');
     expect(footer).toContain('>Sample report</a>');
     expect(footer).toContain('>Request access</a>');
     expect(footer).toContain('New accounts are by invitation.');

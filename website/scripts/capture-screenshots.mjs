@@ -201,8 +201,8 @@ async function main() {
         for (const dir of ['ltr', 'rtl']) {
           await goto(route);
           await evaluate('document.fonts.ready.then(() => true)');
-          if (theme === 'dark') {
-            await evaluate(`document.querySelector('footer [data-locale-ui="theme-toggle"]').click()`);
+          if (await evaluate("document.documentElement.classList.contains('dark')") !== (theme === 'dark')) {
+            await evaluate(`document.querySelector('header [data-locale-ui="theme-toggle"]').click()`);
           }
           await sleep(500);
           await evaluate(`document.documentElement.dir = ${JSON.stringify(dir)}`);
@@ -254,7 +254,7 @@ async function main() {
       for (const theme of ['light', 'dark']) {
         await evaluate(`(() => {
           const isDark = document.documentElement.classList.contains('dark');
-          if (isDark !== ${theme === 'dark'}) document.querySelector('footer [data-locale-ui="theme-toggle"]').click();
+          if (isDark !== ${theme === 'dark'}) document.querySelector('header [data-locale-ui="theme-toggle"]').click();
           return true;
         })()`);
         await sleep(400);
@@ -307,8 +307,8 @@ async function main() {
     for (const theme of ['light', 'dark']) {
       await goto(route);
       await evaluate('document.fonts.ready.then(() => true)');
-      if (theme === 'dark') {
-        await evaluate(`document.querySelector('footer [data-locale-ui="theme-toggle"]').click()`);
+      if (await evaluate("document.documentElement.classList.contains('dark')") !== (theme === 'dark')) {
+        await evaluate(`document.querySelector('header [data-locale-ui="theme-toggle"]').click()`);
       }
       await sleep(700);
       await evaluate("document.querySelector('header')?.style.setProperty('position', 'static')");

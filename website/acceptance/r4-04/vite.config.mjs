@@ -181,11 +181,6 @@ function transformDocumentMetadata(source) {
 }
 
 const RTL_TYPOGRAPHY = `
-/* Keep the accessible home link and mark, with room for the CTA and menu. */
-@media (max-width:389px) {
-  header > div:first-child > a:first-child span { display:none }
-  header > div:first-child, header .ms-auto { gap:6px }
-}
 html[dir=rtl] .font-sans { font-family:"Noto Naskh Arabic","Segoe UI",Tahoma,sans-serif }
 html[dir=rtl] :is(h1,h2,h3,h4,p,a,button,label,li,td,th,summary,span,small) { letter-spacing:normal; line-height:1.65 }
 html[dir=rtl] :is(.text-xs,.text-sm) { font-size:1rem }
@@ -252,7 +247,7 @@ export default defineConfig({
   base: '/',
   plugins: [react(), localAcceptancePlugin()],
   build: {
-    outDir: 'artifacts/r4-04/local-dist',
+    outDir: 'artifacts/r4-04.1/local-dist',
     emptyOutDir: true,
     manifest: true,
   },

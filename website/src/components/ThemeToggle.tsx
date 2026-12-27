@@ -10,10 +10,18 @@ export function ThemeToggle({ theme, onToggle }: ThemeToggleProps) {
     <button
       type="button"
       data-locale-ui="theme-toggle"
-      onClick={onToggle}
+      onClick={() => {
+        try {
+          localStorage.setItem('marginovia.theme', isDark ? 'light' : 'dark');
+        } catch {
+          // The control still works when storage is blocked.
+        }
+        onToggle();
+      }}
+      title={isDark ? t('footer.switchToLight') : t('footer.switchToDark')}
       aria-label={isDark ? t('footer.switchToLight') : t('footer.switchToDark')}
-      className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-muted transition-colors duration-150 ease-out hover:bg-subtle hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
-      
+      className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-line bg-canvas text-ink transition-colors duration-150 ease-out hover:bg-subtle hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+
       {isDark ? <SunIcon className="h-[18px] w-[18px]" /> : <MoonIcon className="h-[18px] w-[18px]" />}
     </button>);
 

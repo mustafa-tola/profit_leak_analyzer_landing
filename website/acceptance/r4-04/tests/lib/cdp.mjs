@@ -11,7 +11,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../../..');
-export const ARTIFACTS = join(ROOT, 'artifacts', 'r4-04');
+export const ARTIFACTS = join(ROOT, 'artifacts', 'r4-04.1');
 export const RESULTS = join(ARTIFACTS, 'results');
 export const SCREENSHOTS = join(ARTIFACTS, 'screenshots');
 
@@ -67,8 +67,15 @@ export class Cdp {
   }
 }
 
-export async function launchChrome({ extraArgs = [] } = {}) {
+export async function launchChrome({ extraArgs = [], zoom = 1 } = {}) {
   const profile = await mkdtemp(join(tmpdir(), 'marginovia-r404-'));
+  if (zoom !== 1) {
+    await mkdir(join(profile, 'Default'));
+    const level = Math.log(zoom) / Math.log(1.2);
+    await writeFile(join(profile, 'Default', 'Preferences'), JSON.stringify({
+      partition: { default_zoom_level: { x: level } }
+    }));
+  }
   const child = spawn(
     CHROME,
     [

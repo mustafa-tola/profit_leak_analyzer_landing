@@ -107,8 +107,8 @@ export async function runA11yKeyboard() {
             await waitReady();
             await sleep(250);
             for (const theme of THEMES) {
-              if (theme === 'dark') {
-                await evaluate(`document.querySelector('footer [data-locale-ui="theme-toggle"]').click()`);
+              if (await evaluate("document.documentElement.classList.contains('dark')") !== (theme === 'dark')) {
+                await evaluate(`document.querySelector('header [data-locale-ui="theme-toggle"]').click()`);
                 await sleep(350);
               }
               const label = `${locale.code} ${url} ${theme} @${width}`;
@@ -188,6 +188,7 @@ export async function runA11yKeyboard() {
       await waitReady();
       await sleep(250);
 
+      const startedDark = await evaluate("document.documentElement.classList.contains('dark')");
       const press = async (key, code, windowsVirtualKeyCode, text) => {
         const baseParams = {
           key, code, windowsVirtualKeyCode, nativeVirtualKeyCode: windowsVirtualKeyCode,
@@ -210,10 +211,10 @@ export async function runA11yKeyboard() {
       const escaped = await evaluate(`document.activeElement.matches('[data-locale-ui="menu-toggle"]')`);
       add('RTL keyboard Escape closes menu and restores focus', escaped);
 
-      await evaluate(`document.querySelector('footer [data-locale-ui="theme-toggle"]').focus()`);
+      await evaluate(`document.querySelector('header [data-locale-ui="theme-toggle"]').focus()`);
       await press(' ', 'Space', 32, ' ');
       const themeToggled = await evaluate(`document.documentElement.classList.contains('dark')`);
-      add('RTL keyboard Space toggles theme', themeToggled);
+      add('RTL keyboard Space toggles theme', themeToggled !== startedDark);
 
       await evaluate(`document.querySelector('#faq-button-1').scrollIntoView({block:'center'}); document.querySelector('#faq-button-1').focus()`);
       await sleep(350);

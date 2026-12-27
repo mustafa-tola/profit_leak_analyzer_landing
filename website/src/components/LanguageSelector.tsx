@@ -1,10 +1,11 @@
+import { GlobeIcon } from 'lucide-react';
 import { LOCALES } from '../i18n/locales';
 import { useLocale } from '../i18n/localeContext';
 import { isPublishedLocale } from '../i18n/translations';
 import { useTranslation } from '../i18n/useTranslation';
 
 /**
- * Plain-language language selector for the footer.
+ * Plain-language language selector for the public header.
  *
  * All supported languages are visible so owners can see what is planned, but
  * only approved languages can be chosen. Unapproved options are disabled and
@@ -15,17 +16,18 @@ export function LanguageSelector() {
   const t = useTranslation();
 
   return (
-    <div className="flex flex-col gap-1.5">
-      <label htmlFor="language-select" className="text-xs font-medium text-muted">
+    <div className="relative shrink-0">
+      <label htmlFor="language-select" className="sr-only">
         {t('footer.languageLabel')}
       </label>
+      <GlobeIcon aria-hidden="true" className="pointer-events-none absolute start-3 top-1/2 z-10 h-4 w-4 -translate-y-1/2 text-ink" />
       <select
         id="language-select"
         data-locale-ui="language"
         value={locale}
         aria-describedby="language-help"
         onChange={(event) => setLocale(event.target.value)}
-        className="form-select w-auto min-w-[10rem] py-1.5 text-xs"
+        className="form-select header-language h-11 text-sm font-medium"
       >
         {LOCALES.map((option) => {
           const available = isPublishedLocale(option.code);
@@ -36,7 +38,7 @@ export function LanguageSelector() {
           );
         })}
       </select>
-      <p id="language-help" className="text-xs text-muted">
+      <p id="language-help" className="sr-only">
         {t('footer.languageHelp')}
       </p>
     </div>

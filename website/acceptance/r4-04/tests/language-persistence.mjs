@@ -3,7 +3,7 @@
  * Locale persistence and language-selector checks for R4-04.
  *
  * Verifies localStorage persistence, en->ur->urr->en switching through the
- * footer selector, URL precedence over stale storage, unapproved stored values
+ * header selector, URL precedence over stale storage, unapproved stored values
  * falling back to English, and the 7-option selector gating.
  */
 import { resolve } from 'node:path';
@@ -71,7 +71,7 @@ export async function runLanguagePersistence() {
           JSON.stringify(['en', 'ur', 'urr']),
         JSON.stringify(s.options));
 
-      // en -> ur -> urr -> en through the footer selector.
+      // en -> ur -> urr -> en through the header selector.
       s = await selectLocale('ur', '/ur');
       add('selector switch en->ur persists and sets RTL',
         s.lang === 'ur-PK' && s.dir === 'rtl' && s.stored === 'ur' && s.selected === 'ur' &&

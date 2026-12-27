@@ -100,6 +100,7 @@ function renderDocument(metadata, { body, prerendered, assets, localeAttributes,
 <html lang="${escapeHtml(localeAttributes.lang)}" dir="${escapeHtml(localeAttributes.dir)}">
   <head>
     <meta charset="UTF-8" />
+    <script>try{if(localStorage.getItem('marginovia.theme')==='dark')document.documentElement.classList.add('dark')}catch{}</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     ${bootScript}
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

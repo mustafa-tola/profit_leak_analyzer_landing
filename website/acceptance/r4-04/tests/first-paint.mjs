@@ -8,6 +8,7 @@ await withServer(async ({base})=>{
     // Prevent hydration from masking a stale direction set by inline boot code.
     await send('Network.setBlockedURLs',{urls:['https://*','*.js']});
     await navigate(base+'/');
+    await evaluate("localStorage.setItem('marginovia.theme','dark')");
     for (const [prefix,lang,dir,stale] of [['','en','ltr','ur'],['/ur','ur-PK','rtl','urr'],['/urr','ur-Latn-PK','ltr','ur']]) {
       await evaluate("localStorage.setItem('marginovia.locale','"+stale+"')");
       for (const path of ['', '/industries','/privacy','/terms']) {
@@ -19,11 +20,12 @@ await withServer(async ({base})=>{
         }
         const state=await evaluate(`({
           lang:document.documentElement.lang,
+          dark:document.documentElement.classList.contains('dark'),
           dir:getComputedStyle(document.documentElement).direction,
           fcp:performance.getEntriesByName('first-contentful-paint')[0]?.startTime,
           heading:document.querySelector('h1')?.innerText
         })`);
-        checks.push({url,stale,...state,pass:Boolean(state.heading && state.fcp && state.lang===lang && state.dir===dir)});
+        checks.push({url,stale,...state,pass:Boolean(state.dark && state.heading && state.fcp && state.lang===lang && state.dir===dir)});
       }
     }
   } finally { await chrome.close(); }

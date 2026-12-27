@@ -22,7 +22,7 @@ await withServer(async ({base})=>{
         const {nodeId}=await send('DOM.querySelector',{nodeId:root.nodeId,selector:'h1'});
         const {fonts}=await send('CSS.getPlatformFontsForNode',{nodeId});
         for(const theme of ['light','dark']) {
-          if(theme==='dark') {
+          if(await evaluate("document.documentElement.classList.contains('dark')") !== (theme==='dark')) {
             await evaluate("document.querySelector('[data-locale-ui=theme-toggle]').click()");
             await sleep(350);
           }

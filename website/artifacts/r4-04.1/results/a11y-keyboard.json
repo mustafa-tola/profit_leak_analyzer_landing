@@ -1,0 +1,1250 @@
+{
+  "passed": 248,
+  "failed": 0,
+  "pendingManual": [
+    "NVDA on Windows and VoiceOver on macOS screen-reader walkthroughs require owner action and are NOT claimed passed.",
+    "200% and 400% browser zoom/reflow checks require owner action and are NOT claimed passed."
+  ],
+  "checks": [
+    {
+      "name": "en / light @390 WCAG 2.2 AA DOM/contrast",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "en / light @390 AX tree accessible names",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "en / light @390 visible Tab focus",
+      "pass": true,
+      "detail": "{\"ok\":true,\"tag\":\"A\",\"text\":\"Marginovia mark\",\"outline\":\"solid\",\"shadow\":\"rgb(255, 255, 255) 0px 0px 0px 0px, rgb(16, 185, 129) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px\"}"
+    },
+    {
+      "name": "en / language selector description & label",
+      "pass": true,
+      "detail": "{\"describedBy\":\"language-help\",\"helpExists\":true,\"labelExists\":true,\"backgroundPosition\":\"calc(100% - 12px) 50%\",\"paddingInlineStart\":\"36px\"}"
+    },
+    {
+      "name": "en / RTL select arrow mirrored",
+      "pass": true,
+      "detail": "background-position=calc(100% - 12px) 50%; padding-inline-start=36px"
+    },
+    {
+      "name": "en / financial tokens LTR-isolated",
+      "pass": true,
+      "detail": "{\"count\":7,\"isolated\":true,\"sample\":\"PKR 16,830\",\"sampleDirection\":\"ltr\"}"
+    },
+    {
+      "name": "en / dark @390 WCAG 2.2 AA DOM/contrast",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "en / dark @390 AX tree accessible names",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "en / dark @390 visible Tab focus",
+      "pass": true,
+      "detail": "{\"ok\":true,\"tag\":\"SELECT\",\"text\":\"English\\nUrdu\\nRoman Urdu\\nSindhi (coming s\",\"outline\":\"solid\",\"shadow\":\"rgb(255, 255, 255) 0px 0px 0px 0px, rgba(52, 211, 153, 0.2) 0px 0px 0px 2px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px\"}"
+    },
+    {
+      "name": "en / light @768 WCAG 2.2 AA DOM/contrast",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "en / light @768 AX tree accessible names",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "en / light @768 visible Tab focus",
+      "pass": true,
+      "detail": "{\"ok\":true,\"tag\":\"A\",\"text\":\"marginovia\",\"outline\":\"solid\",\"shadow\":\"rgb(255, 255, 255) 0px 0px 0px 0px, rgb(16, 185, 129) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px\"}"
+    },
+    {
+      "name": "en / dark @768 WCAG 2.2 AA DOM/contrast",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "en / dark @768 AX tree accessible names",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "en / dark @768 visible Tab focus",
+      "pass": true,
+      "detail": "{\"ok\":true,\"tag\":\"SELECT\",\"text\":\"English\\nUrdu\\nRoman Urdu\\nSindhi (coming s\",\"outline\":\"solid\",\"shadow\":\"rgb(255, 255, 255) 0px 0px 0px 0px, rgba(52, 211, 153, 0.2) 0px 0px 0px 2px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px\"}"
+    },
+    {
+      "name": "en / light @1280 WCAG 2.2 AA DOM/contrast",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "en / light @1280 AX tree accessible names",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "en / light @1280 visible Tab focus",
+      "pass": true,
+      "detail": "{\"ok\":true,\"tag\":\"A\",\"text\":\"marginovia\",\"outline\":\"solid\",\"shadow\":\"rgb(255, 255, 255) 0px 0px 0px 0px, rgb(16, 185, 129) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px\"}"
+    },
+    {
+      "name": "en / dark @1280 WCAG 2.2 AA DOM/contrast",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "en / dark @1280 AX tree accessible names",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "en / dark @1280 visible Tab focus",
+      "pass": true,
+      "detail": "{\"ok\":true,\"tag\":\"A\",\"text\":\"What you can see\",\"outline\":\"solid\",\"shadow\":\"rgb(255, 255, 255) 0px 0px 0px 0px, rgb(52, 211, 153) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px\"}"
+    },
+    {
+      "name": "en /industries light @390 WCAG 2.2 AA DOM/contrast",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "en /industries light @390 AX tree accessible names",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "en /industries light @390 visible Tab focus",
+      "pass": true,
+      "detail": "{\"ok\":true,\"tag\":\"A\",\"text\":\"Marginovia mark\",\"outline\":\"solid\",\"shadow\":\"rgb(255, 255, 255) 0px 0px 0px 0px, rgb(16, 185, 129) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px\"}"
+    },
+    {
+      "name": "en /industries language selector description & label",
+      "pass": true,
+      "detail": "{\"describedBy\":\"language-help\",\"helpExists\":true,\"labelExists\":true,\"backgroundPosition\":\"calc(100% - 12px) 50%\",\"paddingInlineStart\":\"36px\"}"
+    },
+    {
+      "name": "en /industries RTL select arrow mirrored",
+      "pass": true,
+      "detail": "background-position=calc(100% - 12px) 50%; padding-inline-start=36px"
+    },
+    {
+      "name": "en /industries dark @390 WCAG 2.2 AA DOM/contrast",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "en /industries dark @390 AX tree accessible names",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "en /industries dark @390 visible Tab focus",
+      "pass": true,
+      "detail": "{\"ok\":true,\"tag\":\"SELECT\",\"text\":\"English\\nUrdu\\nRoman Urdu\\nSindhi (coming s\",\"outline\":\"solid\",\"shadow\":\"rgb(255, 255, 255) 0px 0px 0px 0px, rgba(52, 211, 153, 0.2) 0px 0px 0px 2px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px\"}"
+    },
+    {
+      "name": "en /industries light @768 WCAG 2.2 AA DOM/contrast",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "en /industries light @768 AX tree accessible names",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "en /industries light @768 visible Tab focus",
+      "pass": true,
+      "detail": "{\"ok\":true,\"tag\":\"A\",\"text\":\"marginovia\",\"outline\":\"solid\",\"shadow\":\"rgb(255, 255, 255) 0px 0px 0px 0px, rgb(16, 185, 129) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px\"}"
+    },
+    {
+      "name": "en /industries dark @768 WCAG 2.2 AA DOM/contrast",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "en /industries dark @768 AX tree accessible names",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "en /industries dark @768 visible Tab focus",
+      "pass": true,
+      "detail": "{\"ok\":true,\"tag\":\"SELECT\",\"text\":\"English\\nUrdu\\nRoman Urdu\\nSindhi (coming s\",\"outline\":\"solid\",\"shadow\":\"rgb(255, 255, 255) 0px 0px 0px 0px, rgba(52, 211, 153, 0.2) 0px 0px 0px 2px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px\"}"
+    },
+    {
+      "name": "en /industries light @1280 WCAG 2.2 AA DOM/contrast",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "en /industries light @1280 AX tree accessible names",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "en /industries light @1280 visible Tab focus",
+      "pass": true,
+      "detail": "{\"ok\":true,\"tag\":\"A\",\"text\":\"marginovia\",\"outline\":\"solid\",\"shadow\":\"rgb(255, 255, 255) 0px 0px 0px 0px, rgb(16, 185, 129) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px\"}"
+    },
+    {
+      "name": "en /industries dark @1280 WCAG 2.2 AA DOM/contrast",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "en /industries dark @1280 AX tree accessible names",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "en /industries dark @1280 visible Tab focus",
+      "pass": true,
+      "detail": "{\"ok\":true,\"tag\":\"A\",\"text\":\"What you can see\",\"outline\":\"solid\",\"shadow\":\"rgb(255, 255, 255) 0px 0px 0px 0px, rgb(52, 211, 153) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px\"}"
+    },
+    {
+      "name": "en /privacy light @390 WCAG 2.2 AA DOM/contrast",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "en /privacy light @390 AX tree accessible names",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "en /privacy light @390 visible Tab focus",
+      "pass": true,
+      "detail": "{\"ok\":true,\"tag\":\"A\",\"text\":\"Marginovia mark\",\"outline\":\"solid\",\"shadow\":\"rgb(255, 255, 255) 0px 0px 0px 0px, rgb(16, 185, 129) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px\"}"
+    },
+    {
+      "name": "en /privacy language selector description & label",
+      "pass": true,
+      "detail": "{\"describedBy\":\"language-help\",\"helpExists\":true,\"labelExists\":true,\"backgroundPosition\":\"calc(100% - 12px) 50%\",\"paddingInlineStart\":\"36px\"}"
+    },
+    {
+      "name": "en /privacy RTL select arrow mirrored",
+      "pass": true,
+      "detail": "background-position=calc(100% - 12px) 50%; padding-inline-start=36px"
+    },
+    {
+      "name": "en /privacy dark @390 WCAG 2.2 AA DOM/contrast",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "en /privacy dark @390 AX tree accessible names",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "en /privacy dark @390 visible Tab focus",
+      "pass": true,
+      "detail": "{\"ok\":true,\"tag\":\"SELECT\",\"text\":\"English\\nUrdu\\nRoman Urdu\\nSindhi (coming s\",\"outline\":\"solid\",\"shadow\":\"rgb(255, 255, 255) 0px 0px 0px 0px, rgba(52, 211, 153, 0.2) 0px 0px 0px 2px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px\"}"
+    },
+    {
+      "name": "en /privacy light @768 WCAG 2.2 AA DOM/contrast",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "en /privacy light @768 AX tree accessible names",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "en /privacy light @768 visible Tab focus",
+      "pass": true,
+      "detail": "{\"ok\":true,\"tag\":\"A\",\"text\":\"marginovia\",\"outline\":\"solid\",\"shadow\":\"rgb(255, 255, 255) 0px 0px 0px 0px, rgb(16, 185, 129) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px\"}"
+    },
+    {
+      "name": "en /privacy dark @768 WCAG 2.2 AA DOM/contrast",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "en /privacy dark @768 AX tree accessible names",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "en /privacy dark @768 visible Tab focus",
+      "pass": true,
+      "detail": "{\"ok\":true,\"tag\":\"SELECT\",\"text\":\"English\\nUrdu\\nRoman Urdu\\nSindhi (coming s\",\"outline\":\"solid\",\"shadow\":\"rgb(255, 255, 255) 0px 0px 0px 0px, rgba(52, 211, 153, 0.2) 0px 0px 0px 2px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px\"}"
+    },
+    {
+      "name": "en /privacy light @1280 WCAG 2.2 AA DOM/contrast",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "en /privacy light @1280 AX tree accessible names",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "en /privacy light @1280 visible Tab focus",
+      "pass": true,
+      "detail": "{\"ok\":true,\"tag\":\"A\",\"text\":\"marginovia\",\"outline\":\"solid\",\"shadow\":\"rgb(255, 255, 255) 0px 0px 0px 0px, rgb(16, 185, 129) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px\"}"
+    },
+    {
+      "name": "en /privacy dark @1280 WCAG 2.2 AA DOM/contrast",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "en /privacy dark @1280 AX tree accessible names",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "en /privacy dark @1280 visible Tab focus",
+      "pass": true,
+      "detail": "{\"ok\":true,\"tag\":\"A\",\"text\":\"What you can see\",\"outline\":\"solid\",\"shadow\":\"rgb(255, 255, 255) 0px 0px 0px 0px, rgb(52, 211, 153) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px\"}"
+    },
+    {
+      "name": "en /terms light @390 WCAG 2.2 AA DOM/contrast",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "en /terms light @390 AX tree accessible names",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "en /terms light @390 visible Tab focus",
+      "pass": true,
+      "detail": "{\"ok\":true,\"tag\":\"A\",\"text\":\"Marginovia mark\",\"outline\":\"solid\",\"shadow\":\"rgb(255, 255, 255) 0px 0px 0px 0px, rgb(16, 185, 129) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px\"}"
+    },
+    {
+      "name": "en /terms language selector description & label",
+      "pass": true,
+      "detail": "{\"describedBy\":\"language-help\",\"helpExists\":true,\"labelExists\":true,\"backgroundPosition\":\"calc(100% - 12px) 50%\",\"paddingInlineStart\":\"36px\"}"
+    },
+    {
+      "name": "en /terms RTL select arrow mirrored",
+      "pass": true,
+      "detail": "background-position=calc(100% - 12px) 50%; padding-inline-start=36px"
+    },
+    {
+      "name": "en /terms dark @390 WCAG 2.2 AA DOM/contrast",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "en /terms dark @390 AX tree accessible names",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "en /terms dark @390 visible Tab focus",
+      "pass": true,
+      "detail": "{\"ok\":true,\"tag\":\"SELECT\",\"text\":\"English\\nUrdu\\nRoman Urdu\\nSindhi (coming s\",\"outline\":\"solid\",\"shadow\":\"rgb(255, 255, 255) 0px 0px 0px 0px, rgba(52, 211, 153, 0.2) 0px 0px 0px 2px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px\"}"
+    },
+    {
+      "name": "en /terms light @768 WCAG 2.2 AA DOM/contrast",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "en /terms light @768 AX tree accessible names",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "en /terms light @768 visible Tab focus",
+      "pass": true,
+      "detail": "{\"ok\":true,\"tag\":\"A\",\"text\":\"marginovia\",\"outline\":\"solid\",\"shadow\":\"rgb(255, 255, 255) 0px 0px 0px 0px, rgb(16, 185, 129) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px\"}"
+    },
+    {
+      "name": "en /terms dark @768 WCAG 2.2 AA DOM/contrast",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "en /terms dark @768 AX tree accessible names",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "en /terms dark @768 visible Tab focus",
+      "pass": true,
+      "detail": "{\"ok\":true,\"tag\":\"SELECT\",\"text\":\"English\\nUrdu\\nRoman Urdu\\nSindhi (coming s\",\"outline\":\"solid\",\"shadow\":\"rgb(255, 255, 255) 0px 0px 0px 0px, rgba(52, 211, 153, 0.2) 0px 0px 0px 2px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px\"}"
+    },
+    {
+      "name": "en /terms light @1280 WCAG 2.2 AA DOM/contrast",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "en /terms light @1280 AX tree accessible names",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "en /terms light @1280 visible Tab focus",
+      "pass": true,
+      "detail": "{\"ok\":true,\"tag\":\"A\",\"text\":\"marginovia\",\"outline\":\"solid\",\"shadow\":\"rgb(255, 255, 255) 0px 0px 0px 0px, rgb(16, 185, 129) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px\"}"
+    },
+    {
+      "name": "en /terms dark @1280 WCAG 2.2 AA DOM/contrast",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "en /terms dark @1280 AX tree accessible names",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "en /terms dark @1280 visible Tab focus",
+      "pass": true,
+      "detail": "{\"ok\":true,\"tag\":\"A\",\"text\":\"What you can see\",\"outline\":\"solid\",\"shadow\":\"rgb(255, 255, 255) 0px 0px 0px 0px, rgb(52, 211, 153) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px\"}"
+    },
+    {
+      "name": "ur /ur light @390 WCAG 2.2 AA DOM/contrast",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ur /ur light @390 AX tree accessible names",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ur /ur light @390 visible Tab focus",
+      "pass": true,
+      "detail": "{\"ok\":true,\"tag\":\"A\",\"text\":\"Marginovia کا نشان\",\"outline\":\"solid\",\"shadow\":\"rgb(255, 255, 255) 0px 0px 0px 0px, rgb(16, 185, 129) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px\"}"
+    },
+    {
+      "name": "ur /ur language selector description & label",
+      "pass": true,
+      "detail": "{\"describedBy\":\"language-help\",\"helpExists\":true,\"labelExists\":true,\"backgroundPosition\":\"12px 50%\",\"paddingInlineStart\":\"40px\"}"
+    },
+    {
+      "name": "ur /ur RTL select arrow mirrored",
+      "pass": true,
+      "detail": "background-position=12px 50%; padding-inline-start=40px"
+    },
+    {
+      "name": "ur /ur financial tokens LTR-isolated",
+      "pass": true,
+      "detail": "{\"count\":7,\"isolated\":true,\"sample\":\"PKR 16,830\",\"sampleDirection\":\"ltr\"}"
+    },
+    {
+      "name": "ur /ur dark @390 WCAG 2.2 AA DOM/contrast",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ur /ur dark @390 AX tree accessible names",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ur /ur dark @390 visible Tab focus",
+      "pass": true,
+      "detail": "{\"ok\":true,\"tag\":\"SELECT\",\"text\":\"English\\nUrdu\\nRoman Urdu\\nSindhi (جلد آ رہ\",\"outline\":\"solid\",\"shadow\":\"rgb(255, 255, 255) 0px 0px 0px 0px, rgba(52, 211, 153, 0.2) 0px 0px 0px 2px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px\"}"
+    },
+    {
+      "name": "ur /ur light @768 WCAG 2.2 AA DOM/contrast",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ur /ur light @768 AX tree accessible names",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ur /ur light @768 visible Tab focus",
+      "pass": true,
+      "detail": "{\"ok\":true,\"tag\":\"A\",\"text\":\"marginovia\",\"outline\":\"solid\",\"shadow\":\"rgb(255, 255, 255) 0px 0px 0px 0px, rgb(16, 185, 129) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px\"}"
+    },
+    {
+      "name": "ur /ur dark @768 WCAG 2.2 AA DOM/contrast",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ur /ur dark @768 AX tree accessible names",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ur /ur dark @768 visible Tab focus",
+      "pass": true,
+      "detail": "{\"ok\":true,\"tag\":\"SELECT\",\"text\":\"English\\nUrdu\\nRoman Urdu\\nSindhi (جلد آ رہ\",\"outline\":\"solid\",\"shadow\":\"rgb(255, 255, 255) 0px 0px 0px 0px, rgba(52, 211, 153, 0.2) 0px 0px 0px 2px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px\"}"
+    },
+    {
+      "name": "ur /ur light @1280 WCAG 2.2 AA DOM/contrast",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ur /ur light @1280 AX tree accessible names",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ur /ur light @1280 visible Tab focus",
+      "pass": true,
+      "detail": "{\"ok\":true,\"tag\":\"A\",\"text\":\"marginovia\",\"outline\":\"solid\",\"shadow\":\"rgb(255, 255, 255) 0px 0px 0px 0px, rgb(16, 185, 129) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px\"}"
+    },
+    {
+      "name": "ur /ur dark @1280 WCAG 2.2 AA DOM/contrast",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ur /ur dark @1280 AX tree accessible names",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ur /ur dark @1280 visible Tab focus",
+      "pass": true,
+      "detail": "{\"ok\":true,\"tag\":\"A\",\"text\":\"آپ کیا دیکھ سکتے ہیں\",\"outline\":\"solid\",\"shadow\":\"rgb(255, 255, 255) 0px 0px 0px 0px, rgb(52, 211, 153) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px\"}"
+    },
+    {
+      "name": "ur /ur/industries light @390 WCAG 2.2 AA DOM/contrast",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ur /ur/industries light @390 AX tree accessible names",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ur /ur/industries light @390 visible Tab focus",
+      "pass": true,
+      "detail": "{\"ok\":true,\"tag\":\"A\",\"text\":\"Marginovia کا نشان\",\"outline\":\"solid\",\"shadow\":\"rgb(255, 255, 255) 0px 0px 0px 0px, rgb(16, 185, 129) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px\"}"
+    },
+    {
+      "name": "ur /ur/industries language selector description & label",
+      "pass": true,
+      "detail": "{\"describedBy\":\"language-help\",\"helpExists\":true,\"labelExists\":true,\"backgroundPosition\":\"12px 50%\",\"paddingInlineStart\":\"40px\"}"
+    },
+    {
+      "name": "ur /ur/industries RTL select arrow mirrored",
+      "pass": true,
+      "detail": "background-position=12px 50%; padding-inline-start=40px"
+    },
+    {
+      "name": "ur /ur/industries dark @390 WCAG 2.2 AA DOM/contrast",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ur /ur/industries dark @390 AX tree accessible names",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ur /ur/industries dark @390 visible Tab focus",
+      "pass": true,
+      "detail": "{\"ok\":true,\"tag\":\"SELECT\",\"text\":\"English\\nUrdu\\nRoman Urdu\\nSindhi (جلد آ رہ\",\"outline\":\"solid\",\"shadow\":\"rgb(255, 255, 255) 0px 0px 0px 0px, rgba(52, 211, 153, 0.2) 0px 0px 0px 2px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px\"}"
+    },
+    {
+      "name": "ur /ur/industries light @768 WCAG 2.2 AA DOM/contrast",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ur /ur/industries light @768 AX tree accessible names",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ur /ur/industries light @768 visible Tab focus",
+      "pass": true,
+      "detail": "{\"ok\":true,\"tag\":\"A\",\"text\":\"marginovia\",\"outline\":\"solid\",\"shadow\":\"rgb(255, 255, 255) 0px 0px 0px 0px, rgb(16, 185, 129) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px\"}"
+    },
+    {
+      "name": "ur /ur/industries dark @768 WCAG 2.2 AA DOM/contrast",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ur /ur/industries dark @768 AX tree accessible names",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ur /ur/industries dark @768 visible Tab focus",
+      "pass": true,
+      "detail": "{\"ok\":true,\"tag\":\"SELECT\",\"text\":\"English\\nUrdu\\nRoman Urdu\\nSindhi (جلد آ رہ\",\"outline\":\"solid\",\"shadow\":\"rgb(255, 255, 255) 0px 0px 0px 0px, rgba(52, 211, 153, 0.2) 0px 0px 0px 2px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px\"}"
+    },
+    {
+      "name": "ur /ur/industries light @1280 WCAG 2.2 AA DOM/contrast",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ur /ur/industries light @1280 AX tree accessible names",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ur /ur/industries light @1280 visible Tab focus",
+      "pass": true,
+      "detail": "{\"ok\":true,\"tag\":\"A\",\"text\":\"marginovia\",\"outline\":\"solid\",\"shadow\":\"rgb(255, 255, 255) 0px 0px 0px 0px, rgb(16, 185, 129) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px\"}"
+    },
+    {
+      "name": "ur /ur/industries dark @1280 WCAG 2.2 AA DOM/contrast",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ur /ur/industries dark @1280 AX tree accessible names",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ur /ur/industries dark @1280 visible Tab focus",
+      "pass": true,
+      "detail": "{\"ok\":true,\"tag\":\"A\",\"text\":\"آپ کیا دیکھ سکتے ہیں\",\"outline\":\"solid\",\"shadow\":\"rgb(255, 255, 255) 0px 0px 0px 0px, rgb(52, 211, 153) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px\"}"
+    },
+    {
+      "name": "ur /ur/privacy light @390 WCAG 2.2 AA DOM/contrast",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ur /ur/privacy light @390 AX tree accessible names",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ur /ur/privacy light @390 visible Tab focus",
+      "pass": true,
+      "detail": "{\"ok\":true,\"tag\":\"A\",\"text\":\"Marginovia کا نشان\",\"outline\":\"solid\",\"shadow\":\"rgb(255, 255, 255) 0px 0px 0px 0px, rgb(16, 185, 129) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px\"}"
+    },
+    {
+      "name": "ur /ur/privacy language selector description & label",
+      "pass": true,
+      "detail": "{\"describedBy\":\"language-help\",\"helpExists\":true,\"labelExists\":true,\"backgroundPosition\":\"12px 50%\",\"paddingInlineStart\":\"40px\"}"
+    },
+    {
+      "name": "ur /ur/privacy RTL select arrow mirrored",
+      "pass": true,
+      "detail": "background-position=12px 50%; padding-inline-start=40px"
+    },
+    {
+      "name": "ur /ur/privacy dark @390 WCAG 2.2 AA DOM/contrast",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ur /ur/privacy dark @390 AX tree accessible names",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ur /ur/privacy dark @390 visible Tab focus",
+      "pass": true,
+      "detail": "{\"ok\":true,\"tag\":\"SELECT\",\"text\":\"English\\nUrdu\\nRoman Urdu\\nSindhi (جلد آ رہ\",\"outline\":\"solid\",\"shadow\":\"rgb(255, 255, 255) 0px 0px 0px 0px, rgba(52, 211, 153, 0.2) 0px 0px 0px 2px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px\"}"
+    },
+    {
+      "name": "ur /ur/privacy light @768 WCAG 2.2 AA DOM/contrast",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ur /ur/privacy light @768 AX tree accessible names",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ur /ur/privacy light @768 visible Tab focus",
+      "pass": true,
+      "detail": "{\"ok\":true,\"tag\":\"A\",\"text\":\"marginovia\",\"outline\":\"solid\",\"shadow\":\"rgb(255, 255, 255) 0px 0px 0px 0px, rgb(16, 185, 129) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px\"}"
+    },
+    {
+      "name": "ur /ur/privacy dark @768 WCAG 2.2 AA DOM/contrast",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ur /ur/privacy dark @768 AX tree accessible names",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ur /ur/privacy dark @768 visible Tab focus",
+      "pass": true,
+      "detail": "{\"ok\":true,\"tag\":\"SELECT\",\"text\":\"English\\nUrdu\\nRoman Urdu\\nSindhi (جلد آ رہ\",\"outline\":\"solid\",\"shadow\":\"rgb(255, 255, 255) 0px 0px 0px 0px, rgba(52, 211, 153, 0.2) 0px 0px 0px 2px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px\"}"
+    },
+    {
+      "name": "ur /ur/privacy light @1280 WCAG 2.2 AA DOM/contrast",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ur /ur/privacy light @1280 AX tree accessible names",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ur /ur/privacy light @1280 visible Tab focus",
+      "pass": true,
+      "detail": "{\"ok\":true,\"tag\":\"A\",\"text\":\"marginovia\",\"outline\":\"solid\",\"shadow\":\"rgb(255, 255, 255) 0px 0px 0px 0px, rgb(16, 185, 129) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px\"}"
+    },
+    {
+      "name": "ur /ur/privacy dark @1280 WCAG 2.2 AA DOM/contrast",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ur /ur/privacy dark @1280 AX tree accessible names",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ur /ur/privacy dark @1280 visible Tab focus",
+      "pass": true,
+      "detail": "{\"ok\":true,\"tag\":\"A\",\"text\":\"آپ کیا دیکھ سکتے ہیں\",\"outline\":\"solid\",\"shadow\":\"rgb(255, 255, 255) 0px 0px 0px 0px, rgb(52, 211, 153) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px\"}"
+    },
+    {
+      "name": "ur /ur/terms light @390 WCAG 2.2 AA DOM/contrast",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ur /ur/terms light @390 AX tree accessible names",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ur /ur/terms light @390 visible Tab focus",
+      "pass": true,
+      "detail": "{\"ok\":true,\"tag\":\"A\",\"text\":\"Marginovia کا نشان\",\"outline\":\"solid\",\"shadow\":\"rgb(255, 255, 255) 0px 0px 0px 0px, rgb(16, 185, 129) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px\"}"
+    },
+    {
+      "name": "ur /ur/terms language selector description & label",
+      "pass": true,
+      "detail": "{\"describedBy\":\"language-help\",\"helpExists\":true,\"labelExists\":true,\"backgroundPosition\":\"12px 50%\",\"paddingInlineStart\":\"40px\"}"
+    },
+    {
+      "name": "ur /ur/terms RTL select arrow mirrored",
+      "pass": true,
+      "detail": "background-position=12px 50%; padding-inline-start=40px"
+    },
+    {
+      "name": "ur /ur/terms dark @390 WCAG 2.2 AA DOM/contrast",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ur /ur/terms dark @390 AX tree accessible names",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ur /ur/terms dark @390 visible Tab focus",
+      "pass": true,
+      "detail": "{\"ok\":true,\"tag\":\"SELECT\",\"text\":\"English\\nUrdu\\nRoman Urdu\\nSindhi (جلد آ رہ\",\"outline\":\"solid\",\"shadow\":\"rgb(255, 255, 255) 0px 0px 0px 0px, rgba(52, 211, 153, 0.2) 0px 0px 0px 2px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px\"}"
+    },
+    {
+      "name": "ur /ur/terms light @768 WCAG 2.2 AA DOM/contrast",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ur /ur/terms light @768 AX tree accessible names",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ur /ur/terms light @768 visible Tab focus",
+      "pass": true,
+      "detail": "{\"ok\":true,\"tag\":\"A\",\"text\":\"marginovia\",\"outline\":\"solid\",\"shadow\":\"rgb(255, 255, 255) 0px 0px 0px 0px, rgb(16, 185, 129) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px\"}"
+    },
+    {
+      "name": "ur /ur/terms dark @768 WCAG 2.2 AA DOM/contrast",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ur /ur/terms dark @768 AX tree accessible names",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ur /ur/terms dark @768 visible Tab focus",
+      "pass": true,
+      "detail": "{\"ok\":true,\"tag\":\"SELECT\",\"text\":\"English\\nUrdu\\nRoman Urdu\\nSindhi (جلد آ رہ\",\"outline\":\"solid\",\"shadow\":\"rgb(255, 255, 255) 0px 0px 0px 0px, rgba(52, 211, 153, 0.2) 0px 0px 0px 2px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px\"}"
+    },
+    {
+      "name": "ur /ur/terms light @1280 WCAG 2.2 AA DOM/contrast",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ur /ur/terms light @1280 AX tree accessible names",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ur /ur/terms light @1280 visible Tab focus",
+      "pass": true,
+      "detail": "{\"ok\":true,\"tag\":\"A\",\"text\":\"marginovia\",\"outline\":\"solid\",\"shadow\":\"rgb(255, 255, 255) 0px 0px 0px 0px, rgb(16, 185, 129) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px\"}"
+    },
+    {
+      "name": "ur /ur/terms dark @1280 WCAG 2.2 AA DOM/contrast",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ur /ur/terms dark @1280 AX tree accessible names",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ur /ur/terms dark @1280 visible Tab focus",
+      "pass": true,
+      "detail": "{\"ok\":true,\"tag\":\"A\",\"text\":\"آپ کیا دیکھ سکتے ہیں\",\"outline\":\"solid\",\"shadow\":\"rgb(255, 255, 255) 0px 0px 0px 0px, rgb(52, 211, 153) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px\"}"
+    },
+    {
+      "name": "urr /urr light @390 WCAG 2.2 AA DOM/contrast",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "urr /urr light @390 AX tree accessible names",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "urr /urr light @390 visible Tab focus",
+      "pass": true,
+      "detail": "{\"ok\":true,\"tag\":\"A\",\"text\":\"Marginovia ka nishan\",\"outline\":\"solid\",\"shadow\":\"rgb(255, 255, 255) 0px 0px 0px 0px, rgb(16, 185, 129) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px\"}"
+    },
+    {
+      "name": "urr /urr language selector description & label",
+      "pass": true,
+      "detail": "{\"describedBy\":\"language-help\",\"helpExists\":true,\"labelExists\":true,\"backgroundPosition\":\"calc(100% - 12px) 50%\",\"paddingInlineStart\":\"36px\"}"
+    },
+    {
+      "name": "urr /urr RTL select arrow mirrored",
+      "pass": true,
+      "detail": "background-position=calc(100% - 12px) 50%; padding-inline-start=36px"
+    },
+    {
+      "name": "urr /urr financial tokens LTR-isolated",
+      "pass": true,
+      "detail": "{\"count\":7,\"isolated\":true,\"sample\":\"PKR 16,830\",\"sampleDirection\":\"ltr\"}"
+    },
+    {
+      "name": "urr /urr dark @390 WCAG 2.2 AA DOM/contrast",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "urr /urr dark @390 AX tree accessible names",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "urr /urr dark @390 visible Tab focus",
+      "pass": true,
+      "detail": "{\"ok\":true,\"tag\":\"SELECT\",\"text\":\"English\\nUrdu\\nRoman Urdu\\nSindhi (jald aa \",\"outline\":\"solid\",\"shadow\":\"rgb(255, 255, 255) 0px 0px 0px 0px, rgba(52, 211, 153, 0.2) 0px 0px 0px 2px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px\"}"
+    },
+    {
+      "name": "urr /urr light @768 WCAG 2.2 AA DOM/contrast",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "urr /urr light @768 AX tree accessible names",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "urr /urr light @768 visible Tab focus",
+      "pass": true,
+      "detail": "{\"ok\":true,\"tag\":\"A\",\"text\":\"marginovia\",\"outline\":\"solid\",\"shadow\":\"rgb(255, 255, 255) 0px 0px 0px 0px, rgb(16, 185, 129) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px\"}"
+    },
+    {
+      "name": "urr /urr dark @768 WCAG 2.2 AA DOM/contrast",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "urr /urr dark @768 AX tree accessible names",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "urr /urr dark @768 visible Tab focus",
+      "pass": true,
+      "detail": "{\"ok\":true,\"tag\":\"SELECT\",\"text\":\"English\\nUrdu\\nRoman Urdu\\nSindhi (jald aa \",\"outline\":\"solid\",\"shadow\":\"rgb(255, 255, 255) 0px 0px 0px 0px, rgba(52, 211, 153, 0.2) 0px 0px 0px 2px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px\"}"
+    },
+    {
+      "name": "urr /urr light @1280 WCAG 2.2 AA DOM/contrast",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "urr /urr light @1280 AX tree accessible names",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "urr /urr light @1280 visible Tab focus",
+      "pass": true,
+      "detail": "{\"ok\":true,\"tag\":\"A\",\"text\":\"marginovia\",\"outline\":\"solid\",\"shadow\":\"rgb(255, 255, 255) 0px 0px 0px 0px, rgb(16, 185, 129) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px\"}"
+    },
+    {
+      "name": "urr /urr dark @1280 WCAG 2.2 AA DOM/contrast",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "urr /urr dark @1280 AX tree accessible names",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "urr /urr dark @1280 visible Tab focus",
+      "pass": true,
+      "detail": "{\"ok\":true,\"tag\":\"A\",\"text\":\"Aap kya dekh sakte hain\",\"outline\":\"solid\",\"shadow\":\"rgb(255, 255, 255) 0px 0px 0px 0px, rgb(52, 211, 153) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px\"}"
+    },
+    {
+      "name": "urr /urr/industries light @390 WCAG 2.2 AA DOM/contrast",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "urr /urr/industries light @390 AX tree accessible names",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "urr /urr/industries light @390 visible Tab focus",
+      "pass": true,
+      "detail": "{\"ok\":true,\"tag\":\"A\",\"text\":\"Marginovia ka nishan\",\"outline\":\"solid\",\"shadow\":\"rgb(255, 255, 255) 0px 0px 0px 0px, rgb(16, 185, 129) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px\"}"
+    },
+    {
+      "name": "urr /urr/industries language selector description & label",
+      "pass": true,
+      "detail": "{\"describedBy\":\"language-help\",\"helpExists\":true,\"labelExists\":true,\"backgroundPosition\":\"calc(100% - 12px) 50%\",\"paddingInlineStart\":\"36px\"}"
+    },
+    {
+      "name": "urr /urr/industries RTL select arrow mirrored",
+      "pass": true,
+      "detail": "background-position=calc(100% - 12px) 50%; padding-inline-start=36px"
+    },
+    {
+      "name": "urr /urr/industries dark @390 WCAG 2.2 AA DOM/contrast",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "urr /urr/industries dark @390 AX tree accessible names",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "urr /urr/industries dark @390 visible Tab focus",
+      "pass": true,
+      "detail": "{\"ok\":true,\"tag\":\"SELECT\",\"text\":\"English\\nUrdu\\nRoman Urdu\\nSindhi (jald aa \",\"outline\":\"solid\",\"shadow\":\"rgb(255, 255, 255) 0px 0px 0px 0px, rgba(52, 211, 153, 0.2) 0px 0px 0px 2px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px\"}"
+    },
+    {
+      "name": "urr /urr/industries light @768 WCAG 2.2 AA DOM/contrast",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "urr /urr/industries light @768 AX tree accessible names",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "urr /urr/industries light @768 visible Tab focus",
+      "pass": true,
+      "detail": "{\"ok\":true,\"tag\":\"A\",\"text\":\"marginovia\",\"outline\":\"solid\",\"shadow\":\"rgb(255, 255, 255) 0px 0px 0px 0px, rgb(16, 185, 129) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px\"}"
+    },
+    {
+      "name": "urr /urr/industries dark @768 WCAG 2.2 AA DOM/contrast",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "urr /urr/industries dark @768 AX tree accessible names",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "urr /urr/industries dark @768 visible Tab focus",
+      "pass": true,
+      "detail": "{\"ok\":true,\"tag\":\"SELECT\",\"text\":\"English\\nUrdu\\nRoman Urdu\\nSindhi (jald aa \",\"outline\":\"solid\",\"shadow\":\"rgb(255, 255, 255) 0px 0px 0px 0px, rgba(52, 211, 153, 0.2) 0px 0px 0px 2px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px\"}"
+    },
+    {
+      "name": "urr /urr/industries light @1280 WCAG 2.2 AA DOM/contrast",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "urr /urr/industries light @1280 AX tree accessible names",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "urr /urr/industries light @1280 visible Tab focus",
+      "pass": true,
+      "detail": "{\"ok\":true,\"tag\":\"A\",\"text\":\"marginovia\",\"outline\":\"solid\",\"shadow\":\"rgb(255, 255, 255) 0px 0px 0px 0px, rgb(16, 185, 129) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px\"}"
+    },
+    {
+      "name": "urr /urr/industries dark @1280 WCAG 2.2 AA DOM/contrast",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "urr /urr/industries dark @1280 AX tree accessible names",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "urr /urr/industries dark @1280 visible Tab focus",
+      "pass": true,
+      "detail": "{\"ok\":true,\"tag\":\"A\",\"text\":\"Aap kya dekh sakte hain\",\"outline\":\"solid\",\"shadow\":\"rgb(255, 255, 255) 0px 0px 0px 0px, rgb(52, 211, 153) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px\"}"
+    },
+    {
+      "name": "urr /urr/privacy light @390 WCAG 2.2 AA DOM/contrast",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "urr /urr/privacy light @390 AX tree accessible names",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "urr /urr/privacy light @390 visible Tab focus",
+      "pass": true,
+      "detail": "{\"ok\":true,\"tag\":\"A\",\"text\":\"Marginovia ka nishan\",\"outline\":\"solid\",\"shadow\":\"rgb(255, 255, 255) 0px 0px 0px 0px, rgb(16, 185, 129) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px\"}"
+    },
+    {
+      "name": "urr /urr/privacy language selector description & label",
+      "pass": true,
+      "detail": "{\"describedBy\":\"language-help\",\"helpExists\":true,\"labelExists\":true,\"backgroundPosition\":\"calc(100% - 12px) 50%\",\"paddingInlineStart\":\"36px\"}"
+    },
+    {
+      "name": "urr /urr/privacy RTL select arrow mirrored",
+      "pass": true,
+      "detail": "background-position=calc(100% - 12px) 50%; padding-inline-start=36px"
+    },
+    {
+      "name": "urr /urr/privacy dark @390 WCAG 2.2 AA DOM/contrast",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "urr /urr/privacy dark @390 AX tree accessible names",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "urr /urr/privacy dark @390 visible Tab focus",
+      "pass": true,
+      "detail": "{\"ok\":true,\"tag\":\"SELECT\",\"text\":\"English\\nUrdu\\nRoman Urdu\\nSindhi (jald aa \",\"outline\":\"solid\",\"shadow\":\"rgb(255, 255, 255) 0px 0px 0px 0px, rgba(52, 211, 153, 0.2) 0px 0px 0px 2px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px\"}"
+    },
+    {
+      "name": "urr /urr/privacy light @768 WCAG 2.2 AA DOM/contrast",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "urr /urr/privacy light @768 AX tree accessible names",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "urr /urr/privacy light @768 visible Tab focus",
+      "pass": true,
+      "detail": "{\"ok\":true,\"tag\":\"A\",\"text\":\"marginovia\",\"outline\":\"solid\",\"shadow\":\"rgb(255, 255, 255) 0px 0px 0px 0px, rgb(16, 185, 129) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px\"}"
+    },
+    {
+      "name": "urr /urr/privacy dark @768 WCAG 2.2 AA DOM/contrast",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "urr /urr/privacy dark @768 AX tree accessible names",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "urr /urr/privacy dark @768 visible Tab focus",
+      "pass": true,
+      "detail": "{\"ok\":true,\"tag\":\"SELECT\",\"text\":\"English\\nUrdu\\nRoman Urdu\\nSindhi (jald aa \",\"outline\":\"solid\",\"shadow\":\"rgb(255, 255, 255) 0px 0px 0px 0px, rgba(52, 211, 153, 0.2) 0px 0px 0px 2px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px\"}"
+    },
+    {
+      "name": "urr /urr/privacy light @1280 WCAG 2.2 AA DOM/contrast",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "urr /urr/privacy light @1280 AX tree accessible names",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "urr /urr/privacy light @1280 visible Tab focus",
+      "pass": true,
+      "detail": "{\"ok\":true,\"tag\":\"A\",\"text\":\"marginovia\",\"outline\":\"solid\",\"shadow\":\"rgb(255, 255, 255) 0px 0px 0px 0px, rgb(16, 185, 129) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px\"}"
+    },
+    {
+      "name": "urr /urr/privacy dark @1280 WCAG 2.2 AA DOM/contrast",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "urr /urr/privacy dark @1280 AX tree accessible names",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "urr /urr/privacy dark @1280 visible Tab focus",
+      "pass": true,
+      "detail": "{\"ok\":true,\"tag\":\"A\",\"text\":\"Aap kya dekh sakte hain\",\"outline\":\"solid\",\"shadow\":\"rgb(255, 255, 255) 0px 0px 0px 0px, rgb(52, 211, 153) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px\"}"
+    },
+    {
+      "name": "urr /urr/terms light @390 WCAG 2.2 AA DOM/contrast",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "urr /urr/terms light @390 AX tree accessible names",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "urr /urr/terms light @390 visible Tab focus",
+      "pass": true,
+      "detail": "{\"ok\":true,\"tag\":\"A\",\"text\":\"Marginovia ka nishan\",\"outline\":\"solid\",\"shadow\":\"rgb(255, 255, 255) 0px 0px 0px 0px, rgb(16, 185, 129) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px\"}"
+    },
+    {
+      "name": "urr /urr/terms language selector description & label",
+      "pass": true,
+      "detail": "{\"describedBy\":\"language-help\",\"helpExists\":true,\"labelExists\":true,\"backgroundPosition\":\"calc(100% - 12px) 50%\",\"paddingInlineStart\":\"36px\"}"
+    },
+    {
+      "name": "urr /urr/terms RTL select arrow mirrored",
+      "pass": true,
+      "detail": "background-position=calc(100% - 12px) 50%; padding-inline-start=36px"
+    },
+    {
+      "name": "urr /urr/terms dark @390 WCAG 2.2 AA DOM/contrast",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "urr /urr/terms dark @390 AX tree accessible names",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "urr /urr/terms dark @390 visible Tab focus",
+      "pass": true,
+      "detail": "{\"ok\":true,\"tag\":\"SELECT\",\"text\":\"English\\nUrdu\\nRoman Urdu\\nSindhi (jald aa \",\"outline\":\"solid\",\"shadow\":\"rgb(255, 255, 255) 0px 0px 0px 0px, rgba(52, 211, 153, 0.2) 0px 0px 0px 2px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px\"}"
+    },
+    {
+      "name": "urr /urr/terms light @768 WCAG 2.2 AA DOM/contrast",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "urr /urr/terms light @768 AX tree accessible names",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "urr /urr/terms light @768 visible Tab focus",
+      "pass": true,
+      "detail": "{\"ok\":true,\"tag\":\"A\",\"text\":\"marginovia\",\"outline\":\"solid\",\"shadow\":\"rgb(255, 255, 255) 0px 0px 0px 0px, rgb(16, 185, 129) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px\"}"
+    },
+    {
+      "name": "urr /urr/terms dark @768 WCAG 2.2 AA DOM/contrast",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "urr /urr/terms dark @768 AX tree accessible names",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "urr /urr/terms dark @768 visible Tab focus",
+      "pass": true,
+      "detail": "{\"ok\":true,\"tag\":\"SELECT\",\"text\":\"English\\nUrdu\\nRoman Urdu\\nSindhi (jald aa \",\"outline\":\"solid\",\"shadow\":\"rgb(255, 255, 255) 0px 0px 0px 0px, rgba(52, 211, 153, 0.2) 0px 0px 0px 2px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px\"}"
+    },
+    {
+      "name": "urr /urr/terms light @1280 WCAG 2.2 AA DOM/contrast",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "urr /urr/terms light @1280 AX tree accessible names",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "urr /urr/terms light @1280 visible Tab focus",
+      "pass": true,
+      "detail": "{\"ok\":true,\"tag\":\"A\",\"text\":\"marginovia\",\"outline\":\"solid\",\"shadow\":\"rgb(255, 255, 255) 0px 0px 0px 0px, rgb(16, 185, 129) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px\"}"
+    },
+    {
+      "name": "urr /urr/terms dark @1280 WCAG 2.2 AA DOM/contrast",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "urr /urr/terms dark @1280 AX tree accessible names",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "urr /urr/terms dark @1280 visible Tab focus",
+      "pass": true,
+      "detail": "{\"ok\":true,\"tag\":\"A\",\"text\":\"Aap kya dekh sakte hain\",\"outline\":\"solid\",\"shadow\":\"rgb(255, 255, 255) 0px 0px 0px 0px, rgb(52, 211, 153) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px\"}"
+    },
+    {
+      "name": "RTL keyboard Tab reaches header control",
+      "pass": true,
+      "detail": "A"
+    },
+    {
+      "name": "RTL keyboard Enter opens mobile menu",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "RTL keyboard Escape closes menu and restores focus",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "RTL keyboard Space toggles theme",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "RTL keyboard Enter expands FAQ",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}
