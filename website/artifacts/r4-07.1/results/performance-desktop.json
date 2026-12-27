@@ -1,0 +1,461 @@
+{
+  "passed": 30,
+  "failed": 0,
+  "conditions": {
+    "runsPerLocale": 3,
+    "viewport": "1280x900 @ DPR 1 (desktop)",
+    "cpuThrottling": 4,
+    "latencyMs": 150,
+    "downloadMbps": 1.6,
+    "uploadMbps": 0.75,
+    "cacheDisabled": true,
+    "externalHttpsBlocked": true,
+    "freshProfilePerRun": true
+  },
+  "thresholds": {
+    "fcpMs": 4000,
+    "lcpMs": 6000,
+    "loadMs": 8000,
+    "longestTaskMs": 1500,
+    "cls": 0.1,
+    "overflowPx": 1,
+    "domNodes": 4000,
+    "totalBytes": 2000000
+  },
+  "summaries": [
+    {
+      "locale": "en",
+      "path": "/",
+      "runs": 3,
+      "median": {
+        "fcpMs": 1832,
+        "lcpMs": 1832,
+        "loadMs": 3842,
+        "longestTaskMs": 424,
+        "cls": 0,
+        "totalBytes": 651728,
+        "documentBytes": 41074,
+        "resourceBytes": 610654,
+        "domNodes": 444,
+        "fontReadyMs": 1826,
+        "overflowPx": 0
+      },
+      "perRun": [
+        {
+          "locale": "en",
+          "run": 1,
+          "path": "/",
+          "fcpMs": 1720,
+          "lcpMs": 1720,
+          "loadMs": 3824,
+          "domContentLoadedMs": 3797,
+          "longestTaskMs": 410,
+          "longTaskCount": 2,
+          "cls": 0,
+          "overflowPx": 0,
+          "documentBytes": 41074,
+          "resourceBytes": 610654,
+          "totalBytes": 651728,
+          "domNodes": 444,
+          "fontFamily": "Inter, ui-sans-serif, system-ui, sans-serif",
+          "headingFontFamily": "\"Inter Display\", Inter, \"Inter fallback\", \"Inter Roboto\", \"Inter Arial\", \"Inter Verdana\", ui-sans-serif, system-ui, sans-serif",
+          "fontRequests": 0,
+          "fontLoadDurationMs": 0,
+          "fontReadyMs": 1718,
+          "lang": "en",
+          "dir": "ltr"
+        },
+        {
+          "locale": "en",
+          "run": 2,
+          "path": "/",
+          "fcpMs": 1988,
+          "lcpMs": 1988,
+          "loadMs": 3842,
+          "domContentLoadedMs": 3814,
+          "longestTaskMs": 424,
+          "longTaskCount": 2,
+          "cls": 0,
+          "overflowPx": 0,
+          "documentBytes": 41074,
+          "resourceBytes": 610654,
+          "totalBytes": 651728,
+          "domNodes": 444,
+          "fontFamily": "Inter, ui-sans-serif, system-ui, sans-serif",
+          "headingFontFamily": "\"Inter Display\", Inter, \"Inter fallback\", \"Inter Roboto\", \"Inter Arial\", \"Inter Verdana\", ui-sans-serif, system-ui, sans-serif",
+          "fontRequests": 0,
+          "fontLoadDurationMs": 0,
+          "fontReadyMs": 1984,
+          "lang": "en",
+          "dir": "ltr"
+        },
+        {
+          "locale": "en",
+          "run": 3,
+          "path": "/",
+          "fcpMs": 1832,
+          "lcpMs": 1832,
+          "loadMs": 4028,
+          "domContentLoadedMs": 4001,
+          "longestTaskMs": 630,
+          "longTaskCount": 2,
+          "cls": 0,
+          "overflowPx": 0,
+          "documentBytes": 41074,
+          "resourceBytes": 610654,
+          "totalBytes": 651728,
+          "domNodes": 444,
+          "fontFamily": "Inter, ui-sans-serif, system-ui, sans-serif",
+          "headingFontFamily": "\"Inter Display\", Inter, \"Inter fallback\", \"Inter Roboto\", \"Inter Arial\", \"Inter Verdana\", ui-sans-serif, system-ui, sans-serif",
+          "fontRequests": 0,
+          "fontLoadDurationMs": 0,
+          "fontReadyMs": 1826,
+          "lang": "en",
+          "dir": "ltr"
+        }
+      ],
+      "fontFamily": "Inter, ui-sans-serif, system-ui, sans-serif",
+      "headingFontFamily": "\"Inter Display\", Inter, \"Inter fallback\", \"Inter Roboto\", \"Inter Arial\", \"Inter Verdana\", ui-sans-serif, system-ui, sans-serif"
+    },
+    {
+      "locale": "ur",
+      "path": "/ur",
+      "runs": 3,
+      "median": {
+        "fcpMs": 1872,
+        "lcpMs": 1872,
+        "loadMs": 3798,
+        "longestTaskMs": 378,
+        "cls": 0,
+        "totalBytes": 656291,
+        "documentBytes": 45637,
+        "resourceBytes": 610654,
+        "domNodes": 444,
+        "fontReadyMs": 3996,
+        "overflowPx": 0
+      },
+      "perRun": [
+        {
+          "locale": "ur",
+          "run": 1,
+          "path": "/ur",
+          "fcpMs": 2028,
+          "lcpMs": 2028,
+          "loadMs": 3893,
+          "domContentLoadedMs": 3872,
+          "longestTaskMs": 414,
+          "longTaskCount": 2,
+          "cls": 0,
+          "overflowPx": 0,
+          "documentBytes": 45637,
+          "resourceBytes": 610654,
+          "totalBytes": 656291,
+          "domNodes": 444,
+          "fontFamily": "\"Noto Naskh Arabic\", \"Segoe UI\", Tahoma, sans-serif",
+          "headingFontFamily": "\"Noto Naskh Arabic\", \"Segoe UI\", Tahoma, sans-serif",
+          "fontRequests": 0,
+          "fontLoadDurationMs": 0,
+          "fontReadyMs": 4113,
+          "lang": "ur-PK",
+          "dir": "rtl"
+        },
+        {
+          "locale": "ur",
+          "run": 2,
+          "path": "/ur",
+          "fcpMs": 1872,
+          "lcpMs": 1872,
+          "loadMs": 3785,
+          "domContentLoadedMs": 3762,
+          "longestTaskMs": 378,
+          "longTaskCount": 2,
+          "cls": 0,
+          "overflowPx": 0,
+          "documentBytes": 45637,
+          "resourceBytes": 610654,
+          "totalBytes": 656291,
+          "domNodes": 444,
+          "fontFamily": "\"Noto Naskh Arabic\", \"Segoe UI\", Tahoma, sans-serif",
+          "headingFontFamily": "\"Noto Naskh Arabic\", \"Segoe UI\", Tahoma, sans-serif",
+          "fontRequests": 0,
+          "fontLoadDurationMs": 0,
+          "fontReadyMs": 3996,
+          "lang": "ur-PK",
+          "dir": "rtl"
+        },
+        {
+          "locale": "ur",
+          "run": 3,
+          "path": "/ur",
+          "fcpMs": 1864,
+          "lcpMs": 1864,
+          "loadMs": 3798,
+          "domContentLoadedMs": 3776,
+          "longestTaskMs": 346,
+          "longTaskCount": 2,
+          "cls": 0,
+          "overflowPx": 0,
+          "documentBytes": 45637,
+          "resourceBytes": 610654,
+          "totalBytes": 656291,
+          "domNodes": 444,
+          "fontFamily": "\"Noto Naskh Arabic\", \"Segoe UI\", Tahoma, sans-serif",
+          "headingFontFamily": "\"Noto Naskh Arabic\", \"Segoe UI\", Tahoma, sans-serif",
+          "fontRequests": 0,
+          "fontLoadDurationMs": 0,
+          "fontReadyMs": 3965,
+          "lang": "ur-PK",
+          "dir": "rtl"
+        }
+      ],
+      "fontFamily": "\"Noto Naskh Arabic\", \"Segoe UI\", Tahoma, sans-serif",
+      "headingFontFamily": "\"Noto Naskh Arabic\", \"Segoe UI\", Tahoma, sans-serif"
+    },
+    {
+      "locale": "urr",
+      "path": "/urr",
+      "runs": 3,
+      "median": {
+        "fcpMs": 1748,
+        "lcpMs": 1748,
+        "loadMs": 3804,
+        "longestTaskMs": 385,
+        "cls": 0,
+        "totalBytes": 652682,
+        "documentBytes": 42028,
+        "resourceBytes": 610654,
+        "domNodes": 444,
+        "fontReadyMs": 1752,
+        "overflowPx": 0
+      },
+      "perRun": [
+        {
+          "locale": "urr",
+          "run": 1,
+          "path": "/urr",
+          "fcpMs": 1780,
+          "lcpMs": 1780,
+          "loadMs": 3862,
+          "domContentLoadedMs": 3841,
+          "longestTaskMs": 429,
+          "longTaskCount": 2,
+          "cls": 0,
+          "overflowPx": 0,
+          "documentBytes": 42028,
+          "resourceBytes": 610654,
+          "totalBytes": 652682,
+          "domNodes": 444,
+          "fontFamily": "Inter, ui-sans-serif, system-ui, sans-serif",
+          "headingFontFamily": "\"Inter Display\", Inter, \"Inter fallback\", \"Inter Roboto\", \"Inter Arial\", \"Inter Verdana\", ui-sans-serif, system-ui, sans-serif",
+          "fontRequests": 0,
+          "fontLoadDurationMs": 0,
+          "fontReadyMs": 1782,
+          "lang": "ur-Latn-PK",
+          "dir": "ltr"
+        },
+        {
+          "locale": "urr",
+          "run": 2,
+          "path": "/urr",
+          "fcpMs": 1664,
+          "lcpMs": 1664,
+          "loadMs": 3729,
+          "domContentLoadedMs": 3708,
+          "longestTaskMs": 373,
+          "longTaskCount": 2,
+          "cls": 0,
+          "overflowPx": 0,
+          "documentBytes": 42028,
+          "resourceBytes": 610654,
+          "totalBytes": 652682,
+          "domNodes": 444,
+          "fontFamily": "Inter, ui-sans-serif, system-ui, sans-serif",
+          "headingFontFamily": "\"Inter Display\", Inter, \"Inter fallback\", \"Inter Roboto\", \"Inter Arial\", \"Inter Verdana\", ui-sans-serif, system-ui, sans-serif",
+          "fontRequests": 0,
+          "fontLoadDurationMs": 0,
+          "fontReadyMs": 1655,
+          "lang": "ur-Latn-PK",
+          "dir": "ltr"
+        },
+        {
+          "locale": "urr",
+          "run": 3,
+          "path": "/urr",
+          "fcpMs": 1748,
+          "lcpMs": 1748,
+          "loadMs": 3804,
+          "domContentLoadedMs": 3783,
+          "longestTaskMs": 385,
+          "longTaskCount": 2,
+          "cls": 0,
+          "overflowPx": 0,
+          "documentBytes": 42028,
+          "resourceBytes": 610654,
+          "totalBytes": 652682,
+          "domNodes": 444,
+          "fontFamily": "Inter, ui-sans-serif, system-ui, sans-serif",
+          "headingFontFamily": "\"Inter Display\", Inter, \"Inter fallback\", \"Inter Roboto\", \"Inter Arial\", \"Inter Verdana\", ui-sans-serif, system-ui, sans-serif",
+          "fontRequests": 0,
+          "fontLoadDurationMs": 0,
+          "fontReadyMs": 1752,
+          "lang": "ur-Latn-PK",
+          "dir": "ltr"
+        }
+      ],
+      "fontFamily": "Inter, ui-sans-serif, system-ui, sans-serif",
+      "headingFontFamily": "\"Inter Display\", Inter, \"Inter fallback\", \"Inter Roboto\", \"Inter Arial\", \"Inter Verdana\", ui-sans-serif, system-ui, sans-serif"
+    }
+  ],
+  "checks": [
+    {
+      "name": "en FCP < 4000 ms",
+      "pass": true,
+      "detail": "1832 ms"
+    },
+    {
+      "name": "en LCP < 6000 ms",
+      "pass": true,
+      "detail": "1832 ms"
+    },
+    {
+      "name": "en load < 8000 ms",
+      "pass": true,
+      "detail": "3842 ms"
+    },
+    {
+      "name": "en longest task < 1500 ms",
+      "pass": true,
+      "detail": "424 ms"
+    },
+    {
+      "name": "en CLS < 0.1",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "en no horizontal overflow",
+      "pass": true,
+      "detail": "0 px"
+    },
+    {
+      "name": "en DOM nodes <= 4000",
+      "pass": true,
+      "detail": "444"
+    },
+    {
+      "name": "en transfer <= 2000000 bytes",
+      "pass": true,
+      "detail": "651728 bytes"
+    },
+    {
+      "name": "en zero external font downloads",
+      "pass": true,
+      "detail": "requests=0,0,0"
+    },
+    {
+      "name": "en locale attributes",
+      "pass": true,
+      "detail": "en/ltr"
+    },
+    {
+      "name": "ur FCP < 4000 ms",
+      "pass": true,
+      "detail": "1872 ms"
+    },
+    {
+      "name": "ur LCP < 6000 ms",
+      "pass": true,
+      "detail": "1872 ms"
+    },
+    {
+      "name": "ur load < 8000 ms",
+      "pass": true,
+      "detail": "3798 ms"
+    },
+    {
+      "name": "ur longest task < 1500 ms",
+      "pass": true,
+      "detail": "378 ms"
+    },
+    {
+      "name": "ur CLS < 0.1",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "ur no horizontal overflow",
+      "pass": true,
+      "detail": "0 px"
+    },
+    {
+      "name": "ur DOM nodes <= 4000",
+      "pass": true,
+      "detail": "444"
+    },
+    {
+      "name": "ur transfer <= 2000000 bytes",
+      "pass": true,
+      "detail": "656291 bytes"
+    },
+    {
+      "name": "ur zero external font downloads",
+      "pass": true,
+      "detail": "requests=0,0,0"
+    },
+    {
+      "name": "ur locale attributes",
+      "pass": true,
+      "detail": "ur-PK/rtl"
+    },
+    {
+      "name": "urr FCP < 4000 ms",
+      "pass": true,
+      "detail": "1748 ms"
+    },
+    {
+      "name": "urr LCP < 6000 ms",
+      "pass": true,
+      "detail": "1748 ms"
+    },
+    {
+      "name": "urr load < 8000 ms",
+      "pass": true,
+      "detail": "3804 ms"
+    },
+    {
+      "name": "urr longest task < 1500 ms",
+      "pass": true,
+      "detail": "385 ms"
+    },
+    {
+      "name": "urr CLS < 0.1",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "urr no horizontal overflow",
+      "pass": true,
+      "detail": "0 px"
+    },
+    {
+      "name": "urr DOM nodes <= 4000",
+      "pass": true,
+      "detail": "444"
+    },
+    {
+      "name": "urr transfer <= 2000000 bytes",
+      "pass": true,
+      "detail": "652682 bytes"
+    },
+    {
+      "name": "urr zero external font downloads",
+      "pass": true,
+      "detail": "requests=0,0,0"
+    },
+    {
+      "name": "urr locale attributes",
+      "pass": true,
+      "detail": "ur-Latn-PK/ltr"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Build-time prerenderer for the four approved public pages.
+ * Build-time prerenderer for all published locale and public page combinations.
  *
  * Pipeline (runs after `vite build --manifest`):
  *   1. Build a Node-side bundle of `src/prerender/entry.tsx`.
@@ -13,11 +13,10 @@
  * The client entry (`src/index.tsx`) hydrates documents that carry
  * `data-prerendered="true"` and creates a fresh root in `app.html`.
  */
-import { readFile, writeFile, rm } from 'node:fs/promises';
+import { mkdir, readFile, writeFile, rm } from 'node:fs/promises';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { build } from 'vite';
-import { localeBootScript } from './lib/locale-boot.mjs';
 
 const root = process.cwd();
 const distDir = join(root, 'dist');
@@ -81,7 +80,7 @@ function readClientAssets(manifest) {
   };
 }
 
-function renderDocument(metadata, { body, prerendered, assets, localeAttributes, bootScript }) {
+function renderDocument(metadata, { body, prerendered, assets, localeAttributes }) {
   const metaTags = [
     `<meta name="robots" content="${escapeHtml(metadata.robots)}" />`,
     ...metadata.metas.map(
@@ -102,7 +101,6 @@ function renderDocument(metadata, { body, prerendered, assets, localeAttributes,
     <meta charset="UTF-8" />
     <script>try{if(localStorage.getItem('marginovia.theme')==='dark')document.documentElement.classList.add('dark')}catch{}</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    ${bootScript}
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Inter+Display:wght@500;600;700&amp;display=swap" />
     <meta name="color-scheme" content="light dark" />
@@ -141,28 +139,24 @@ async function main() {
   const prerender = await import(`${pathToFileURL(join(ssrOutDir, 'entry.mjs')).href}?v=${Date.now()}`);
 
   const defaultAttributes = prerender.documentLocaleAttributes(prerender.DEFAULT_LOCALE);
-  const bootSettings = Object.fromEntries(
-    prerender.publishedLocales().map((code) => [code, prerender.documentLocaleAttributes(code)]),
-  );
-  const bootScript = localeBootScript(bootSettings);
   const written = [];
 
-  for (const route of prerender.PUBLIC_ROUTES) {
-    const body = prerender.renderRoute(route.path);
-    if (!body.includes(route.heading)) {
-      throw new Error(
-        `Prerendered ${route.path} does not contain its expected heading "${route.heading}".`,
-      );
+  for (const locale of prerender.publishedLocales()) {
+    if (locale !== 'en') await mkdir(join(distDir, locale), { recursive: true });
+    for (const route of prerender.PUBLIC_ROUTES) {
+      const path = prerender.localizedPath(route.path, locale);
+      const file = path === '/' ? 'index.html' : path.slice(1) + '.html';
+      const body = prerender.renderRoute(route.path, locale);
+      if (!body.includes('<h1') || (locale === 'en' && !body.includes(route.heading))) {
+        throw new Error('Missing expected heading for ' + path);
+      }
+      const html = renderDocument(prerender.localizedMetadata(route, locale), {
+        body, prerendered: true, assets,
+        localeAttributes: prerender.documentLocaleAttributes(locale),
+      });
+      await writeFile(join(distDir, file), html, 'utf8');
+      written.push({ path, file, bytes: Buffer.byteLength(html) });
     }
-    const html = renderDocument(prerender.buildLocaleMetadata(route), {
-      body,
-      prerendered: true,
-      assets,
-      localeAttributes: defaultAttributes,
-      bootScript,
-    });
-    await writeFile(join(distDir, route.outputFile), html, 'utf8');
-    written.push({ path: route.path, file: route.outputFile, bytes: Buffer.byteLength(html) });
   }
 
   const appHtml = renderDocument(prerender.APP_METADATA, {
@@ -170,7 +164,6 @@ async function main() {
     prerendered: false,
     assets,
     localeAttributes: defaultAttributes,
-    bootScript,
   });
   await writeFile(join(distDir, 'app.html'), appHtml, 'utf8');
 
@@ -182,7 +175,6 @@ async function main() {
     prerendered: false,
     assets,
     localeAttributes: defaultAttributes,
-    bootScript,
   });
   await writeFile(join(distDir, 'demo.html'), demoHtml, 'utf8');
 

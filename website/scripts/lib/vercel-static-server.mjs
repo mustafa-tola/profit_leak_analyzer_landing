@@ -109,11 +109,11 @@ export async function resolveRequest(config, root, pathname) {
  * `extraRoutes` lets a test expose synthetic documents (used by the browser
  * check for client-side navigation) without polluting `dist/`.
  */
-export async function startStaticServer({ root, config, extraRoutes = {} }) {
+export async function startStaticServer({ root, config, port = 0, extraRoutes = {} }) {
   const server = createServer(async (request, response) => {
     const url = new URL(request.url ?? '/', 'http://localhost');
     const pathname = decodeURIComponent(url.pathname);
-    const extra = extraRoutes[pathname];
+    const extra = Object.hasOwn(extraRoutes, pathname) && extraRoutes[pathname];
 
     if (extra) {
       response
@@ -156,13 +156,14 @@ export async function startStaticServer({ root, config, extraRoutes = {} }) {
     const notFound = await readFile(join(root, '404.html')).catch(() => Buffer.from('Not found'));
     response
       .writeHead(404, {
+        ...headers,
         'Content-Type': 'text/html; charset=utf-8',
         'Cache-Control': 'public, max-age=0, must-revalidate',
       })
       .end(notFound);
   });
 
-  await new Promise((ready) => server.listen(0, '127.0.0.1', ready));
+  await new Promise((ready) => server.listen(port, '127.0.0.1', ready));
   const address = server.address();
   return { server, base: `http://127.0.0.1:${address.port}` };
 }

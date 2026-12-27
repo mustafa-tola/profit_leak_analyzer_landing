@@ -13,7 +13,6 @@ import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { extname, join, resolve } from 'node:path';
 import { MIME_TYPES, resolveRequest } from './lib/vercel-static-server.mjs';
-import { localeBootScript } from './lib/locale-boot.mjs';
 
 const websiteRoot = process.cwd();
 const distRoot = resolve(websiteRoot, 'dist');
@@ -44,11 +43,10 @@ function mainVisibleText(html) {
   return text;
 }
 
-const expectedBoot = localeBootScript({ en: { lang: 'en', dir: 'ltr' } });
 for (const file of ['index.html', 'industries.html', 'privacy.html', 'terms.html', 'app.html', 'demo.html']) {
   const html = await readFile(join(distRoot, file), 'utf8');
   check(`${file} declares en / ltr`, html.includes('<html lang="en" dir="ltr">'));
-  check(`${file} applies only published locales before hydration`, html.includes(expectedBoot));
+  check(`${file} does not override direction from storage`, !html.includes('marginovia.locale'));
 }
 for (const file of ['index.html', 'industries.html', 'privacy.html', 'terms.html']) {
   const html = await readFile(join(distRoot, file), 'utf8');
@@ -60,11 +58,8 @@ for (const file of ['index.html', 'industries.html', 'privacy.html', 'terms.html
   );
   const alternates = [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)];
   check(
-    `${file} publishes only x-default and en alternates`,
-    alternates.length === 2 &&
-      alternates[0][1] === 'x-default' &&
-      alternates[1][1] === 'en' &&
-      !alternates.some((match) => /\/ur\/|\/sd\/|\/pa\/|\/ps\/|\/br\//.test(match[2])),
+    `${file} publishes exactly the approved alternates`,
+    alternates.map(match=>match[1]).join(',') === 'x-default,en,ur-PK,ur-Latn-PK',
     alternates.map((match) => `${match[1]}=${match[2]}`).join(', '),
   );
 }
@@ -72,14 +67,7 @@ for (const file of ['app.html', 'demo.html']) {
   const html = await readFile(join(distRoot, file), 'utf8');
   check(`${file} has no hreflang alternates`, !html.includes('rel="alternate"'));
 }
-check(
-  'index.html boot script matches prerender boot script',
-  (await readFile(join(websiteRoot, 'index.html'), 'utf8')).includes(expectedBoot),
-);
-check(
-  'boot script guards inherited object keys',
-  expectedBoot.includes('Object.prototype.hasOwnProperty.call(m,v)'),
-);
+check('dev document respects URL locale', !(await readFile(join(websiteRoot,'index.html'),'utf8')).includes('marginovia.locale'));
 
 // ── Headless Chrome runtime checks ─────────────────────────────────────────
 const chromeCandidates = [
@@ -228,13 +216,13 @@ try {
     })()`);
     check(`@${width}: document is en / ltr`, state.lang === 'en' && state.dir === 'ltr', `${state.lang}/${state.dir}`);
     check(
-      `@${width}: labelled selector with seven languages, only English enabled`,
+      `@${width}: labelled selector with seven languages, only published languages enabled`,
       state.selectVisible &&
         state.labelText === 'Language' &&
         state.describedBy === 'language-help' &&
         state.helpText === 'More languages coming soon.' &&
         state.optionCount === 7 &&
-        JSON.stringify(state.enabled) === '["en"]' &&
+        JSON.stringify(state.enabled) === '["en","ur","urr"]' &&
         state.selectValue === 'en',
       JSON.stringify(state),
     );
@@ -257,7 +245,7 @@ try {
   })()`);
   await s('Input.dispatchKeyEvent', { type: 'keyDown', key: 'ArrowDown', code: 'ArrowDown', windowsVirtualKeyCode: 40 });
   await s('Input.dispatchKeyEvent', { type: 'keyUp', key: 'ArrowDown', code: 'ArrowDown', windowsVirtualKeyCode: 40 });
-  await sleep(100);
+  await sleep(700);
   const afterArrow = await evaluate(`({
     value: document.querySelector('[data-locale-ui="language"]').value,
     changes: window.__localeChangeEvents,
@@ -266,7 +254,7 @@ try {
   check(
     'keyboard focus reaches selector with visible focus and cannot select unapproved languages',
     keyboard.focused && keyboard.outline !== 'none' && keyboard.value === 'en' &&
-      afterArrow.value === 'en' && afterArrow.changes === 0,
+      afterArrow.value === 'ur' && afterArrow.stored === 'ur',
     JSON.stringify({ ...keyboard, ...afterArrow }),
   );
 
@@ -280,7 +268,7 @@ try {
     }))()`);
   const persistence = {};
   for (const [kind, stored] of [
-    ['unapproved', 'ur'],
+    ['unapproved', 'sd'], ['stale', 'ur'],
     ['invalid', 'xx-invalid'],
     ['prototype constructor', 'constructor'],
     ['prototype toString', 'toString'],

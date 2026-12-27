@@ -1,0 +1,78 @@
+{
+  "painted": [
+    {
+      "name": "/",
+      "x": 272.5859375,
+      "y": 32,
+      "hit": true,
+      "visible": true,
+      "range": 218,
+      "ok": true
+    },
+    {
+      "name": "/#capabilities",
+      "x": 536.9375,
+      "y": 32,
+      "hit": true,
+      "visible": true,
+      "range": 168,
+      "ok": true
+    },
+    {
+      "name": "/#industries",
+      "x": 641.640625,
+      "y": 32,
+      "hit": true,
+      "visible": true,
+      "range": 168,
+      "ok": true
+    },
+    {
+      "name": "/#pricing",
+      "x": 712.71875,
+      "y": 32,
+      "hit": true,
+      "visible": true,
+      "range": 168,
+      "ok": true
+    },
+    {
+      "name": "/app",
+      "x": 901.140625,
+      "y": 32,
+      "hit": true,
+      "visible": true,
+      "range": 0,
+      "ok": false
+    },
+    {
+      "name": "language",
+      "x": 1014.921875,
+      "y": 32,
+      "hit": true,
+      "visible": true,
+      "range": 0,
+      "ok": false
+    },
+    {
+      "name": "theme-toggle",
+      "x": 1128.921875,
+      "y": 32,
+      "hit": true,
+      "visible": true,
+      "range": 0,
+      "ok": false
+    },
+    {
+      "name": "/demo",
+      "x": 1237.7109375,
+      "y": 32,
+      "hit": true,
+      "visible": true,
+      "range": 0,
+      "ok": false
+    }
+  ],
+  "filter": "none",
+  "pass": false
+}

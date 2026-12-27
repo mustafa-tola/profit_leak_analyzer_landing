@@ -1,0 +1,485 @@
+{
+  "origin": "local production simulator",
+  "rows": [
+    {
+      "path": "/",
+      "direct": {
+        "path": "/",
+        "lang": "en",
+        "dir": "ltr",
+        "canonical": "https://marginovia.com/",
+        "heading": "See what was paid, what is missing, and why.",
+        "selected": "en",
+        "stored": null,
+        "theme": null,
+        "dark": false,
+        "navigation": "navigate"
+      },
+      "switched": {
+        "path": "/ur",
+        "lang": "ur-PK",
+        "dir": "rtl",
+        "canonical": "https://marginovia.com/ur",
+        "heading": "دیکھیں کتنی ادائیگی ہوئی، کیا نہیں ملا اور کیوں۔",
+        "selected": "ur",
+        "stored": "ur",
+        "theme": "dark",
+        "dark": true,
+        "navigation": "navigate"
+      },
+      "reload": {
+        "path": "/ur",
+        "lang": "ur-PK",
+        "dir": "rtl",
+        "canonical": "https://marginovia.com/ur",
+        "heading": "دیکھیں کتنی ادائیگی ہوئی، کیا نہیں ملا اور کیوں۔",
+        "selected": "ur",
+        "stored": "ur",
+        "theme": "dark",
+        "dark": true,
+        "navigation": "reload"
+      },
+      "pass": true
+    },
+    {
+      "path": "/ur",
+      "direct": {
+        "path": "/ur",
+        "lang": "ur-PK",
+        "dir": "rtl",
+        "canonical": "https://marginovia.com/ur",
+        "heading": "دیکھیں کتنی ادائیگی ہوئی، کیا نہیں ملا اور کیوں۔",
+        "selected": "ur",
+        "stored": "ur",
+        "theme": "dark",
+        "dark": true,
+        "navigation": "navigate"
+      },
+      "switched": {
+        "path": "/urr",
+        "lang": "ur-Latn-PK",
+        "dir": "ltr",
+        "canonical": "https://marginovia.com/urr",
+        "heading": "Dekhein kitni adaigi hui, kya nahi mila aur kyun.",
+        "selected": "urr",
+        "stored": "urr",
+        "theme": "light",
+        "dark": false,
+        "navigation": "navigate"
+      },
+      "reload": {
+        "path": "/urr",
+        "lang": "ur-Latn-PK",
+        "dir": "ltr",
+        "canonical": "https://marginovia.com/urr",
+        "heading": "Dekhein kitni adaigi hui, kya nahi mila aur kyun.",
+        "selected": "urr",
+        "stored": "urr",
+        "theme": "light",
+        "dark": false,
+        "navigation": "reload"
+      },
+      "pass": true
+    },
+    {
+      "path": "/urr",
+      "direct": {
+        "path": "/urr",
+        "lang": "ur-Latn-PK",
+        "dir": "ltr",
+        "canonical": "https://marginovia.com/urr",
+        "heading": "Dekhein kitni adaigi hui, kya nahi mila aur kyun.",
+        "selected": "urr",
+        "stored": "urr",
+        "theme": "light",
+        "dark": false,
+        "navigation": "navigate"
+      },
+      "switched": {
+        "path": "/",
+        "lang": "en",
+        "dir": "ltr",
+        "canonical": "https://marginovia.com/",
+        "heading": "See what was paid, what is missing, and why.",
+        "selected": "en",
+        "stored": "en",
+        "theme": "dark",
+        "dark": true,
+        "navigation": "navigate"
+      },
+      "reload": {
+        "path": "/",
+        "lang": "en",
+        "dir": "ltr",
+        "canonical": "https://marginovia.com/",
+        "heading": "See what was paid, what is missing, and why.",
+        "selected": "en",
+        "stored": "en",
+        "theme": "dark",
+        "dark": true,
+        "navigation": "reload"
+      },
+      "pass": true
+    },
+    {
+      "path": "/industries",
+      "direct": {
+        "path": "/industries",
+        "lang": "en",
+        "dir": "ltr",
+        "canonical": "https://marginovia.com/industries",
+        "heading": "Built for your business",
+        "selected": "en",
+        "stored": "en",
+        "theme": "dark",
+        "dark": true,
+        "navigation": "navigate"
+      },
+      "switched": {
+        "path": "/ur/industries",
+        "lang": "ur-PK",
+        "dir": "rtl",
+        "canonical": "https://marginovia.com/ur/industries",
+        "heading": "آپ کے کاروبار کے لیے",
+        "selected": "ur",
+        "stored": "ur",
+        "theme": "light",
+        "dark": false,
+        "navigation": "navigate"
+      },
+      "reload": {
+        "path": "/ur/industries",
+        "lang": "ur-PK",
+        "dir": "rtl",
+        "canonical": "https://marginovia.com/ur/industries",
+        "heading": "آپ کے کاروبار کے لیے",
+        "selected": "ur",
+        "stored": "ur",
+        "theme": "light",
+        "dark": false,
+        "navigation": "reload"
+      },
+      "pass": true
+    },
+    {
+      "path": "/ur/industries",
+      "direct": {
+        "path": "/ur/industries",
+        "lang": "ur-PK",
+        "dir": "rtl",
+        "canonical": "https://marginovia.com/ur/industries",
+        "heading": "آپ کے کاروبار کے لیے",
+        "selected": "ur",
+        "stored": "ur",
+        "theme": "light",
+        "dark": false,
+        "navigation": "navigate"
+      },
+      "switched": {
+        "path": "/urr/industries",
+        "lang": "ur-Latn-PK",
+        "dir": "ltr",
+        "canonical": "https://marginovia.com/urr/industries",
+        "heading": "Aap ke karobar ke liye",
+        "selected": "urr",
+        "stored": "urr",
+        "theme": "dark",
+        "dark": true,
+        "navigation": "navigate"
+      },
+      "reload": {
+        "path": "/urr/industries",
+        "lang": "ur-Latn-PK",
+        "dir": "ltr",
+        "canonical": "https://marginovia.com/urr/industries",
+        "heading": "Aap ke karobar ke liye",
+        "selected": "urr",
+        "stored": "urr",
+        "theme": "dark",
+        "dark": true,
+        "navigation": "reload"
+      },
+      "pass": true
+    },
+    {
+      "path": "/urr/industries",
+      "direct": {
+        "path": "/urr/industries",
+        "lang": "ur-Latn-PK",
+        "dir": "ltr",
+        "canonical": "https://marginovia.com/urr/industries",
+        "heading": "Aap ke karobar ke liye",
+        "selected": "urr",
+        "stored": "urr",
+        "theme": "dark",
+        "dark": true,
+        "navigation": "navigate"
+      },
+      "switched": {
+        "path": "/industries",
+        "lang": "en",
+        "dir": "ltr",
+        "canonical": "https://marginovia.com/industries",
+        "heading": "Built for your business",
+        "selected": "en",
+        "stored": "en",
+        "theme": "light",
+        "dark": false,
+        "navigation": "navigate"
+      },
+      "reload": {
+        "path": "/industries",
+        "lang": "en",
+        "dir": "ltr",
+        "canonical": "https://marginovia.com/industries",
+        "heading": "Built for your business",
+        "selected": "en",
+        "stored": "en",
+        "theme": "light",
+        "dark": false,
+        "navigation": "reload"
+      },
+      "pass": true
+    },
+    {
+      "path": "/privacy",
+      "direct": {
+        "path": "/privacy",
+        "lang": "en",
+        "dir": "ltr",
+        "canonical": "https://marginovia.com/privacy",
+        "heading": "Privacy Policy",
+        "selected": "en",
+        "stored": "en",
+        "theme": "light",
+        "dark": false,
+        "navigation": "navigate"
+      },
+      "switched": {
+        "path": "/ur/privacy",
+        "lang": "ur-PK",
+        "dir": "rtl",
+        "canonical": "https://marginovia.com/ur/privacy",
+        "heading": "رازداری کی پالیسی",
+        "selected": "ur",
+        "stored": "ur",
+        "theme": "dark",
+        "dark": true,
+        "navigation": "navigate"
+      },
+      "reload": {
+        "path": "/ur/privacy",
+        "lang": "ur-PK",
+        "dir": "rtl",
+        "canonical": "https://marginovia.com/ur/privacy",
+        "heading": "رازداری کی پالیسی",
+        "selected": "ur",
+        "stored": "ur",
+        "theme": "dark",
+        "dark": true,
+        "navigation": "reload"
+      },
+      "pass": true
+    },
+    {
+      "path": "/ur/privacy",
+      "direct": {
+        "path": "/ur/privacy",
+        "lang": "ur-PK",
+        "dir": "rtl",
+        "canonical": "https://marginovia.com/ur/privacy",
+        "heading": "رازداری کی پالیسی",
+        "selected": "ur",
+        "stored": "ur",
+        "theme": "dark",
+        "dark": true,
+        "navigation": "navigate"
+      },
+      "switched": {
+        "path": "/urr/privacy",
+        "lang": "ur-Latn-PK",
+        "dir": "ltr",
+        "canonical": "https://marginovia.com/urr/privacy",
+        "heading": "Raazdari ki policy",
+        "selected": "urr",
+        "stored": "urr",
+        "theme": "light",
+        "dark": false,
+        "navigation": "navigate"
+      },
+      "reload": {
+        "path": "/urr/privacy",
+        "lang": "ur-Latn-PK",
+        "dir": "ltr",
+        "canonical": "https://marginovia.com/urr/privacy",
+        "heading": "Raazdari ki policy",
+        "selected": "urr",
+        "stored": "urr",
+        "theme": "light",
+        "dark": false,
+        "navigation": "reload"
+      },
+      "pass": true
+    },
+    {
+      "path": "/urr/privacy",
+      "direct": {
+        "path": "/urr/privacy",
+        "lang": "ur-Latn-PK",
+        "dir": "ltr",
+        "canonical": "https://marginovia.com/urr/privacy",
+        "heading": "Raazdari ki policy",
+        "selected": "urr",
+        "stored": "urr",
+        "theme": "light",
+        "dark": false,
+        "navigation": "navigate"
+      },
+      "switched": {
+        "path": "/privacy",
+        "lang": "en",
+        "dir": "ltr",
+        "canonical": "https://marginovia.com/privacy",
+        "heading": "Privacy Policy",
+        "selected": "en",
+        "stored": "en",
+        "theme": "dark",
+        "dark": true,
+        "navigation": "navigate"
+      },
+      "reload": {
+        "path": "/privacy",
+        "lang": "en",
+        "dir": "ltr",
+        "canonical": "https://marginovia.com/privacy",
+        "heading": "Privacy Policy",
+        "selected": "en",
+        "stored": "en",
+        "theme": "dark",
+        "dark": true,
+        "navigation": "reload"
+      },
+      "pass": true
+    },
+    {
+      "path": "/terms",
+      "direct": {
+        "path": "/terms",
+        "lang": "en",
+        "dir": "ltr",
+        "canonical": "https://marginovia.com/terms",
+        "heading": "Terms of Service",
+        "selected": "en",
+        "stored": "en",
+        "theme": "dark",
+        "dark": true,
+        "navigation": "navigate"
+      },
+      "switched": {
+        "path": "/ur/terms",
+        "lang": "ur-PK",
+        "dir": "rtl",
+        "canonical": "https://marginovia.com/ur/terms",
+        "heading": "سروس کی شرائط",
+        "selected": "ur",
+        "stored": "ur",
+        "theme": "light",
+        "dark": false,
+        "navigation": "navigate"
+      },
+      "reload": {
+        "path": "/ur/terms",
+        "lang": "ur-PK",
+        "dir": "rtl",
+        "canonical": "https://marginovia.com/ur/terms",
+        "heading": "سروس کی شرائط",
+        "selected": "ur",
+        "stored": "ur",
+        "theme": "light",
+        "dark": false,
+        "navigation": "reload"
+      },
+      "pass": true
+    },
+    {
+      "path": "/ur/terms",
+      "direct": {
+        "path": "/ur/terms",
+        "lang": "ur-PK",
+        "dir": "rtl",
+        "canonical": "https://marginovia.com/ur/terms",
+        "heading": "سروس کی شرائط",
+        "selected": "ur",
+        "stored": "ur",
+        "theme": "light",
+        "dark": false,
+        "navigation": "navigate"
+      },
+      "switched": {
+        "path": "/urr/terms",
+        "lang": "ur-Latn-PK",
+        "dir": "ltr",
+        "canonical": "https://marginovia.com/urr/terms",
+        "heading": "Service ki sharaait",
+        "selected": "urr",
+        "stored": "urr",
+        "theme": "dark",
+        "dark": true,
+        "navigation": "navigate"
+      },
+      "reload": {
+        "path": "/urr/terms",
+        "lang": "ur-Latn-PK",
+        "dir": "ltr",
+        "canonical": "https://marginovia.com/urr/terms",
+        "heading": "Service ki sharaait",
+        "selected": "urr",
+        "stored": "urr",
+        "theme": "dark",
+        "dark": true,
+        "navigation": "reload"
+      },
+      "pass": true
+    },
+    {
+      "path": "/urr/terms",
+      "direct": {
+        "path": "/urr/terms",
+        "lang": "ur-Latn-PK",
+        "dir": "ltr",
+        "canonical": "https://marginovia.com/urr/terms",
+        "heading": "Service ki sharaait",
+        "selected": "urr",
+        "stored": "urr",
+        "theme": "dark",
+        "dark": true,
+        "navigation": "navigate"
+      },
+      "switched": {
+        "path": "/terms",
+        "lang": "en",
+        "dir": "ltr",
+        "canonical": "https://marginovia.com/terms",
+        "heading": "Terms of Service",
+        "selected": "en",
+        "stored": "en",
+        "theme": "light",
+        "dark": false,
+        "navigation": "navigate"
+      },
+      "reload": {
+        "path": "/terms",
+        "lang": "en",
+        "dir": "ltr",
+        "canonical": "https://marginovia.com/terms",
+        "heading": "Terms of Service",
+        "selected": "en",
+        "stored": "en",
+        "theme": "light",
+        "dark": false,
+        "navigation": "reload"
+      },
+      "pass": true
+    }
+  ]
+}

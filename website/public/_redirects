@@ -7,6 +7,15 @@
 /privacy       /privacy.html       200
 /terms         /terms.html         200
 
+/ur                    /ur.html                  200
+/ur/industries         /ur/industries.html       200
+/ur/privacy            /ur/privacy.html          200
+/ur/terms              /ur/terms.html            200
+/urr                   /urr.html                 200
+/urr/industries        /urr/industries.html      200
+/urr/privacy           /urr/privacy.html         200
+/urr/terms             /urr/terms.html           200
+
 /app                   /app.html    200
 /app/upload            /app.html    200
 /app/exceptions        /app.html    200

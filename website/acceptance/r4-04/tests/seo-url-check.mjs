@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 /**
- * HTTP-level SEO/URL assertions for the local-only multilingual build.
- * Runs against `startServer()` (loopback HTTP, no external network).
+ * HTTP assertions against production dist or a supplied Vercel preview.
+ * Use production canonical origins even on previews. Vercel can add a preview-wide noindex header.
  */
 import { readFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { ROOT, writeResult, withServer } from './lib/cdp.mjs';
+import { ROOT, PREVIEW, writeResult, withServer } from './lib/cdp.mjs';
 
 const ORIGIN = 'https://marginovia.com';
 const LOCALES = [
@@ -44,9 +44,11 @@ export async function runSeoUrlCheck() {
 
   await withServer(async ({ base }) => {
     const get = async (pathname) => {
-      const response = await fetch(`${base}${pathname}`);
+      const response = await fetch(`${base}${pathname}`, {redirect:"manual"});
       return { status: response.status, headers: response.headers, body: await response.text() };
     };
+    const alternateTargets = [];
+    const reachable = new Set();
     const englishBodies = {};
     for (const route of ROUTES) {
       englishBodies[route.path] = (await get(route.path)).body;
@@ -68,6 +70,7 @@ export async function runSeoUrlCheck() {
         const expectedH1 = locale.metaIndex === null ? route.enHeading : drafts[locale.code][route.heading];
 
         check(`${label} HTTP 200`, status === 200, `status=${status}`);
+        if (status === 200) reachable.add(ORIGIN + path);
         const links = [...body.matchAll(/<a\s[^>]*?href="([^"]+)"/g)].map(m=>m[1]);
         check(`${label} links preserve locale except demo and app`, links.length > 0 &&
           links.every(href => !href.startsWith('/') || /^\/(demo|app)([/?#]|$)/.test(href) ||
@@ -92,12 +95,13 @@ export async function runSeoUrlCheck() {
         check(`${label} exact hreflang set`,
           JSON.stringify(alternates) === JSON.stringify(expectedAlternates),
           JSON.stringify(alternates));
+        alternateTargets.push(...Object.values(alternates));
         check(`${label} og:url`, tag(body, /<meta property="og:url" content="([^"]*)"/) === canonical);
         check(`${label} og:locale`,
           tag(body, /<meta property="og:locale" content="([^"]*)"/) === locale.ogLocale);
         check(`${label} robots index, follow`,
           tag(body, /<meta name="robots" content="([^"]*)"/) === 'index, follow' &&
-          !headers.get('x-robots-tag')?.toLowerCase().includes('noindex'));
+          (Boolean(PREVIEW) || !headers.get('x-robots-tag')?.toLowerCase().includes('noindex')));
         check(`${label} localized title`, title !== null && body.includes(`<title>${title}</title>`), title ?? '');
         check(`${label} localized description`,
           description !== null && body.includes(`<meta name="description" content="${description}" />`));
@@ -131,14 +135,16 @@ export async function runSeoUrlCheck() {
     check('sitemap has 12 URLs', sitemapUrls.length === 12, `got ${sitemapUrls.length}`);
     check('sitemap URL set matches locales x routes',
       JSON.stringify([...sitemapUrls].sort()) === JSON.stringify([...expectedSitemapUrls].sort()));
+    check('All 48 alternate targets returned 200', alternateTargets.length===48 && alternateTargets.every(url=>reachable.has(url)));
+    check('Every sitemap URL returned 200',sitemapUrls.every(url=>reachable.has(url)));
     const robots = (await get('/robots.txt')).body;
     check('robots.txt includes sitemap', robots.includes('Sitemap: https://marginovia.com/sitemap.xml'));
 
     // Unapproved locale prefixes and unknown paths.
-    for (const path of ['/ur/demo','/urr/demo','/ur/app','/urr/app','/sd', '/sd/industries', '/pa', '/ps', '/br', '/br/privacy', '/en', '/en/industries', '/unknown', '/ur/unknown']) {
+    for (const path of ['/ur/demo','/urr/demo','/ur/app','/urr/app','/sd', '/sd/industries', '/pa', '/ps', '/br', '/br/privacy', '/en', '/en/industries', '/unknown', '/ur/unknown','/urr/unknown','/app/unknown','/app/freight/unknown']) {
       const { status, headers, body } = await get(path);
       check(`404 for ${path}`,
-        status === 404 && headers.get('x-robots-tag')?.includes('noindex') && !body.includes('<link rel="canonical"'),
+        status === 404 && (path.startsWith('/app/') ? headers.get('x-robots-tag')?.includes('noindex') : body.includes('name="robots" content="noindex')) && !body.includes('<link rel="canonical"'),
         `status=${status} x-robots-tag=${headers.get('x-robots-tag')}`);
     }
 
@@ -154,8 +160,9 @@ export async function runSeoUrlCheck() {
         `status=${status} x-robots-tag=${headers.get('x-robots-tag')}`);
     }
 
-    // .html aliases are served with noindex headers.
-    for (const path of ['/index.html', '/industries.html', '/ur.html', '/ur/industries.html', '/urr.html', '/urr/terms.html']) {
+    const index = await get('/index.html');
+    check('index alias permanently redirects to root', index.status === 308 && new URL(index.headers.get('location'),base).pathname === '/');
+    for (const path of ['/industries.html', '/ur.html', '/ur/industries.html', '/urr.html', '/urr/terms.html']) {
       const { status, headers } = await get(path);
       check(`alias ${path} 200 + noindex header`,
         status === 200 && headers.get('x-robots-tag')?.includes('noindex'),
@@ -165,7 +172,7 @@ export async function runSeoUrlCheck() {
 
   const passed = checks.filter((item) => item.pass).length;
   const failed = checks.filter((item) => !item.pass).length;
-  await writeResult('seo-url.json', { passed, failed, checks });
+  await writeResult('seo-url.json', { origin:PREVIEW ?? 'local production simulator', passed, failed, checks });
   console.log(`seo-url-check: ${passed} passed, ${failed} failed`);
   if (failed) console.log(checks.filter((c) => !c.pass).map((c) => `- ${c.name}: ${c.detail}`).join('\n'));
   if (failed) process.exitCode = 1;

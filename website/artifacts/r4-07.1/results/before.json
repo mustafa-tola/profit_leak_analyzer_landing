@@ -1,0 +1,101 @@
+{
+  "base": "733c7675",
+  "html": [
+    "404.html",
+    "app.html",
+    "demo.html",
+    "index.html",
+    "industries.html",
+    "privacy.html",
+    "terms.html"
+  ],
+  "sitemap": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n  <url>\n    <loc>https://marginovia.com/</loc>\n  </url>\n  <url>\n    <loc>https://marginovia.com/industries</loc>\n  </url>\n  <url>\n    <loc>https://marginovia.com/privacy</loc>\n  </url>\n  <url>\n    <loc>https://marginovia.com/terms</loc>\n  </url>\n  <url>\n    <loc>https://marginovia.com/ur</loc>\n  </url>\n  <url>\n    <loc>https://marginovia.com/ur/industries</loc>\n  </url>\n  <url>\n    <loc>https://marginovia.com/ur/privacy</loc>\n  </url>\n  <url>\n    <loc>https://marginovia.com/ur/terms</loc>\n  </url>\n  <url>\n    <loc>https://marginovia.com/urr</loc>\n  </url>\n  <url>\n    <loc>https://marginovia.com/urr/industries</loc>\n  </url>\n  <url>\n    <loc>https://marginovia.com/urr/privacy</loc>\n  </url>\n  <url>\n    <loc>https://marginovia.com/urr/terms</loc>\n  </url>\n</urlset>\n",
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/demo",
+      "destination": "/demo.html"
+    },
+    {
+      "source": "/industries",
+      "destination": "/industries.html"
+    },
+    {
+      "source": "/privacy",
+      "destination": "/privacy.html"
+    },
+    {
+      "source": "/terms",
+      "destination": "/terms.html"
+    },
+    {
+      "source": "/app",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/app/upload",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/app/exceptions",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/app/settlements",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/app/reports",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/app/history",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/app/settings",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/app/help",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/app/freight",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/app/freight/import",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/app/freight/dashboard",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/app/freight/jobs",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/app/freight/findings",
+      "destination": "/app.html"
+    }
+  ],
+  "simulatedResponses": {
+    "/": 200,
+    "/industries": 200,
+    "/privacy": 200,
+    "/terms": 200,
+    "/ur": 404,
+    "/ur/industries": 404,
+    "/ur/privacy": 404,
+    "/ur/terms": 404,
+    "/urr": 404,
+    "/urr/industries": 404,
+    "/urr/privacy": 404,
+    "/urr/terms": 404
+  }
+}

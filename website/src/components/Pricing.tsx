@@ -1,6 +1,7 @@
+import { useHref } from 'react-router-dom';
 import { CheckIcon } from 'lucide-react';
 import { SectionHeader } from './SectionHeader';
-import { pricingNote, pricingTiers } from '../data/pricing';
+import { pricingTiers } from '../data/pricing';
 import type { PlanId, PricingTier } from '../data/pricing';
 import { indexedKey, useTranslation } from '../i18n/useTranslation';
 
@@ -26,7 +27,7 @@ export function Pricing({ onSelectPlan }: PricingProps) {
             <PricingCard key={tier.id} tier={tier} index={index} onSelect={() => onSelectPlan(tier.id)} />
           ))}
         </div>
-        <p className="mt-5 max-w-3xl text-sm leading-6 text-muted">{pricingNote}</p>
+        <p className="mt-5 max-w-3xl text-sm leading-6 text-muted">{t('pricing.note')}</p>
       </div>
     </section>
   );
@@ -55,7 +56,7 @@ function PricingCard({ tier, index, onSelect }: { tier: PricingTier; index: numb
 
       <div className="mt-7">
         <a
-          href="/#request-demo"
+          href={useHref('/#request-demo')}
           onClick={onSelect}
           className={`inline-flex min-h-11 w-full items-center justify-center rounded-md px-4 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
             tier.id === 'growth' ? 'action-fill' : 'border border-line bg-surface text-ink hover:bg-subtle'
