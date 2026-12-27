@@ -53,7 +53,7 @@ export const LOCALES: readonly LocaleDefinition[] = [
     dir: 'rtl',
     ogLocale: 'ur_PK',
     script: 'Nastaliq (Arabic)',
-    status: 'registered',
+    status: 'published',
   },
   {
     // Roman Urdu: Latin-script Urdu (ur-Latn-PK, ltr). Its hreflang is distinct
@@ -65,7 +65,7 @@ export const LOCALES: readonly LocaleDefinition[] = [
     dir: 'ltr',
     ogLocale: 'ur_PK',
     script: 'Latin',
-    status: 'registered',
+    status: 'published',
   },
   {
     code: 'sd',

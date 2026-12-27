@@ -11,6 +11,8 @@ import {
   ogLocaleFor,
 } from '../locales';
 import { enMessages, type Catalog } from '../enMessages';
+import { urMessages } from '../catalog/ur';
+import { urrMessages } from '../catalog/urr';
 import {
   APPROVED_TRANSLATIONS,
   assertTranslationGate,
@@ -29,7 +31,7 @@ describe('locale registry', () => {
     expect(LOCALE_CODES).toEqual(['en', 'ur', 'urr', 'sd', 'pa', 'ps', 'br']);
     expect(new Set(LOCALES.map((locale) => locale.htmlLang)).size).toBe(LOCALES.length);
     expect(new Set(LOCALES.map((locale) => locale.ogLocale)).size).toBe(6);
-    expect(LOCALES.every((locale) => locale.status === 'published' ? locale.code === 'en' : true)).toBe(true);
+    expect(LOCALES.filter((locale) => locale.status === 'published').map((locale) => locale.code)).toEqual(['en', 'ur', 'urr']);
     expect(LOCALE_STORAGE_KEY).toBe('marginovia.locale');
   });
 
@@ -56,18 +58,27 @@ describe('English source of truth and approval gate', () => {
     expect(translationProblems(enMessages)).toEqual([]);
   });
 
-  it('publishes only English and falls back to English for every other locale', () => {
-    expect(publishedLocales()).toEqual(['en']);
-    expect(Object.keys(APPROVED_TRANSLATIONS)).toEqual(['en']);
-    for (const code of LOCALE_CODES) {
+  it('publishes English, Urdu and Roman Urdu and falls back to English for unregistered locales', () => {
+    expect(publishedLocales()).toEqual(['en', 'ur', 'urr']);
+    expect(Object.keys(APPROVED_TRANSLATIONS)).toEqual(['en', 'ur', 'urr']);
+    expect(isPublishedLocale('en')).toBe(true);
+    expect(isPublishedLocale('ur')).toBe(true);
+    expect(isPublishedLocale('urr')).toBe(true);
+    for (const code of ['sd', 'pa', 'ps', 'br'] as const) {
+      expect(isPublishedLocale(code)).toBe(false);
       expect(getMessages(code)).toBe(enMessages);
-      expect(isPublishedLocale(code)).toBe(code === 'en');
     }
+    expect(getMessages('en')).toBe(enMessages);
+    expect(getMessages('ur')).toBe(urMessages);
+    expect(getMessages('urr')).toBe(urrMessages);
     expect(getMessages('xx')).toBe(enMessages);
   });
 
   it('rejects unapproved or incomplete translation catalogs without weakening the gate', () => {
-    expect(() => assertTranslationGate({ en: enMessages, ur: enMessages })).toThrow(/unapproved locale "ur"/);
+    // sd is still registered/unpublished - must not have a catalog in the gate
+    expect(() => assertTranslationGate({ en: enMessages, sd: enMessages })).toThrow(/unapproved locale "sd"/);
+    // urr is published but missing from the gate input
+    expect(() => assertTranslationGate({ en: enMessages, ur: urMessages })).toThrow(/published locale "urr" has no approved catalog/);
     const incomplete = { ...enMessages, faqs: { items: [] } } as unknown as typeof enMessages;
     expect(() => assertTranslationGate({ en: incomplete })).toThrow(/empty|missing/);
     expect(() => assertTranslationGate({})).toThrow(/published locale "en" has no approved catalog/);

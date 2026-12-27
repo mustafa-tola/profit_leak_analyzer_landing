@@ -27,48 +27,6 @@ function replaceOnce(source, anchor, replacement, label) {
   return source.slice(0, first) + replacement + source.slice(first + anchor.length);
 }
 
-function transformLocales(source) {
-  let code = source;
-  for (const locale of ['ur', 'urr']) {
-    const pattern = new RegExp(`(code: '${locale}'[\\s\\S]*?status: )'registered'`);
-    if (!pattern.test(code)) {
-      throw new Error(`R4-04 transform failed: could not find registered block for "${locale}" in locales.ts`);
-    }
-    code = code.replace(pattern, "$1'published'");
-  }
-  const registered = (code.match(/status: 'registered'/g) ?? []).length;
-  const published = (code.match(/status: 'published'/g) ?? []).length;
-  if (registered !== 4 || published !== 3) {
-    throw new Error(
-      `R4-04 transform failed: expected 3 published (en, ur, urr) and 4 registered locales, got ${published}/${registered}`,
-    );
-  }
-  for (const codeName of ['sd', 'pa', 'ps', 'br']) {
-    const block = new RegExp(`code: '${codeName}'[\\s\\S]*?status: 'registered'`);
-    if (!block.test(code)) {
-      throw new Error(`R4-04 transform failed: unapproved locale "${codeName}" must stay registered`);
-    }
-  }
-  return code;
-}
-
-function transformTranslations(source) {
-  const anchor = `export const APPROVED_TRANSLATIONS: Readonly<Partial<Record<LocaleCode, Catalog>>> = Object.freeze({
-  [DEFAULT_LOCALE]: enMessages,
-});`;
-  const replacement = `import { localCatalogs } from '../../acceptance/r4-04/local/catalogs';
-
-export const APPROVED_TRANSLATIONS: Readonly<Partial<Record<LocaleCode, Catalog>>> = Object.freeze({
-  [DEFAULT_LOCALE]: enMessages,
-  ...localCatalogs,
-});`;
-  let code = replaceOnce(source, anchor, replacement, 'src/i18n/translations.ts');
-  if (!code.includes('assertTranslationGate();')) {
-    throw new Error('R4-04 transform failed: assertTranslationGate() anchor missing in translations.ts');
-  }
-  return code;
-}
-
 function transformApp(source) {
   let code = replaceOnce(
     source,
@@ -231,8 +189,6 @@ export function localAcceptancePlugin() {
             .replace('{row.rule}', "{t('workspace.dashboard.rules.'+['sd02','pv07','ch03','ch05'][index]+'.name')}")
             .replace('{row.reference}</span>', '<bdi dir="ltr">{row.reference}</bdi></span>')
             .replace('{row.amount}', '<bdi dir="ltr">{row.amount}</bdi>');
-      if (path.endsWith('/src/i18n/locales.ts')) return { code: transformLocales(source), map: null };
-      if (path.endsWith('/src/i18n/translations.ts')) return { code: transformTranslations(source), map: null };
       if (path.endsWith('/src/App.tsx')) return { code: transformApp(source), map: null };
       if (path.endsWith('/src/i18n/LocaleProvider.tsx')) return { code: transformLocaleProvider(source), map: null };
       if (path.endsWith('/src/components/DocumentMetadata.tsx')) return { code: transformDocumentMetadata(source), map: null };

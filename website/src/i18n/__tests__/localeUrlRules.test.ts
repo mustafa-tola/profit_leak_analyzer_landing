@@ -23,10 +23,12 @@ describe('locale URL, canonical and hreflang rules', () => {
     expect(canonicalUrlFor(home, 'en')).toBe(`${SITE_ORIGIN}/`);
   });
 
-  it('emits only published locale alternates plus x-default', () => {
+  it('emits x-default plus en, ur-PK and ur-Latn-PK hreflang alternates', () => {
     expect(hreflangAlternatesFor(home)).toEqual([
       { hreflang: X_DEFAULT, href: 'https://marginovia.com/' },
       { hreflang: 'en', href: 'https://marginovia.com/' },
+      { hreflang: 'ur-PK', href: 'https://marginovia.com/ur' },
+      { hreflang: 'ur-Latn-PK', href: 'https://marginovia.com/urr' },
     ]);
 
     const metadata = buildLocaleMetadata(home);
@@ -46,17 +48,20 @@ describe('locale URL, canonical and hreflang rules', () => {
   });
 
   it('refuses to emit alternates or sitemap URLs for registered but unapproved locales', () => {
-    const attempted = ['en', 'ur'] as const;
+    // sd is still registered/unpublished - must be excluded
+    const attempted = ['en', 'sd'] as const;
     expect(hreflangAlternatesFor(home, attempted)).toEqual([
       { hreflang: X_DEFAULT, href: 'https://marginovia.com/' },
       { hreflang: 'en', href: 'https://marginovia.com/' },
     ]);
-    expect(buildLocaleMetadata(home, 'ur', attempted).canonical).toBe('https://marginovia.com/');
+    expect(buildLocaleMetadata(home, 'sd', attempted).canonical).toBe('https://marginovia.com/');
     expect(sitemapUrls(attempted)).toHaveLength(PUBLIC_ROUTES.length);
-    expect(isPublishedLocalizedPath('/ur/industries', attempted)).toBe(false);
-    expect(isPublishedLocalizedPath('/ur')).toBe(false);
-    expect(isPublishedLocalizedPath('/ur/industries')).toBe(false);
-    expect(sitemapUrls()).toEqual(PUBLIC_ROUTES.map((route) => `${SITE_ORIGIN}${route.path}`));
-    expect(renderSitemapXml()).not.toContain('/ur/');
+    expect(isPublishedLocalizedPath('/sd/industries', attempted)).toBe(false);
+    expect(isPublishedLocalizedPath('/sd', attempted)).toBe(false);
+    expect(isPublishedLocalizedPath('/sd/industries', attempted)).toBe(false);
+    // Published locales (en, ur, urr) ARE in the sitemap
+    expect(sitemapUrls()).toHaveLength(PUBLIC_ROUTES.length * 3);
+    expect(renderSitemapXml()).toContain('/ur/');
+    expect(renderSitemapXml()).toContain('/urr/');
   });
 });

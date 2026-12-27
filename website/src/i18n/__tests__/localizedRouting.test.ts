@@ -96,14 +96,16 @@ describe('future localized routing simulation (en, ur, urr, pa)', () => {
     expect(documentLocaleAttributes('ur')).toEqual({ lang: 'ur-PK', dir: 'rtl' });
   });
 
-  it('leaves production approval gate English-only', () => {
-    expect(publishedLocales()).toEqual(['en']);
-    expect(Object.keys(APPROVED_TRANSLATIONS)).toEqual(['en']);
+  it('includes en, ur and urr in the production approval gate', () => {
+    expect(publishedLocales()).toEqual(['en', 'ur', 'urr']);
+    expect(Object.keys(APPROVED_TRANSLATIONS)).toEqual(['en', 'ur', 'urr']);
     expect(hreflangAlternatesFor(home)).toEqual([
       { hreflang: X_DEFAULT, href: `${SITE_ORIGIN}/` },
       { hreflang: 'en', href: `${SITE_ORIGIN}/` },
+      { hreflang: 'ur-PK', href: `${SITE_ORIGIN}/ur` },
+      { hreflang: 'ur-Latn-PK', href: `${SITE_ORIGIN}/urr` },
     ]);
-    expect(sitemapUrls()).toHaveLength(PUBLIC_ROUTES.length);
+    expect(sitemapUrls()).toHaveLength(PUBLIC_ROUTES.length * 3);
   });
 
   it('rejects changed protected tokens and mismatched placeholders on a simulated catalog', () => {

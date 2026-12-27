@@ -31,7 +31,7 @@ describe('language selector and unchanged English content', () => {
       expect(markup).toContain(`value="${locale.code}"`);
     }
     expect(markup.match(/<option /g)?.length).toBe(7);
-    expect(markup.match(/disabled=""/g)?.length).toBe(6);
+    expect(markup.match(/disabled=""/g)?.length).toBe(4);
     expect(markup).toContain('English</option>');
     expect(markup).not.toMatch(/value="ur"[^>]*>English/);
   });

@@ -7,12 +7,16 @@
  * the UI, metadata or URL generation.
  */
 import { enMessages, type Catalog } from './enMessages';
+import { urMessages } from './catalog/ur';
+import { urrMessages } from './catalog/urr';
 import { assertProtectedTokensPreserved, protectedTokens } from './glossary';
 import { DEFAULT_LOCALE, LOCALES, isLocaleCode, type LocaleCode } from './locales';
 
 /** Complete catalogs only. Adding a locale here is an explicit approval act. */
 export const APPROVED_TRANSLATIONS: Readonly<Partial<Record<LocaleCode, Catalog>>> = Object.freeze({
   [DEFAULT_LOCALE]: enMessages,
+  ur: urMessages,
+  urr: urrMessages,
 });
 
 function collectPaths(value: unknown, prefix = ''): string[] {
