@@ -1,0 +1,634 @@
+{
+  "browser-matrix": {
+    "passed": 834,
+    "failed": 117,
+    "failures": [
+      {
+        "name": "en / light @390 clips",
+        "pass": false,
+        "detail": "[[\"H3\",\"Who is Marginovia for?\",350,353],[\"BUTTON\",\"Who is Marginovia for?\",350,353]]"
+      },
+      {
+        "name": "en / light @390 minFont",
+        "pass": false,
+        "detail": "min=11px"
+      },
+      {
+        "name": "en / dark @390 clips",
+        "pass": false,
+        "detail": "[[\"H3\",\"Who is Marginovia for?\",350,353],[\"BUTTON\",\"Who is Marginovia for?\",350,353]]"
+      },
+      {
+        "name": "en / dark @390 minFont",
+        "pass": false,
+        "detail": "min=11px"
+      },
+      {
+        "name": "en / light @768 clips",
+        "pass": false,
+        "detail": "[[\"H3\",\"Who is Marginovia for?\",705,708],[\"BUTTON\",\"Who is Marginovia for?\",705,708]]"
+      },
+      {
+        "name": "en / light @768 minFont",
+        "pass": false,
+        "detail": "min=11px"
+      },
+      {
+        "name": "en / dark @768 clips",
+        "pass": false,
+        "detail": "[[\"H3\",\"Who is Marginovia for?\",705,708],[\"BUTTON\",\"Who is Marginovia for?\",705,708]]"
+      },
+      {
+        "name": "en / dark @768 minFont",
+        "pass": false,
+        "detail": "min=11px"
+      },
+      {
+        "name": "en / light @1280 clips",
+        "pass": false,
+        "detail": "[[\"H3\",\"Who is Marginovia for?\",645,648],[\"BUTTON\",\"Who is Marginovia for?\",645,648]]"
+      },
+      {
+        "name": "en / light @1280 minFont",
+        "pass": false,
+        "detail": "min=11px"
+      },
+      {
+        "name": "en / dark @1280 clips",
+        "pass": false,
+        "detail": "[[\"H3\",\"Who is Marginovia for?\",645,648],[\"BUTTON\",\"Who is Marginovia for?\",645,648]]"
+      },
+      {
+        "name": "en / dark @1280 minFont",
+        "pass": false,
+        "detail": "min=11px"
+      },
+      {
+        "name": "en /industries light @390 minFont",
+        "pass": false,
+        "detail": "min=11px"
+      },
+      {
+        "name": "en /industries dark @390 minFont",
+        "pass": false,
+        "detail": "min=11px"
+      },
+      {
+        "name": "en /industries light @768 minFont",
+        "pass": false,
+        "detail": "min=11px"
+      },
+      {
+        "name": "en /industries dark @768 minFont",
+        "pass": false,
+        "detail": "min=11px"
+      },
+      {
+        "name": "en /industries light @1280 minFont",
+        "pass": false,
+        "detail": "min=11px"
+      },
+      {
+        "name": "en /industries dark @1280 minFont",
+        "pass": false,
+        "detail": "min=11px"
+      },
+      {
+        "name": "en /privacy light @390 minFont",
+        "pass": false,
+        "detail": "min=11px"
+      },
+      {
+        "name": "en /privacy dark @390 minFont",
+        "pass": false,
+        "detail": "min=11px"
+      },
+      {
+        "name": "en /privacy light @768 minFont",
+        "pass": false,
+        "detail": "min=11px"
+      },
+      {
+        "name": "en /privacy dark @768 minFont",
+        "pass": false,
+        "detail": "min=11px"
+      },
+      {
+        "name": "en /privacy light @1280 minFont",
+        "pass": false,
+        "detail": "min=11px"
+      },
+      {
+        "name": "en /privacy dark @1280 minFont",
+        "pass": false,
+        "detail": "min=11px"
+      },
+      {
+        "name": "en /terms light @390 minFont",
+        "pass": false,
+        "detail": "min=11px"
+      },
+      {
+        "name": "en /terms dark @390 minFont",
+        "pass": false,
+        "detail": "min=11px"
+      },
+      {
+        "name": "en /terms light @768 minFont",
+        "pass": false,
+        "detail": "min=11px"
+      },
+      {
+        "name": "en /terms dark @768 minFont",
+        "pass": false,
+        "detail": "min=11px"
+      },
+      {
+        "name": "en /terms light @1280 minFont",
+        "pass": false,
+        "detail": "min=11px"
+      },
+      {
+        "name": "en /terms dark @1280 minFont",
+        "pass": false,
+        "detail": "min=11px"
+      },
+      {
+        "name": "en /demo light @1280 minFont",
+        "pass": false,
+        "detail": "min=11px"
+      },
+      {
+        "name": "en /missing light @1280 minFont",
+        "pass": false,
+        "detail": "min=11px"
+      },
+      {
+        "name": "ur /ur light @390 clips",
+        "pass": false,
+        "detail": "[[\"H3\",\"Marginovia کن کاروباروں کے لیے ہے؟\",350,353],[\"BUTTON\",\"Marginovia کن کاروباروں کے لیے ہے؟\",350,353]]"
+      },
+      {
+        "name": "ur /ur light @390 minFont",
+        "pass": false,
+        "detail": "min=11px"
+      },
+      {
+        "name": "ur /ur light @390 fontFamily",
+        "pass": false,
+        "detail": "body=\"Noto Naskh Arabic\", \"Segoe UI\", Tahoma, sans-serif; h1=\"Inter Display\", Inter, \"Inter fallback\", \"Inter Roboto\", \"Inter Arial\", \"Inter Verdana\", ui-sans-serif, system-ui, sans-serif; main=Inter, \"Inter fallback\", \"Inter Roboto\", \"Inter Arial\", \"Inter Verdana\", ui-sans-serif, system-ui, sans-serif"
+      },
+      {
+        "name": "ur /ur light @390 untranslatedEnglish",
+        "pass": false,
+        "detail": "Settlement delay | Payout variance | Unexpected return fee | Unsupported surcharge | Prices are in PKR. New accounts are by invitation."
+      },
+      {
+        "name": "ur /ur dark @390 clips",
+        "pass": false,
+        "detail": "[[\"H3\",\"Marginovia کن کاروباروں کے لیے ہے؟\",350,353],[\"BUTTON\",\"Marginovia کن کاروباروں کے لیے ہے؟\",350,353]]"
+      },
+      {
+        "name": "ur /ur dark @390 minFont",
+        "pass": false,
+        "detail": "min=11px"
+      },
+      {
+        "name": "ur /ur dark @390 fontFamily",
+        "pass": false,
+        "detail": "body=\"Noto Naskh Arabic\", \"Segoe UI\", Tahoma, sans-serif; h1=\"Inter Display\", Inter, \"Inter fallback\", \"Inter Roboto\", \"Inter Arial\", \"Inter Verdana\", ui-sans-serif, system-ui, sans-serif; main=Inter, \"Inter fallback\", \"Inter Roboto\", \"Inter Arial\", \"Inter Verdana\", ui-sans-serif, system-ui, sans-serif"
+      },
+      {
+        "name": "ur /ur dark @390 untranslatedEnglish",
+        "pass": false,
+        "detail": "Settlement delay | Payout variance | Unexpected return fee | Unsupported surcharge | Prices are in PKR. New accounts are by invitation."
+      },
+      {
+        "name": "ur /ur light @768 clips",
+        "pass": false,
+        "detail": "[[\"H3\",\"Marginovia کن کاروباروں کے لیے ہے؟\",705,708],[\"BUTTON\",\"Marginovia کن کاروباروں کے لیے ہے؟\",705,708]]"
+      },
+      {
+        "name": "ur /ur light @768 minFont",
+        "pass": false,
+        "detail": "min=11px"
+      },
+      {
+        "name": "ur /ur light @768 fontFamily",
+        "pass": false,
+        "detail": "body=\"Noto Naskh Arabic\", \"Segoe UI\", Tahoma, sans-serif; h1=\"Inter Display\", Inter, \"Inter fallback\", \"Inter Roboto\", \"Inter Arial\", \"Inter Verdana\", ui-sans-serif, system-ui, sans-serif; main=Inter, \"Inter fallback\", \"Inter Roboto\", \"Inter Arial\", \"Inter Verdana\", ui-sans-serif, system-ui, sans-serif"
+      },
+      {
+        "name": "ur /ur light @768 untranslatedEnglish",
+        "pass": false,
+        "detail": "Settlement delay | Payout variance | Unexpected return fee | Unsupported surcharge | Prices are in PKR. New accounts are by invitation."
+      },
+      {
+        "name": "ur /ur dark @768 clips",
+        "pass": false,
+        "detail": "[[\"H3\",\"Marginovia کن کاروباروں کے لیے ہے؟\",705,708],[\"BUTTON\",\"Marginovia کن کاروباروں کے لیے ہے؟\",705,708]]"
+      },
+      {
+        "name": "ur /ur dark @768 minFont",
+        "pass": false,
+        "detail": "min=11px"
+      },
+      {
+        "name": "ur /ur dark @768 fontFamily",
+        "pass": false,
+        "detail": "body=\"Noto Naskh Arabic\", \"Segoe UI\", Tahoma, sans-serif; h1=\"Inter Display\", Inter, \"Inter fallback\", \"Inter Roboto\", \"Inter Arial\", \"Inter Verdana\", ui-sans-serif, system-ui, sans-serif; main=Inter, \"Inter fallback\", \"Inter Roboto\", \"Inter Arial\", \"Inter Verdana\", ui-sans-serif, system-ui, sans-serif"
+      },
+      {
+        "name": "ur /ur dark @768 untranslatedEnglish",
+        "pass": false,
+        "detail": "Settlement delay | Payout variance | Unexpected return fee | Unsupported surcharge | Prices are in PKR. New accounts are by invitation."
+      },
+      {
+        "name": "ur /ur light @1280 clips",
+        "pass": false,
+        "detail": "[[\"H3\",\"Marginovia کن کاروباروں کے لیے ہے؟\",645,648],[\"BUTTON\",\"Marginovia کن کاروباروں کے لیے ہے؟\",645,648]]"
+      },
+      {
+        "name": "ur /ur light @1280 minFont",
+        "pass": false,
+        "detail": "min=11px"
+      },
+      {
+        "name": "ur /ur light @1280 fontFamily",
+        "pass": false,
+        "detail": "body=\"Noto Naskh Arabic\", \"Segoe UI\", Tahoma, sans-serif; h1=\"Inter Display\", Inter, \"Inter fallback\", \"Inter Roboto\", \"Inter Arial\", \"Inter Verdana\", ui-sans-serif, system-ui, sans-serif; main=Inter, \"Inter fallback\", \"Inter Roboto\", \"Inter Arial\", \"Inter Verdana\", ui-sans-serif, system-ui, sans-serif"
+      },
+      {
+        "name": "ur /ur light @1280 untranslatedEnglish",
+        "pass": false,
+        "detail": "Settlement delay | Payout variance | Unexpected return fee | Unsupported surcharge | Prices are in PKR. New accounts are by invitation."
+      },
+      {
+        "name": "ur /ur dark @1280 clips",
+        "pass": false,
+        "detail": "[[\"H3\",\"Marginovia کن کاروباروں کے لیے ہے؟\",645,648],[\"BUTTON\",\"Marginovia کن کاروباروں کے لیے ہے؟\",645,648]]"
+      },
+      {
+        "name": "ur /ur dark @1280 minFont",
+        "pass": false,
+        "detail": "min=11px"
+      },
+      {
+        "name": "ur /ur dark @1280 fontFamily",
+        "pass": false,
+        "detail": "body=\"Noto Naskh Arabic\", \"Segoe UI\", Tahoma, sans-serif; h1=\"Inter Display\", Inter, \"Inter fallback\", \"Inter Roboto\", \"Inter Arial\", \"Inter Verdana\", ui-sans-serif, system-ui, sans-serif; main=Inter, \"Inter fallback\", \"Inter Roboto\", \"Inter Arial\", \"Inter Verdana\", ui-sans-serif, system-ui, sans-serif"
+      },
+      {
+        "name": "ur /ur dark @1280 untranslatedEnglish",
+        "pass": false,
+        "detail": "Settlement delay | Payout variance | Unexpected return fee | Unsupported surcharge | Prices are in PKR. New accounts are by invitation."
+      },
+      {
+        "name": "ur /ur/industries light @390 minFont",
+        "pass": false,
+        "detail": "min=11px"
+      },
+      {
+        "name": "ur /ur/industries dark @390 minFont",
+        "pass": false,
+        "detail": "min=11px"
+      },
+      {
+        "name": "ur /ur/industries light @768 minFont",
+        "pass": false,
+        "detail": "min=11px"
+      },
+      {
+        "name": "ur /ur/industries dark @768 minFont",
+        "pass": false,
+        "detail": "min=11px"
+      },
+      {
+        "name": "ur /ur/industries light @1280 minFont",
+        "pass": false,
+        "detail": "min=11px"
+      },
+      {
+        "name": "ur /ur/industries dark @1280 minFont",
+        "pass": false,
+        "detail": "min=11px"
+      },
+      {
+        "name": "ur /ur/privacy light @390 minFont",
+        "pass": false,
+        "detail": "min=11px"
+      },
+      {
+        "name": "ur /ur/privacy dark @390 minFont",
+        "pass": false,
+        "detail": "min=11px"
+      },
+      {
+        "name": "ur /ur/privacy light @768 minFont",
+        "pass": false,
+        "detail": "min=11px"
+      },
+      {
+        "name": "ur /ur/privacy dark @768 minFont",
+        "pass": false,
+        "detail": "min=11px"
+      },
+      {
+        "name": "ur /ur/privacy light @1280 minFont",
+        "pass": false,
+        "detail": "min=11px"
+      },
+      {
+        "name": "ur /ur/privacy dark @1280 minFont",
+        "pass": false,
+        "detail": "min=11px"
+      },
+      {
+        "name": "ur /ur/terms light @390 minFont",
+        "pass": false,
+        "detail": "min=11px"
+      },
+      {
+        "name": "ur /ur/terms dark @390 minFont",
+        "pass": false,
+        "detail": "min=11px"
+      },
+      {
+        "name": "ur /ur/terms light @768 minFont",
+        "pass": false,
+        "detail": "min=11px"
+      },
+      {
+        "name": "ur /ur/terms dark @768 minFont",
+        "pass": false,
+        "detail": "min=11px"
+      },
+      {
+        "name": "ur /ur/terms light @1280 minFont",
+        "pass": false,
+        "detail": "min=11px"
+      },
+      {
+        "name": "ur /ur/terms dark @1280 minFont",
+        "pass": false,
+        "detail": "min=11px"
+      },
+      {
+        "name": "ur /ur/demo light @1280 minFont",
+        "pass": false,
+        "detail": "min=11px"
+      },
+      {
+        "name": "ur /ur/demo light @1280 fontFamily",
+        "pass": false,
+        "detail": "body=\"Noto Naskh Arabic\", \"Segoe UI\", Tahoma, sans-serif; h1=\"Inter Display\", Inter, \"Inter fallback\", \"Inter Roboto\", \"Inter Arial\", \"Inter Verdana\", ui-sans-serif, system-ui, sans-serif; main=Inter, \"Inter fallback\", \"Inter Roboto\", \"Inter Arial\", \"Inter Verdana\", ui-sans-serif, system-ui, sans-serif"
+      },
+      {
+        "name": "ur /ur/demo light @1280 untranslatedEnglish",
+        "pass": false,
+        "detail": "Weight surcharge without weight evidence | Settlement delay | Payout variance | Unexpected return fee | Unsupported surcharge"
+      },
+      {
+        "name": "ur /ur/missing light @1280 minFont",
+        "pass": false,
+        "detail": "min=11px"
+      },
+      {
+        "name": "urr /urr light @390 clips",
+        "pass": false,
+        "detail": "[[\"H3\",\"Marginovia kin karobaron ke liye hai?\",350,353],[\"BUTTON\",\"Marginovia kin karobaron ke liye hai?\",350,353]]"
+      },
+      {
+        "name": "urr /urr light @390 minFont",
+        "pass": false,
+        "detail": "min=11px"
+      },
+      {
+        "name": "urr /urr light @390 untranslatedEnglish",
+        "pass": false,
+        "detail": "Settlement delay | Payout variance | Unexpected return fee | Unsupported surcharge | Prices are in PKR. New accounts are by invitation."
+      },
+      {
+        "name": "urr /urr dark @390 clips",
+        "pass": false,
+        "detail": "[[\"H3\",\"Marginovia kin karobaron ke liye hai?\",350,353],[\"BUTTON\",\"Marginovia kin karobaron ke liye hai?\",350,353]]"
+      },
+      {
+        "name": "urr /urr dark @390 minFont",
+        "pass": false,
+        "detail": "min=11px"
+      },
+      {
+        "name": "urr /urr dark @390 untranslatedEnglish",
+        "pass": false,
+        "detail": "Settlement delay | Payout variance | Unexpected return fee | Unsupported surcharge | Prices are in PKR. New accounts are by invitation."
+      },
+      {
+        "name": "urr /urr light @768 clips",
+        "pass": false,
+        "detail": "[[\"H3\",\"Marginovia kin karobaron ke liye hai?\",705,708],[\"BUTTON\",\"Marginovia kin karobaron ke liye hai?\",705,708]]"
+      },
+      {
+        "name": "urr /urr light @768 minFont",
+        "pass": false,
+        "detail": "min=11px"
+      },
+      {
+        "name": "urr /urr light @768 untranslatedEnglish",
+        "pass": false,
+        "detail": "Settlement delay | Payout variance | Unexpected return fee | Unsupported surcharge | Prices are in PKR. New accounts are by invitation."
+      },
+      {
+        "name": "urr /urr dark @768 clips",
+        "pass": false,
+        "detail": "[[\"H3\",\"Marginovia kin karobaron ke liye hai?\",705,708],[\"BUTTON\",\"Marginovia kin karobaron ke liye hai?\",705,708]]"
+      },
+      {
+        "name": "urr /urr dark @768 minFont",
+        "pass": false,
+        "detail": "min=11px"
+      },
+      {
+        "name": "urr /urr dark @768 untranslatedEnglish",
+        "pass": false,
+        "detail": "Settlement delay | Payout variance | Unexpected return fee | Unsupported surcharge | Prices are in PKR. New accounts are by invitation."
+      },
+      {
+        "name": "urr /urr light @1280 clips",
+        "pass": false,
+        "detail": "[[\"H3\",\"Marginovia kin karobaron ke liye hai?\",645,648],[\"BUTTON\",\"Marginovia kin karobaron ke liye hai?\",645,648]]"
+      },
+      {
+        "name": "urr /urr light @1280 minFont",
+        "pass": false,
+        "detail": "min=11px"
+      },
+      {
+        "name": "urr /urr light @1280 untranslatedEnglish",
+        "pass": false,
+        "detail": "Settlement delay | Payout variance | Unexpected return fee | Unsupported surcharge | Prices are in PKR. New accounts are by invitation."
+      },
+      {
+        "name": "urr /urr dark @1280 clips",
+        "pass": false,
+        "detail": "[[\"H3\",\"Marginovia kin karobaron ke liye hai?\",645,648],[\"BUTTON\",\"Marginovia kin karobaron ke liye hai?\",645,648]]"
+      },
+      {
+        "name": "urr /urr dark @1280 minFont",
+        "pass": false,
+        "detail": "min=11px"
+      },
+      {
+        "name": "urr /urr dark @1280 untranslatedEnglish",
+        "pass": false,
+        "detail": "Settlement delay | Payout variance | Unexpected return fee | Unsupported surcharge | Prices are in PKR. New accounts are by invitation."
+      },
+      {
+        "name": "urr /urr/industries light @390 minFont",
+        "pass": false,
+        "detail": "min=11px"
+      },
+      {
+        "name": "urr /urr/industries dark @390 minFont",
+        "pass": false,
+        "detail": "min=11px"
+      },
+      {
+        "name": "urr /urr/industries light @768 minFont",
+        "pass": false,
+        "detail": "min=11px"
+      },
+      {
+        "name": "urr /urr/industries dark @768 minFont",
+        "pass": false,
+        "detail": "min=11px"
+      },
+      {
+        "name": "urr /urr/industries light @1280 minFont",
+        "pass": false,
+        "detail": "min=11px"
+      },
+      {
+        "name": "urr /urr/industries dark @1280 minFont",
+        "pass": false,
+        "detail": "min=11px"
+      },
+      {
+        "name": "urr /urr/privacy light @390 minFont",
+        "pass": false,
+        "detail": "min=11px"
+      },
+      {
+        "name": "urr /urr/privacy dark @390 minFont",
+        "pass": false,
+        "detail": "min=11px"
+      },
+      {
+        "name": "urr /urr/privacy light @768 minFont",
+        "pass": false,
+        "detail": "min=11px"
+      },
+      {
+        "name": "urr /urr/privacy dark @768 minFont",
+        "pass": false,
+        "detail": "min=11px"
+      },
+      {
+        "name": "urr /urr/privacy light @1280 minFont",
+        "pass": false,
+        "detail": "min=11px"
+      },
+      {
+        "name": "urr /urr/privacy dark @1280 minFont",
+        "pass": false,
+        "detail": "min=11px"
+      },
+      {
+        "name": "urr /urr/terms light @390 minFont",
+        "pass": false,
+        "detail": "min=11px"
+      },
+      {
+        "name": "urr /urr/terms dark @390 minFont",
+        "pass": false,
+        "detail": "min=11px"
+      },
+      {
+        "name": "urr /urr/terms light @768 minFont",
+        "pass": false,
+        "detail": "min=11px"
+      },
+      {
+        "name": "urr /urr/terms dark @768 minFont",
+        "pass": false,
+        "detail": "min=11px"
+      },
+      {
+        "name": "urr /urr/terms light @1280 minFont",
+        "pass": false,
+        "detail": "min=11px"
+      },
+      {
+        "name": "urr /urr/terms dark @1280 minFont",
+        "pass": false,
+        "detail": "min=11px"
+      },
+      {
+        "name": "urr /urr/demo light @1280 minFont",
+        "pass": false,
+        "detail": "min=11px"
+      },
+      {
+        "name": "urr /urr/demo light @1280 untranslatedEnglish",
+        "pass": false,
+        "detail": "Weight surcharge without weight evidence | Settlement delay | Payout variance | Unexpected return fee | Unsupported surcharge"
+      },
+      {
+        "name": "urr /urr/missing light @1280 minFont",
+        "pass": false,
+        "detail": "min=11px"
+      }
+    ]
+  },
+  "a11y-keyboard": {
+    "passed": 88,
+    "failed": 4,
+    "failures": [
+      {
+        "name": "en / financial tokens LTR-isolated",
+        "pass": false,
+        "detail": "{\"count\":7,\"isolated\":false,\"sample\":\"PKR 16,830\",\"sampleDirection\":\"ltr\"}"
+      },
+      {
+        "name": "ur /ur financial tokens LTR-isolated",
+        "pass": false,
+        "detail": "{\"count\":7,\"isolated\":false,\"sample\":\"PKR 16,830\",\"sampleDirection\":\"rtl\"}"
+      },
+      {
+        "name": "urr /urr financial tokens LTR-isolated",
+        "pass": false,
+        "detail": "{\"count\":7,\"isolated\":false,\"sample\":\"PKR 16,830\",\"sampleDirection\":\"ltr\"}"
+      },
+      {
+        "name": "RTL keyboard Enter expands FAQ",
+        "pass": false,
+        "detail": ""
+      }
+    ]
+  },
+  "seo-url": {
+    "passed": 184,
+    "failed": 0,
+    "failures": []
+  },
+  "persistence": {
+    "passed": 15,
+    "failed": 0,
+    "failures": []
+  },
+  "performance": {
+    "passed": 30,
+    "failed": 0,
+    "failures": []
+  }
+}
