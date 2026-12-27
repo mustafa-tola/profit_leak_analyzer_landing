@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from './PublicLink';
 import { Logo } from './Logo';
 import { footerLinks } from '../data/navigation';
 import { indexedKey, useTranslation } from '../i18n/useTranslation';

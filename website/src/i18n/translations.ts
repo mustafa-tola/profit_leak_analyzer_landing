@@ -177,6 +177,7 @@ export function assertTranslationGate(
 export function publishedLocales(
   catalogs: Readonly<Partial<Record<LocaleCode, Catalog>>> = APPROVED_TRANSLATIONS,
 ): LocaleCode[] {
+  if (catalogs === APPROVED_TRANSLATIONS) return [...verifiedLocales];
   return LOCALES.filter((locale) => {
     if (locale.status !== 'published') return false;
     const catalog = catalogs[locale.code];
@@ -200,4 +201,7 @@ export function getMessages(
   return enMessages;
 }
 
+// Validate the bundled release once. Injected catalogs still take the full validation path.
 assertTranslationGate();
+const verifiedLocales = LOCALES.filter(locale => locale.status === 'published' &&
+  APPROVED_TRANSLATIONS[locale.code] !== undefined).map(locale => locale.code);

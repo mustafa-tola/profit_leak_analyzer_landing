@@ -228,22 +228,18 @@ export async function runBrowserMatrix() {
           }
         }
 
-        // Extra noindex route checks per locale (/demo and /missing).
-        for (const route of ['/missing']) {
-          await send('Emulation.setDeviceMetricsOverride', {
-            width: 1280, height: 900, deviceScaleFactor: 1, mobile: false,
-          });
-          const url = localizedPath(locale, route);
-          const response = await fetch(`${base}${url}`);
-          add(`${locale.code} ${url} HTTP status`,
-            response.status === (route === '/missing' ? 404 : 200) &&
-            response.headers.get('x-robots-tag')?.includes('noindex'),
-            `status=${response.status}`);
-          await navigate(`${base}${url}`);
-          await waitReady(`${locale.code} ${url}`);
-          await sleep(200);
-          await recordCase({ locale, route, width: 1280, theme: await evaluate("document.documentElement.classList.contains('dark')") ? 'dark' : 'light', url, noindex: true, screenshot: false });
-        }
+        // The production host serves the shared static error document, never a localized SPA shell.
+        const missing = localizedPath(locale, '/missing');
+        const response = await fetch(base+missing, {redirect:'manual'});
+        add(missing+' HTTP 404',response.status===404);
+        await navigate(base+missing);
+        const error = await evaluate(`({
+          robots:document.querySelector('meta[name=robots]')?.content,
+          seo:!!document.querySelector('link[rel=canonical],link[hreflang]'),
+          title:document.title,heading:document.querySelector('h1')?.innerText
+        })`);
+        add(missing+' noindex',error.robots?.includes('noindex') && !error.seo);
+        add(missing+' branded error',error.title===ENGLISH_TITLES['/missing'] && !!error.heading);
       }
 
       // First-paint RTL from raw HTML, with JS disabled in Chrome.

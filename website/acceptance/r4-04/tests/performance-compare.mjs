@@ -106,8 +106,9 @@ function renderMarkdown(report) {
 }
 
 export async function runPerformanceCompare() {
+  const desktop = process.argv.includes('--desktop');
   const previous = process.argv.includes('--previous-header');
-  const output = previous ? 'performance-previous' : 'performance';
+  const output = previous ? 'performance-previous' : desktop ? 'performance-desktop' : 'performance';
   const serve = previous ? work => work({base:'http://127.0.0.1:5194'}) : withServer;
   const checks = [];
   const add = (name, pass, detail = '') => checks.push({ name, pass: Boolean(pass), detail });
@@ -126,7 +127,7 @@ export async function runPerformanceCompare() {
         try {
           const { send, evaluate, navigate } = chrome;
           await send('Emulation.setDeviceMetricsOverride', {
-            width: 390, height: 844, deviceScaleFactor: 2, mobile: true,
+            width: desktop ? 1280 : 390, height: desktop ? 900 : 844, deviceScaleFactor: desktop ? 1 : 2, mobile: !desktop,
           });
           await send('Emulation.setCPUThrottlingRate', { rate: 4 });
           await send('Network.setCacheDisabled', { cacheDisabled: true });
@@ -193,7 +194,7 @@ export async function runPerformanceCompare() {
     passed, failed,
     conditions: {
       runsPerLocale: RUNS_PER_LOCALE,
-      viewport: '390x844 @ DPR 2 (mobile)',
+      viewport: desktop ? '1280x900 @ DPR 1 (desktop)' : '390x844 @ DPR 2 (mobile)',
       cpuThrottling: 4,
       latencyMs: 150,
       downloadMbps: 1.6,
@@ -207,7 +208,7 @@ export async function runPerformanceCompare() {
     checks,
   };
   await writeResult(output + '.json', report);
-  await writeFile(join(RESULTS, output + '.md'), renderMarkdown(report), 'utf8');
+  await writeFile(join(RESULTS, output + '.md'), renderMarkdown(report).replace('390x844 @ DPR 2', desktop ? '1280x900 @ DPR 1' : '390x844 @ DPR 2'), 'utf8');
   console.log(`performance-compare: ${passed} passed, ${failed} failed (9 cold loads)`);
   if (failed) console.log(checks.filter((c) => !c.pass).map((c) => `- ${c.name}: ${c.detail}`).join('\n'));
   if (failed) process.exitCode = 1;

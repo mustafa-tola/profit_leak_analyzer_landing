@@ -1,0 +1,3233 @@
+{
+  "errors": [],
+  "records": [
+    {
+      "url": "/",
+      "width": 390,
+      "theme": "light",
+      "version": "4.14.1",
+      "paints": [
+        {
+          "paint": "first-paint",
+          "lang": "en",
+          "dir": "ltr"
+        },
+        {
+          "paint": "first-contentful-paint",
+          "lang": "en",
+          "dir": "ltr"
+        }
+      ],
+      "dark": false,
+      "passedRules": 35,
+      "manual": [
+        "color-contrast"
+      ],
+      "manualExamples": [
+        [
+          [
+            "#language-select"
+          ],
+          "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        ]
+      ],
+      "violations": []
+    },
+    {
+      "url": "/",
+      "width": 390,
+      "theme": "dark",
+      "version": "4.14.1",
+      "paints": [
+        {
+          "paint": "first-paint",
+          "lang": "en",
+          "dir": "ltr"
+        },
+        {
+          "paint": "first-contentful-paint",
+          "lang": "en",
+          "dir": "ltr"
+        }
+      ],
+      "dark": true,
+      "passedRules": 35,
+      "manual": [
+        "color-contrast"
+      ],
+      "manualExamples": [
+        [
+          [
+            "#language-select"
+          ],
+          "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        ]
+      ],
+      "violations": []
+    },
+    {
+      "url": "/",
+      "width": 768,
+      "theme": "light",
+      "version": "4.14.1",
+      "paints": [
+        {
+          "paint": "first-paint",
+          "lang": "en",
+          "dir": "ltr"
+        },
+        {
+          "paint": "first-contentful-paint",
+          "lang": "en",
+          "dir": "ltr"
+        }
+      ],
+      "dark": false,
+      "passedRules": 35,
+      "manual": [
+        "color-contrast"
+      ],
+      "manualExamples": [
+        [
+          [
+            "#language-select"
+          ],
+          "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        ]
+      ],
+      "violations": []
+    },
+    {
+      "url": "/",
+      "width": 768,
+      "theme": "dark",
+      "version": "4.14.1",
+      "paints": [
+        {
+          "paint": "first-paint",
+          "lang": "en",
+          "dir": "ltr"
+        },
+        {
+          "paint": "first-contentful-paint",
+          "lang": "en",
+          "dir": "ltr"
+        }
+      ],
+      "dark": true,
+      "passedRules": 35,
+      "manual": [
+        "color-contrast"
+      ],
+      "manualExamples": [
+        [
+          [
+            "#language-select"
+          ],
+          "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        ]
+      ],
+      "violations": []
+    },
+    {
+      "url": "/",
+      "width": 1280,
+      "theme": "light",
+      "version": "4.14.1",
+      "paints": [
+        {
+          "paint": "first-paint",
+          "lang": "en",
+          "dir": "ltr"
+        },
+        {
+          "paint": "first-contentful-paint",
+          "lang": "en",
+          "dir": "ltr"
+        }
+      ],
+      "dark": false,
+      "passedRules": 35,
+      "manual": [
+        "color-contrast"
+      ],
+      "manualExamples": [
+        [
+          [
+            "#language-select"
+          ],
+          "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        ]
+      ],
+      "violations": [],
+      "focusOrder": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "controls": [
+        "A Marginovia mark",
+        "A What you can see",
+        "A Industries",
+        "A Pricing",
+        "A Sign in",
+        "SELECT English\nUrdu\nRoman Urdu\nSindhi (coming soon)\nPun",
+        "BUTTON Switch to dark mode",
+        "A View sample report",
+        "A View sample report",
+        "A Request access",
+        "A See e-commerce details",
+        "A See freight details",
+        "A Open the full sample report",
+        "A Choose Free",
+        "A Choose Growth",
+        "A Choose Business",
+        "BUTTON Who is Marginovia for?",
+        "BUTTON What files do I need?",
+        "BUTTON What does a flagged item mean?",
+        "BUTTON How do I get access?",
+        "A view the sample report",
+        "A Marginovia mark",
+        "A How it works",
+        "A Industries",
+        "A Pricing",
+        "A Sample report",
+        "A Privacy Policy",
+        "A Terms of Service",
+        "A Request access"
+      ]
+    },
+    {
+      "url": "/",
+      "width": 1280,
+      "theme": "dark",
+      "version": "4.14.1",
+      "paints": [
+        {
+          "paint": "first-paint",
+          "lang": "en",
+          "dir": "ltr"
+        },
+        {
+          "paint": "first-contentful-paint",
+          "lang": "en",
+          "dir": "ltr"
+        }
+      ],
+      "dark": true,
+      "passedRules": 35,
+      "manual": [
+        "color-contrast"
+      ],
+      "manualExamples": [
+        [
+          [
+            "#language-select"
+          ],
+          "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        ]
+      ],
+      "violations": []
+    },
+    {
+      "url": "/industries",
+      "width": 390,
+      "theme": "light",
+      "version": "4.14.1",
+      "paints": [
+        {
+          "paint": "first-paint",
+          "lang": "en",
+          "dir": "ltr"
+        },
+        {
+          "paint": "first-contentful-paint",
+          "lang": "en",
+          "dir": "ltr"
+        }
+      ],
+      "dark": false,
+      "passedRules": 27,
+      "manual": [
+        "color-contrast"
+      ],
+      "manualExamples": [
+        [
+          [
+            "#language-select"
+          ],
+          "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        ]
+      ],
+      "violations": []
+    },
+    {
+      "url": "/industries",
+      "width": 390,
+      "theme": "dark",
+      "version": "4.14.1",
+      "paints": [
+        {
+          "paint": "first-paint",
+          "lang": "en",
+          "dir": "ltr"
+        },
+        {
+          "paint": "first-contentful-paint",
+          "lang": "en",
+          "dir": "ltr"
+        }
+      ],
+      "dark": true,
+      "passedRules": 27,
+      "manual": [
+        "color-contrast"
+      ],
+      "manualExamples": [
+        [
+          [
+            "#language-select"
+          ],
+          "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        ]
+      ],
+      "violations": []
+    },
+    {
+      "url": "/industries",
+      "width": 768,
+      "theme": "light",
+      "version": "4.14.1",
+      "paints": [
+        {
+          "paint": "first-paint",
+          "lang": "en",
+          "dir": "ltr"
+        },
+        {
+          "paint": "first-contentful-paint",
+          "lang": "en",
+          "dir": "ltr"
+        }
+      ],
+      "dark": false,
+      "passedRules": 27,
+      "manual": [
+        "color-contrast"
+      ],
+      "manualExamples": [
+        [
+          [
+            "#language-select"
+          ],
+          "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        ]
+      ],
+      "violations": []
+    },
+    {
+      "url": "/industries",
+      "width": 768,
+      "theme": "dark",
+      "version": "4.14.1",
+      "paints": [
+        {
+          "paint": "first-paint",
+          "lang": "en",
+          "dir": "ltr"
+        },
+        {
+          "paint": "first-contentful-paint",
+          "lang": "en",
+          "dir": "ltr"
+        }
+      ],
+      "dark": true,
+      "passedRules": 27,
+      "manual": [
+        "color-contrast"
+      ],
+      "manualExamples": [
+        [
+          [
+            "#language-select"
+          ],
+          "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        ]
+      ],
+      "violations": []
+    },
+    {
+      "url": "/industries",
+      "width": 1280,
+      "theme": "light",
+      "version": "4.14.1",
+      "paints": [
+        {
+          "paint": "first-paint",
+          "lang": "en",
+          "dir": "ltr"
+        },
+        {
+          "paint": "first-contentful-paint",
+          "lang": "en",
+          "dir": "ltr"
+        }
+      ],
+      "dark": false,
+      "passedRules": 27,
+      "manual": [
+        "color-contrast"
+      ],
+      "manualExamples": [
+        [
+          [
+            "#language-select"
+          ],
+          "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        ]
+      ],
+      "violations": [],
+      "focusOrder": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "controls": [
+        "A Marginovia mark",
+        "A What you can see",
+        "A Industries",
+        "A Pricing",
+        "A Sign in",
+        "SELECT English\nUrdu\nRoman Urdu\nSindhi (coming soon)\nPun",
+        "BUTTON Switch to dark mode",
+        "A View sample report",
+        "A View sample report",
+        "A Open freight preview",
+        "A Back to the Marginovia home page",
+        "A Marginovia mark",
+        "A How it works",
+        "A Industries",
+        "A Pricing",
+        "A Sample report",
+        "A Privacy Policy",
+        "A Terms of Service",
+        "A Request access"
+      ]
+    },
+    {
+      "url": "/industries",
+      "width": 1280,
+      "theme": "dark",
+      "version": "4.14.1",
+      "paints": [
+        {
+          "paint": "first-paint",
+          "lang": "en",
+          "dir": "ltr"
+        },
+        {
+          "paint": "first-contentful-paint",
+          "lang": "en",
+          "dir": "ltr"
+        }
+      ],
+      "dark": true,
+      "passedRules": 27,
+      "manual": [
+        "color-contrast"
+      ],
+      "manualExamples": [
+        [
+          [
+            "#language-select"
+          ],
+          "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        ]
+      ],
+      "violations": []
+    },
+    {
+      "url": "/privacy",
+      "width": 390,
+      "theme": "light",
+      "version": "4.14.1",
+      "paints": [
+        {
+          "paint": "first-paint",
+          "lang": "en",
+          "dir": "ltr"
+        },
+        {
+          "paint": "first-contentful-paint",
+          "lang": "en",
+          "dir": "ltr"
+        }
+      ],
+      "dark": false,
+      "passedRules": 27,
+      "manual": [
+        "color-contrast"
+      ],
+      "manualExamples": [
+        [
+          [
+            "#language-select"
+          ],
+          "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        ]
+      ],
+      "violations": []
+    },
+    {
+      "url": "/privacy",
+      "width": 390,
+      "theme": "dark",
+      "version": "4.14.1",
+      "paints": [
+        {
+          "paint": "first-paint",
+          "lang": "en",
+          "dir": "ltr"
+        },
+        {
+          "paint": "first-contentful-paint",
+          "lang": "en",
+          "dir": "ltr"
+        }
+      ],
+      "dark": true,
+      "passedRules": 27,
+      "manual": [
+        "color-contrast"
+      ],
+      "manualExamples": [
+        [
+          [
+            "#language-select"
+          ],
+          "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        ]
+      ],
+      "violations": []
+    },
+    {
+      "url": "/privacy",
+      "width": 768,
+      "theme": "light",
+      "version": "4.14.1",
+      "paints": [
+        {
+          "paint": "first-paint",
+          "lang": "en",
+          "dir": "ltr"
+        },
+        {
+          "paint": "first-contentful-paint",
+          "lang": "en",
+          "dir": "ltr"
+        }
+      ],
+      "dark": false,
+      "passedRules": 27,
+      "manual": [
+        "color-contrast"
+      ],
+      "manualExamples": [
+        [
+          [
+            "#language-select"
+          ],
+          "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        ]
+      ],
+      "violations": []
+    },
+    {
+      "url": "/privacy",
+      "width": 768,
+      "theme": "dark",
+      "version": "4.14.1",
+      "paints": [
+        {
+          "paint": "first-paint",
+          "lang": "en",
+          "dir": "ltr"
+        },
+        {
+          "paint": "first-contentful-paint",
+          "lang": "en",
+          "dir": "ltr"
+        }
+      ],
+      "dark": true,
+      "passedRules": 27,
+      "manual": [
+        "color-contrast"
+      ],
+      "manualExamples": [
+        [
+          [
+            "#language-select"
+          ],
+          "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        ]
+      ],
+      "violations": []
+    },
+    {
+      "url": "/privacy",
+      "width": 1280,
+      "theme": "light",
+      "version": "4.14.1",
+      "paints": [
+        {
+          "paint": "first-paint",
+          "lang": "en",
+          "dir": "ltr"
+        },
+        {
+          "paint": "first-contentful-paint",
+          "lang": "en",
+          "dir": "ltr"
+        }
+      ],
+      "dark": false,
+      "passedRules": 27,
+      "manual": [
+        "color-contrast"
+      ],
+      "manualExamples": [
+        [
+          [
+            "#language-select"
+          ],
+          "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        ]
+      ],
+      "violations": [],
+      "focusOrder": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "controls": [
+        "A Marginovia mark",
+        "A What you can see",
+        "A Industries",
+        "A Pricing",
+        "A Sign in",
+        "SELECT English\nUrdu\nRoman Urdu\nSindhi (coming soon)\nPun",
+        "BUTTON Switch to dark mode",
+        "A View sample report",
+        "A Back to home",
+        "A Scope of this prototype",
+        "A Information we collect",
+        "A Third-party request",
+        "A How information is used",
+        "A Sample data",
+        "A Retention and deletion",
+        "A Security",
+        "A Sharing",
+        "A Changes to this policy",
+        "A Questions",
+        "A Terms of Service",
+        "A Marginovia mark",
+        "A How it works",
+        "A Industries",
+        "A Pricing",
+        "A Sample report",
+        "A Privacy Policy",
+        "A Terms of Service",
+        "A Request access"
+      ]
+    },
+    {
+      "url": "/privacy",
+      "width": 1280,
+      "theme": "dark",
+      "version": "4.14.1",
+      "paints": [
+        {
+          "paint": "first-paint",
+          "lang": "en",
+          "dir": "ltr"
+        },
+        {
+          "paint": "first-contentful-paint",
+          "lang": "en",
+          "dir": "ltr"
+        }
+      ],
+      "dark": true,
+      "passedRules": 27,
+      "manual": [
+        "color-contrast"
+      ],
+      "manualExamples": [
+        [
+          [
+            "#language-select"
+          ],
+          "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        ]
+      ],
+      "violations": []
+    },
+    {
+      "url": "/terms",
+      "width": 390,
+      "theme": "light",
+      "version": "4.14.1",
+      "paints": [
+        {
+          "paint": "first-paint",
+          "lang": "en",
+          "dir": "ltr"
+        },
+        {
+          "paint": "first-contentful-paint",
+          "lang": "en",
+          "dir": "ltr"
+        }
+      ],
+      "dark": false,
+      "passedRules": 27,
+      "manual": [
+        "color-contrast"
+      ],
+      "manualExamples": [
+        [
+          [
+            "#language-select"
+          ],
+          "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        ]
+      ],
+      "violations": []
+    },
+    {
+      "url": "/terms",
+      "width": 390,
+      "theme": "dark",
+      "version": "4.14.1",
+      "paints": [
+        {
+          "paint": "first-paint",
+          "lang": "en",
+          "dir": "ltr"
+        },
+        {
+          "paint": "first-contentful-paint",
+          "lang": "en",
+          "dir": "ltr"
+        }
+      ],
+      "dark": true,
+      "passedRules": 27,
+      "manual": [
+        "color-contrast"
+      ],
+      "manualExamples": [
+        [
+          [
+            "#language-select"
+          ],
+          "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        ]
+      ],
+      "violations": []
+    },
+    {
+      "url": "/terms",
+      "width": 768,
+      "theme": "light",
+      "version": "4.14.1",
+      "paints": [
+        {
+          "paint": "first-paint",
+          "lang": "en",
+          "dir": "ltr"
+        },
+        {
+          "paint": "first-contentful-paint",
+          "lang": "en",
+          "dir": "ltr"
+        }
+      ],
+      "dark": false,
+      "passedRules": 27,
+      "manual": [
+        "color-contrast"
+      ],
+      "manualExamples": [
+        [
+          [
+            "#language-select"
+          ],
+          "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        ]
+      ],
+      "violations": []
+    },
+    {
+      "url": "/terms",
+      "width": 768,
+      "theme": "dark",
+      "version": "4.14.1",
+      "paints": [
+        {
+          "paint": "first-paint",
+          "lang": "en",
+          "dir": "ltr"
+        },
+        {
+          "paint": "first-contentful-paint",
+          "lang": "en",
+          "dir": "ltr"
+        }
+      ],
+      "dark": true,
+      "passedRules": 27,
+      "manual": [
+        "color-contrast"
+      ],
+      "manualExamples": [
+        [
+          [
+            "#language-select"
+          ],
+          "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        ]
+      ],
+      "violations": []
+    },
+    {
+      "url": "/terms",
+      "width": 1280,
+      "theme": "light",
+      "version": "4.14.1",
+      "paints": [
+        {
+          "paint": "first-paint",
+          "lang": "en",
+          "dir": "ltr"
+        },
+        {
+          "paint": "first-contentful-paint",
+          "lang": "en",
+          "dir": "ltr"
+        }
+      ],
+      "dark": false,
+      "passedRules": 27,
+      "manual": [
+        "color-contrast"
+      ],
+      "manualExamples": [
+        [
+          [
+            "#language-select"
+          ],
+          "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        ]
+      ],
+      "violations": [],
+      "focusOrder": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "controls": [
+        "A Marginovia mark",
+        "A What you can see",
+        "A Industries",
+        "A Pricing",
+        "A Sign in",
+        "SELECT English\nUrdu\nRoman Urdu\nSindhi (coming soon)\nPun",
+        "BUTTON Switch to dark mode",
+        "A View sample report",
+        "A Back to home",
+        "A The prototype",
+        "A Demo request form",
+        "A Sample findings are illustrative",
+        "A No financial or legal advice",
+        "A Pricing",
+        "A Acceptable use",
+        "A Content and intellectual property",
+        "A Availability and changes",
+        "A Limitation of liability",
+        "A Governing law",
+        "A Questions",
+        "A Privacy Policy",
+        "A Marginovia mark",
+        "A How it works",
+        "A Industries",
+        "A Pricing",
+        "A Sample report",
+        "A Privacy Policy",
+        "A Terms of Service",
+        "A Request access"
+      ]
+    },
+    {
+      "url": "/terms",
+      "width": 1280,
+      "theme": "dark",
+      "version": "4.14.1",
+      "paints": [
+        {
+          "paint": "first-paint",
+          "lang": "en",
+          "dir": "ltr"
+        },
+        {
+          "paint": "first-contentful-paint",
+          "lang": "en",
+          "dir": "ltr"
+        }
+      ],
+      "dark": true,
+      "passedRules": 27,
+      "manual": [
+        "color-contrast"
+      ],
+      "manualExamples": [
+        [
+          [
+            "#language-select"
+          ],
+          "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        ]
+      ],
+      "violations": []
+    },
+    {
+      "url": "/demo",
+      "width": 390,
+      "theme": "light",
+      "version": "4.14.1",
+      "paints": [
+        {
+          "paint": "first-paint",
+          "lang": "en",
+          "dir": "ltr"
+        },
+        {
+          "paint": "first-contentful-paint",
+          "lang": "en",
+          "dir": "ltr"
+        }
+      ],
+      "dark": false,
+      "passedRules": 36,
+      "manual": [
+        "color-contrast"
+      ],
+      "manualExamples": [
+        [
+          [
+            "#language-select"
+          ],
+          "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        ]
+      ],
+      "violations": []
+    },
+    {
+      "url": "/demo",
+      "width": 390,
+      "theme": "dark",
+      "version": "4.14.1",
+      "paints": [
+        {
+          "paint": "first-paint",
+          "lang": "en",
+          "dir": "ltr"
+        },
+        {
+          "paint": "first-contentful-paint",
+          "lang": "en",
+          "dir": "ltr"
+        }
+      ],
+      "dark": true,
+      "passedRules": 36,
+      "manual": [
+        "color-contrast"
+      ],
+      "manualExamples": [
+        [
+          [
+            "#language-select"
+          ],
+          "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        ]
+      ],
+      "violations": []
+    },
+    {
+      "url": "/demo",
+      "width": 768,
+      "theme": "light",
+      "version": "4.14.1",
+      "paints": [
+        {
+          "paint": "first-paint",
+          "lang": "en",
+          "dir": "ltr"
+        },
+        {
+          "paint": "first-contentful-paint",
+          "lang": "en",
+          "dir": "ltr"
+        }
+      ],
+      "dark": false,
+      "passedRules": 36,
+      "manual": [
+        "color-contrast"
+      ],
+      "manualExamples": [
+        [
+          [
+            "#language-select"
+          ],
+          "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        ]
+      ],
+      "violations": []
+    },
+    {
+      "url": "/demo",
+      "width": 768,
+      "theme": "dark",
+      "version": "4.14.1",
+      "paints": [
+        {
+          "paint": "first-paint",
+          "lang": "en",
+          "dir": "ltr"
+        },
+        {
+          "paint": "first-contentful-paint",
+          "lang": "en",
+          "dir": "ltr"
+        }
+      ],
+      "dark": true,
+      "passedRules": 36,
+      "manual": [
+        "color-contrast"
+      ],
+      "manualExamples": [
+        [
+          [
+            "#language-select"
+          ],
+          "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        ]
+      ],
+      "violations": []
+    },
+    {
+      "url": "/demo",
+      "width": 1280,
+      "theme": "light",
+      "version": "4.14.1",
+      "paints": [
+        {
+          "paint": "first-paint",
+          "lang": "en",
+          "dir": "ltr"
+        },
+        {
+          "paint": "first-contentful-paint",
+          "lang": "en",
+          "dir": "ltr"
+        }
+      ],
+      "dark": false,
+      "passedRules": 36,
+      "manual": [
+        "color-contrast"
+      ],
+      "manualExamples": [
+        [
+          [
+            "#language-select"
+          ],
+          "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        ]
+      ],
+      "violations": [],
+      "focusOrder": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "controls": [
+        "A Marginovia mark",
+        "A What you can see",
+        "A Industries",
+        "A Pricing",
+        "A Sign in",
+        "SELECT English\nUrdu\nRoman Urdu\nSindhi (coming soon)\nPun",
+        "BUTTON Switch to dark mode",
+        "A View sample report",
+        "DIV Courier comparison table",
+        "INPUT ",
+        "SELECT All statuses\nOverdue\nNeeds review\nProvisional",
+        "DIV Exception findings table",
+        "SUMMARY Details\nfor Settlement delay",
+        "SUMMARY Details\nfor Unexpected return fee",
+        "SUMMARY Details\nfor Unsupported weight surcharge",
+        "SUMMARY Details\nfor Payout variance",
+        "A Return to the homepage",
+        "A Marginovia mark",
+        "A How it works",
+        "A Industries",
+        "A Pricing",
+        "A Sample report",
+        "A Privacy Policy",
+        "A Terms of Service",
+        "A Request access"
+      ]
+    },
+    {
+      "url": "/demo",
+      "width": 1280,
+      "theme": "dark",
+      "version": "4.14.1",
+      "paints": [
+        {
+          "paint": "first-paint",
+          "lang": "en",
+          "dir": "ltr"
+        },
+        {
+          "paint": "first-contentful-paint",
+          "lang": "en",
+          "dir": "ltr"
+        }
+      ],
+      "dark": true,
+      "passedRules": 36,
+      "manual": [
+        "color-contrast"
+      ],
+      "manualExamples": [
+        [
+          [
+            "#language-select"
+          ],
+          "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        ]
+      ],
+      "violations": []
+    },
+    {
+      "url": "/ur",
+      "width": 390,
+      "theme": "light",
+      "version": "4.14.1",
+      "paints": [
+        {
+          "paint": "first-paint",
+          "lang": "ur-PK",
+          "dir": "rtl"
+        },
+        {
+          "paint": "first-contentful-paint",
+          "lang": "ur-PK",
+          "dir": "rtl"
+        }
+      ],
+      "dark": false,
+      "passedRules": 35,
+      "manual": [
+        "color-contrast"
+      ],
+      "manualExamples": [
+        [
+          [
+            "#language-select"
+          ],
+          "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        ]
+      ],
+      "violations": []
+    },
+    {
+      "url": "/ur",
+      "width": 390,
+      "theme": "dark",
+      "version": "4.14.1",
+      "paints": [
+        {
+          "paint": "first-paint",
+          "lang": "ur-PK",
+          "dir": "rtl"
+        },
+        {
+          "paint": "first-contentful-paint",
+          "lang": "ur-PK",
+          "dir": "rtl"
+        }
+      ],
+      "dark": true,
+      "passedRules": 35,
+      "manual": [
+        "color-contrast"
+      ],
+      "manualExamples": [
+        [
+          [
+            "#language-select"
+          ],
+          "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        ]
+      ],
+      "violations": []
+    },
+    {
+      "url": "/ur",
+      "width": 768,
+      "theme": "light",
+      "version": "4.14.1",
+      "paints": [
+        {
+          "paint": "first-paint",
+          "lang": "ur-PK",
+          "dir": "rtl"
+        },
+        {
+          "paint": "first-contentful-paint",
+          "lang": "ur-PK",
+          "dir": "rtl"
+        }
+      ],
+      "dark": false,
+      "passedRules": 35,
+      "manual": [
+        "color-contrast"
+      ],
+      "manualExamples": [
+        [
+          [
+            "#language-select"
+          ],
+          "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        ]
+      ],
+      "violations": []
+    },
+    {
+      "url": "/ur",
+      "width": 768,
+      "theme": "dark",
+      "version": "4.14.1",
+      "paints": [
+        {
+          "paint": "first-paint",
+          "lang": "ur-PK",
+          "dir": "rtl"
+        },
+        {
+          "paint": "first-contentful-paint",
+          "lang": "ur-PK",
+          "dir": "rtl"
+        }
+      ],
+      "dark": true,
+      "passedRules": 35,
+      "manual": [
+        "color-contrast"
+      ],
+      "manualExamples": [
+        [
+          [
+            "#language-select"
+          ],
+          "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        ]
+      ],
+      "violations": []
+    },
+    {
+      "url": "/ur",
+      "width": 1280,
+      "theme": "light",
+      "version": "4.14.1",
+      "paints": [
+        {
+          "paint": "first-paint",
+          "lang": "ur-PK",
+          "dir": "rtl"
+        },
+        {
+          "paint": "first-contentful-paint",
+          "lang": "ur-PK",
+          "dir": "rtl"
+        }
+      ],
+      "dark": false,
+      "passedRules": 35,
+      "manual": [
+        "color-contrast"
+      ],
+      "manualExamples": [
+        [
+          [
+            "#language-select"
+          ],
+          "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        ]
+      ],
+      "violations": [],
+      "focusOrder": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "controls": [
+        "A Marginovia کا نشان",
+        "A آپ کیا دیکھ سکتے ہیں",
+        "A کاروبار کی قسمیں",
+        "A قیمتیں",
+        "A لاگ ان کریں",
+        "SELECT English\nUrdu\nRoman Urdu\nSindhi (جلد آ رہی ہے)\nPu",
+        "BUTTON ڈارک موڈ آن کریں",
+        "A نمونہ رپورٹ دیکھیں",
+        "A نمونہ رپورٹ دیکھیں",
+        "A رسائی کی درخواست دیں",
+        "A آن لائن کاروبار کی تفصیل دیکھیں",
+        "A فریٹ کی تفصیل دیکھیں",
+        "A نمونے کی پوری رپورٹ کھولیں",
+        "A مفت چنیں",
+        "A گروتھ چنیں",
+        "A بزنس چنیں",
+        "BUTTON Marginovia کن کاروباروں کے لیے ہے؟",
+        "BUTTON کون سی فائلیں چاہیے؟",
+        "BUTTON انٹری پر نشان کا کیا مطلب ہے؟",
+        "BUTTON رسائی کیسے ملے گی؟",
+        "A نمونہ رپورٹ",
+        "A Marginovia کا نشان",
+        "A کیسے کام کرتا ہے",
+        "A کاروبار کی قسمیں",
+        "A قیمتیں",
+        "A نمونہ رپورٹ",
+        "A رازداری کی پالیسی",
+        "A سروس کی شرائط",
+        "A رسائی کی درخواست دیں"
+      ]
+    },
+    {
+      "url": "/ur",
+      "width": 1280,
+      "theme": "dark",
+      "version": "4.14.1",
+      "paints": [
+        {
+          "paint": "first-paint",
+          "lang": "ur-PK",
+          "dir": "rtl"
+        },
+        {
+          "paint": "first-contentful-paint",
+          "lang": "ur-PK",
+          "dir": "rtl"
+        }
+      ],
+      "dark": true,
+      "passedRules": 35,
+      "manual": [
+        "color-contrast"
+      ],
+      "manualExamples": [
+        [
+          [
+            "#language-select"
+          ],
+          "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        ]
+      ],
+      "violations": []
+    },
+    {
+      "url": "/ur/industries",
+      "width": 390,
+      "theme": "light",
+      "version": "4.14.1",
+      "paints": [
+        {
+          "paint": "first-paint",
+          "lang": "ur-PK",
+          "dir": "rtl"
+        },
+        {
+          "paint": "first-contentful-paint",
+          "lang": "ur-PK",
+          "dir": "rtl"
+        }
+      ],
+      "dark": false,
+      "passedRules": 27,
+      "manual": [
+        "color-contrast"
+      ],
+      "manualExamples": [
+        [
+          [
+            "#language-select"
+          ],
+          "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        ]
+      ],
+      "violations": []
+    },
+    {
+      "url": "/ur/industries",
+      "width": 390,
+      "theme": "dark",
+      "version": "4.14.1",
+      "paints": [
+        {
+          "paint": "first-paint",
+          "lang": "ur-PK",
+          "dir": "rtl"
+        },
+        {
+          "paint": "first-contentful-paint",
+          "lang": "ur-PK",
+          "dir": "rtl"
+        }
+      ],
+      "dark": true,
+      "passedRules": 27,
+      "manual": [
+        "color-contrast"
+      ],
+      "manualExamples": [
+        [
+          [
+            "#language-select"
+          ],
+          "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        ]
+      ],
+      "violations": []
+    },
+    {
+      "url": "/ur/industries",
+      "width": 768,
+      "theme": "light",
+      "version": "4.14.1",
+      "paints": [
+        {
+          "paint": "first-paint",
+          "lang": "ur-PK",
+          "dir": "rtl"
+        },
+        {
+          "paint": "first-contentful-paint",
+          "lang": "ur-PK",
+          "dir": "rtl"
+        }
+      ],
+      "dark": false,
+      "passedRules": 27,
+      "manual": [
+        "color-contrast"
+      ],
+      "manualExamples": [
+        [
+          [
+            "#language-select"
+          ],
+          "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        ]
+      ],
+      "violations": []
+    },
+    {
+      "url": "/ur/industries",
+      "width": 768,
+      "theme": "dark",
+      "version": "4.14.1",
+      "paints": [
+        {
+          "paint": "first-paint",
+          "lang": "ur-PK",
+          "dir": "rtl"
+        },
+        {
+          "paint": "first-contentful-paint",
+          "lang": "ur-PK",
+          "dir": "rtl"
+        }
+      ],
+      "dark": true,
+      "passedRules": 27,
+      "manual": [
+        "color-contrast"
+      ],
+      "manualExamples": [
+        [
+          [
+            "#language-select"
+          ],
+          "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        ]
+      ],
+      "violations": []
+    },
+    {
+      "url": "/ur/industries",
+      "width": 1280,
+      "theme": "light",
+      "version": "4.14.1",
+      "paints": [
+        {
+          "paint": "first-paint",
+          "lang": "ur-PK",
+          "dir": "rtl"
+        },
+        {
+          "paint": "first-contentful-paint",
+          "lang": "ur-PK",
+          "dir": "rtl"
+        }
+      ],
+      "dark": false,
+      "passedRules": 27,
+      "manual": [
+        "color-contrast"
+      ],
+      "manualExamples": [
+        [
+          [
+            "#language-select"
+          ],
+          "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        ]
+      ],
+      "violations": [],
+      "focusOrder": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "controls": [
+        "A Marginovia کا نشان",
+        "A آپ کیا دیکھ سکتے ہیں",
+        "A کاروبار کی قسمیں",
+        "A قیمتیں",
+        "A لاگ ان کریں",
+        "SELECT English\nUrdu\nRoman Urdu\nSindhi (جلد آ رہی ہے)\nPu",
+        "BUTTON ڈارک موڈ آن کریں",
+        "A نمونہ رپورٹ دیکھیں",
+        "A نمونہ رپورٹ دیکھیں",
+        "A فریٹ کی جھلک کھولیں",
+        "A Marginovia کے پہلے صفحے پر واپس",
+        "A Marginovia کا نشان",
+        "A کیسے کام کرتا ہے",
+        "A کاروبار کی قسمیں",
+        "A قیمتیں",
+        "A نمونہ رپورٹ",
+        "A رازداری کی پالیسی",
+        "A سروس کی شرائط",
+        "A رسائی کی درخواست دیں"
+      ]
+    },
+    {
+      "url": "/ur/industries",
+      "width": 1280,
+      "theme": "dark",
+      "version": "4.14.1",
+      "paints": [
+        {
+          "paint": "first-paint",
+          "lang": "ur-PK",
+          "dir": "rtl"
+        },
+        {
+          "paint": "first-contentful-paint",
+          "lang": "ur-PK",
+          "dir": "rtl"
+        }
+      ],
+      "dark": true,
+      "passedRules": 27,
+      "manual": [
+        "color-contrast"
+      ],
+      "manualExamples": [
+        [
+          [
+            "#language-select"
+          ],
+          "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        ]
+      ],
+      "violations": []
+    },
+    {
+      "url": "/ur/privacy",
+      "width": 390,
+      "theme": "light",
+      "version": "4.14.1",
+      "paints": [
+        {
+          "paint": "first-paint",
+          "lang": "ur-PK",
+          "dir": "rtl"
+        },
+        {
+          "paint": "first-contentful-paint",
+          "lang": "ur-PK",
+          "dir": "rtl"
+        }
+      ],
+      "dark": false,
+      "passedRules": 28,
+      "manual": [
+        "color-contrast"
+      ],
+      "manualExamples": [
+        [
+          [
+            "#language-select"
+          ],
+          "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        ]
+      ],
+      "violations": []
+    },
+    {
+      "url": "/ur/privacy",
+      "width": 390,
+      "theme": "dark",
+      "version": "4.14.1",
+      "paints": [
+        {
+          "paint": "first-paint",
+          "lang": "ur-PK",
+          "dir": "rtl"
+        },
+        {
+          "paint": "first-contentful-paint",
+          "lang": "ur-PK",
+          "dir": "rtl"
+        }
+      ],
+      "dark": true,
+      "passedRules": 28,
+      "manual": [
+        "color-contrast"
+      ],
+      "manualExamples": [
+        [
+          [
+            "#language-select"
+          ],
+          "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        ]
+      ],
+      "violations": []
+    },
+    {
+      "url": "/ur/privacy",
+      "width": 768,
+      "theme": "light",
+      "version": "4.14.1",
+      "paints": [
+        {
+          "paint": "first-paint",
+          "lang": "ur-PK",
+          "dir": "rtl"
+        },
+        {
+          "paint": "first-contentful-paint",
+          "lang": "ur-PK",
+          "dir": "rtl"
+        }
+      ],
+      "dark": false,
+      "passedRules": 28,
+      "manual": [
+        "color-contrast"
+      ],
+      "manualExamples": [
+        [
+          [
+            "#language-select"
+          ],
+          "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        ]
+      ],
+      "violations": []
+    },
+    {
+      "url": "/ur/privacy",
+      "width": 768,
+      "theme": "dark",
+      "version": "4.14.1",
+      "paints": [
+        {
+          "paint": "first-paint",
+          "lang": "ur-PK",
+          "dir": "rtl"
+        },
+        {
+          "paint": "first-contentful-paint",
+          "lang": "ur-PK",
+          "dir": "rtl"
+        }
+      ],
+      "dark": true,
+      "passedRules": 28,
+      "manual": [
+        "color-contrast"
+      ],
+      "manualExamples": [
+        [
+          [
+            "#language-select"
+          ],
+          "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        ]
+      ],
+      "violations": []
+    },
+    {
+      "url": "/ur/privacy",
+      "width": 1280,
+      "theme": "light",
+      "version": "4.14.1",
+      "paints": [
+        {
+          "paint": "first-paint",
+          "lang": "ur-PK",
+          "dir": "rtl"
+        },
+        {
+          "paint": "first-contentful-paint",
+          "lang": "ur-PK",
+          "dir": "rtl"
+        }
+      ],
+      "dark": false,
+      "passedRules": 28,
+      "manual": [
+        "color-contrast"
+      ],
+      "manualExamples": [
+        [
+          [
+            "#language-select"
+          ],
+          "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        ]
+      ],
+      "violations": [],
+      "focusOrder": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "controls": [
+        "A Marginovia کا نشان",
+        "A آپ کیا دیکھ سکتے ہیں",
+        "A کاروبار کی قسمیں",
+        "A قیمتیں",
+        "A لاگ ان کریں",
+        "SELECT English\nUrdu\nRoman Urdu\nSindhi (جلد آ رہی ہے)\nPu",
+        "BUTTON ڈارک موڈ آن کریں",
+        "A نمونہ رپورٹ دیکھیں",
+        "A پہلے صفحے پر واپس",
+        "A اس نمونے کی حد",
+        "A ہم کیا معلومات لیتے ہیں",
+        "A دوسری سروس کو درخواست",
+        "A معلومات کا استعمال",
+        "A نمونے کا ڈیٹا",
+        "A ڈیٹا رکھنا اور مٹانا",
+        "A حفاظت",
+        "A معلومات دینا",
+        "A پالیسی میں تبدیلی",
+        "A سوال",
+        "A سروس کی شرائط",
+        "A Marginovia کا نشان",
+        "A کیسے کام کرتا ہے",
+        "A کاروبار کی قسمیں",
+        "A قیمتیں",
+        "A نمونہ رپورٹ",
+        "A رازداری کی پالیسی",
+        "A سروس کی شرائط",
+        "A رسائی کی درخواست دیں"
+      ]
+    },
+    {
+      "url": "/ur/privacy",
+      "width": 1280,
+      "theme": "dark",
+      "version": "4.14.1",
+      "paints": [
+        {
+          "paint": "first-paint",
+          "lang": "ur-PK",
+          "dir": "rtl"
+        },
+        {
+          "paint": "first-contentful-paint",
+          "lang": "ur-PK",
+          "dir": "rtl"
+        }
+      ],
+      "dark": true,
+      "passedRules": 28,
+      "manual": [
+        "color-contrast"
+      ],
+      "manualExamples": [
+        [
+          [
+            "#language-select"
+          ],
+          "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        ]
+      ],
+      "violations": []
+    },
+    {
+      "url": "/ur/terms",
+      "width": 390,
+      "theme": "light",
+      "version": "4.14.1",
+      "paints": [
+        {
+          "paint": "first-paint",
+          "lang": "ur-PK",
+          "dir": "rtl"
+        },
+        {
+          "paint": "first-contentful-paint",
+          "lang": "ur-PK",
+          "dir": "rtl"
+        }
+      ],
+      "dark": false,
+      "passedRules": 27,
+      "manual": [
+        "color-contrast"
+      ],
+      "manualExamples": [
+        [
+          [
+            "#language-select"
+          ],
+          "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        ]
+      ],
+      "violations": []
+    },
+    {
+      "url": "/ur/terms",
+      "width": 390,
+      "theme": "dark",
+      "version": "4.14.1",
+      "paints": [
+        {
+          "paint": "first-paint",
+          "lang": "ur-PK",
+          "dir": "rtl"
+        },
+        {
+          "paint": "first-contentful-paint",
+          "lang": "ur-PK",
+          "dir": "rtl"
+        }
+      ],
+      "dark": true,
+      "passedRules": 27,
+      "manual": [
+        "color-contrast"
+      ],
+      "manualExamples": [
+        [
+          [
+            "#language-select"
+          ],
+          "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        ]
+      ],
+      "violations": []
+    },
+    {
+      "url": "/ur/terms",
+      "width": 768,
+      "theme": "light",
+      "version": "4.14.1",
+      "paints": [
+        {
+          "paint": "first-paint",
+          "lang": "ur-PK",
+          "dir": "rtl"
+        },
+        {
+          "paint": "first-contentful-paint",
+          "lang": "ur-PK",
+          "dir": "rtl"
+        }
+      ],
+      "dark": false,
+      "passedRules": 27,
+      "manual": [
+        "color-contrast"
+      ],
+      "manualExamples": [
+        [
+          [
+            "#language-select"
+          ],
+          "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        ]
+      ],
+      "violations": []
+    },
+    {
+      "url": "/ur/terms",
+      "width": 768,
+      "theme": "dark",
+      "version": "4.14.1",
+      "paints": [
+        {
+          "paint": "first-paint",
+          "lang": "ur-PK",
+          "dir": "rtl"
+        },
+        {
+          "paint": "first-contentful-paint",
+          "lang": "ur-PK",
+          "dir": "rtl"
+        }
+      ],
+      "dark": true,
+      "passedRules": 27,
+      "manual": [
+        "color-contrast"
+      ],
+      "manualExamples": [
+        [
+          [
+            "#language-select"
+          ],
+          "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        ]
+      ],
+      "violations": []
+    },
+    {
+      "url": "/ur/terms",
+      "width": 1280,
+      "theme": "light",
+      "version": "4.14.1",
+      "paints": [
+        {
+          "paint": "first-paint",
+          "lang": "ur-PK",
+          "dir": "rtl"
+        },
+        {
+          "paint": "first-contentful-paint",
+          "lang": "ur-PK",
+          "dir": "rtl"
+        }
+      ],
+      "dark": false,
+      "passedRules": 27,
+      "manual": [
+        "color-contrast"
+      ],
+      "manualExamples": [
+        [
+          [
+            "#language-select"
+          ],
+          "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        ]
+      ],
+      "violations": [],
+      "focusOrder": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "controls": [
+        "A Marginovia کا نشان",
+        "A آپ کیا دیکھ سکتے ہیں",
+        "A کاروبار کی قسمیں",
+        "A قیمتیں",
+        "A لاگ ان کریں",
+        "SELECT English\nUrdu\nRoman Urdu\nSindhi (جلد آ رہی ہے)\nPu",
+        "BUTTON ڈارک موڈ آن کریں",
+        "A نمونہ رپورٹ دیکھیں",
+        "A پہلے صفحے پر واپس",
+        "A نمونہ",
+        "A ڈیمو کی درخواست کا فارم",
+        "A نمونے کے نتائج صرف مثال ہیں",
+        "A مالی یا قانونی مشورہ نہیں",
+        "A قیمتیں",
+        "A جائز استعمال",
+        "A مواد اور اس کے حقوق",
+        "A دستیابی اور تبدیلی",
+        "A ذمہ داری کی حد",
+        "A لاگو قانون",
+        "A سوال",
+        "A رازداری کی پالیسی",
+        "A Marginovia کا نشان",
+        "A کیسے کام کرتا ہے",
+        "A کاروبار کی قسمیں",
+        "A قیمتیں",
+        "A نمونہ رپورٹ",
+        "A رازداری کی پالیسی",
+        "A سروس کی شرائط",
+        "A رسائی کی درخواست دیں"
+      ]
+    },
+    {
+      "url": "/ur/terms",
+      "width": 1280,
+      "theme": "dark",
+      "version": "4.14.1",
+      "paints": [
+        {
+          "paint": "first-paint",
+          "lang": "ur-PK",
+          "dir": "rtl"
+        },
+        {
+          "paint": "first-contentful-paint",
+          "lang": "ur-PK",
+          "dir": "rtl"
+        }
+      ],
+      "dark": true,
+      "passedRules": 27,
+      "manual": [
+        "color-contrast"
+      ],
+      "manualExamples": [
+        [
+          [
+            "#language-select"
+          ],
+          "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        ]
+      ],
+      "violations": []
+    },
+    {
+      "url": "/urr",
+      "width": 390,
+      "theme": "light",
+      "version": "4.14.1",
+      "paints": [
+        {
+          "paint": "first-paint",
+          "lang": "ur-Latn-PK",
+          "dir": "ltr"
+        },
+        {
+          "paint": "first-contentful-paint",
+          "lang": "ur-Latn-PK",
+          "dir": "ltr"
+        }
+      ],
+      "dark": false,
+      "passedRules": 35,
+      "manual": [
+        "color-contrast"
+      ],
+      "manualExamples": [
+        [
+          [
+            "#language-select"
+          ],
+          "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        ]
+      ],
+      "violations": []
+    },
+    {
+      "url": "/urr",
+      "width": 390,
+      "theme": "dark",
+      "version": "4.14.1",
+      "paints": [
+        {
+          "paint": "first-paint",
+          "lang": "ur-Latn-PK",
+          "dir": "ltr"
+        },
+        {
+          "paint": "first-contentful-paint",
+          "lang": "ur-Latn-PK",
+          "dir": "ltr"
+        }
+      ],
+      "dark": true,
+      "passedRules": 35,
+      "manual": [
+        "color-contrast"
+      ],
+      "manualExamples": [
+        [
+          [
+            "#language-select"
+          ],
+          "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        ]
+      ],
+      "violations": []
+    },
+    {
+      "url": "/urr",
+      "width": 768,
+      "theme": "light",
+      "version": "4.14.1",
+      "paints": [
+        {
+          "paint": "first-paint",
+          "lang": "ur-Latn-PK",
+          "dir": "ltr"
+        },
+        {
+          "paint": "first-contentful-paint",
+          "lang": "ur-Latn-PK",
+          "dir": "ltr"
+        }
+      ],
+      "dark": false,
+      "passedRules": 35,
+      "manual": [
+        "color-contrast"
+      ],
+      "manualExamples": [
+        [
+          [
+            "#language-select"
+          ],
+          "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        ]
+      ],
+      "violations": []
+    },
+    {
+      "url": "/urr",
+      "width": 768,
+      "theme": "dark",
+      "version": "4.14.1",
+      "paints": [
+        {
+          "paint": "first-paint",
+          "lang": "ur-Latn-PK",
+          "dir": "ltr"
+        },
+        {
+          "paint": "first-contentful-paint",
+          "lang": "ur-Latn-PK",
+          "dir": "ltr"
+        }
+      ],
+      "dark": true,
+      "passedRules": 35,
+      "manual": [
+        "color-contrast"
+      ],
+      "manualExamples": [
+        [
+          [
+            "#language-select"
+          ],
+          "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        ]
+      ],
+      "violations": []
+    },
+    {
+      "url": "/urr",
+      "width": 1280,
+      "theme": "light",
+      "version": "4.14.1",
+      "paints": [
+        {
+          "paint": "first-paint",
+          "lang": "ur-Latn-PK",
+          "dir": "ltr"
+        },
+        {
+          "paint": "first-contentful-paint",
+          "lang": "ur-Latn-PK",
+          "dir": "ltr"
+        }
+      ],
+      "dark": false,
+      "passedRules": 35,
+      "manual": [
+        "color-contrast"
+      ],
+      "manualExamples": [
+        [
+          [
+            "#language-select"
+          ],
+          "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        ]
+      ],
+      "violations": [],
+      "focusOrder": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "controls": [
+        "A Marginovia ka nishan",
+        "A Aap kya dekh sakte hain",
+        "A Karobar ki qismein",
+        "A Qeematein",
+        "A Login karein",
+        "SELECT English\nUrdu\nRoman Urdu\nSindhi (jald aa rahi hai",
+        "BUTTON Dark mode on karein",
+        "A Sample report dekhein",
+        "A Sample report dekhein",
+        "A Rasai ki darkhwast dein",
+        "A Online karobar ki tafseel dekhein",
+        "A Freight ki tafseel dekhein",
+        "A Namoonay ki poori report kholein",
+        "A Muft chunein",
+        "A Growth chunein",
+        "A Business chunein",
+        "BUTTON Marginovia kin karobaron ke liye hai?",
+        "BUTTON Kaun si files chahiye?",
+        "BUTTON Entry par nishan ka kya matlab hai?",
+        "BUTTON Rasai kaise milay gi?",
+        "A sample report",
+        "A Marginovia ka nishan",
+        "A Kaise kaam karta hai",
+        "A Karobar ki qismein",
+        "A Qeematein",
+        "A Sample report",
+        "A Raazdari ki policy",
+        "A Service ki sharaait",
+        "A Rasai ki darkhwast dein"
+      ]
+    },
+    {
+      "url": "/urr",
+      "width": 1280,
+      "theme": "dark",
+      "version": "4.14.1",
+      "paints": [
+        {
+          "paint": "first-paint",
+          "lang": "ur-Latn-PK",
+          "dir": "ltr"
+        },
+        {
+          "paint": "first-contentful-paint",
+          "lang": "ur-Latn-PK",
+          "dir": "ltr"
+        }
+      ],
+      "dark": true,
+      "passedRules": 35,
+      "manual": [
+        "color-contrast"
+      ],
+      "manualExamples": [
+        [
+          [
+            "#language-select"
+          ],
+          "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        ]
+      ],
+      "violations": []
+    },
+    {
+      "url": "/urr/industries",
+      "width": 390,
+      "theme": "light",
+      "version": "4.14.1",
+      "paints": [
+        {
+          "paint": "first-paint",
+          "lang": "ur-Latn-PK",
+          "dir": "ltr"
+        },
+        {
+          "paint": "first-contentful-paint",
+          "lang": "ur-Latn-PK",
+          "dir": "ltr"
+        }
+      ],
+      "dark": false,
+      "passedRules": 27,
+      "manual": [
+        "color-contrast"
+      ],
+      "manualExamples": [
+        [
+          [
+            "#language-select"
+          ],
+          "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        ]
+      ],
+      "violations": []
+    },
+    {
+      "url": "/urr/industries",
+      "width": 390,
+      "theme": "dark",
+      "version": "4.14.1",
+      "paints": [
+        {
+          "paint": "first-paint",
+          "lang": "ur-Latn-PK",
+          "dir": "ltr"
+        },
+        {
+          "paint": "first-contentful-paint",
+          "lang": "ur-Latn-PK",
+          "dir": "ltr"
+        }
+      ],
+      "dark": true,
+      "passedRules": 27,
+      "manual": [
+        "color-contrast"
+      ],
+      "manualExamples": [
+        [
+          [
+            "#language-select"
+          ],
+          "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        ]
+      ],
+      "violations": []
+    },
+    {
+      "url": "/urr/industries",
+      "width": 768,
+      "theme": "light",
+      "version": "4.14.1",
+      "paints": [
+        {
+          "paint": "first-paint",
+          "lang": "ur-Latn-PK",
+          "dir": "ltr"
+        },
+        {
+          "paint": "first-contentful-paint",
+          "lang": "ur-Latn-PK",
+          "dir": "ltr"
+        }
+      ],
+      "dark": false,
+      "passedRules": 27,
+      "manual": [
+        "color-contrast"
+      ],
+      "manualExamples": [
+        [
+          [
+            "#language-select"
+          ],
+          "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        ]
+      ],
+      "violations": []
+    },
+    {
+      "url": "/urr/industries",
+      "width": 768,
+      "theme": "dark",
+      "version": "4.14.1",
+      "paints": [
+        {
+          "paint": "first-paint",
+          "lang": "ur-Latn-PK",
+          "dir": "ltr"
+        },
+        {
+          "paint": "first-contentful-paint",
+          "lang": "ur-Latn-PK",
+          "dir": "ltr"
+        }
+      ],
+      "dark": true,
+      "passedRules": 27,
+      "manual": [
+        "color-contrast"
+      ],
+      "manualExamples": [
+        [
+          [
+            "#language-select"
+          ],
+          "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        ]
+      ],
+      "violations": []
+    },
+    {
+      "url": "/urr/industries",
+      "width": 1280,
+      "theme": "light",
+      "version": "4.14.1",
+      "paints": [
+        {
+          "paint": "first-paint",
+          "lang": "ur-Latn-PK",
+          "dir": "ltr"
+        },
+        {
+          "paint": "first-contentful-paint",
+          "lang": "ur-Latn-PK",
+          "dir": "ltr"
+        }
+      ],
+      "dark": false,
+      "passedRules": 27,
+      "manual": [
+        "color-contrast"
+      ],
+      "manualExamples": [
+        [
+          [
+            "#language-select"
+          ],
+          "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        ]
+      ],
+      "violations": [],
+      "focusOrder": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "controls": [
+        "A Marginovia ka nishan",
+        "A Aap kya dekh sakte hain",
+        "A Karobar ki qismein",
+        "A Qeematein",
+        "A Login karein",
+        "SELECT English\nUrdu\nRoman Urdu\nSindhi (jald aa rahi hai",
+        "BUTTON Dark mode on karein",
+        "A Sample report dekhein",
+        "A Sample report dekhein",
+        "A Freight ki jhalak kholein",
+        "A Marginovia ke pehle safhay par wapas",
+        "A Marginovia ka nishan",
+        "A Kaise kaam karta hai",
+        "A Karobar ki qismein",
+        "A Qeematein",
+        "A Sample report",
+        "A Raazdari ki policy",
+        "A Service ki sharaait",
+        "A Rasai ki darkhwast dein"
+      ]
+    },
+    {
+      "url": "/urr/industries",
+      "width": 1280,
+      "theme": "dark",
+      "version": "4.14.1",
+      "paints": [
+        {
+          "paint": "first-paint",
+          "lang": "ur-Latn-PK",
+          "dir": "ltr"
+        },
+        {
+          "paint": "first-contentful-paint",
+          "lang": "ur-Latn-PK",
+          "dir": "ltr"
+        }
+      ],
+      "dark": true,
+      "passedRules": 27,
+      "manual": [
+        "color-contrast"
+      ],
+      "manualExamples": [
+        [
+          [
+            "#language-select"
+          ],
+          "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        ]
+      ],
+      "violations": []
+    },
+    {
+      "url": "/urr/privacy",
+      "width": 390,
+      "theme": "light",
+      "version": "4.14.1",
+      "paints": [
+        {
+          "paint": "first-paint",
+          "lang": "ur-Latn-PK",
+          "dir": "ltr"
+        },
+        {
+          "paint": "first-contentful-paint",
+          "lang": "ur-Latn-PK",
+          "dir": "ltr"
+        }
+      ],
+      "dark": false,
+      "passedRules": 27,
+      "manual": [
+        "color-contrast"
+      ],
+      "manualExamples": [
+        [
+          [
+            "#language-select"
+          ],
+          "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        ]
+      ],
+      "violations": []
+    },
+    {
+      "url": "/urr/privacy",
+      "width": 390,
+      "theme": "dark",
+      "version": "4.14.1",
+      "paints": [
+        {
+          "paint": "first-paint",
+          "lang": "ur-Latn-PK",
+          "dir": "ltr"
+        },
+        {
+          "paint": "first-contentful-paint",
+          "lang": "ur-Latn-PK",
+          "dir": "ltr"
+        }
+      ],
+      "dark": true,
+      "passedRules": 27,
+      "manual": [
+        "color-contrast"
+      ],
+      "manualExamples": [
+        [
+          [
+            "#language-select"
+          ],
+          "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        ]
+      ],
+      "violations": []
+    },
+    {
+      "url": "/urr/privacy",
+      "width": 768,
+      "theme": "light",
+      "version": "4.14.1",
+      "paints": [
+        {
+          "paint": "first-paint",
+          "lang": "ur-Latn-PK",
+          "dir": "ltr"
+        },
+        {
+          "paint": "first-contentful-paint",
+          "lang": "ur-Latn-PK",
+          "dir": "ltr"
+        }
+      ],
+      "dark": false,
+      "passedRules": 27,
+      "manual": [
+        "color-contrast"
+      ],
+      "manualExamples": [
+        [
+          [
+            "#language-select"
+          ],
+          "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        ]
+      ],
+      "violations": []
+    },
+    {
+      "url": "/urr/privacy",
+      "width": 768,
+      "theme": "dark",
+      "version": "4.14.1",
+      "paints": [
+        {
+          "paint": "first-paint",
+          "lang": "ur-Latn-PK",
+          "dir": "ltr"
+        },
+        {
+          "paint": "first-contentful-paint",
+          "lang": "ur-Latn-PK",
+          "dir": "ltr"
+        }
+      ],
+      "dark": true,
+      "passedRules": 27,
+      "manual": [
+        "color-contrast"
+      ],
+      "manualExamples": [
+        [
+          [
+            "#language-select"
+          ],
+          "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        ]
+      ],
+      "violations": []
+    },
+    {
+      "url": "/urr/privacy",
+      "width": 1280,
+      "theme": "light",
+      "version": "4.14.1",
+      "paints": [
+        {
+          "paint": "first-paint",
+          "lang": "ur-Latn-PK",
+          "dir": "ltr"
+        },
+        {
+          "paint": "first-contentful-paint",
+          "lang": "ur-Latn-PK",
+          "dir": "ltr"
+        }
+      ],
+      "dark": false,
+      "passedRules": 27,
+      "manual": [
+        "color-contrast"
+      ],
+      "manualExamples": [
+        [
+          [
+            "#language-select"
+          ],
+          "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        ]
+      ],
+      "violations": [],
+      "focusOrder": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "controls": [
+        "A Marginovia ka nishan",
+        "A Aap kya dekh sakte hain",
+        "A Karobar ki qismein",
+        "A Qeematein",
+        "A Login karein",
+        "SELECT English\nUrdu\nRoman Urdu\nSindhi (jald aa rahi hai",
+        "BUTTON Dark mode on karein",
+        "A Sample report dekhein",
+        "A Pehle safhay par wapas",
+        "A Is namoonay ki had",
+        "A Hum kya maloomat lete hain",
+        "A Doosri service ko darkhwast",
+        "A Maloomat ka istemal",
+        "A Namoonay ka data",
+        "A Data rakhna aur mitana",
+        "A Hifazat",
+        "A Maloomat dena",
+        "A Policy mein tabdeeli",
+        "A Sawal",
+        "A Service ki sharaait",
+        "A Marginovia ka nishan",
+        "A Kaise kaam karta hai",
+        "A Karobar ki qismein",
+        "A Qeematein",
+        "A Sample report",
+        "A Raazdari ki policy",
+        "A Service ki sharaait",
+        "A Rasai ki darkhwast dein"
+      ]
+    },
+    {
+      "url": "/urr/privacy",
+      "width": 1280,
+      "theme": "dark",
+      "version": "4.14.1",
+      "paints": [
+        {
+          "paint": "first-paint",
+          "lang": "ur-Latn-PK",
+          "dir": "ltr"
+        },
+        {
+          "paint": "first-contentful-paint",
+          "lang": "ur-Latn-PK",
+          "dir": "ltr"
+        }
+      ],
+      "dark": true,
+      "passedRules": 27,
+      "manual": [
+        "color-contrast"
+      ],
+      "manualExamples": [
+        [
+          [
+            "#language-select"
+          ],
+          "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        ]
+      ],
+      "violations": []
+    },
+    {
+      "url": "/urr/terms",
+      "width": 390,
+      "theme": "light",
+      "version": "4.14.1",
+      "paints": [
+        {
+          "paint": "first-paint",
+          "lang": "ur-Latn-PK",
+          "dir": "ltr"
+        },
+        {
+          "paint": "first-contentful-paint",
+          "lang": "ur-Latn-PK",
+          "dir": "ltr"
+        }
+      ],
+      "dark": false,
+      "passedRules": 27,
+      "manual": [
+        "color-contrast"
+      ],
+      "manualExamples": [
+        [
+          [
+            "#language-select"
+          ],
+          "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        ]
+      ],
+      "violations": []
+    },
+    {
+      "url": "/urr/terms",
+      "width": 390,
+      "theme": "dark",
+      "version": "4.14.1",
+      "paints": [
+        {
+          "paint": "first-paint",
+          "lang": "ur-Latn-PK",
+          "dir": "ltr"
+        },
+        {
+          "paint": "first-contentful-paint",
+          "lang": "ur-Latn-PK",
+          "dir": "ltr"
+        }
+      ],
+      "dark": true,
+      "passedRules": 27,
+      "manual": [
+        "color-contrast"
+      ],
+      "manualExamples": [
+        [
+          [
+            "#language-select"
+          ],
+          "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        ]
+      ],
+      "violations": []
+    },
+    {
+      "url": "/urr/terms",
+      "width": 768,
+      "theme": "light",
+      "version": "4.14.1",
+      "paints": [
+        {
+          "paint": "first-paint",
+          "lang": "ur-Latn-PK",
+          "dir": "ltr"
+        },
+        {
+          "paint": "first-contentful-paint",
+          "lang": "ur-Latn-PK",
+          "dir": "ltr"
+        }
+      ],
+      "dark": false,
+      "passedRules": 27,
+      "manual": [
+        "color-contrast"
+      ],
+      "manualExamples": [
+        [
+          [
+            "#language-select"
+          ],
+          "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        ]
+      ],
+      "violations": []
+    },
+    {
+      "url": "/urr/terms",
+      "width": 768,
+      "theme": "dark",
+      "version": "4.14.1",
+      "paints": [
+        {
+          "paint": "first-paint",
+          "lang": "ur-Latn-PK",
+          "dir": "ltr"
+        },
+        {
+          "paint": "first-contentful-paint",
+          "lang": "ur-Latn-PK",
+          "dir": "ltr"
+        }
+      ],
+      "dark": true,
+      "passedRules": 27,
+      "manual": [
+        "color-contrast"
+      ],
+      "manualExamples": [
+        [
+          [
+            "#language-select"
+          ],
+          "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        ]
+      ],
+      "violations": []
+    },
+    {
+      "url": "/urr/terms",
+      "width": 1280,
+      "theme": "light",
+      "version": "4.14.1",
+      "paints": [
+        {
+          "paint": "first-paint",
+          "lang": "ur-Latn-PK",
+          "dir": "ltr"
+        },
+        {
+          "paint": "first-contentful-paint",
+          "lang": "ur-Latn-PK",
+          "dir": "ltr"
+        }
+      ],
+      "dark": false,
+      "passedRules": 27,
+      "manual": [
+        "color-contrast"
+      ],
+      "manualExamples": [
+        [
+          [
+            "#language-select"
+          ],
+          "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        ]
+      ],
+      "violations": [],
+      "focusOrder": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "controls": [
+        "A Marginovia ka nishan",
+        "A Aap kya dekh sakte hain",
+        "A Karobar ki qismein",
+        "A Qeematein",
+        "A Login karein",
+        "SELECT English\nUrdu\nRoman Urdu\nSindhi (jald aa rahi hai",
+        "BUTTON Dark mode on karein",
+        "A Sample report dekhein",
+        "A Pehle safhay par wapas",
+        "A Namoona",
+        "A Demo ki darkhwast ka form",
+        "A Namoonay ke nataij sirf misaal hain",
+        "A Maali ya qanooni mashwara nahi",
+        "A Qeematein",
+        "A Jaiz istemal",
+        "A Mawaad aur us ke huqooq",
+        "A Dastiyabi aur tabdeeli",
+        "A Zimmedari ki had",
+        "A Lagu qanoon",
+        "A Sawal",
+        "A Raazdari ki policy",
+        "A Marginovia ka nishan",
+        "A Kaise kaam karta hai",
+        "A Karobar ki qismein",
+        "A Qeematein",
+        "A Sample report",
+        "A Raazdari ki policy",
+        "A Service ki sharaait",
+        "A Rasai ki darkhwast dein"
+      ]
+    },
+    {
+      "url": "/urr/terms",
+      "width": 1280,
+      "theme": "dark",
+      "version": "4.14.1",
+      "paints": [
+        {
+          "paint": "first-paint",
+          "lang": "ur-Latn-PK",
+          "dir": "ltr"
+        },
+        {
+          "paint": "first-contentful-paint",
+          "lang": "ur-Latn-PK",
+          "dir": "ltr"
+        }
+      ],
+      "dark": true,
+      "passedRules": 27,
+      "manual": [
+        "color-contrast"
+      ],
+      "manualExamples": [
+        [
+          [
+            "#language-select"
+          ],
+          "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        ]
+      ],
+      "violations": []
+    }
+  ]
+}

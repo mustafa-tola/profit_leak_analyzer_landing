@@ -8,6 +8,14 @@
     { "source": "/index.html", "destination": "/", "permanent": true }
   ],
   "rewrites": [
+    { "source": "/ur", "destination": "/ur.html" },
+    { "source": "/ur/industries", "destination": "/ur/industries.html" },
+    { "source": "/ur/privacy", "destination": "/ur/privacy.html" },
+    { "source": "/ur/terms", "destination": "/ur/terms.html" },
+    { "source": "/urr", "destination": "/urr.html" },
+    { "source": "/urr/industries", "destination": "/urr/industries.html" },
+    { "source": "/urr/privacy", "destination": "/urr/privacy.html" },
+    { "source": "/urr/terms", "destination": "/urr/terms.html" },
     { "source": "/", "destination": "/index.html" },
     { "source": "/demo", "destination": "/demo.html" },
     { "source": "/industries", "destination": "/industries.html" },
@@ -28,6 +36,14 @@
     { "source": "/app/freight/findings", "destination": "/app.html" }
   ],
   "headers": [
+    { "source": "/ur.html", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] },
+    { "source": "/ur/industries.html", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] },
+    { "source": "/ur/privacy.html", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] },
+    { "source": "/ur/terms.html", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] },
+    { "source": "/urr.html", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] },
+    { "source": "/urr/industries.html", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] },
+    { "source": "/urr/privacy.html", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] },
+    { "source": "/urr/terms.html", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] },
     {
       "source": "/",
       "headers": [{ "key": "Cache-Control", "value": "no-cache" }]

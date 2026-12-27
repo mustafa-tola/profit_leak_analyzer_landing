@@ -1,0 +1,522 @@
+[
+  {
+    "url": "/",
+    "zoom": 2,
+    "width": 641,
+    "ratio": 2,
+    "dark": false,
+    "overflow": 0,
+    "clear": true,
+    "pass": true
+  },
+  {
+    "url": "/",
+    "zoom": 2,
+    "width": 641,
+    "ratio": 2,
+    "dark": true,
+    "overflow": 0,
+    "clear": true,
+    "pass": true
+  },
+  {
+    "url": "/industries",
+    "zoom": 2,
+    "width": 641,
+    "ratio": 2,
+    "dark": false,
+    "overflow": 0,
+    "clear": true,
+    "pass": true
+  },
+  {
+    "url": "/industries",
+    "zoom": 2,
+    "width": 641,
+    "ratio": 2,
+    "dark": true,
+    "overflow": 0,
+    "clear": true,
+    "pass": true
+  },
+  {
+    "url": "/privacy",
+    "zoom": 2,
+    "width": 641,
+    "ratio": 2,
+    "dark": false,
+    "overflow": 0,
+    "clear": true,
+    "pass": true
+  },
+  {
+    "url": "/privacy",
+    "zoom": 2,
+    "width": 641,
+    "ratio": 2,
+    "dark": true,
+    "overflow": 0,
+    "clear": true,
+    "pass": true
+  },
+  {
+    "url": "/terms",
+    "zoom": 2,
+    "width": 641,
+    "ratio": 2,
+    "dark": false,
+    "overflow": 0,
+    "clear": true,
+    "pass": true
+  },
+  {
+    "url": "/terms",
+    "zoom": 2,
+    "width": 641,
+    "ratio": 2,
+    "dark": true,
+    "overflow": 0,
+    "clear": true,
+    "pass": true
+  },
+  {
+    "url": "/demo",
+    "zoom": 2,
+    "width": 641,
+    "ratio": 2,
+    "dark": false,
+    "overflow": 0,
+    "clear": true,
+    "pass": true
+  },
+  {
+    "url": "/demo",
+    "zoom": 2,
+    "width": 641,
+    "ratio": 2,
+    "dark": true,
+    "overflow": 0,
+    "clear": true,
+    "pass": true
+  },
+  {
+    "url": "/ur",
+    "zoom": 2,
+    "width": 641,
+    "ratio": 2,
+    "dark": false,
+    "overflow": 0,
+    "clear": true,
+    "pass": true
+  },
+  {
+    "url": "/ur",
+    "zoom": 2,
+    "width": 641,
+    "ratio": 2,
+    "dark": true,
+    "overflow": 0,
+    "clear": true,
+    "pass": true
+  },
+  {
+    "url": "/ur/industries",
+    "zoom": 2,
+    "width": 641,
+    "ratio": 2,
+    "dark": false,
+    "overflow": 0,
+    "clear": true,
+    "pass": true
+  },
+  {
+    "url": "/ur/industries",
+    "zoom": 2,
+    "width": 641,
+    "ratio": 2,
+    "dark": true,
+    "overflow": 0,
+    "clear": true,
+    "pass": true
+  },
+  {
+    "url": "/ur/privacy",
+    "zoom": 2,
+    "width": 641,
+    "ratio": 2,
+    "dark": false,
+    "overflow": 0,
+    "clear": true,
+    "pass": true
+  },
+  {
+    "url": "/ur/privacy",
+    "zoom": 2,
+    "width": 641,
+    "ratio": 2,
+    "dark": true,
+    "overflow": 0,
+    "clear": true,
+    "pass": true
+  },
+  {
+    "url": "/ur/terms",
+    "zoom": 2,
+    "width": 641,
+    "ratio": 2,
+    "dark": false,
+    "overflow": 0,
+    "clear": true,
+    "pass": true
+  },
+  {
+    "url": "/ur/terms",
+    "zoom": 2,
+    "width": 641,
+    "ratio": 2,
+    "dark": true,
+    "overflow": 0,
+    "clear": true,
+    "pass": true
+  },
+  {
+    "url": "/urr",
+    "zoom": 2,
+    "width": 641,
+    "ratio": 2,
+    "dark": false,
+    "overflow": 0,
+    "clear": true,
+    "pass": true
+  },
+  {
+    "url": "/urr",
+    "zoom": 2,
+    "width": 641,
+    "ratio": 2,
+    "dark": true,
+    "overflow": 0,
+    "clear": true,
+    "pass": true
+  },
+  {
+    "url": "/urr/industries",
+    "zoom": 2,
+    "width": 641,
+    "ratio": 2,
+    "dark": false,
+    "overflow": 0,
+    "clear": true,
+    "pass": true
+  },
+  {
+    "url": "/urr/industries",
+    "zoom": 2,
+    "width": 641,
+    "ratio": 2,
+    "dark": true,
+    "overflow": 0,
+    "clear": true,
+    "pass": true
+  },
+  {
+    "url": "/urr/privacy",
+    "zoom": 2,
+    "width": 641,
+    "ratio": 2,
+    "dark": false,
+    "overflow": 0,
+    "clear": true,
+    "pass": true
+  },
+  {
+    "url": "/urr/privacy",
+    "zoom": 2,
+    "width": 641,
+    "ratio": 2,
+    "dark": true,
+    "overflow": 0,
+    "clear": true,
+    "pass": true
+  },
+  {
+    "url": "/urr/terms",
+    "zoom": 2,
+    "width": 641,
+    "ratio": 2,
+    "dark": false,
+    "overflow": 0,
+    "clear": true,
+    "pass": true
+  },
+  {
+    "url": "/urr/terms",
+    "zoom": 2,
+    "width": 641,
+    "ratio": 2,
+    "dark": true,
+    "overflow": 0,
+    "clear": true,
+    "pass": true
+  },
+  {
+    "url": "/",
+    "zoom": 4,
+    "width": 320,
+    "ratio": 4,
+    "dark": false,
+    "overflow": 0,
+    "clear": true,
+    "pass": true
+  },
+  {
+    "url": "/",
+    "zoom": 4,
+    "width": 320,
+    "ratio": 4,
+    "dark": true,
+    "overflow": 0,
+    "clear": true,
+    "pass": true
+  },
+  {
+    "url": "/industries",
+    "zoom": 4,
+    "width": 320,
+    "ratio": 4,
+    "dark": false,
+    "overflow": 0,
+    "clear": true,
+    "pass": true
+  },
+  {
+    "url": "/industries",
+    "zoom": 4,
+    "width": 320,
+    "ratio": 4,
+    "dark": true,
+    "overflow": 0,
+    "clear": true,
+    "pass": true
+  },
+  {
+    "url": "/privacy",
+    "zoom": 4,
+    "width": 320,
+    "ratio": 4,
+    "dark": false,
+    "overflow": 0,
+    "clear": true,
+    "pass": true
+  },
+  {
+    "url": "/privacy",
+    "zoom": 4,
+    "width": 320,
+    "ratio": 4,
+    "dark": true,
+    "overflow": 0,
+    "clear": true,
+    "pass": true
+  },
+  {
+    "url": "/terms",
+    "zoom": 4,
+    "width": 320,
+    "ratio": 4,
+    "dark": false,
+    "overflow": 0,
+    "clear": true,
+    "pass": true
+  },
+  {
+    "url": "/terms",
+    "zoom": 4,
+    "width": 320,
+    "ratio": 4,
+    "dark": true,
+    "overflow": 0,
+    "clear": true,
+    "pass": true
+  },
+  {
+    "url": "/demo",
+    "zoom": 4,
+    "width": 320,
+    "ratio": 4,
+    "dark": false,
+    "overflow": 0,
+    "clear": true,
+    "pass": true
+  },
+  {
+    "url": "/demo",
+    "zoom": 4,
+    "width": 320,
+    "ratio": 4,
+    "dark": true,
+    "overflow": 0,
+    "clear": true,
+    "pass": true
+  },
+  {
+    "url": "/ur",
+    "zoom": 4,
+    "width": 320,
+    "ratio": 4,
+    "dark": false,
+    "overflow": 0,
+    "clear": true,
+    "pass": true
+  },
+  {
+    "url": "/ur",
+    "zoom": 4,
+    "width": 320,
+    "ratio": 4,
+    "dark": true,
+    "overflow": 0,
+    "clear": true,
+    "pass": true
+  },
+  {
+    "url": "/ur/industries",
+    "zoom": 4,
+    "width": 320,
+    "ratio": 4,
+    "dark": false,
+    "overflow": 0,
+    "clear": true,
+    "pass": true
+  },
+  {
+    "url": "/ur/industries",
+    "zoom": 4,
+    "width": 320,
+    "ratio": 4,
+    "dark": true,
+    "overflow": 0,
+    "clear": true,
+    "pass": true
+  },
+  {
+    "url": "/ur/privacy",
+    "zoom": 4,
+    "width": 320,
+    "ratio": 4,
+    "dark": false,
+    "overflow": 0,
+    "clear": true,
+    "pass": true
+  },
+  {
+    "url": "/ur/privacy",
+    "zoom": 4,
+    "width": 320,
+    "ratio": 4,
+    "dark": true,
+    "overflow": 0,
+    "clear": true,
+    "pass": true
+  },
+  {
+    "url": "/ur/terms",
+    "zoom": 4,
+    "width": 320,
+    "ratio": 4,
+    "dark": false,
+    "overflow": 0,
+    "clear": true,
+    "pass": true
+  },
+  {
+    "url": "/ur/terms",
+    "zoom": 4,
+    "width": 320,
+    "ratio": 4,
+    "dark": true,
+    "overflow": 0,
+    "clear": true,
+    "pass": true
+  },
+  {
+    "url": "/urr",
+    "zoom": 4,
+    "width": 320,
+    "ratio": 4,
+    "dark": false,
+    "overflow": 0,
+    "clear": true,
+    "pass": true
+  },
+  {
+    "url": "/urr",
+    "zoom": 4,
+    "width": 320,
+    "ratio": 4,
+    "dark": true,
+    "overflow": 0,
+    "clear": true,
+    "pass": true
+  },
+  {
+    "url": "/urr/industries",
+    "zoom": 4,
+    "width": 320,
+    "ratio": 4,
+    "dark": false,
+    "overflow": 0,
+    "clear": true,
+    "pass": true
+  },
+  {
+    "url": "/urr/industries",
+    "zoom": 4,
+    "width": 320,
+    "ratio": 4,
+    "dark": true,
+    "overflow": 0,
+    "clear": true,
+    "pass": true
+  },
+  {
+    "url": "/urr/privacy",
+    "zoom": 4,
+    "width": 320,
+    "ratio": 4,
+    "dark": false,
+    "overflow": 0,
+    "clear": true,
+    "pass": true
+  },
+  {
+    "url": "/urr/privacy",
+    "zoom": 4,
+    "width": 320,
+    "ratio": 4,
+    "dark": true,
+    "overflow": 0,
+    "clear": true,
+    "pass": true
+  },
+  {
+    "url": "/urr/terms",
+    "zoom": 4,
+    "width": 320,
+    "ratio": 4,
+    "dark": false,
+    "overflow": 0,
+    "clear": true,
+    "pass": true
+  },
+  {
+    "url": "/urr/terms",
+    "zoom": 4,
+    "width": 320,
+    "ratio": 4,
+    "dark": true,
+    "overflow": 0,
+    "clear": true,
+    "pass": true
+  }
+]

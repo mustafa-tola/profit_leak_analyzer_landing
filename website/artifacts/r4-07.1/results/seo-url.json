@@ -1,0 +1,1022 @@
+{
+  "origin": "local production simulator",
+  "passed": 203,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "en / HTTP 200",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "en / links preserve locale except demo and app",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "en / <html lang/dir>",
+      "pass": true,
+      "detail": "expected en/ltr"
+    },
+    {
+      "name": "en / single absolute canonical",
+      "pass": true,
+      "detail": "[\"https://marginovia.com/\"]"
+    },
+    {
+      "name": "en / exact hreflang set",
+      "pass": true,
+      "detail": "{\"x-default\":\"https://marginovia.com/\",\"en\":\"https://marginovia.com/\",\"ur-PK\":\"https://marginovia.com/ur\",\"ur-Latn-PK\":\"https://marginovia.com/urr\"}"
+    },
+    {
+      "name": "en / og:url",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "en / og:locale",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "en / robots index, follow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "en / localized title",
+      "pass": true,
+      "detail": "Financial Reconciliation &amp; Profit Leak Detection | Marginovia"
+    },
+    {
+      "name": "en / localized description",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "en / localized og:title / og:description / og:image:alt",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "en / localized h1",
+      "pass": true,
+      "detail": "h1=\"See what was paid, what is missing, and why.\""
+    },
+    {
+      "name": "en / protected financial tokens unchanged",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "en /industries HTTP 200",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "en /industries links preserve locale except demo and app",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "en /industries <html lang/dir>",
+      "pass": true,
+      "detail": "expected en/ltr"
+    },
+    {
+      "name": "en /industries single absolute canonical",
+      "pass": true,
+      "detail": "[\"https://marginovia.com/industries\"]"
+    },
+    {
+      "name": "en /industries exact hreflang set",
+      "pass": true,
+      "detail": "{\"x-default\":\"https://marginovia.com/industries\",\"en\":\"https://marginovia.com/industries\",\"ur-PK\":\"https://marginovia.com/ur/industries\",\"ur-Latn-PK\":\"https://marginovia.com/urr/industries\"}"
+    },
+    {
+      "name": "en /industries og:url",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "en /industries og:locale",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "en /industries robots index, follow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "en /industries localized title",
+      "pass": true,
+      "detail": "Freight &amp; E-commerce Reconciliation | Marginovia"
+    },
+    {
+      "name": "en /industries localized description",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "en /industries localized og:title / og:description / og:image:alt",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "en /industries localized h1",
+      "pass": true,
+      "detail": "h1=\"Built for your business\""
+    },
+    {
+      "name": "en /industries protected financial tokens unchanged",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "en /privacy HTTP 200",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "en /privacy links preserve locale except demo and app",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "en /privacy <html lang/dir>",
+      "pass": true,
+      "detail": "expected en/ltr"
+    },
+    {
+      "name": "en /privacy single absolute canonical",
+      "pass": true,
+      "detail": "[\"https://marginovia.com/privacy\"]"
+    },
+    {
+      "name": "en /privacy exact hreflang set",
+      "pass": true,
+      "detail": "{\"x-default\":\"https://marginovia.com/privacy\",\"en\":\"https://marginovia.com/privacy\",\"ur-PK\":\"https://marginovia.com/ur/privacy\",\"ur-Latn-PK\":\"https://marginovia.com/urr/privacy\"}"
+    },
+    {
+      "name": "en /privacy og:url",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "en /privacy og:locale",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "en /privacy robots index, follow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "en /privacy localized title",
+      "pass": true,
+      "detail": "Privacy Policy | Marginovia"
+    },
+    {
+      "name": "en /privacy localized description",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "en /privacy localized og:title / og:description / og:image:alt",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "en /privacy localized h1",
+      "pass": true,
+      "detail": "h1=\"Privacy Policy\""
+    },
+    {
+      "name": "en /privacy protected financial tokens unchanged",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "en /terms HTTP 200",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "en /terms links preserve locale except demo and app",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "en /terms <html lang/dir>",
+      "pass": true,
+      "detail": "expected en/ltr"
+    },
+    {
+      "name": "en /terms single absolute canonical",
+      "pass": true,
+      "detail": "[\"https://marginovia.com/terms\"]"
+    },
+    {
+      "name": "en /terms exact hreflang set",
+      "pass": true,
+      "detail": "{\"x-default\":\"https://marginovia.com/terms\",\"en\":\"https://marginovia.com/terms\",\"ur-PK\":\"https://marginovia.com/ur/terms\",\"ur-Latn-PK\":\"https://marginovia.com/urr/terms\"}"
+    },
+    {
+      "name": "en /terms og:url",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "en /terms og:locale",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "en /terms robots index, follow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "en /terms localized title",
+      "pass": true,
+      "detail": "Terms of Service | Marginovia"
+    },
+    {
+      "name": "en /terms localized description",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "en /terms localized og:title / og:description / og:image:alt",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "en /terms localized h1",
+      "pass": true,
+      "detail": "h1=\"Terms of Service\""
+    },
+    {
+      "name": "en /terms protected financial tokens unchanged",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ur /ur HTTP 200",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "ur /ur links preserve locale except demo and app",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ur /ur <html lang/dir>",
+      "pass": true,
+      "detail": "expected ur-PK/rtl"
+    },
+    {
+      "name": "ur /ur single absolute canonical",
+      "pass": true,
+      "detail": "[\"https://marginovia.com/ur\"]"
+    },
+    {
+      "name": "ur /ur exact hreflang set",
+      "pass": true,
+      "detail": "{\"x-default\":\"https://marginovia.com/\",\"en\":\"https://marginovia.com/\",\"ur-PK\":\"https://marginovia.com/ur\",\"ur-Latn-PK\":\"https://marginovia.com/urr\"}"
+    },
+    {
+      "name": "ur /ur og:url",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ur /ur og:locale",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ur /ur robots index, follow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ur /ur localized title",
+      "pass": true,
+      "detail": "مالی حساب ملائیں اور منافع میں کمی تلاش کریں | Marginovia"
+    },
+    {
+      "name": "ur /ur localized description",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ur /ur localized og:title / og:description / og:image:alt",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ur /ur localized h1",
+      "pass": true,
+      "detail": "h1=\"دیکھیں کتنی ادائیگی ہوئی، کیا نہیں ملا اور کیوں۔\""
+    },
+    {
+      "name": "ur /ur protected financial tokens unchanged",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ur /ur/industries HTTP 200",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "ur /ur/industries links preserve locale except demo and app",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ur /ur/industries <html lang/dir>",
+      "pass": true,
+      "detail": "expected ur-PK/rtl"
+    },
+    {
+      "name": "ur /ur/industries single absolute canonical",
+      "pass": true,
+      "detail": "[\"https://marginovia.com/ur/industries\"]"
+    },
+    {
+      "name": "ur /ur/industries exact hreflang set",
+      "pass": true,
+      "detail": "{\"x-default\":\"https://marginovia.com/industries\",\"en\":\"https://marginovia.com/industries\",\"ur-PK\":\"https://marginovia.com/ur/industries\",\"ur-Latn-PK\":\"https://marginovia.com/urr/industries\"}"
+    },
+    {
+      "name": "ur /ur/industries og:url",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ur /ur/industries og:locale",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ur /ur/industries robots index, follow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ur /ur/industries localized title",
+      "pass": true,
+      "detail": "فریٹ اور آن لائن کاروبار کا حساب ملائیں | Marginovia"
+    },
+    {
+      "name": "ur /ur/industries localized description",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ur /ur/industries localized og:title / og:description / og:image:alt",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ur /ur/industries localized h1",
+      "pass": true,
+      "detail": "h1=\"آپ کے کاروبار کے لیے\""
+    },
+    {
+      "name": "ur /ur/industries protected financial tokens unchanged",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ur /ur/privacy HTTP 200",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "ur /ur/privacy links preserve locale except demo and app",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ur /ur/privacy <html lang/dir>",
+      "pass": true,
+      "detail": "expected ur-PK/rtl"
+    },
+    {
+      "name": "ur /ur/privacy single absolute canonical",
+      "pass": true,
+      "detail": "[\"https://marginovia.com/ur/privacy\"]"
+    },
+    {
+      "name": "ur /ur/privacy exact hreflang set",
+      "pass": true,
+      "detail": "{\"x-default\":\"https://marginovia.com/privacy\",\"en\":\"https://marginovia.com/privacy\",\"ur-PK\":\"https://marginovia.com/ur/privacy\",\"ur-Latn-PK\":\"https://marginovia.com/urr/privacy\"}"
+    },
+    {
+      "name": "ur /ur/privacy og:url",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ur /ur/privacy og:locale",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ur /ur/privacy robots index, follow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ur /ur/privacy localized title",
+      "pass": true,
+      "detail": "رازداری کی پالیسی | Marginovia"
+    },
+    {
+      "name": "ur /ur/privacy localized description",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ur /ur/privacy localized og:title / og:description / og:image:alt",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ur /ur/privacy localized h1",
+      "pass": true,
+      "detail": "h1=\"رازداری کی پالیسی\""
+    },
+    {
+      "name": "ur /ur/privacy protected financial tokens unchanged",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ur /ur/terms HTTP 200",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "ur /ur/terms links preserve locale except demo and app",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ur /ur/terms <html lang/dir>",
+      "pass": true,
+      "detail": "expected ur-PK/rtl"
+    },
+    {
+      "name": "ur /ur/terms single absolute canonical",
+      "pass": true,
+      "detail": "[\"https://marginovia.com/ur/terms\"]"
+    },
+    {
+      "name": "ur /ur/terms exact hreflang set",
+      "pass": true,
+      "detail": "{\"x-default\":\"https://marginovia.com/terms\",\"en\":\"https://marginovia.com/terms\",\"ur-PK\":\"https://marginovia.com/ur/terms\",\"ur-Latn-PK\":\"https://marginovia.com/urr/terms\"}"
+    },
+    {
+      "name": "ur /ur/terms og:url",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ur /ur/terms og:locale",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ur /ur/terms robots index, follow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ur /ur/terms localized title",
+      "pass": true,
+      "detail": "سروس کی شرائط | Marginovia"
+    },
+    {
+      "name": "ur /ur/terms localized description",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ur /ur/terms localized og:title / og:description / og:image:alt",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ur /ur/terms localized h1",
+      "pass": true,
+      "detail": "h1=\"سروس کی شرائط\""
+    },
+    {
+      "name": "ur /ur/terms protected financial tokens unchanged",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "urr /urr HTTP 200",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "urr /urr links preserve locale except demo and app",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "urr /urr <html lang/dir>",
+      "pass": true,
+      "detail": "expected ur-Latn-PK/ltr"
+    },
+    {
+      "name": "urr /urr single absolute canonical",
+      "pass": true,
+      "detail": "[\"https://marginovia.com/urr\"]"
+    },
+    {
+      "name": "urr /urr exact hreflang set",
+      "pass": true,
+      "detail": "{\"x-default\":\"https://marginovia.com/\",\"en\":\"https://marginovia.com/\",\"ur-PK\":\"https://marginovia.com/ur\",\"ur-Latn-PK\":\"https://marginovia.com/urr\"}"
+    },
+    {
+      "name": "urr /urr og:url",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "urr /urr og:locale",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "urr /urr robots index, follow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "urr /urr localized title",
+      "pass": true,
+      "detail": "Maali hisaab milayein aur munafay mein kami talash karein | Marginovia"
+    },
+    {
+      "name": "urr /urr localized description",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "urr /urr localized og:title / og:description / og:image:alt",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "urr /urr localized h1",
+      "pass": true,
+      "detail": "h1=\"Dekhein kitni adaigi hui, kya nahi mila aur kyun.\""
+    },
+    {
+      "name": "urr /urr protected financial tokens unchanged",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "urr /urr/industries HTTP 200",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "urr /urr/industries links preserve locale except demo and app",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "urr /urr/industries <html lang/dir>",
+      "pass": true,
+      "detail": "expected ur-Latn-PK/ltr"
+    },
+    {
+      "name": "urr /urr/industries single absolute canonical",
+      "pass": true,
+      "detail": "[\"https://marginovia.com/urr/industries\"]"
+    },
+    {
+      "name": "urr /urr/industries exact hreflang set",
+      "pass": true,
+      "detail": "{\"x-default\":\"https://marginovia.com/industries\",\"en\":\"https://marginovia.com/industries\",\"ur-PK\":\"https://marginovia.com/ur/industries\",\"ur-Latn-PK\":\"https://marginovia.com/urr/industries\"}"
+    },
+    {
+      "name": "urr /urr/industries og:url",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "urr /urr/industries og:locale",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "urr /urr/industries robots index, follow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "urr /urr/industries localized title",
+      "pass": true,
+      "detail": "Freight aur online karobar ka hisaab milayein | Marginovia"
+    },
+    {
+      "name": "urr /urr/industries localized description",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "urr /urr/industries localized og:title / og:description / og:image:alt",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "urr /urr/industries localized h1",
+      "pass": true,
+      "detail": "h1=\"Aap ke karobar ke liye\""
+    },
+    {
+      "name": "urr /urr/industries protected financial tokens unchanged",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "urr /urr/privacy HTTP 200",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "urr /urr/privacy links preserve locale except demo and app",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "urr /urr/privacy <html lang/dir>",
+      "pass": true,
+      "detail": "expected ur-Latn-PK/ltr"
+    },
+    {
+      "name": "urr /urr/privacy single absolute canonical",
+      "pass": true,
+      "detail": "[\"https://marginovia.com/urr/privacy\"]"
+    },
+    {
+      "name": "urr /urr/privacy exact hreflang set",
+      "pass": true,
+      "detail": "{\"x-default\":\"https://marginovia.com/privacy\",\"en\":\"https://marginovia.com/privacy\",\"ur-PK\":\"https://marginovia.com/ur/privacy\",\"ur-Latn-PK\":\"https://marginovia.com/urr/privacy\"}"
+    },
+    {
+      "name": "urr /urr/privacy og:url",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "urr /urr/privacy og:locale",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "urr /urr/privacy robots index, follow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "urr /urr/privacy localized title",
+      "pass": true,
+      "detail": "Raazdari ki policy | Marginovia"
+    },
+    {
+      "name": "urr /urr/privacy localized description",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "urr /urr/privacy localized og:title / og:description / og:image:alt",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "urr /urr/privacy localized h1",
+      "pass": true,
+      "detail": "h1=\"Raazdari ki policy\""
+    },
+    {
+      "name": "urr /urr/privacy protected financial tokens unchanged",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "urr /urr/terms HTTP 200",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "urr /urr/terms links preserve locale except demo and app",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "urr /urr/terms <html lang/dir>",
+      "pass": true,
+      "detail": "expected ur-Latn-PK/ltr"
+    },
+    {
+      "name": "urr /urr/terms single absolute canonical",
+      "pass": true,
+      "detail": "[\"https://marginovia.com/urr/terms\"]"
+    },
+    {
+      "name": "urr /urr/terms exact hreflang set",
+      "pass": true,
+      "detail": "{\"x-default\":\"https://marginovia.com/terms\",\"en\":\"https://marginovia.com/terms\",\"ur-PK\":\"https://marginovia.com/ur/terms\",\"ur-Latn-PK\":\"https://marginovia.com/urr/terms\"}"
+    },
+    {
+      "name": "urr /urr/terms og:url",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "urr /urr/terms og:locale",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "urr /urr/terms robots index, follow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "urr /urr/terms localized title",
+      "pass": true,
+      "detail": "Service ki sharaait | Marginovia"
+    },
+    {
+      "name": "urr /urr/terms localized description",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "urr /urr/terms localized og:title / og:description / og:image:alt",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "urr /urr/terms localized h1",
+      "pass": true,
+      "detail": "h1=\"Service ki sharaait\""
+    },
+    {
+      "name": "urr /urr/terms protected financial tokens unchanged",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "tracking params /?utm_source=email&fbclid=abc canonical",
+      "pass": true,
+      "detail": "https://marginovia.com/"
+    },
+    {
+      "name": "tracking params /ur?utm_campaign=x canonical",
+      "pass": true,
+      "detail": "https://marginovia.com/ur"
+    },
+    {
+      "name": "tracking params /urr/industries?gclid=y canonical",
+      "pass": true,
+      "detail": "https://marginovia.com/urr/industries"
+    },
+    {
+      "name": "sitemap has 12 URLs",
+      "pass": true,
+      "detail": "got 12"
+    },
+    {
+      "name": "sitemap URL set matches locales x routes",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "All 48 alternate targets returned 200",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Every sitemap URL returned 200",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "robots.txt includes sitemap",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "404 for /ur/demo",
+      "pass": true,
+      "detail": "status=404 x-robots-tag=null"
+    },
+    {
+      "name": "404 for /urr/demo",
+      "pass": true,
+      "detail": "status=404 x-robots-tag=null"
+    },
+    {
+      "name": "404 for /ur/app",
+      "pass": true,
+      "detail": "status=404 x-robots-tag=null"
+    },
+    {
+      "name": "404 for /urr/app",
+      "pass": true,
+      "detail": "status=404 x-robots-tag=null"
+    },
+    {
+      "name": "404 for /sd",
+      "pass": true,
+      "detail": "status=404 x-robots-tag=null"
+    },
+    {
+      "name": "404 for /sd/industries",
+      "pass": true,
+      "detail": "status=404 x-robots-tag=null"
+    },
+    {
+      "name": "404 for /pa",
+      "pass": true,
+      "detail": "status=404 x-robots-tag=null"
+    },
+    {
+      "name": "404 for /ps",
+      "pass": true,
+      "detail": "status=404 x-robots-tag=null"
+    },
+    {
+      "name": "404 for /br",
+      "pass": true,
+      "detail": "status=404 x-robots-tag=null"
+    },
+    {
+      "name": "404 for /br/privacy",
+      "pass": true,
+      "detail": "status=404 x-robots-tag=null"
+    },
+    {
+      "name": "404 for /en",
+      "pass": true,
+      "detail": "status=404 x-robots-tag=null"
+    },
+    {
+      "name": "404 for /en/industries",
+      "pass": true,
+      "detail": "status=404 x-robots-tag=null"
+    },
+    {
+      "name": "404 for /unknown",
+      "pass": true,
+      "detail": "status=404 x-robots-tag=null"
+    },
+    {
+      "name": "404 for /ur/unknown",
+      "pass": true,
+      "detail": "status=404 x-robots-tag=null"
+    },
+    {
+      "name": "404 for /urr/unknown",
+      "pass": true,
+      "detail": "status=404 x-robots-tag=null"
+    },
+    {
+      "name": "404 for /app/unknown",
+      "pass": true,
+      "detail": "status=404 x-robots-tag=noindex"
+    },
+    {
+      "name": "404 for /app/freight/unknown",
+      "pass": true,
+      "detail": "status=404 x-robots-tag=noindex"
+    },
+    {
+      "name": "noindex shell /demo",
+      "pass": true,
+      "detail": "status=200 x-robots-tag=noindex"
+    },
+    {
+      "name": "noindex shell /app",
+      "pass": true,
+      "detail": "status=200 x-robots-tag=noindex, noindex"
+    },
+    {
+      "name": "noindex shell /app/upload",
+      "pass": true,
+      "detail": "status=200 x-robots-tag=noindex"
+    },
+    {
+      "name": "noindex shell /app/exceptions",
+      "pass": true,
+      "detail": "status=200 x-robots-tag=noindex"
+    },
+    {
+      "name": "noindex shell /app/settlements",
+      "pass": true,
+      "detail": "status=200 x-robots-tag=noindex"
+    },
+    {
+      "name": "noindex shell /app/reports",
+      "pass": true,
+      "detail": "status=200 x-robots-tag=noindex"
+    },
+    {
+      "name": "noindex shell /app/history",
+      "pass": true,
+      "detail": "status=200 x-robots-tag=noindex"
+    },
+    {
+      "name": "noindex shell /app/settings",
+      "pass": true,
+      "detail": "status=200 x-robots-tag=noindex"
+    },
+    {
+      "name": "noindex shell /app/help",
+      "pass": true,
+      "detail": "status=200 x-robots-tag=noindex"
+    },
+    {
+      "name": "noindex shell /app/freight",
+      "pass": true,
+      "detail": "status=200 x-robots-tag=noindex"
+    },
+    {
+      "name": "noindex shell /app/freight/import",
+      "pass": true,
+      "detail": "status=200 x-robots-tag=noindex"
+    },
+    {
+      "name": "noindex shell /app/freight/dashboard",
+      "pass": true,
+      "detail": "status=200 x-robots-tag=noindex"
+    },
+    {
+      "name": "noindex shell /app/freight/jobs",
+      "pass": true,
+      "detail": "status=200 x-robots-tag=noindex"
+    },
+    {
+      "name": "noindex shell /app/freight/findings",
+      "pass": true,
+      "detail": "status=200 x-robots-tag=noindex"
+    },
+    {
+      "name": "noindex shell /demo.html",
+      "pass": true,
+      "detail": "status=200 x-robots-tag=noindex"
+    },
+    {
+      "name": "noindex shell /app.html",
+      "pass": true,
+      "detail": "status=200 x-robots-tag=noindex"
+    },
+    {
+      "name": "index alias permanently redirects to root",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "alias /industries.html 200 + noindex header",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "alias /ur.html 200 + noindex header",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "alias /ur/industries.html 200 + noindex header",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "alias /urr.html 200 + noindex header",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "alias /urr/terms.html 200 + noindex header",
+      "pass": true,
+      "detail": "status=200"
+    }
+  ]
+}

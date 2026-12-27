@@ -11,8 +11,12 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../../..');
-export const ARTIFACTS = join(ROOT, 'artifacts', 'r4-04.2');
-export const RESULTS = join(ARTIFACTS, 'results');
+export const ARTIFACTS = join(ROOT, 'artifacts', 'r4-07.1');
+export const PREVIEW = process.env.VERCEL_PREVIEW_ORIGIN;
+if (PREVIEW && !/^https:\/\/[a-z0-9-]+\.vercel\.app$/.test(PREVIEW)) {
+  throw new Error('Expected a Vercel preview origin without a trailing slash');
+}
+export const RESULTS = join(ARTIFACTS, PREVIEW ? 'preview' : 'results');
 export const SCREENSHOTS = join(ARTIFACTS, 'screenshots');
 
 export const CHROME_CANDIDATES = [
@@ -125,7 +129,7 @@ export async function launchChrome({ extraArgs = [], zoom = 1 } = {}) {
   await send('Runtime.enable');
   await send('Network.enable');
   await send('Network.setCacheDisabled', { cacheDisabled: true });
-  await send('Network.setBlockedURLs', { urls: ['https://*'] });
+  await send('Network.setBlockedURLs', { urls: PREVIEW ? ['https://fonts.*'] : ['https://*'] });
 
   const loadWaiters = [];
   cdp.on('Page.loadEventFired', (_params, eventSession) => {
@@ -161,6 +165,7 @@ export async function launchChrome({ extraArgs = [], zoom = 1 } = {}) {
 }
 
 export async function withServer(work) {
+  if (PREVIEW) return work({base:PREVIEW});
   const { startServer } = await import('../../server.mjs');
   const instance = await startServer();
   try {

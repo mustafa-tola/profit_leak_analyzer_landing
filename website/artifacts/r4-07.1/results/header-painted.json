@@ -1,0 +1,4334 @@
+[
+  {
+    "filename": "en-1536-light",
+    "deviceScaleFactor": 1.25,
+    "before": {
+      "path": "/",
+      "lang": "en",
+      "dir": "ltr",
+      "dark": false,
+      "saved": null,
+      "theme": null
+    },
+    "changed": {
+      "path": "/",
+      "lang": "en",
+      "dir": "ltr",
+      "dark": true,
+      "saved": null,
+      "theme": "dark"
+    },
+    "focused": true,
+    "switched": {
+      "path": "/ur",
+      "lang": "ur",
+      "dir": "rtl",
+      "dark": true,
+      "saved": "ur",
+      "theme": "dark"
+    },
+    "reload": {
+      "path": "/ur",
+      "lang": "ur",
+      "dir": "rtl",
+      "dark": true,
+      "saved": "ur",
+      "theme": "dark"
+    },
+    "shot": {
+      "painted": [
+        {
+          "name": "/",
+          "x": 272.5859375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 218,
+          "ok": true
+        },
+        {
+          "name": "/#capabilities",
+          "x": 536.9375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 168,
+          "ok": true
+        },
+        {
+          "name": "/#industries",
+          "x": 641.640625,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 168,
+          "ok": true
+        },
+        {
+          "name": "/#pricing",
+          "x": 712.71875,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 168,
+          "ok": true
+        },
+        {
+          "name": "/app",
+          "x": 901.140625,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 168,
+          "ok": true
+        },
+        {
+          "name": "language",
+          "x": 1014.921875,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 208,
+          "ok": true
+        },
+        {
+          "name": "theme-toggle",
+          "x": 1128.921875,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 208,
+          "ok": true
+        },
+        {
+          "name": "/demo",
+          "x": 1237.7109375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 218,
+          "ok": true
+        }
+      ],
+      "filter": "none",
+      "pass": true
+    },
+    "pass": true
+  },
+  {
+    "filename": "en-1536-dark",
+    "deviceScaleFactor": 1.25,
+    "before": {
+      "path": "/",
+      "lang": "en",
+      "dir": "ltr",
+      "dark": true,
+      "saved": "ur",
+      "theme": "dark"
+    },
+    "changed": {
+      "path": "/",
+      "lang": "en",
+      "dir": "ltr",
+      "dark": false,
+      "saved": "ur",
+      "theme": "light"
+    },
+    "focused": true,
+    "switched": {
+      "path": "/ur",
+      "lang": "ur",
+      "dir": "rtl",
+      "dark": false,
+      "saved": "ur",
+      "theme": "light"
+    },
+    "reload": {
+      "path": "/ur",
+      "lang": "ur",
+      "dir": "rtl",
+      "dark": false,
+      "saved": "ur",
+      "theme": "light"
+    },
+    "shot": {
+      "painted": [
+        {
+          "name": "/",
+          "x": 272.5859375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 207,
+          "ok": true
+        },
+        {
+          "name": "/#capabilities",
+          "x": 536.9375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 138,
+          "ok": true
+        },
+        {
+          "name": "/#industries",
+          "x": 641.640625,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 138,
+          "ok": true
+        },
+        {
+          "name": "/#pricing",
+          "x": 712.71875,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 138,
+          "ok": true
+        },
+        {
+          "name": "/app",
+          "x": 901.140625,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 138,
+          "ok": true
+        },
+        {
+          "name": "language",
+          "x": 1014.921875,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 217,
+          "ok": true
+        },
+        {
+          "name": "theme-toggle",
+          "x": 1128.921875,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 217,
+          "ok": true
+        },
+        {
+          "name": "/demo",
+          "x": 1237.7109375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 206,
+          "ok": true
+        }
+      ],
+      "filter": "none",
+      "pass": true
+    },
+    "pass": true
+  },
+  {
+    "filename": "ur-1536-light",
+    "deviceScaleFactor": 1.25,
+    "before": {
+      "path": "/ur",
+      "lang": "ur",
+      "dir": "rtl",
+      "dark": false,
+      "saved": "ur",
+      "theme": "light"
+    },
+    "changed": {
+      "path": "/ur",
+      "lang": "ur",
+      "dir": "rtl",
+      "dark": true,
+      "saved": "ur",
+      "theme": "dark"
+    },
+    "focused": true,
+    "switched": {
+      "path": "/urr",
+      "lang": "urr",
+      "dir": "ltr",
+      "dark": true,
+      "saved": "urr",
+      "theme": "dark"
+    },
+    "reload": {
+      "path": "/urr",
+      "lang": "urr",
+      "dir": "ltr",
+      "dark": true,
+      "saved": "urr",
+      "theme": "dark"
+    },
+    "shot": {
+      "painted": [
+        {
+          "name": "/ur",
+          "x": 1246.5,
+          "y": 31.9921875,
+          "hit": true,
+          "visible": true,
+          "range": 218,
+          "ok": true
+        },
+        {
+          "name": "/ur#capabilities",
+          "x": 1034.3515625,
+          "y": 31.9921875,
+          "hit": true,
+          "visible": true,
+          "range": 168,
+          "ok": true
+        },
+        {
+          "name": "/ur#industries",
+          "x": 885.640625,
+          "y": 31.9921875,
+          "hit": true,
+          "visible": true,
+          "range": 168,
+          "ok": true
+        },
+        {
+          "name": "/ur#pricing",
+          "x": 784.4375,
+          "y": 31.9921875,
+          "hit": true,
+          "visible": true,
+          "range": 168,
+          "ok": true
+        },
+        {
+          "name": "/app",
+          "x": 646.0078125,
+          "y": 31.9921875,
+          "hit": true,
+          "visible": true,
+          "range": 168,
+          "ok": true
+        },
+        {
+          "name": "language",
+          "x": 514.203125,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 208,
+          "ok": true
+        },
+        {
+          "name": "theme-toggle",
+          "x": 400.203125,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 208,
+          "ok": true
+        },
+        {
+          "name": "/demo",
+          "x": 287.3515625,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 218,
+          "ok": true
+        }
+      ],
+      "filter": "none",
+      "pass": true
+    },
+    "pass": true
+  },
+  {
+    "filename": "ur-1536-dark",
+    "deviceScaleFactor": 1.25,
+    "before": {
+      "path": "/ur",
+      "lang": "ur",
+      "dir": "rtl",
+      "dark": true,
+      "saved": "urr",
+      "theme": "dark"
+    },
+    "changed": {
+      "path": "/ur",
+      "lang": "ur",
+      "dir": "rtl",
+      "dark": false,
+      "saved": "urr",
+      "theme": "light"
+    },
+    "focused": true,
+    "switched": {
+      "path": "/urr",
+      "lang": "urr",
+      "dir": "ltr",
+      "dark": false,
+      "saved": "urr",
+      "theme": "light"
+    },
+    "reload": {
+      "path": "/urr",
+      "lang": "urr",
+      "dir": "ltr",
+      "dark": false,
+      "saved": "urr",
+      "theme": "light"
+    },
+    "shot": {
+      "painted": [
+        {
+          "name": "/ur",
+          "x": 1246.5,
+          "y": 31.9921875,
+          "hit": true,
+          "visible": true,
+          "range": 207,
+          "ok": true
+        },
+        {
+          "name": "/ur#capabilities",
+          "x": 1034.3515625,
+          "y": 31.9921875,
+          "hit": true,
+          "visible": true,
+          "range": 138,
+          "ok": true
+        },
+        {
+          "name": "/ur#industries",
+          "x": 885.640625,
+          "y": 31.9921875,
+          "hit": true,
+          "visible": true,
+          "range": 138,
+          "ok": true
+        },
+        {
+          "name": "/ur#pricing",
+          "x": 784.4375,
+          "y": 31.9921875,
+          "hit": true,
+          "visible": true,
+          "range": 138,
+          "ok": true
+        },
+        {
+          "name": "/app",
+          "x": 646.0078125,
+          "y": 31.9921875,
+          "hit": true,
+          "visible": true,
+          "range": 138,
+          "ok": true
+        },
+        {
+          "name": "language",
+          "x": 514.203125,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 217,
+          "ok": true
+        },
+        {
+          "name": "theme-toggle",
+          "x": 400.203125,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 217,
+          "ok": true
+        },
+        {
+          "name": "/demo",
+          "x": 287.3515625,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 206,
+          "ok": true
+        }
+      ],
+      "filter": "none",
+      "pass": true
+    },
+    "pass": true
+  },
+  {
+    "filename": "urr-1536-light",
+    "deviceScaleFactor": 1.25,
+    "before": {
+      "path": "/urr",
+      "lang": "urr",
+      "dir": "ltr",
+      "dark": false,
+      "saved": "urr",
+      "theme": "light"
+    },
+    "changed": {
+      "path": "/urr",
+      "lang": "urr",
+      "dir": "ltr",
+      "dark": true,
+      "saved": "urr",
+      "theme": "dark"
+    },
+    "focused": true,
+    "switched": {
+      "path": "/",
+      "lang": "en",
+      "dir": "ltr",
+      "dark": true,
+      "saved": "en",
+      "theme": "dark"
+    },
+    "reload": {
+      "path": "/",
+      "lang": "en",
+      "dir": "ltr",
+      "dark": true,
+      "saved": "en",
+      "theme": "dark"
+    },
+    "shot": {
+      "painted": [
+        {
+          "name": "/urr",
+          "x": 272.5859375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 218,
+          "ok": true
+        },
+        {
+          "name": "/urr#capabilities",
+          "x": 468.5703125,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 168,
+          "ok": true
+        },
+        {
+          "name": "/urr#industries",
+          "x": 620.7265625,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 168,
+          "ok": true
+        },
+        {
+          "name": "/urr#pricing",
+          "x": 732.0234375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 168,
+          "ok": true
+        },
+        {
+          "name": "/app",
+          "x": 862.2109375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 168,
+          "ok": true
+        },
+        {
+          "name": "language",
+          "x": 993.359375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 208,
+          "ok": true
+        },
+        {
+          "name": "theme-toggle",
+          "x": 1107.359375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 208,
+          "ok": true
+        },
+        {
+          "name": "/demo",
+          "x": 1226.9296875,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 218,
+          "ok": true
+        }
+      ],
+      "filter": "none",
+      "pass": true
+    },
+    "pass": true
+  },
+  {
+    "filename": "urr-1536-dark",
+    "deviceScaleFactor": 1.25,
+    "before": {
+      "path": "/urr",
+      "lang": "urr",
+      "dir": "ltr",
+      "dark": true,
+      "saved": "en",
+      "theme": "dark"
+    },
+    "changed": {
+      "path": "/urr",
+      "lang": "urr",
+      "dir": "ltr",
+      "dark": false,
+      "saved": "en",
+      "theme": "light"
+    },
+    "focused": true,
+    "switched": {
+      "path": "/",
+      "lang": "en",
+      "dir": "ltr",
+      "dark": false,
+      "saved": "en",
+      "theme": "light"
+    },
+    "reload": {
+      "path": "/",
+      "lang": "en",
+      "dir": "ltr",
+      "dark": false,
+      "saved": "en",
+      "theme": "light"
+    },
+    "shot": {
+      "painted": [
+        {
+          "name": "/urr",
+          "x": 272.5859375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 207,
+          "ok": true
+        },
+        {
+          "name": "/urr#capabilities",
+          "x": 468.5703125,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 138,
+          "ok": true
+        },
+        {
+          "name": "/urr#industries",
+          "x": 620.7265625,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 138,
+          "ok": true
+        },
+        {
+          "name": "/urr#pricing",
+          "x": 732.0234375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 138,
+          "ok": true
+        },
+        {
+          "name": "/app",
+          "x": 862.2109375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 138,
+          "ok": true
+        },
+        {
+          "name": "language",
+          "x": 993.359375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 217,
+          "ok": true
+        },
+        {
+          "name": "theme-toggle",
+          "x": 1107.359375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 217,
+          "ok": true
+        },
+        {
+          "name": "/demo",
+          "x": 1226.9296875,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 206,
+          "ok": true
+        }
+      ],
+      "filter": "none",
+      "pass": true
+    },
+    "pass": true
+  },
+  {
+    "filename": "en-390-light",
+    "deviceScaleFactor": 1,
+    "before": {
+      "path": "/",
+      "lang": "en",
+      "dir": "ltr",
+      "dark": false,
+      "saved": "en",
+      "theme": "light"
+    },
+    "changed": {
+      "path": "/",
+      "lang": "en",
+      "dir": "ltr",
+      "dark": true,
+      "saved": "en",
+      "theme": "dark"
+    },
+    "focused": true,
+    "switched": {
+      "path": "/ur",
+      "lang": "ur",
+      "dir": "rtl",
+      "dark": true,
+      "saved": "ur",
+      "theme": "dark"
+    },
+    "reload": {
+      "path": "/ur",
+      "lang": "ur",
+      "dir": "rtl",
+      "dark": true,
+      "saved": "ur",
+      "theme": "dark"
+    },
+    "shot": {
+      "painted": [
+        {
+          "name": "/",
+          "x": 20,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 218,
+          "ok": true
+        },
+        {
+          "name": "language",
+          "x": 206,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 208,
+          "ok": true
+        },
+        {
+          "name": "theme-toggle",
+          "x": 312,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 208,
+          "ok": true
+        },
+        {
+          "name": "menu-toggle",
+          "x": 360,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 165,
+          "ok": true
+        }
+      ],
+      "filter": "blur(4px)",
+      "pass": true
+    },
+    "pass": true
+  },
+  {
+    "filename": "en-390-dark",
+    "deviceScaleFactor": 1,
+    "before": {
+      "path": "/",
+      "lang": "en",
+      "dir": "ltr",
+      "dark": true,
+      "saved": "ur",
+      "theme": "dark"
+    },
+    "changed": {
+      "path": "/",
+      "lang": "en",
+      "dir": "ltr",
+      "dark": false,
+      "saved": "ur",
+      "theme": "light"
+    },
+    "focused": true,
+    "switched": {
+      "path": "/ur",
+      "lang": "ur",
+      "dir": "rtl",
+      "dark": false,
+      "saved": "ur",
+      "theme": "light"
+    },
+    "reload": {
+      "path": "/ur",
+      "lang": "ur",
+      "dir": "rtl",
+      "dark": false,
+      "saved": "ur",
+      "theme": "light"
+    },
+    "shot": {
+      "painted": [
+        {
+          "name": "/",
+          "x": 20,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 98,
+          "ok": true
+        },
+        {
+          "name": "language",
+          "x": 206,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 217,
+          "ok": true
+        },
+        {
+          "name": "theme-toggle",
+          "x": 312,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 217,
+          "ok": true
+        },
+        {
+          "name": "menu-toggle",
+          "x": 360,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 155,
+          "ok": true
+        }
+      ],
+      "filter": "blur(4px)",
+      "pass": true
+    },
+    "pass": true
+  },
+  {
+    "filename": "ur-390-light",
+    "deviceScaleFactor": 1,
+    "before": {
+      "path": "/ur",
+      "lang": "ur",
+      "dir": "rtl",
+      "dark": false,
+      "saved": "ur",
+      "theme": "light"
+    },
+    "changed": {
+      "path": "/ur",
+      "lang": "ur",
+      "dir": "rtl",
+      "dark": true,
+      "saved": "ur",
+      "theme": "dark"
+    },
+    "focused": true,
+    "switched": {
+      "path": "/urr",
+      "lang": "urr",
+      "dir": "ltr",
+      "dark": true,
+      "saved": "urr",
+      "theme": "dark"
+    },
+    "reload": {
+      "path": "/urr",
+      "lang": "urr",
+      "dir": "ltr",
+      "dark": true,
+      "saved": "urr",
+      "theme": "dark"
+    },
+    "shot": {
+      "painted": [
+        {
+          "name": "/ur",
+          "x": 370,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 218,
+          "ok": true
+        },
+        {
+          "name": "language",
+          "x": 184,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 208,
+          "ok": true
+        },
+        {
+          "name": "theme-toggle",
+          "x": 78,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 208,
+          "ok": true
+        },
+        {
+          "name": "menu-toggle",
+          "x": 30,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 165,
+          "ok": true
+        }
+      ],
+      "filter": "blur(4px)",
+      "pass": true
+    },
+    "pass": true
+  },
+  {
+    "filename": "ur-390-dark",
+    "deviceScaleFactor": 1,
+    "before": {
+      "path": "/ur",
+      "lang": "ur",
+      "dir": "rtl",
+      "dark": true,
+      "saved": "urr",
+      "theme": "dark"
+    },
+    "changed": {
+      "path": "/ur",
+      "lang": "ur",
+      "dir": "rtl",
+      "dark": false,
+      "saved": "urr",
+      "theme": "light"
+    },
+    "focused": true,
+    "switched": {
+      "path": "/urr",
+      "lang": "urr",
+      "dir": "ltr",
+      "dark": false,
+      "saved": "urr",
+      "theme": "light"
+    },
+    "reload": {
+      "path": "/urr",
+      "lang": "urr",
+      "dir": "ltr",
+      "dark": false,
+      "saved": "urr",
+      "theme": "light"
+    },
+    "shot": {
+      "painted": [
+        {
+          "name": "/ur",
+          "x": 370,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 98,
+          "ok": true
+        },
+        {
+          "name": "language",
+          "x": 184,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 217,
+          "ok": true
+        },
+        {
+          "name": "theme-toggle",
+          "x": 78,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 217,
+          "ok": true
+        },
+        {
+          "name": "menu-toggle",
+          "x": 30,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 155,
+          "ok": true
+        }
+      ],
+      "filter": "blur(4px)",
+      "pass": true
+    },
+    "pass": true
+  },
+  {
+    "filename": "urr-390-light",
+    "deviceScaleFactor": 1,
+    "before": {
+      "path": "/urr",
+      "lang": "urr",
+      "dir": "ltr",
+      "dark": false,
+      "saved": "urr",
+      "theme": "light"
+    },
+    "changed": {
+      "path": "/urr",
+      "lang": "urr",
+      "dir": "ltr",
+      "dark": true,
+      "saved": "urr",
+      "theme": "dark"
+    },
+    "focused": true,
+    "switched": {
+      "path": "/",
+      "lang": "en",
+      "dir": "ltr",
+      "dark": true,
+      "saved": "en",
+      "theme": "dark"
+    },
+    "reload": {
+      "path": "/",
+      "lang": "en",
+      "dir": "ltr",
+      "dark": true,
+      "saved": "en",
+      "theme": "dark"
+    },
+    "shot": {
+      "painted": [
+        {
+          "name": "/urr",
+          "x": 20,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 218,
+          "ok": true
+        },
+        {
+          "name": "language",
+          "x": 206,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 208,
+          "ok": true
+        },
+        {
+          "name": "theme-toggle",
+          "x": 312,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 208,
+          "ok": true
+        },
+        {
+          "name": "menu-toggle",
+          "x": 360,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 165,
+          "ok": true
+        }
+      ],
+      "filter": "blur(4px)",
+      "pass": true
+    },
+    "pass": true
+  },
+  {
+    "filename": "urr-390-dark",
+    "deviceScaleFactor": 1,
+    "before": {
+      "path": "/urr",
+      "lang": "urr",
+      "dir": "ltr",
+      "dark": true,
+      "saved": "en",
+      "theme": "dark"
+    },
+    "changed": {
+      "path": "/urr",
+      "lang": "urr",
+      "dir": "ltr",
+      "dark": false,
+      "saved": "en",
+      "theme": "light"
+    },
+    "focused": true,
+    "switched": {
+      "path": "/",
+      "lang": "en",
+      "dir": "ltr",
+      "dark": false,
+      "saved": "en",
+      "theme": "light"
+    },
+    "reload": {
+      "path": "/",
+      "lang": "en",
+      "dir": "ltr",
+      "dark": false,
+      "saved": "en",
+      "theme": "light"
+    },
+    "shot": {
+      "painted": [
+        {
+          "name": "/urr",
+          "x": 20,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 98,
+          "ok": true
+        },
+        {
+          "name": "language",
+          "x": 206,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 217,
+          "ok": true
+        },
+        {
+          "name": "theme-toggle",
+          "x": 312,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 217,
+          "ok": true
+        },
+        {
+          "name": "menu-toggle",
+          "x": 360,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 155,
+          "ok": true
+        }
+      ],
+      "filter": "blur(4px)",
+      "pass": true
+    },
+    "pass": true
+  },
+  {
+    "filename": "en-768-light",
+    "deviceScaleFactor": 1,
+    "before": {
+      "path": "/",
+      "lang": "en",
+      "dir": "ltr",
+      "dark": false,
+      "saved": "en",
+      "theme": "light"
+    },
+    "changed": {
+      "path": "/",
+      "lang": "en",
+      "dir": "ltr",
+      "dark": true,
+      "saved": "en",
+      "theme": "dark"
+    },
+    "focused": true,
+    "switched": {
+      "path": "/ur",
+      "lang": "ur",
+      "dir": "rtl",
+      "dark": true,
+      "saved": "ur",
+      "theme": "dark"
+    },
+    "reload": {
+      "path": "/ur",
+      "lang": "ur",
+      "dir": "rtl",
+      "dark": true,
+      "saved": "ur",
+      "theme": "dark"
+    },
+    "shot": {
+      "painted": [
+        {
+          "name": "/",
+          "x": 88.0859375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 218,
+          "ok": true
+        },
+        {
+          "name": "language",
+          "x": 375.421875,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 208,
+          "ok": true
+        },
+        {
+          "name": "theme-toggle",
+          "x": 489.421875,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 208,
+          "ok": true
+        },
+        {
+          "name": "/demo",
+          "x": 598.2109375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 218,
+          "ok": true
+        },
+        {
+          "name": "menu-toggle",
+          "x": 707,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 165,
+          "ok": true
+        }
+      ],
+      "filter": "none",
+      "pass": true
+    },
+    "pass": true
+  },
+  {
+    "filename": "en-768-dark",
+    "deviceScaleFactor": 1,
+    "before": {
+      "path": "/",
+      "lang": "en",
+      "dir": "ltr",
+      "dark": true,
+      "saved": "ur",
+      "theme": "dark"
+    },
+    "changed": {
+      "path": "/",
+      "lang": "en",
+      "dir": "ltr",
+      "dark": false,
+      "saved": "ur",
+      "theme": "light"
+    },
+    "focused": true,
+    "switched": {
+      "path": "/ur",
+      "lang": "ur",
+      "dir": "rtl",
+      "dark": false,
+      "saved": "ur",
+      "theme": "light"
+    },
+    "reload": {
+      "path": "/ur",
+      "lang": "ur",
+      "dir": "rtl",
+      "dark": false,
+      "saved": "ur",
+      "theme": "light"
+    },
+    "shot": {
+      "painted": [
+        {
+          "name": "/",
+          "x": 88.0859375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 207,
+          "ok": true
+        },
+        {
+          "name": "language",
+          "x": 375.421875,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 217,
+          "ok": true
+        },
+        {
+          "name": "theme-toggle",
+          "x": 489.421875,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 217,
+          "ok": true
+        },
+        {
+          "name": "/demo",
+          "x": 598.2109375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 206,
+          "ok": true
+        },
+        {
+          "name": "menu-toggle",
+          "x": 707,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 154,
+          "ok": true
+        }
+      ],
+      "filter": "none",
+      "pass": true
+    },
+    "pass": true
+  },
+  {
+    "filename": "ur-768-light",
+    "deviceScaleFactor": 1,
+    "before": {
+      "path": "/ur",
+      "lang": "ur",
+      "dir": "rtl",
+      "dark": false,
+      "saved": "ur",
+      "theme": "light"
+    },
+    "changed": {
+      "path": "/ur",
+      "lang": "ur",
+      "dir": "rtl",
+      "dark": true,
+      "saved": "ur",
+      "theme": "dark"
+    },
+    "focused": true,
+    "switched": {
+      "path": "/urr",
+      "lang": "urr",
+      "dir": "ltr",
+      "dark": true,
+      "saved": "urr",
+      "theme": "dark"
+    },
+    "reload": {
+      "path": "/urr",
+      "lang": "urr",
+      "dir": "ltr",
+      "dark": true,
+      "saved": "urr",
+      "theme": "dark"
+    },
+    "shot": {
+      "painted": [
+        {
+          "name": "/ur",
+          "x": 663,
+          "y": 31.9921875,
+          "hit": true,
+          "visible": true,
+          "range": 218,
+          "ok": true
+        },
+        {
+          "name": "language",
+          "x": 385.703125,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 208,
+          "ok": true
+        },
+        {
+          "name": "theme-toggle",
+          "x": 271.703125,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 208,
+          "ok": true
+        },
+        {
+          "name": "/demo",
+          "x": 158.8515625,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 218,
+          "ok": true
+        },
+        {
+          "name": "menu-toggle",
+          "x": 46,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 165,
+          "ok": true
+        }
+      ],
+      "filter": "none",
+      "pass": true
+    },
+    "pass": true
+  },
+  {
+    "filename": "ur-768-dark",
+    "deviceScaleFactor": 1,
+    "before": {
+      "path": "/ur",
+      "lang": "ur",
+      "dir": "rtl",
+      "dark": true,
+      "saved": "urr",
+      "theme": "dark"
+    },
+    "changed": {
+      "path": "/ur",
+      "lang": "ur",
+      "dir": "rtl",
+      "dark": false,
+      "saved": "urr",
+      "theme": "light"
+    },
+    "focused": true,
+    "switched": {
+      "path": "/urr",
+      "lang": "urr",
+      "dir": "ltr",
+      "dark": false,
+      "saved": "urr",
+      "theme": "light"
+    },
+    "reload": {
+      "path": "/urr",
+      "lang": "urr",
+      "dir": "ltr",
+      "dark": false,
+      "saved": "urr",
+      "theme": "light"
+    },
+    "shot": {
+      "painted": [
+        {
+          "name": "/ur",
+          "x": 663,
+          "y": 31.9921875,
+          "hit": true,
+          "visible": true,
+          "range": 207,
+          "ok": true
+        },
+        {
+          "name": "language",
+          "x": 385.703125,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 217,
+          "ok": true
+        },
+        {
+          "name": "theme-toggle",
+          "x": 271.703125,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 217,
+          "ok": true
+        },
+        {
+          "name": "/demo",
+          "x": 158.8515625,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 206,
+          "ok": true
+        },
+        {
+          "name": "menu-toggle",
+          "x": 46,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 154,
+          "ok": true
+        }
+      ],
+      "filter": "none",
+      "pass": true
+    },
+    "pass": true
+  },
+  {
+    "filename": "urr-768-light",
+    "deviceScaleFactor": 1,
+    "before": {
+      "path": "/urr",
+      "lang": "urr",
+      "dir": "ltr",
+      "dark": false,
+      "saved": "urr",
+      "theme": "light"
+    },
+    "changed": {
+      "path": "/urr",
+      "lang": "urr",
+      "dir": "ltr",
+      "dark": true,
+      "saved": "urr",
+      "theme": "dark"
+    },
+    "focused": true,
+    "switched": {
+      "path": "/",
+      "lang": "en",
+      "dir": "ltr",
+      "dark": true,
+      "saved": "en",
+      "theme": "dark"
+    },
+    "reload": {
+      "path": "/",
+      "lang": "en",
+      "dir": "ltr",
+      "dark": true,
+      "saved": "en",
+      "theme": "dark"
+    },
+    "shot": {
+      "painted": [
+        {
+          "name": "/urr",
+          "x": 88.0859375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 218,
+          "ok": true
+        },
+        {
+          "name": "language",
+          "x": 353.859375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 208,
+          "ok": true
+        },
+        {
+          "name": "theme-toggle",
+          "x": 467.859375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 208,
+          "ok": true
+        },
+        {
+          "name": "/demo",
+          "x": 587.4296875,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 218,
+          "ok": true
+        },
+        {
+          "name": "menu-toggle",
+          "x": 707,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 165,
+          "ok": true
+        }
+      ],
+      "filter": "none",
+      "pass": true
+    },
+    "pass": true
+  },
+  {
+    "filename": "urr-768-dark",
+    "deviceScaleFactor": 1,
+    "before": {
+      "path": "/urr",
+      "lang": "urr",
+      "dir": "ltr",
+      "dark": true,
+      "saved": "en",
+      "theme": "dark"
+    },
+    "changed": {
+      "path": "/urr",
+      "lang": "urr",
+      "dir": "ltr",
+      "dark": false,
+      "saved": "en",
+      "theme": "light"
+    },
+    "focused": true,
+    "switched": {
+      "path": "/",
+      "lang": "en",
+      "dir": "ltr",
+      "dark": false,
+      "saved": "en",
+      "theme": "light"
+    },
+    "reload": {
+      "path": "/",
+      "lang": "en",
+      "dir": "ltr",
+      "dark": false,
+      "saved": "en",
+      "theme": "light"
+    },
+    "shot": {
+      "painted": [
+        {
+          "name": "/urr",
+          "x": 88.0859375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 207,
+          "ok": true
+        },
+        {
+          "name": "language",
+          "x": 353.859375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 217,
+          "ok": true
+        },
+        {
+          "name": "theme-toggle",
+          "x": 467.859375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 217,
+          "ok": true
+        },
+        {
+          "name": "/demo",
+          "x": 587.4296875,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 206,
+          "ok": true
+        },
+        {
+          "name": "menu-toggle",
+          "x": 707,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 154,
+          "ok": true
+        }
+      ],
+      "filter": "none",
+      "pass": true
+    },
+    "pass": true
+  },
+  {
+    "filename": "en-1024-light",
+    "deviceScaleFactor": 1,
+    "before": {
+      "path": "/",
+      "lang": "en",
+      "dir": "ltr",
+      "dark": false,
+      "saved": "en",
+      "theme": "light"
+    },
+    "changed": {
+      "path": "/",
+      "lang": "en",
+      "dir": "ltr",
+      "dark": true,
+      "saved": "en",
+      "theme": "dark"
+    },
+    "focused": true,
+    "switched": {
+      "path": "/ur",
+      "lang": "ur",
+      "dir": "rtl",
+      "dark": true,
+      "saved": "ur",
+      "theme": "dark"
+    },
+    "reload": {
+      "path": "/ur",
+      "lang": "ur",
+      "dir": "rtl",
+      "dark": true,
+      "saved": "ur",
+      "theme": "dark"
+    },
+    "shot": {
+      "painted": [
+        {
+          "name": "/",
+          "x": 88.0859375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 218,
+          "ok": true
+        },
+        {
+          "name": "language",
+          "x": 631.421875,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 208,
+          "ok": true
+        },
+        {
+          "name": "theme-toggle",
+          "x": 745.421875,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 208,
+          "ok": true
+        },
+        {
+          "name": "/demo",
+          "x": 854.2109375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 218,
+          "ok": true
+        },
+        {
+          "name": "menu-toggle",
+          "x": 963,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 165,
+          "ok": true
+        }
+      ],
+      "filter": "none",
+      "pass": true
+    },
+    "pass": true
+  },
+  {
+    "filename": "en-1024-dark",
+    "deviceScaleFactor": 1,
+    "before": {
+      "path": "/",
+      "lang": "en",
+      "dir": "ltr",
+      "dark": true,
+      "saved": "ur",
+      "theme": "dark"
+    },
+    "changed": {
+      "path": "/",
+      "lang": "en",
+      "dir": "ltr",
+      "dark": false,
+      "saved": "ur",
+      "theme": "light"
+    },
+    "focused": true,
+    "switched": {
+      "path": "/ur",
+      "lang": "ur",
+      "dir": "rtl",
+      "dark": false,
+      "saved": "ur",
+      "theme": "light"
+    },
+    "reload": {
+      "path": "/ur",
+      "lang": "ur",
+      "dir": "rtl",
+      "dark": false,
+      "saved": "ur",
+      "theme": "light"
+    },
+    "shot": {
+      "painted": [
+        {
+          "name": "/",
+          "x": 88.0859375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 207,
+          "ok": true
+        },
+        {
+          "name": "language",
+          "x": 631.421875,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 217,
+          "ok": true
+        },
+        {
+          "name": "theme-toggle",
+          "x": 745.421875,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 217,
+          "ok": true
+        },
+        {
+          "name": "/demo",
+          "x": 854.2109375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 206,
+          "ok": true
+        },
+        {
+          "name": "menu-toggle",
+          "x": 963,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 154,
+          "ok": true
+        }
+      ],
+      "filter": "none",
+      "pass": true
+    },
+    "pass": true
+  },
+  {
+    "filename": "ur-1024-light",
+    "deviceScaleFactor": 1,
+    "before": {
+      "path": "/ur",
+      "lang": "ur",
+      "dir": "rtl",
+      "dark": false,
+      "saved": "ur",
+      "theme": "light"
+    },
+    "changed": {
+      "path": "/ur",
+      "lang": "ur",
+      "dir": "rtl",
+      "dark": true,
+      "saved": "ur",
+      "theme": "dark"
+    },
+    "focused": true,
+    "switched": {
+      "path": "/urr",
+      "lang": "urr",
+      "dir": "ltr",
+      "dark": true,
+      "saved": "urr",
+      "theme": "dark"
+    },
+    "reload": {
+      "path": "/urr",
+      "lang": "urr",
+      "dir": "ltr",
+      "dark": true,
+      "saved": "urr",
+      "theme": "dark"
+    },
+    "shot": {
+      "painted": [
+        {
+          "name": "/ur",
+          "x": 919,
+          "y": 31.9921875,
+          "hit": true,
+          "visible": true,
+          "range": 218,
+          "ok": true
+        },
+        {
+          "name": "language",
+          "x": 385.703125,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 208,
+          "ok": true
+        },
+        {
+          "name": "theme-toggle",
+          "x": 271.703125,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 208,
+          "ok": true
+        },
+        {
+          "name": "/demo",
+          "x": 158.8515625,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 218,
+          "ok": true
+        },
+        {
+          "name": "menu-toggle",
+          "x": 46,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 165,
+          "ok": true
+        }
+      ],
+      "filter": "none",
+      "pass": true
+    },
+    "pass": true
+  },
+  {
+    "filename": "ur-1024-dark",
+    "deviceScaleFactor": 1,
+    "before": {
+      "path": "/ur",
+      "lang": "ur",
+      "dir": "rtl",
+      "dark": true,
+      "saved": "urr",
+      "theme": "dark"
+    },
+    "changed": {
+      "path": "/ur",
+      "lang": "ur",
+      "dir": "rtl",
+      "dark": false,
+      "saved": "urr",
+      "theme": "light"
+    },
+    "focused": true,
+    "switched": {
+      "path": "/urr",
+      "lang": "urr",
+      "dir": "ltr",
+      "dark": false,
+      "saved": "urr",
+      "theme": "light"
+    },
+    "reload": {
+      "path": "/urr",
+      "lang": "urr",
+      "dir": "ltr",
+      "dark": false,
+      "saved": "urr",
+      "theme": "light"
+    },
+    "shot": {
+      "painted": [
+        {
+          "name": "/ur",
+          "x": 919,
+          "y": 31.9921875,
+          "hit": true,
+          "visible": true,
+          "range": 207,
+          "ok": true
+        },
+        {
+          "name": "language",
+          "x": 385.703125,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 217,
+          "ok": true
+        },
+        {
+          "name": "theme-toggle",
+          "x": 271.703125,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 217,
+          "ok": true
+        },
+        {
+          "name": "/demo",
+          "x": 158.8515625,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 206,
+          "ok": true
+        },
+        {
+          "name": "menu-toggle",
+          "x": 46,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 154,
+          "ok": true
+        }
+      ],
+      "filter": "none",
+      "pass": true
+    },
+    "pass": true
+  },
+  {
+    "filename": "urr-1024-light",
+    "deviceScaleFactor": 1,
+    "before": {
+      "path": "/urr",
+      "lang": "urr",
+      "dir": "ltr",
+      "dark": false,
+      "saved": "urr",
+      "theme": "light"
+    },
+    "changed": {
+      "path": "/urr",
+      "lang": "urr",
+      "dir": "ltr",
+      "dark": true,
+      "saved": "urr",
+      "theme": "dark"
+    },
+    "focused": true,
+    "switched": {
+      "path": "/",
+      "lang": "en",
+      "dir": "ltr",
+      "dark": true,
+      "saved": "en",
+      "theme": "dark"
+    },
+    "reload": {
+      "path": "/",
+      "lang": "en",
+      "dir": "ltr",
+      "dark": true,
+      "saved": "en",
+      "theme": "dark"
+    },
+    "shot": {
+      "painted": [
+        {
+          "name": "/urr",
+          "x": 88.0859375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 218,
+          "ok": true
+        },
+        {
+          "name": "language",
+          "x": 609.859375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 208,
+          "ok": true
+        },
+        {
+          "name": "theme-toggle",
+          "x": 723.859375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 208,
+          "ok": true
+        },
+        {
+          "name": "/demo",
+          "x": 843.4296875,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 218,
+          "ok": true
+        },
+        {
+          "name": "menu-toggle",
+          "x": 963,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 165,
+          "ok": true
+        }
+      ],
+      "filter": "none",
+      "pass": true
+    },
+    "pass": true
+  },
+  {
+    "filename": "urr-1024-dark",
+    "deviceScaleFactor": 1,
+    "before": {
+      "path": "/urr",
+      "lang": "urr",
+      "dir": "ltr",
+      "dark": true,
+      "saved": "en",
+      "theme": "dark"
+    },
+    "changed": {
+      "path": "/urr",
+      "lang": "urr",
+      "dir": "ltr",
+      "dark": false,
+      "saved": "en",
+      "theme": "light"
+    },
+    "focused": true,
+    "switched": {
+      "path": "/",
+      "lang": "en",
+      "dir": "ltr",
+      "dark": false,
+      "saved": "en",
+      "theme": "light"
+    },
+    "reload": {
+      "path": "/",
+      "lang": "en",
+      "dir": "ltr",
+      "dark": false,
+      "saved": "en",
+      "theme": "light"
+    },
+    "shot": {
+      "painted": [
+        {
+          "name": "/urr",
+          "x": 88.0859375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 207,
+          "ok": true
+        },
+        {
+          "name": "language",
+          "x": 609.859375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 217,
+          "ok": true
+        },
+        {
+          "name": "theme-toggle",
+          "x": 723.859375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 217,
+          "ok": true
+        },
+        {
+          "name": "/demo",
+          "x": 843.4296875,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 206,
+          "ok": true
+        },
+        {
+          "name": "menu-toggle",
+          "x": 963,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 154,
+          "ok": true
+        }
+      ],
+      "filter": "none",
+      "pass": true
+    },
+    "pass": true
+  },
+  {
+    "filename": "en-1280-light",
+    "deviceScaleFactor": 1,
+    "before": {
+      "path": "/",
+      "lang": "en",
+      "dir": "ltr",
+      "dark": false,
+      "saved": "en",
+      "theme": "light"
+    },
+    "changed": {
+      "path": "/",
+      "lang": "en",
+      "dir": "ltr",
+      "dark": true,
+      "saved": "en",
+      "theme": "dark"
+    },
+    "focused": true,
+    "switched": {
+      "path": "/ur",
+      "lang": "ur",
+      "dir": "rtl",
+      "dark": true,
+      "saved": "ur",
+      "theme": "dark"
+    },
+    "reload": {
+      "path": "/ur",
+      "lang": "ur",
+      "dir": "rtl",
+      "dark": true,
+      "saved": "ur",
+      "theme": "dark"
+    },
+    "shot": {
+      "painted": [
+        {
+          "name": "/",
+          "x": 144.5859375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 218,
+          "ok": true
+        },
+        {
+          "name": "/#capabilities",
+          "x": 408.9375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 168,
+          "ok": true
+        },
+        {
+          "name": "/#industries",
+          "x": 513.640625,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 168,
+          "ok": true
+        },
+        {
+          "name": "/#pricing",
+          "x": 584.71875,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 168,
+          "ok": true
+        },
+        {
+          "name": "/app",
+          "x": 773.140625,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 168,
+          "ok": true
+        },
+        {
+          "name": "language",
+          "x": 886.921875,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 208,
+          "ok": true
+        },
+        {
+          "name": "theme-toggle",
+          "x": 1000.921875,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 208,
+          "ok": true
+        },
+        {
+          "name": "/demo",
+          "x": 1109.7109375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 218,
+          "ok": true
+        }
+      ],
+      "filter": "none",
+      "pass": true
+    },
+    "pass": true
+  },
+  {
+    "filename": "en-1280-dark",
+    "deviceScaleFactor": 1,
+    "before": {
+      "path": "/",
+      "lang": "en",
+      "dir": "ltr",
+      "dark": true,
+      "saved": "ur",
+      "theme": "dark"
+    },
+    "changed": {
+      "path": "/",
+      "lang": "en",
+      "dir": "ltr",
+      "dark": false,
+      "saved": "ur",
+      "theme": "light"
+    },
+    "focused": true,
+    "switched": {
+      "path": "/ur",
+      "lang": "ur",
+      "dir": "rtl",
+      "dark": false,
+      "saved": "ur",
+      "theme": "light"
+    },
+    "reload": {
+      "path": "/ur",
+      "lang": "ur",
+      "dir": "rtl",
+      "dark": false,
+      "saved": "ur",
+      "theme": "light"
+    },
+    "shot": {
+      "painted": [
+        {
+          "name": "/",
+          "x": 144.5859375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 207,
+          "ok": true
+        },
+        {
+          "name": "/#capabilities",
+          "x": 408.9375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 138,
+          "ok": true
+        },
+        {
+          "name": "/#industries",
+          "x": 513.640625,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 138,
+          "ok": true
+        },
+        {
+          "name": "/#pricing",
+          "x": 584.71875,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 138,
+          "ok": true
+        },
+        {
+          "name": "/app",
+          "x": 773.140625,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 138,
+          "ok": true
+        },
+        {
+          "name": "language",
+          "x": 886.921875,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 217,
+          "ok": true
+        },
+        {
+          "name": "theme-toggle",
+          "x": 1000.921875,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 217,
+          "ok": true
+        },
+        {
+          "name": "/demo",
+          "x": 1109.7109375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 206,
+          "ok": true
+        }
+      ],
+      "filter": "none",
+      "pass": true
+    },
+    "pass": true
+  },
+  {
+    "filename": "ur-1280-light",
+    "deviceScaleFactor": 1,
+    "before": {
+      "path": "/ur",
+      "lang": "ur",
+      "dir": "rtl",
+      "dark": false,
+      "saved": "ur",
+      "theme": "light"
+    },
+    "changed": {
+      "path": "/ur",
+      "lang": "ur",
+      "dir": "rtl",
+      "dark": true,
+      "saved": "ur",
+      "theme": "dark"
+    },
+    "focused": true,
+    "switched": {
+      "path": "/urr",
+      "lang": "urr",
+      "dir": "ltr",
+      "dark": true,
+      "saved": "urr",
+      "theme": "dark"
+    },
+    "reload": {
+      "path": "/urr",
+      "lang": "urr",
+      "dir": "ltr",
+      "dark": true,
+      "saved": "urr",
+      "theme": "dark"
+    },
+    "shot": {
+      "painted": [
+        {
+          "name": "/ur",
+          "x": 1118.5,
+          "y": 31.9921875,
+          "hit": true,
+          "visible": true,
+          "range": 218,
+          "ok": true
+        },
+        {
+          "name": "/ur#capabilities",
+          "x": 906.3515625,
+          "y": 31.9921875,
+          "hit": true,
+          "visible": true,
+          "range": 168,
+          "ok": true
+        },
+        {
+          "name": "/ur#industries",
+          "x": 757.640625,
+          "y": 31.9921875,
+          "hit": true,
+          "visible": true,
+          "range": 168,
+          "ok": true
+        },
+        {
+          "name": "/ur#pricing",
+          "x": 656.4375,
+          "y": 31.9921875,
+          "hit": true,
+          "visible": true,
+          "range": 168,
+          "ok": true
+        },
+        {
+          "name": "/app",
+          "x": 518.0078125,
+          "y": 31.9921875,
+          "hit": true,
+          "visible": true,
+          "range": 168,
+          "ok": true
+        },
+        {
+          "name": "language",
+          "x": 386.203125,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 208,
+          "ok": true
+        },
+        {
+          "name": "theme-toggle",
+          "x": 272.203125,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 208,
+          "ok": true
+        },
+        {
+          "name": "/demo",
+          "x": 159.3515625,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 218,
+          "ok": true
+        }
+      ],
+      "filter": "none",
+      "pass": true
+    },
+    "pass": true
+  },
+  {
+    "filename": "ur-1280-dark",
+    "deviceScaleFactor": 1,
+    "before": {
+      "path": "/ur",
+      "lang": "ur",
+      "dir": "rtl",
+      "dark": true,
+      "saved": "urr",
+      "theme": "dark"
+    },
+    "changed": {
+      "path": "/ur",
+      "lang": "ur",
+      "dir": "rtl",
+      "dark": false,
+      "saved": "urr",
+      "theme": "light"
+    },
+    "focused": true,
+    "switched": {
+      "path": "/urr",
+      "lang": "urr",
+      "dir": "ltr",
+      "dark": false,
+      "saved": "urr",
+      "theme": "light"
+    },
+    "reload": {
+      "path": "/urr",
+      "lang": "urr",
+      "dir": "ltr",
+      "dark": false,
+      "saved": "urr",
+      "theme": "light"
+    },
+    "shot": {
+      "painted": [
+        {
+          "name": "/ur",
+          "x": 1118.5,
+          "y": 31.9921875,
+          "hit": true,
+          "visible": true,
+          "range": 207,
+          "ok": true
+        },
+        {
+          "name": "/ur#capabilities",
+          "x": 906.3515625,
+          "y": 31.9921875,
+          "hit": true,
+          "visible": true,
+          "range": 138,
+          "ok": true
+        },
+        {
+          "name": "/ur#industries",
+          "x": 757.640625,
+          "y": 31.9921875,
+          "hit": true,
+          "visible": true,
+          "range": 138,
+          "ok": true
+        },
+        {
+          "name": "/ur#pricing",
+          "x": 656.4375,
+          "y": 31.9921875,
+          "hit": true,
+          "visible": true,
+          "range": 138,
+          "ok": true
+        },
+        {
+          "name": "/app",
+          "x": 518.0078125,
+          "y": 31.9921875,
+          "hit": true,
+          "visible": true,
+          "range": 138,
+          "ok": true
+        },
+        {
+          "name": "language",
+          "x": 386.203125,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 217,
+          "ok": true
+        },
+        {
+          "name": "theme-toggle",
+          "x": 272.203125,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 217,
+          "ok": true
+        },
+        {
+          "name": "/demo",
+          "x": 159.3515625,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 206,
+          "ok": true
+        }
+      ],
+      "filter": "none",
+      "pass": true
+    },
+    "pass": true
+  },
+  {
+    "filename": "urr-1280-light",
+    "deviceScaleFactor": 1,
+    "before": {
+      "path": "/urr",
+      "lang": "urr",
+      "dir": "ltr",
+      "dark": false,
+      "saved": "urr",
+      "theme": "light"
+    },
+    "changed": {
+      "path": "/urr",
+      "lang": "urr",
+      "dir": "ltr",
+      "dark": true,
+      "saved": "urr",
+      "theme": "dark"
+    },
+    "focused": true,
+    "switched": {
+      "path": "/",
+      "lang": "en",
+      "dir": "ltr",
+      "dark": true,
+      "saved": "en",
+      "theme": "dark"
+    },
+    "reload": {
+      "path": "/",
+      "lang": "en",
+      "dir": "ltr",
+      "dark": true,
+      "saved": "en",
+      "theme": "dark"
+    },
+    "shot": {
+      "painted": [
+        {
+          "name": "/urr",
+          "x": 144.5859375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 218,
+          "ok": true
+        },
+        {
+          "name": "/urr#capabilities",
+          "x": 340.5703125,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 168,
+          "ok": true
+        },
+        {
+          "name": "/urr#industries",
+          "x": 492.7265625,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 168,
+          "ok": true
+        },
+        {
+          "name": "/urr#pricing",
+          "x": 604.0234375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 168,
+          "ok": true
+        },
+        {
+          "name": "/app",
+          "x": 734.2109375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 168,
+          "ok": true
+        },
+        {
+          "name": "language",
+          "x": 865.359375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 208,
+          "ok": true
+        },
+        {
+          "name": "theme-toggle",
+          "x": 979.359375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 208,
+          "ok": true
+        },
+        {
+          "name": "/demo",
+          "x": 1098.9296875,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 218,
+          "ok": true
+        }
+      ],
+      "filter": "none",
+      "pass": true
+    },
+    "pass": true
+  },
+  {
+    "filename": "urr-1280-dark",
+    "deviceScaleFactor": 1,
+    "before": {
+      "path": "/urr",
+      "lang": "urr",
+      "dir": "ltr",
+      "dark": true,
+      "saved": "en",
+      "theme": "dark"
+    },
+    "changed": {
+      "path": "/urr",
+      "lang": "urr",
+      "dir": "ltr",
+      "dark": false,
+      "saved": "en",
+      "theme": "light"
+    },
+    "focused": true,
+    "switched": {
+      "path": "/",
+      "lang": "en",
+      "dir": "ltr",
+      "dark": false,
+      "saved": "en",
+      "theme": "light"
+    },
+    "reload": {
+      "path": "/",
+      "lang": "en",
+      "dir": "ltr",
+      "dark": false,
+      "saved": "en",
+      "theme": "light"
+    },
+    "shot": {
+      "painted": [
+        {
+          "name": "/urr",
+          "x": 144.5859375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 207,
+          "ok": true
+        },
+        {
+          "name": "/urr#capabilities",
+          "x": 340.5703125,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 138,
+          "ok": true
+        },
+        {
+          "name": "/urr#industries",
+          "x": 492.7265625,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 138,
+          "ok": true
+        },
+        {
+          "name": "/urr#pricing",
+          "x": 604.0234375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 138,
+          "ok": true
+        },
+        {
+          "name": "/app",
+          "x": 734.2109375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 138,
+          "ok": true
+        },
+        {
+          "name": "language",
+          "x": 865.359375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 217,
+          "ok": true
+        },
+        {
+          "name": "theme-toggle",
+          "x": 979.359375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 217,
+          "ok": true
+        },
+        {
+          "name": "/demo",
+          "x": 1098.9296875,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 206,
+          "ok": true
+        }
+      ],
+      "filter": "none",
+      "pass": true
+    },
+    "pass": true
+  },
+  {
+    "filename": "en-1440-light",
+    "deviceScaleFactor": 1,
+    "before": {
+      "path": "/",
+      "lang": "en",
+      "dir": "ltr",
+      "dark": false,
+      "saved": "en",
+      "theme": "light"
+    },
+    "changed": {
+      "path": "/",
+      "lang": "en",
+      "dir": "ltr",
+      "dark": true,
+      "saved": "en",
+      "theme": "dark"
+    },
+    "focused": true,
+    "switched": {
+      "path": "/ur",
+      "lang": "ur",
+      "dir": "rtl",
+      "dark": true,
+      "saved": "ur",
+      "theme": "dark"
+    },
+    "reload": {
+      "path": "/ur",
+      "lang": "ur",
+      "dir": "rtl",
+      "dark": true,
+      "saved": "ur",
+      "theme": "dark"
+    },
+    "shot": {
+      "painted": [
+        {
+          "name": "/",
+          "x": 224.5859375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 218,
+          "ok": true
+        },
+        {
+          "name": "/#capabilities",
+          "x": 488.9375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 168,
+          "ok": true
+        },
+        {
+          "name": "/#industries",
+          "x": 593.640625,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 168,
+          "ok": true
+        },
+        {
+          "name": "/#pricing",
+          "x": 664.71875,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 168,
+          "ok": true
+        },
+        {
+          "name": "/app",
+          "x": 853.140625,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 168,
+          "ok": true
+        },
+        {
+          "name": "language",
+          "x": 966.921875,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 208,
+          "ok": true
+        },
+        {
+          "name": "theme-toggle",
+          "x": 1080.921875,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 208,
+          "ok": true
+        },
+        {
+          "name": "/demo",
+          "x": 1189.7109375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 218,
+          "ok": true
+        }
+      ],
+      "filter": "none",
+      "pass": true
+    },
+    "pass": true
+  },
+  {
+    "filename": "en-1440-dark",
+    "deviceScaleFactor": 1,
+    "before": {
+      "path": "/",
+      "lang": "en",
+      "dir": "ltr",
+      "dark": true,
+      "saved": "ur",
+      "theme": "dark"
+    },
+    "changed": {
+      "path": "/",
+      "lang": "en",
+      "dir": "ltr",
+      "dark": false,
+      "saved": "ur",
+      "theme": "light"
+    },
+    "focused": true,
+    "switched": {
+      "path": "/ur",
+      "lang": "ur",
+      "dir": "rtl",
+      "dark": false,
+      "saved": "ur",
+      "theme": "light"
+    },
+    "reload": {
+      "path": "/ur",
+      "lang": "ur",
+      "dir": "rtl",
+      "dark": false,
+      "saved": "ur",
+      "theme": "light"
+    },
+    "shot": {
+      "painted": [
+        {
+          "name": "/",
+          "x": 224.5859375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 207,
+          "ok": true
+        },
+        {
+          "name": "/#capabilities",
+          "x": 488.9375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 138,
+          "ok": true
+        },
+        {
+          "name": "/#industries",
+          "x": 593.640625,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 138,
+          "ok": true
+        },
+        {
+          "name": "/#pricing",
+          "x": 664.71875,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 138,
+          "ok": true
+        },
+        {
+          "name": "/app",
+          "x": 853.140625,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 138,
+          "ok": true
+        },
+        {
+          "name": "language",
+          "x": 966.921875,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 217,
+          "ok": true
+        },
+        {
+          "name": "theme-toggle",
+          "x": 1080.921875,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 217,
+          "ok": true
+        },
+        {
+          "name": "/demo",
+          "x": 1189.7109375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 206,
+          "ok": true
+        }
+      ],
+      "filter": "none",
+      "pass": true
+    },
+    "pass": true
+  },
+  {
+    "filename": "ur-1440-light",
+    "deviceScaleFactor": 1,
+    "before": {
+      "path": "/ur",
+      "lang": "ur",
+      "dir": "rtl",
+      "dark": false,
+      "saved": "ur",
+      "theme": "light"
+    },
+    "changed": {
+      "path": "/ur",
+      "lang": "ur",
+      "dir": "rtl",
+      "dark": true,
+      "saved": "ur",
+      "theme": "dark"
+    },
+    "focused": true,
+    "switched": {
+      "path": "/urr",
+      "lang": "urr",
+      "dir": "ltr",
+      "dark": true,
+      "saved": "urr",
+      "theme": "dark"
+    },
+    "reload": {
+      "path": "/urr",
+      "lang": "urr",
+      "dir": "ltr",
+      "dark": true,
+      "saved": "urr",
+      "theme": "dark"
+    },
+    "shot": {
+      "painted": [
+        {
+          "name": "/ur",
+          "x": 1198.5,
+          "y": 31.9921875,
+          "hit": true,
+          "visible": true,
+          "range": 218,
+          "ok": true
+        },
+        {
+          "name": "/ur#capabilities",
+          "x": 986.3515625,
+          "y": 31.9921875,
+          "hit": true,
+          "visible": true,
+          "range": 168,
+          "ok": true
+        },
+        {
+          "name": "/ur#industries",
+          "x": 837.640625,
+          "y": 31.9921875,
+          "hit": true,
+          "visible": true,
+          "range": 168,
+          "ok": true
+        },
+        {
+          "name": "/ur#pricing",
+          "x": 736.4375,
+          "y": 31.9921875,
+          "hit": true,
+          "visible": true,
+          "range": 168,
+          "ok": true
+        },
+        {
+          "name": "/app",
+          "x": 598.0078125,
+          "y": 31.9921875,
+          "hit": true,
+          "visible": true,
+          "range": 168,
+          "ok": true
+        },
+        {
+          "name": "language",
+          "x": 466.203125,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 208,
+          "ok": true
+        },
+        {
+          "name": "theme-toggle",
+          "x": 352.203125,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 208,
+          "ok": true
+        },
+        {
+          "name": "/demo",
+          "x": 239.3515625,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 218,
+          "ok": true
+        }
+      ],
+      "filter": "none",
+      "pass": true
+    },
+    "pass": true
+  },
+  {
+    "filename": "ur-1440-dark",
+    "deviceScaleFactor": 1,
+    "before": {
+      "path": "/ur",
+      "lang": "ur",
+      "dir": "rtl",
+      "dark": true,
+      "saved": "urr",
+      "theme": "dark"
+    },
+    "changed": {
+      "path": "/ur",
+      "lang": "ur",
+      "dir": "rtl",
+      "dark": false,
+      "saved": "urr",
+      "theme": "light"
+    },
+    "focused": true,
+    "switched": {
+      "path": "/urr",
+      "lang": "urr",
+      "dir": "ltr",
+      "dark": false,
+      "saved": "urr",
+      "theme": "light"
+    },
+    "reload": {
+      "path": "/urr",
+      "lang": "urr",
+      "dir": "ltr",
+      "dark": false,
+      "saved": "urr",
+      "theme": "light"
+    },
+    "shot": {
+      "painted": [
+        {
+          "name": "/ur",
+          "x": 1198.5,
+          "y": 31.9921875,
+          "hit": true,
+          "visible": true,
+          "range": 207,
+          "ok": true
+        },
+        {
+          "name": "/ur#capabilities",
+          "x": 986.3515625,
+          "y": 31.9921875,
+          "hit": true,
+          "visible": true,
+          "range": 138,
+          "ok": true
+        },
+        {
+          "name": "/ur#industries",
+          "x": 837.640625,
+          "y": 31.9921875,
+          "hit": true,
+          "visible": true,
+          "range": 138,
+          "ok": true
+        },
+        {
+          "name": "/ur#pricing",
+          "x": 736.4375,
+          "y": 31.9921875,
+          "hit": true,
+          "visible": true,
+          "range": 138,
+          "ok": true
+        },
+        {
+          "name": "/app",
+          "x": 598.0078125,
+          "y": 31.9921875,
+          "hit": true,
+          "visible": true,
+          "range": 138,
+          "ok": true
+        },
+        {
+          "name": "language",
+          "x": 466.203125,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 217,
+          "ok": true
+        },
+        {
+          "name": "theme-toggle",
+          "x": 352.203125,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 217,
+          "ok": true
+        },
+        {
+          "name": "/demo",
+          "x": 239.3515625,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 206,
+          "ok": true
+        }
+      ],
+      "filter": "none",
+      "pass": true
+    },
+    "pass": true
+  },
+  {
+    "filename": "urr-1440-light",
+    "deviceScaleFactor": 1,
+    "before": {
+      "path": "/urr",
+      "lang": "urr",
+      "dir": "ltr",
+      "dark": false,
+      "saved": "urr",
+      "theme": "light"
+    },
+    "changed": {
+      "path": "/urr",
+      "lang": "urr",
+      "dir": "ltr",
+      "dark": true,
+      "saved": "urr",
+      "theme": "dark"
+    },
+    "focused": true,
+    "switched": {
+      "path": "/",
+      "lang": "en",
+      "dir": "ltr",
+      "dark": true,
+      "saved": "en",
+      "theme": "dark"
+    },
+    "reload": {
+      "path": "/",
+      "lang": "en",
+      "dir": "ltr",
+      "dark": true,
+      "saved": "en",
+      "theme": "dark"
+    },
+    "shot": {
+      "painted": [
+        {
+          "name": "/urr",
+          "x": 224.5859375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 218,
+          "ok": true
+        },
+        {
+          "name": "/urr#capabilities",
+          "x": 420.5703125,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 168,
+          "ok": true
+        },
+        {
+          "name": "/urr#industries",
+          "x": 572.7265625,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 168,
+          "ok": true
+        },
+        {
+          "name": "/urr#pricing",
+          "x": 684.0234375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 168,
+          "ok": true
+        },
+        {
+          "name": "/app",
+          "x": 814.2109375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 168,
+          "ok": true
+        },
+        {
+          "name": "language",
+          "x": 945.359375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 208,
+          "ok": true
+        },
+        {
+          "name": "theme-toggle",
+          "x": 1059.359375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 208,
+          "ok": true
+        },
+        {
+          "name": "/demo",
+          "x": 1178.9296875,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 218,
+          "ok": true
+        }
+      ],
+      "filter": "none",
+      "pass": true
+    },
+    "pass": true
+  },
+  {
+    "filename": "urr-1440-dark",
+    "deviceScaleFactor": 1,
+    "before": {
+      "path": "/urr",
+      "lang": "urr",
+      "dir": "ltr",
+      "dark": true,
+      "saved": "en",
+      "theme": "dark"
+    },
+    "changed": {
+      "path": "/urr",
+      "lang": "urr",
+      "dir": "ltr",
+      "dark": false,
+      "saved": "en",
+      "theme": "light"
+    },
+    "focused": true,
+    "switched": {
+      "path": "/",
+      "lang": "en",
+      "dir": "ltr",
+      "dark": false,
+      "saved": "en",
+      "theme": "light"
+    },
+    "reload": {
+      "path": "/",
+      "lang": "en",
+      "dir": "ltr",
+      "dark": false,
+      "saved": "en",
+      "theme": "light"
+    },
+    "shot": {
+      "painted": [
+        {
+          "name": "/urr",
+          "x": 224.5859375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 207,
+          "ok": true
+        },
+        {
+          "name": "/urr#capabilities",
+          "x": 420.5703125,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 138,
+          "ok": true
+        },
+        {
+          "name": "/urr#industries",
+          "x": 572.7265625,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 138,
+          "ok": true
+        },
+        {
+          "name": "/urr#pricing",
+          "x": 684.0234375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 138,
+          "ok": true
+        },
+        {
+          "name": "/app",
+          "x": 814.2109375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 138,
+          "ok": true
+        },
+        {
+          "name": "language",
+          "x": 945.359375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 217,
+          "ok": true
+        },
+        {
+          "name": "theme-toggle",
+          "x": 1059.359375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 217,
+          "ok": true
+        },
+        {
+          "name": "/demo",
+          "x": 1178.9296875,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 206,
+          "ok": true
+        }
+      ],
+      "filter": "none",
+      "pass": true
+    },
+    "pass": true
+  },
+  {
+    "filename": "en-1920-light",
+    "deviceScaleFactor": 1,
+    "before": {
+      "path": "/",
+      "lang": "en",
+      "dir": "ltr",
+      "dark": false,
+      "saved": "en",
+      "theme": "light"
+    },
+    "changed": {
+      "path": "/",
+      "lang": "en",
+      "dir": "ltr",
+      "dark": true,
+      "saved": "en",
+      "theme": "dark"
+    },
+    "focused": true,
+    "switched": {
+      "path": "/ur",
+      "lang": "ur",
+      "dir": "rtl",
+      "dark": true,
+      "saved": "ur",
+      "theme": "dark"
+    },
+    "reload": {
+      "path": "/ur",
+      "lang": "ur",
+      "dir": "rtl",
+      "dark": true,
+      "saved": "ur",
+      "theme": "dark"
+    },
+    "shot": {
+      "painted": [
+        {
+          "name": "/",
+          "x": 464.5859375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 218,
+          "ok": true
+        },
+        {
+          "name": "/#capabilities",
+          "x": 728.9375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 168,
+          "ok": true
+        },
+        {
+          "name": "/#industries",
+          "x": 833.640625,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 168,
+          "ok": true
+        },
+        {
+          "name": "/#pricing",
+          "x": 904.71875,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 168,
+          "ok": true
+        },
+        {
+          "name": "/app",
+          "x": 1093.140625,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 168,
+          "ok": true
+        },
+        {
+          "name": "language",
+          "x": 1206.921875,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 208,
+          "ok": true
+        },
+        {
+          "name": "theme-toggle",
+          "x": 1320.921875,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 208,
+          "ok": true
+        },
+        {
+          "name": "/demo",
+          "x": 1429.7109375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 218,
+          "ok": true
+        }
+      ],
+      "filter": "none",
+      "pass": true
+    },
+    "pass": true
+  },
+  {
+    "filename": "en-1920-dark",
+    "deviceScaleFactor": 1,
+    "before": {
+      "path": "/",
+      "lang": "en",
+      "dir": "ltr",
+      "dark": true,
+      "saved": "ur",
+      "theme": "dark"
+    },
+    "changed": {
+      "path": "/",
+      "lang": "en",
+      "dir": "ltr",
+      "dark": false,
+      "saved": "ur",
+      "theme": "light"
+    },
+    "focused": true,
+    "switched": {
+      "path": "/ur",
+      "lang": "ur",
+      "dir": "rtl",
+      "dark": false,
+      "saved": "ur",
+      "theme": "light"
+    },
+    "reload": {
+      "path": "/ur",
+      "lang": "ur",
+      "dir": "rtl",
+      "dark": false,
+      "saved": "ur",
+      "theme": "light"
+    },
+    "shot": {
+      "painted": [
+        {
+          "name": "/",
+          "x": 464.5859375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 207,
+          "ok": true
+        },
+        {
+          "name": "/#capabilities",
+          "x": 728.9375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 138,
+          "ok": true
+        },
+        {
+          "name": "/#industries",
+          "x": 833.640625,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 138,
+          "ok": true
+        },
+        {
+          "name": "/#pricing",
+          "x": 904.71875,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 138,
+          "ok": true
+        },
+        {
+          "name": "/app",
+          "x": 1093.140625,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 138,
+          "ok": true
+        },
+        {
+          "name": "language",
+          "x": 1206.921875,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 217,
+          "ok": true
+        },
+        {
+          "name": "theme-toggle",
+          "x": 1320.921875,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 217,
+          "ok": true
+        },
+        {
+          "name": "/demo",
+          "x": 1429.7109375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 206,
+          "ok": true
+        }
+      ],
+      "filter": "none",
+      "pass": true
+    },
+    "pass": true
+  },
+  {
+    "filename": "ur-1920-light",
+    "deviceScaleFactor": 1,
+    "before": {
+      "path": "/ur",
+      "lang": "ur",
+      "dir": "rtl",
+      "dark": false,
+      "saved": "ur",
+      "theme": "light"
+    },
+    "changed": {
+      "path": "/ur",
+      "lang": "ur",
+      "dir": "rtl",
+      "dark": true,
+      "saved": "ur",
+      "theme": "dark"
+    },
+    "focused": true,
+    "switched": {
+      "path": "/urr",
+      "lang": "urr",
+      "dir": "ltr",
+      "dark": true,
+      "saved": "urr",
+      "theme": "dark"
+    },
+    "reload": {
+      "path": "/urr",
+      "lang": "urr",
+      "dir": "ltr",
+      "dark": true,
+      "saved": "urr",
+      "theme": "dark"
+    },
+    "shot": {
+      "painted": [
+        {
+          "name": "/ur",
+          "x": 1438.5,
+          "y": 31.9921875,
+          "hit": true,
+          "visible": true,
+          "range": 218,
+          "ok": true
+        },
+        {
+          "name": "/ur#capabilities",
+          "x": 1226.3515625,
+          "y": 31.9921875,
+          "hit": true,
+          "visible": true,
+          "range": 168,
+          "ok": true
+        },
+        {
+          "name": "/ur#industries",
+          "x": 1077.640625,
+          "y": 31.9921875,
+          "hit": true,
+          "visible": true,
+          "range": 168,
+          "ok": true
+        },
+        {
+          "name": "/ur#pricing",
+          "x": 976.4375,
+          "y": 31.9921875,
+          "hit": true,
+          "visible": true,
+          "range": 168,
+          "ok": true
+        },
+        {
+          "name": "/app",
+          "x": 838.0078125,
+          "y": 31.9921875,
+          "hit": true,
+          "visible": true,
+          "range": 168,
+          "ok": true
+        },
+        {
+          "name": "language",
+          "x": 706.203125,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 208,
+          "ok": true
+        },
+        {
+          "name": "theme-toggle",
+          "x": 592.203125,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 208,
+          "ok": true
+        },
+        {
+          "name": "/demo",
+          "x": 479.3515625,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 218,
+          "ok": true
+        }
+      ],
+      "filter": "none",
+      "pass": true
+    },
+    "pass": true
+  },
+  {
+    "filename": "ur-1920-dark",
+    "deviceScaleFactor": 1,
+    "before": {
+      "path": "/ur",
+      "lang": "ur",
+      "dir": "rtl",
+      "dark": true,
+      "saved": "urr",
+      "theme": "dark"
+    },
+    "changed": {
+      "path": "/ur",
+      "lang": "ur",
+      "dir": "rtl",
+      "dark": false,
+      "saved": "urr",
+      "theme": "light"
+    },
+    "focused": true,
+    "switched": {
+      "path": "/urr",
+      "lang": "urr",
+      "dir": "ltr",
+      "dark": false,
+      "saved": "urr",
+      "theme": "light"
+    },
+    "reload": {
+      "path": "/urr",
+      "lang": "urr",
+      "dir": "ltr",
+      "dark": false,
+      "saved": "urr",
+      "theme": "light"
+    },
+    "shot": {
+      "painted": [
+        {
+          "name": "/ur",
+          "x": 1438.5,
+          "y": 31.9921875,
+          "hit": true,
+          "visible": true,
+          "range": 207,
+          "ok": true
+        },
+        {
+          "name": "/ur#capabilities",
+          "x": 1226.3515625,
+          "y": 31.9921875,
+          "hit": true,
+          "visible": true,
+          "range": 138,
+          "ok": true
+        },
+        {
+          "name": "/ur#industries",
+          "x": 1077.640625,
+          "y": 31.9921875,
+          "hit": true,
+          "visible": true,
+          "range": 138,
+          "ok": true
+        },
+        {
+          "name": "/ur#pricing",
+          "x": 976.4375,
+          "y": 31.9921875,
+          "hit": true,
+          "visible": true,
+          "range": 138,
+          "ok": true
+        },
+        {
+          "name": "/app",
+          "x": 838.0078125,
+          "y": 31.9921875,
+          "hit": true,
+          "visible": true,
+          "range": 138,
+          "ok": true
+        },
+        {
+          "name": "language",
+          "x": 706.203125,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 217,
+          "ok": true
+        },
+        {
+          "name": "theme-toggle",
+          "x": 592.203125,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 217,
+          "ok": true
+        },
+        {
+          "name": "/demo",
+          "x": 479.3515625,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 206,
+          "ok": true
+        }
+      ],
+      "filter": "none",
+      "pass": true
+    },
+    "pass": true
+  },
+  {
+    "filename": "urr-1920-light",
+    "deviceScaleFactor": 1,
+    "before": {
+      "path": "/urr",
+      "lang": "urr",
+      "dir": "ltr",
+      "dark": false,
+      "saved": "urr",
+      "theme": "light"
+    },
+    "changed": {
+      "path": "/urr",
+      "lang": "urr",
+      "dir": "ltr",
+      "dark": true,
+      "saved": "urr",
+      "theme": "dark"
+    },
+    "focused": true,
+    "switched": {
+      "path": "/",
+      "lang": "en",
+      "dir": "ltr",
+      "dark": true,
+      "saved": "en",
+      "theme": "dark"
+    },
+    "reload": {
+      "path": "/",
+      "lang": "en",
+      "dir": "ltr",
+      "dark": true,
+      "saved": "en",
+      "theme": "dark"
+    },
+    "shot": {
+      "painted": [
+        {
+          "name": "/urr",
+          "x": 464.5859375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 218,
+          "ok": true
+        },
+        {
+          "name": "/urr#capabilities",
+          "x": 660.5703125,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 168,
+          "ok": true
+        },
+        {
+          "name": "/urr#industries",
+          "x": 812.7265625,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 168,
+          "ok": true
+        },
+        {
+          "name": "/urr#pricing",
+          "x": 924.0234375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 168,
+          "ok": true
+        },
+        {
+          "name": "/app",
+          "x": 1054.2109375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 168,
+          "ok": true
+        },
+        {
+          "name": "language",
+          "x": 1185.359375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 208,
+          "ok": true
+        },
+        {
+          "name": "theme-toggle",
+          "x": 1299.359375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 208,
+          "ok": true
+        },
+        {
+          "name": "/demo",
+          "x": 1418.9296875,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 218,
+          "ok": true
+        }
+      ],
+      "filter": "none",
+      "pass": true
+    },
+    "pass": true
+  },
+  {
+    "filename": "urr-1920-dark",
+    "deviceScaleFactor": 1,
+    "before": {
+      "path": "/urr",
+      "lang": "urr",
+      "dir": "ltr",
+      "dark": true,
+      "saved": "en",
+      "theme": "dark"
+    },
+    "changed": {
+      "path": "/urr",
+      "lang": "urr",
+      "dir": "ltr",
+      "dark": false,
+      "saved": "en",
+      "theme": "light"
+    },
+    "focused": true,
+    "switched": {
+      "path": "/",
+      "lang": "en",
+      "dir": "ltr",
+      "dark": false,
+      "saved": "en",
+      "theme": "light"
+    },
+    "reload": {
+      "path": "/",
+      "lang": "en",
+      "dir": "ltr",
+      "dark": false,
+      "saved": "en",
+      "theme": "light"
+    },
+    "shot": {
+      "painted": [
+        {
+          "name": "/urr",
+          "x": 464.5859375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 207,
+          "ok": true
+        },
+        {
+          "name": "/urr#capabilities",
+          "x": 660.5703125,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 138,
+          "ok": true
+        },
+        {
+          "name": "/urr#industries",
+          "x": 812.7265625,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 138,
+          "ok": true
+        },
+        {
+          "name": "/urr#pricing",
+          "x": 924.0234375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 138,
+          "ok": true
+        },
+        {
+          "name": "/app",
+          "x": 1054.2109375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 138,
+          "ok": true
+        },
+        {
+          "name": "language",
+          "x": 1185.359375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 217,
+          "ok": true
+        },
+        {
+          "name": "theme-toggle",
+          "x": 1299.359375,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 217,
+          "ok": true
+        },
+        {
+          "name": "/demo",
+          "x": 1418.9296875,
+          "y": 32,
+          "hit": true,
+          "visible": true,
+          "range": 206,
+          "ok": true
+        }
+      ],
+      "filter": "none",
+      "pass": true
+    },
+    "pass": true
+  }
+]

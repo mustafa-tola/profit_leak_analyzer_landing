@@ -1,0 +1,560 @@
+[
+  {
+    "url": "/",
+    "theme": "light",
+    "fonts": [
+      {
+        "familyName": "Segoe UI Semibold",
+        "postScriptName": "SegoeUI-Semibold",
+        "isCustomFont": false,
+        "glyphCount": 41
+      }
+    ],
+    "overflow": 0,
+    "colors": [
+      [
+        "SELECT",
+        "rgb(11, 31, 68)",
+        "rgb(241, 245, 249)",
+        14.82
+      ]
+    ]
+  },
+  {
+    "url": "/",
+    "theme": "dark",
+    "fonts": [
+      {
+        "familyName": "Segoe UI Semibold",
+        "postScriptName": "SegoeUI-Semibold",
+        "isCustomFont": false,
+        "glyphCount": 41
+      }
+    ],
+    "overflow": 0,
+    "colors": [
+      [
+        "SELECT",
+        "rgb(226, 232, 240)",
+        "rgb(8, 14, 26)",
+        15.66
+      ]
+    ]
+  },
+  {
+    "url": "/industries",
+    "theme": "light",
+    "fonts": [
+      {
+        "familyName": "Segoe UI Semibold",
+        "postScriptName": "SegoeUI-Semibold",
+        "isCustomFont": false,
+        "glyphCount": 22
+      }
+    ],
+    "overflow": 0,
+    "colors": [
+      [
+        "SELECT",
+        "rgb(11, 31, 68)",
+        "rgb(241, 245, 249)",
+        14.82
+      ]
+    ]
+  },
+  {
+    "url": "/industries",
+    "theme": "dark",
+    "fonts": [
+      {
+        "familyName": "Segoe UI Semibold",
+        "postScriptName": "SegoeUI-Semibold",
+        "isCustomFont": false,
+        "glyphCount": 22
+      }
+    ],
+    "overflow": 0,
+    "colors": [
+      [
+        "SELECT",
+        "rgb(226, 232, 240)",
+        "rgb(8, 14, 26)",
+        15.66
+      ]
+    ]
+  },
+  {
+    "url": "/privacy",
+    "theme": "light",
+    "fonts": [
+      {
+        "familyName": "Segoe UI Semibold",
+        "postScriptName": "SegoeUI-Semibold",
+        "isCustomFont": false,
+        "glyphCount": 14
+      }
+    ],
+    "overflow": 0,
+    "colors": [
+      [
+        "SELECT",
+        "rgb(11, 31, 68)",
+        "rgb(241, 245, 249)",
+        14.82
+      ]
+    ]
+  },
+  {
+    "url": "/privacy",
+    "theme": "dark",
+    "fonts": [
+      {
+        "familyName": "Segoe UI Semibold",
+        "postScriptName": "SegoeUI-Semibold",
+        "isCustomFont": false,
+        "glyphCount": 14
+      }
+    ],
+    "overflow": 0,
+    "colors": [
+      [
+        "SELECT",
+        "rgb(226, 232, 240)",
+        "rgb(8, 14, 26)",
+        15.66
+      ]
+    ]
+  },
+  {
+    "url": "/terms",
+    "theme": "light",
+    "fonts": [
+      {
+        "familyName": "Segoe UI Semibold",
+        "postScriptName": "SegoeUI-Semibold",
+        "isCustomFont": false,
+        "glyphCount": 16
+      }
+    ],
+    "overflow": 0,
+    "colors": [
+      [
+        "SELECT",
+        "rgb(11, 31, 68)",
+        "rgb(241, 245, 249)",
+        14.82
+      ]
+    ]
+  },
+  {
+    "url": "/terms",
+    "theme": "dark",
+    "fonts": [
+      {
+        "familyName": "Segoe UI Semibold",
+        "postScriptName": "SegoeUI-Semibold",
+        "isCustomFont": false,
+        "glyphCount": 16
+      }
+    ],
+    "overflow": 0,
+    "colors": [
+      [
+        "SELECT",
+        "rgb(226, 232, 240)",
+        "rgb(8, 14, 26)",
+        15.66
+      ]
+    ]
+  },
+  {
+    "url": "/demo",
+    "theme": "light",
+    "fonts": [
+      {
+        "familyName": "Segoe UI Semibold",
+        "postScriptName": "SegoeUI-Semibold",
+        "isCustomFont": false,
+        "glyphCount": 26
+      }
+    ],
+    "overflow": 0,
+    "colors": [
+      [
+        "SELECT",
+        "rgb(11, 31, 68)",
+        "rgb(241, 245, 249)",
+        14.82
+      ],
+      [
+        "tspan",
+        "rgb(100, 116, 139)",
+        "rgb(255, 255, 255)",
+        4.76
+      ]
+    ]
+  },
+  {
+    "url": "/demo",
+    "theme": "dark",
+    "fonts": [
+      {
+        "familyName": "Segoe UI Semibold",
+        "postScriptName": "SegoeUI-Semibold",
+        "isCustomFont": false,
+        "glyphCount": 26
+      }
+    ],
+    "overflow": 0,
+    "colors": [
+      [
+        "SELECT",
+        "rgb(226, 232, 240)",
+        "rgb(8, 14, 26)",
+        15.66
+      ],
+      [
+        "tspan",
+        "rgb(148, 163, 184)",
+        "rgb(15, 23, 42)",
+        6.96
+      ]
+    ]
+  },
+  {
+    "url": "/ur",
+    "theme": "light",
+    "fonts": [
+      {
+        "familyName": "Segoe UI Semibold",
+        "postScriptName": "SegoeUI-Semibold",
+        "isCustomFont": false,
+        "glyphCount": 45
+      }
+    ],
+    "overflow": 0,
+    "colors": [
+      [
+        "SELECT",
+        "rgb(11, 31, 68)",
+        "rgb(241, 245, 249)",
+        14.82
+      ]
+    ]
+  },
+  {
+    "url": "/ur",
+    "theme": "dark",
+    "fonts": [
+      {
+        "familyName": "Segoe UI Semibold",
+        "postScriptName": "SegoeUI-Semibold",
+        "isCustomFont": false,
+        "glyphCount": 45
+      }
+    ],
+    "overflow": 0,
+    "colors": [
+      [
+        "SELECT",
+        "rgb(226, 232, 240)",
+        "rgb(8, 14, 26)",
+        15.66
+      ]
+    ]
+  },
+  {
+    "url": "/ur/industries",
+    "theme": "light",
+    "fonts": [
+      {
+        "familyName": "Segoe UI Semibold",
+        "postScriptName": "SegoeUI-Semibold",
+        "isCustomFont": false,
+        "glyphCount": 20
+      }
+    ],
+    "overflow": 0,
+    "colors": [
+      [
+        "SELECT",
+        "rgb(11, 31, 68)",
+        "rgb(241, 245, 249)",
+        14.82
+      ]
+    ]
+  },
+  {
+    "url": "/ur/industries",
+    "theme": "dark",
+    "fonts": [
+      {
+        "familyName": "Segoe UI Semibold",
+        "postScriptName": "SegoeUI-Semibold",
+        "isCustomFont": false,
+        "glyphCount": 20
+      }
+    ],
+    "overflow": 0,
+    "colors": [
+      [
+        "SELECT",
+        "rgb(226, 232, 240)",
+        "rgb(8, 14, 26)",
+        15.66
+      ]
+    ]
+  },
+  {
+    "url": "/ur/privacy",
+    "theme": "light",
+    "fonts": [
+      {
+        "familyName": "Segoe UI Semibold",
+        "postScriptName": "SegoeUI-Semibold",
+        "isCustomFont": false,
+        "glyphCount": 17
+      }
+    ],
+    "overflow": 0,
+    "colors": [
+      [
+        "SELECT",
+        "rgb(11, 31, 68)",
+        "rgb(241, 245, 249)",
+        14.82
+      ]
+    ]
+  },
+  {
+    "url": "/ur/privacy",
+    "theme": "dark",
+    "fonts": [
+      {
+        "familyName": "Segoe UI Semibold",
+        "postScriptName": "SegoeUI-Semibold",
+        "isCustomFont": false,
+        "glyphCount": 17
+      }
+    ],
+    "overflow": 0,
+    "colors": [
+      [
+        "SELECT",
+        "rgb(226, 232, 240)",
+        "rgb(8, 14, 26)",
+        15.66
+      ]
+    ]
+  },
+  {
+    "url": "/ur/terms",
+    "theme": "light",
+    "fonts": [
+      {
+        "familyName": "Segoe UI Semibold",
+        "postScriptName": "SegoeUI-Semibold",
+        "isCustomFont": false,
+        "glyphCount": 13
+      }
+    ],
+    "overflow": 0,
+    "colors": [
+      [
+        "SELECT",
+        "rgb(11, 31, 68)",
+        "rgb(241, 245, 249)",
+        14.82
+      ]
+    ]
+  },
+  {
+    "url": "/ur/terms",
+    "theme": "dark",
+    "fonts": [
+      {
+        "familyName": "Segoe UI Semibold",
+        "postScriptName": "SegoeUI-Semibold",
+        "isCustomFont": false,
+        "glyphCount": 13
+      }
+    ],
+    "overflow": 0,
+    "colors": [
+      [
+        "SELECT",
+        "rgb(226, 232, 240)",
+        "rgb(8, 14, 26)",
+        15.66
+      ]
+    ]
+  },
+  {
+    "url": "/urr",
+    "theme": "light",
+    "fonts": [
+      {
+        "familyName": "Segoe UI Semibold",
+        "postScriptName": "SegoeUI-Semibold",
+        "isCustomFont": false,
+        "glyphCount": 46
+      }
+    ],
+    "overflow": 0,
+    "colors": [
+      [
+        "SELECT",
+        "rgb(11, 31, 68)",
+        "rgb(241, 245, 249)",
+        14.82
+      ]
+    ]
+  },
+  {
+    "url": "/urr",
+    "theme": "dark",
+    "fonts": [
+      {
+        "familyName": "Segoe UI Semibold",
+        "postScriptName": "SegoeUI-Semibold",
+        "isCustomFont": false,
+        "glyphCount": 46
+      }
+    ],
+    "overflow": 0,
+    "colors": [
+      [
+        "SELECT",
+        "rgb(226, 232, 240)",
+        "rgb(8, 14, 26)",
+        15.66
+      ]
+    ]
+  },
+  {
+    "url": "/urr/industries",
+    "theme": "light",
+    "fonts": [
+      {
+        "familyName": "Segoe UI Semibold",
+        "postScriptName": "SegoeUI-Semibold",
+        "isCustomFont": false,
+        "glyphCount": 21
+      }
+    ],
+    "overflow": 0,
+    "colors": [
+      [
+        "SELECT",
+        "rgb(11, 31, 68)",
+        "rgb(241, 245, 249)",
+        14.82
+      ]
+    ]
+  },
+  {
+    "url": "/urr/industries",
+    "theme": "dark",
+    "fonts": [
+      {
+        "familyName": "Segoe UI Semibold",
+        "postScriptName": "SegoeUI-Semibold",
+        "isCustomFont": false,
+        "glyphCount": 21
+      }
+    ],
+    "overflow": 0,
+    "colors": [
+      [
+        "SELECT",
+        "rgb(226, 232, 240)",
+        "rgb(8, 14, 26)",
+        15.66
+      ]
+    ]
+  },
+  {
+    "url": "/urr/privacy",
+    "theme": "light",
+    "fonts": [
+      {
+        "familyName": "Segoe UI Semibold",
+        "postScriptName": "SegoeUI-Semibold",
+        "isCustomFont": false,
+        "glyphCount": 17
+      }
+    ],
+    "overflow": 0,
+    "colors": [
+      [
+        "SELECT",
+        "rgb(11, 31, 68)",
+        "rgb(241, 245, 249)",
+        14.82
+      ]
+    ]
+  },
+  {
+    "url": "/urr/privacy",
+    "theme": "dark",
+    "fonts": [
+      {
+        "familyName": "Segoe UI Semibold",
+        "postScriptName": "SegoeUI-Semibold",
+        "isCustomFont": false,
+        "glyphCount": 17
+      }
+    ],
+    "overflow": 0,
+    "colors": [
+      [
+        "SELECT",
+        "rgb(226, 232, 240)",
+        "rgb(8, 14, 26)",
+        15.66
+      ]
+    ]
+  },
+  {
+    "url": "/urr/terms",
+    "theme": "light",
+    "fonts": [
+      {
+        "familyName": "Segoe UI Semibold",
+        "postScriptName": "SegoeUI-Semibold",
+        "isCustomFont": false,
+        "glyphCount": 18
+      }
+    ],
+    "overflow": 0,
+    "colors": [
+      [
+        "SELECT",
+        "rgb(11, 31, 68)",
+        "rgb(241, 245, 249)",
+        14.82
+      ]
+    ]
+  },
+  {
+    "url": "/urr/terms",
+    "theme": "dark",
+    "fonts": [
+      {
+        "familyName": "Segoe UI Semibold",
+        "postScriptName": "SegoeUI-Semibold",
+        "isCustomFont": false,
+        "glyphCount": 18
+      }
+    ],
+    "overflow": 0,
+    "colors": [
+      [
+        "SELECT",
+        "rgb(226, 232, 240)",
+        "rgb(8, 14, 26)",
+        15.66
+      ]
+    ]
+  }
+]

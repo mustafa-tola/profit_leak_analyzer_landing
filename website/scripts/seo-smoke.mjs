@@ -257,10 +257,10 @@ try {
   const sitemapType = sitemap.headers.get('content-type') ?? '';
   const locations = [...sitemapBody.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
   check(
-    'GET /sitemap.xml is XML and lists exactly the four canonical pages',
+    'GET /sitemap.xml is XML and lists exactly the twelve canonical pages',
     sitemap.status === 200 &&
       (sitemapType.includes('application/xml') || sitemapType.includes('text/xml')) &&
-      locations.join('\n') === PUBLIC_PAGES.map((page) => `https://marginovia.com${page.path}`).join('\n'),
+      locations.join('\n') === ['','/ur','/urr'].flatMap(prefix => PUBLIC_PAGES.map(page => 'https://marginovia.com' + prefix + (prefix && page.path === '/' ? '' : page.path))).join('\n'),
     locations.join(', ')
   );
   check(
@@ -318,6 +318,14 @@ try {
     .split(/\r?\n/)
     .map((line) => line.trim())
     .filter((line) => line && !line.startsWith('#'));
+  for (const location of locations) {
+    const path = new URL(location).pathname;
+    const file = path === '/' ? '/index.html' : path + '.html';
+    check(path + ' maps to its own published HTML',
+      vercelConfig.rewrites.some(rule => rule.source === path && rule.destination === file) &&
+      (path === '/' || redirectLines.some(line => line.split(/\s+/).join(' ') === path+' '+file+' 200')) &&
+      (await fetch(base + path,{redirect:'manual'})).status === 200);
+  }
   const redirectSources = redirectLines.map((line) => line.split(/\s+/)[0]);
   check(
     'Registered app routes parity: vercel rewrites == _redirects == allowlist (no extras)',

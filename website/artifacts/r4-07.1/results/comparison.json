@@ -1,0 +1,214 @@
+{
+  "base-desktop": {
+    "median": {
+      "loadMs": 337,
+      "longestTaskMs": 175,
+      "totalBytes": 600606,
+      "cls": 0,
+      "horizontalOverflow": 0
+    },
+    "runs": [
+      {
+        "route": "/",
+        "cls": 0,
+        "longTaskCount": 2,
+        "longestTaskMs": 166,
+        "scriptRequests": 1,
+        "scriptBytes": 498157,
+        "totalRequests": 6,
+        "totalBytes": 600606,
+        "domNodes": 437,
+        "domContentLoadedMs": 155,
+        "loadMs": 257,
+        "horizontalOverflow": 0
+      },
+      {
+        "route": "/",
+        "cls": 0,
+        "longTaskCount": 2,
+        "longestTaskMs": 175,
+        "scriptRequests": 1,
+        "scriptBytes": 498157,
+        "totalRequests": 6,
+        "totalBytes": 600606,
+        "domNodes": 437,
+        "domContentLoadedMs": 410,
+        "loadMs": 415,
+        "horizontalOverflow": 0
+      },
+      {
+        "route": "/",
+        "cls": 0,
+        "longTaskCount": 2,
+        "longestTaskMs": 224,
+        "scriptRequests": 1,
+        "scriptBytes": 498157,
+        "totalRequests": 6,
+        "totalBytes": 600606,
+        "domNodes": 437,
+        "domContentLoadedMs": 200,
+        "loadMs": 337,
+        "horizontalOverflow": 0
+      }
+    ]
+  },
+  "hotfix-desktop": {
+    "median": {
+      "loadMs": 330,
+      "longestTaskMs": 197,
+      "totalBytes": 610654,
+      "cls": 0,
+      "horizontalOverflow": 0
+    },
+    "runs": [
+      {
+        "route": "/",
+        "cls": 0,
+        "longTaskCount": 1,
+        "longestTaskMs": 197,
+        "scriptRequests": 1,
+        "scriptBytes": 506356,
+        "totalRequests": 6,
+        "totalBytes": 610654,
+        "domNodes": 444,
+        "domContentLoadedMs": 166,
+        "loadMs": 291,
+        "horizontalOverflow": 0
+      },
+      {
+        "route": "/",
+        "cls": 0,
+        "longTaskCount": 1,
+        "longestTaskMs": 57,
+        "scriptRequests": 1,
+        "scriptBytes": 506356,
+        "totalRequests": 6,
+        "totalBytes": 610654,
+        "domNodes": 444,
+        "domContentLoadedMs": 360,
+        "loadMs": 363,
+        "horizontalOverflow": 0
+      },
+      {
+        "route": "/",
+        "cls": 0,
+        "longTaskCount": 1,
+        "longestTaskMs": 200,
+        "scriptRequests": 1,
+        "scriptBytes": 506356,
+        "totalRequests": 6,
+        "totalBytes": 610654,
+        "domNodes": 444,
+        "domContentLoadedMs": 198,
+        "loadMs": 330,
+        "horizontalOverflow": 0
+      }
+    ]
+  },
+  "base-mobile": {
+    "median": {
+      "loadMs": 408,
+      "longestTaskMs": 243,
+      "totalBytes": 574502,
+      "cls": 0,
+      "horizontalOverflow": 0
+    },
+    "runs": [
+      {
+        "route": "/",
+        "cls": 0,
+        "longTaskCount": 2,
+        "longestTaskMs": 128,
+        "scriptRequests": 1,
+        "scriptBytes": 498157,
+        "totalRequests": 5,
+        "totalBytes": 574502,
+        "domNodes": 437,
+        "domContentLoadedMs": 428,
+        "loadMs": 431,
+        "horizontalOverflow": 0
+      },
+      {
+        "route": "/",
+        "cls": 0,
+        "longTaskCount": 2,
+        "longestTaskMs": 243,
+        "scriptRequests": 1,
+        "scriptBytes": 498157,
+        "totalRequests": 5,
+        "totalBytes": 574502,
+        "domNodes": 437,
+        "domContentLoadedMs": 244,
+        "loadMs": 379,
+        "horizontalOverflow": 0
+      },
+      {
+        "route": "/",
+        "cls": 0,
+        "longTaskCount": 2,
+        "longestTaskMs": 279,
+        "scriptRequests": 1,
+        "scriptBytes": 498157,
+        "totalRequests": 5,
+        "totalBytes": 574502,
+        "domNodes": 437,
+        "domContentLoadedMs": 266,
+        "loadMs": 408,
+        "horizontalOverflow": 0
+      }
+    ]
+  },
+  "hotfix-mobile": {
+    "median": {
+      "loadMs": 364,
+      "longestTaskMs": 66,
+      "totalBytes": 584550,
+      "cls": 0,
+      "horizontalOverflow": 0
+    },
+    "runs": [
+      {
+        "route": "/",
+        "cls": 0,
+        "longTaskCount": 1,
+        "longestTaskMs": 93,
+        "scriptRequests": 1,
+        "scriptBytes": 506356,
+        "totalRequests": 5,
+        "totalBytes": 584550,
+        "domNodes": 444,
+        "domContentLoadedMs": 431,
+        "loadMs": 437,
+        "horizontalOverflow": 0
+      },
+      {
+        "route": "/",
+        "cls": 0,
+        "longTaskCount": 1,
+        "longestTaskMs": 66,
+        "scriptRequests": 1,
+        "scriptBytes": 506356,
+        "totalRequests": 5,
+        "totalBytes": 584550,
+        "domNodes": 444,
+        "domContentLoadedMs": 309,
+        "loadMs": 314,
+        "horizontalOverflow": 0
+      },
+      {
+        "route": "/",
+        "cls": 0,
+        "longTaskCount": 1,
+        "longestTaskMs": 66,
+        "scriptRequests": 1,
+        "scriptBytes": 506356,
+        "totalRequests": 5,
+        "totalBytes": 584550,
+        "domNodes": 444,
+        "domContentLoadedMs": 360,
+        "loadMs": 364,
+        "horizontalOverflow": 0
+      }
+    ]
+  }
+}

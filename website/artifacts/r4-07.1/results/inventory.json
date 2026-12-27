@@ -1,0 +1,98 @@
+[
+  {
+    "path": "/ur",
+    "file": "dist/ur.html",
+    "bytes": 45337,
+    "language": "lang=\"ur-PK\" dir=\"rtl\"",
+    "title": "مالی حساب ملائیں اور منافع میں کمی تلاش کریں | Marginovia",
+    "canonical": "https://marginovia.com/ur"
+  },
+  {
+    "path": "/ur/industries",
+    "file": "dist/ur/industries.html",
+    "bytes": 16006,
+    "language": "lang=\"ur-PK\" dir=\"rtl\"",
+    "title": "فریٹ اور آن لائن کاروبار کا حساب ملائیں | Marginovia",
+    "canonical": "https://marginovia.com/ur/industries"
+  },
+  {
+    "path": "/ur/privacy",
+    "file": "dist/ur/privacy.html",
+    "bytes": 24274,
+    "language": "lang=\"ur-PK\" dir=\"rtl\"",
+    "title": "رازداری کی پالیسی | Marginovia",
+    "canonical": "https://marginovia.com/ur/privacy"
+  },
+  {
+    "path": "/ur/terms",
+    "file": "dist/ur/terms.html",
+    "bytes": 22826,
+    "language": "lang=\"ur-PK\" dir=\"rtl\"",
+    "title": "سروس کی شرائط | Marginovia",
+    "canonical": "https://marginovia.com/ur/terms"
+  },
+  {
+    "path": "/urr",
+    "file": "dist/urr.html",
+    "bytes": 41728,
+    "language": "lang=\"ur-Latn-PK\" dir=\"ltr\"",
+    "title": "Maali hisaab milayein aur munafay mein kami talash karein | Marginovia",
+    "canonical": "https://marginovia.com/urr"
+  },
+  {
+    "path": "/urr/industries",
+    "file": "dist/urr/industries.html",
+    "bytes": 14756,
+    "language": "lang=\"ur-Latn-PK\" dir=\"ltr\"",
+    "title": "Freight aur online karobar ka hisaab milayein | Marginovia",
+    "canonical": "https://marginovia.com/urr/industries"
+  },
+  {
+    "path": "/urr/privacy",
+    "file": "dist/urr/privacy.html",
+    "bytes": 21200,
+    "language": "lang=\"ur-Latn-PK\" dir=\"ltr\"",
+    "title": "Raazdari ki policy | Marginovia",
+    "canonical": "https://marginovia.com/urr/privacy"
+  },
+  {
+    "path": "/urr/terms",
+    "file": "dist/urr/terms.html",
+    "bytes": 20541,
+    "language": "lang=\"ur-Latn-PK\" dir=\"ltr\"",
+    "title": "Service ki sharaait | Marginovia",
+    "canonical": "https://marginovia.com/urr/terms"
+  },
+  {
+    "path": "/",
+    "file": "dist/index.html",
+    "bytes": 40774,
+    "language": "lang=\"en\" dir=\"ltr\"",
+    "title": "Financial Reconciliation &amp; Profit Leak Detection | Marginovia",
+    "canonical": "https://marginovia.com/"
+  },
+  {
+    "path": "/industries",
+    "file": "dist/industries.html",
+    "bytes": 14374,
+    "language": "lang=\"en\" dir=\"ltr\"",
+    "title": "Freight &amp; E-commerce Reconciliation | Marginovia",
+    "canonical": "https://marginovia.com/industries"
+  },
+  {
+    "path": "/privacy",
+    "file": "dist/privacy.html",
+    "bytes": 20974,
+    "language": "lang=\"en\" dir=\"ltr\"",
+    "title": "Privacy Policy | Marginovia",
+    "canonical": "https://marginovia.com/privacy"
+  },
+  {
+    "path": "/terms",
+    "file": "dist/terms.html",
+    "bytes": 20422,
+    "language": "lang=\"en\" dir=\"ltr\"",
+    "title": "Terms of Service | Marginovia",
+    "canonical": "https://marginovia.com/terms"
+  }
+]

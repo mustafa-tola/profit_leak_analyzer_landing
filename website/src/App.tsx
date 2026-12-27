@@ -6,6 +6,8 @@ import { Footer } from './components/Footer';
 import { DocumentMetadata } from './components/DocumentMetadata';
 import { ScrollManager } from './components/ScrollManager';
 import { LocaleProvider } from './i18n/LocaleProvider';
+import { localeFromPathname } from './i18n/routing';
+import { DEFAULT_LOCALE, type LocaleCode } from './i18n/locales';
 import { useTranslation } from './i18n/useTranslation';
 import { Home } from './pages/Home';
 import { DemoPage } from './pages/DemoPage';
@@ -37,6 +39,13 @@ interface AppProps {
   initialTheme?: 'light' | 'dark';
 }
 
+export interface AppShellProps {
+  theme: 'light' | 'dark';
+  setTheme: React.Dispatch<React.SetStateAction<'light' | 'dark'>>;
+  isDark: boolean;
+  initialLocale?: LocaleCode;
+}
+
 export function App({ initialTheme = 'light' }: AppProps) {
   const [theme, setTheme] = useState<'light' | 'dark'>(initialTheme);
 
@@ -50,33 +59,28 @@ export function App({ initialTheme = 'light' }: AppProps) {
     document.documentElement.classList.toggle('dark', theme === 'dark');
   }, [theme]);
 
+  const locale = localeFromPathname(window.location.pathname);
   const isDark = theme === 'dark';
 
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={locale === 'en' ? '/' : '/' + locale}>
       <MotionConfig reducedMotion="user">
         <ScrollManager />
-        <DocumentMetadata />
-        <AppShell theme={theme} setTheme={setTheme} isDark={isDark} />
+        <DocumentMetadata locale={locale} />
+        <AppShell initialLocale={locale} theme={theme} setTheme={setTheme} isDark={isDark} />
       </MotionConfig>
     </BrowserRouter>
   );
 }
-
-export type AppShellProps = {
-  theme: 'light' | 'dark';
-  setTheme: React.Dispatch<React.SetStateAction<'light' | 'dark'>>;
-  isDark: boolean;
-};
 
 /**
  * Shared page shell for both the browser and the build-time prerenderer.
  * Keeping one implementation guarantees the prerendered markup and the
  * hydrated markup are identical.
  */
-export function AppShell(props: AppShellProps) {
+export function AppShell({ initialLocale = DEFAULT_LOCALE, ...props }: AppShellProps) {
   return (
-    <LocaleProvider>
+    <LocaleProvider initialLocale={initialLocale}>
       <AppShellContent {...props} />
     </LocaleProvider>
   );

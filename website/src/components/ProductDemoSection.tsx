@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from './PublicLink';
 import { SampleFindingsTable } from './SampleFindingsTable';
 import { useTranslation } from '../i18n/useTranslation';
 

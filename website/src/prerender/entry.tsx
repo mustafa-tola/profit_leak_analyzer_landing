@@ -13,7 +13,10 @@ export {
   buildPublicMetadata,
 } from '../seo/publicRoutes';
 export { renderSitemapXml } from '../seo/sitemap';
-export { buildLocaleMetadata } from '../i18n/localeUrlRules';
+import { localizedPath } from '../i18n/localeUrlRules';
+import type { LocaleCode } from '../i18n/locales';
+export { localizedMetadata } from '../i18n/routing';
+export { localizedPath };
 export { DEFAULT_LOCALE } from '../i18n/locales';
 export { publishedLocales } from '../i18n/translations';
 export { documentLocaleAttributes } from '../i18n/storage';
@@ -25,11 +28,11 @@ export { documentLocaleAttributes } from '../i18n/storage';
  * which avoids the duplicate-package context failure that `StaticRouter`
  * imports can hit in some Node runners.
  */
-export function renderRoute(path: PublicRoutePath): string {
+export function renderRoute(path: PublicRoutePath, locale: LocaleCode = 'en'): string {
   return renderToString(
-    <MemoryRouter initialEntries={[path]}>
+    <MemoryRouter basename={locale === 'en' ? '/' : '/' + locale} initialEntries={[localizedPath(path, locale)]}>
       <MotionConfig reducedMotion="user">
-        <AppShell theme="light" setTheme={() => undefined} isDark={false} />
+        <AppShell initialLocale={locale} theme="light" setTheme={() => undefined} isDark={false} />
       </MotionConfig>
     </MemoryRouter>,
   );

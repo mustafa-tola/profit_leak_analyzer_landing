@@ -13,9 +13,10 @@ import { extname, join, resolve } from 'node:path';
 import { MIME_TYPES, resolveRequest } from './lib/vercel-static-server.mjs';
 
 const websiteRoot = process.cwd();
+const mobile = process.argv.includes('--mobile');
 const distRoot = resolve(websiteRoot, 'dist');
 const origin = 'http://localhost:5173';
-const route = process.argv[2] ?? '/';
+const route = process.argv.slice(2).find(arg => !arg.startsWith('--')) ?? '/';
 const vercelConfig = JSON.parse(await readFile(join(websiteRoot, 'vercel.json'), 'utf8'));
 
 const chromeCandidates = [
@@ -137,10 +138,10 @@ async function main() {
   await send('Network.setCacheDisabled', { cacheDisabled: true });
   await send('Fetch.enable', { patterns: [{ urlPattern: '*' }] });
   await send('Emulation.setDeviceMetricsOverride', {
-    width: 1280,
-    height: 900,
-    deviceScaleFactor: 1,
-    mobile: false,
+    width: mobile ? 390 : 1280,
+    height: mobile ? 844 : 900,
+    deviceScaleFactor: mobile ? 2 : 1,
+    mobile,
   });
   await send('Page.addScriptToEvaluateOnNewDocument', {
     source: `
