@@ -11,7 +11,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../../..');
-export const ARTIFACTS = join(ROOT, 'artifacts', 'r4-04.1');
+export const ARTIFACTS = join(ROOT, 'artifacts', 'r4-04.2');
 export const RESULTS = join(ARTIFACTS, 'results');
 export const SCREENSHOTS = join(ARTIFACTS, 'screenshots');
 

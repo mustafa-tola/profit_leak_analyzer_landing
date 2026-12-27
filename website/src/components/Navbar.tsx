@@ -32,7 +32,7 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-surface/95 backdrop-blur-sm" aria-label={t('nav.ariaBanner')}>
+    <header className="sticky top-0 z-50 border-b border-line bg-surface/95 backdrop-blur-sm md:bg-surface md:backdrop-filter-none" aria-label={t('nav.ariaBanner')}>
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-1 px-2 sm:gap-3 sm:px-6">
         <Logo compact />
 
@@ -48,15 +48,18 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
           ))}
         </nav>
 
-        <div className="ms-auto flex items-center gap-1 sm:gap-3 xl:ms-0">
+        <div className="ms-auto flex items-center gap-1 sm:gap-3 md:shrink-0 xl:ms-0">
           <Link
             to="/app"
             className="hidden rounded-sm text-sm font-medium text-muted hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent xl:inline"
           >
             {t('brand.ctaSignIn')}
           </Link>
-          <LanguageSelector />
-          <ThemeToggle theme={theme} onToggle={onToggleTheme} />
+          {/* Keep preferences independent of the xl navigation and md CTA breakpoints. */}
+          <div data-header-preferences="" className="contents md:visible md:flex md:shrink-0 md:items-center md:gap-3">
+            <LanguageSelector />
+            <ThemeToggle theme={theme} onToggle={onToggleTheme} />
+          </div>
           <div className="hidden md:block">
             <ButtonLink href="/demo" size="md" variant="secondary" onClick={() => setOpen(false)}>
               {t('brand.ctaPrimary')}

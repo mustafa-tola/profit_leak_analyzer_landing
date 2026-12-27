@@ -357,6 +357,13 @@ button:is(.btn-primary, .action-fill):disabled {
 }
 
 /* Stable dimensions across language changes, including the RTL arrow. */
+@media (min-width: 768px) {
+  header [data-header-preferences] :is(select, button) {
+    display: inline-flex;
+    visibility: visible;
+    flex: none;
+  }
+}
 header .form-select.header-language {
   width: 10rem;
   padding-block: 0;

@@ -18,7 +18,12 @@ function inspect() {
   return {
     clear, unique, language: language.value, dark: document.documentElement.classList.contains('dark'),
     rtl: controls[0].left > controls[1].left,
-    targets: controls.every(r => r.height >= 44 && r.width >= 44),
+    targets: controls.every((r,i) => {
+      const el = [language,theme][i];
+      return r.height >= 44 && r.width >= 44 && !el.matches(':disabled') &&
+        el.checkVisibility({opacityProperty:true,visibilityProperty:true}) &&
+        el.contains(document.elementFromPoint(r.x + r.width/2,r.y + r.height/2));
+    }),
     positions: boxes.map(r => [r.x,r.y,r.width,r.height])
   };
 }
@@ -38,7 +43,7 @@ await withServer(async ({base}) => {
       const url = base + '/' + (language === 'en' ? '' : language);
       await navigate(url);
       await sleep(500);
-      for (const width of [1440,1280,1024,768,640,390,320]) {
+      for (const width of [1920,1440,1280,1024,768,640,390,320]) {
         const height = width === 320 ? 225 : width === 640 ? 450 : 900;
         await send('Emulation.setDeviceMetricsOverride',{width,height,mobile:false,deviceScaleFactor:1});
         await sleep(200);
@@ -73,3 +78,4 @@ await writeResult('header.json',checks);
 const failures = checks.filter(c => !c.pass);
 console.log(checks.length,'checks, failures',failures.map(c => [c.language,c.width]));
 if (failures.length) process.exitCode = 1;
+await import('./header-painted.mjs');
