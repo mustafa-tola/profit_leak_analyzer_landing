@@ -8,10 +8,11 @@ import {
 } from 'lucide-react';
 import { Alert } from '../../../components/ui/Alert';
 import { SampleBadge } from '../../../components/SampleBadge';
+import { useTranslation, type Translate } from '../../../i18n/useTranslation';
 import type { FreightDiagnostic, FreightRunResult } from '../../../freight/index';
 import {
-  FREIGHT_DIAGNOSTIC_TITLES,
-  FREIGHT_STATUS_BANNERS,
+  freightDiagnosticTitle,
+  freightStatusBanner,
   formatFreightPaisa,
 } from '../freightFormat';
 import type { FreightState } from '../freightState';
@@ -27,7 +28,8 @@ const STATUS_ICON_CLASSES: Record<FreightTone, string> = {
 };
 
 export function FreightPrototypeLabel() {
-  return <SampleBadge label="Preview · sample data only" />;
+  const t = useTranslation();
+  return <SampleBadge label={t('freight.presentation.prototypeLabel')} />;
 }
 
 export function FreightStatusIcon({ tone }: { tone: FreightTone }) {
@@ -62,23 +64,27 @@ export function FreightStatusBadge({
   );
 }
 
-function freightCorrectivePoints(diagnostics: readonly FreightDiagnostic[]): string[] {
+function freightCorrectivePoints(
+  diagnostics: readonly FreightDiagnostic[],
+  t: Translate,
+): string[] {
   const seen = new Set<string>();
   const points: string[] = [];
   for (const diagnostic of diagnostics) {
-    const title = FREIGHT_DIAGNOSTIC_TITLES[diagnostic.code];
+    const title = freightDiagnosticTitle(diagnostic.code, t);
     if (seen.has(title)) continue;
     seen.add(title);
     points.push(diagnostic.message);
     if (points.length === 5) break;
   }
   const remaining = diagnostics.length - points.length;
-  if (remaining > 0) points.push(`${remaining} more checks need attention.`);
-  if (points.length === 0) points.push('Check that all three files have the expected columns and try again.');
+  if (remaining > 0) points.push(t('freight.presentation.moreChecks', { count: remaining }));
+  if (points.length === 0) points.push(t('freight.presentation.fallbackChecks'));
   return points;
 }
 
 export function FreightStateNotice({ state }: { state: FreightState }) {
+  const t = useTranslation();
   if (state.loading) {
     return (
       <div
@@ -87,17 +93,17 @@ export function FreightStateNotice({ state }: { state: FreightState }) {
         className="flex items-center gap-3 rounded-[14px] border border-accent/30 bg-accent-soft px-4 py-3.5 text-sm text-accent-ink sm:px-5"
       >
         <Loader2 className="h-4 w-4 shrink-0 animate-spin" aria-hidden="true" />
-        <span>{FREIGHT_STATUS_BANNERS.loading}</span>
+        <span>{freightStatusBanner('loading', t)}</span>
       </div>
     );
   }
 
   if (state.blocked) {
     return (
-      <Alert variant="error" title={FREIGHT_STATUS_BANNERS.blocked}>
-        <p className="mt-1 text-sm">Fix these checks, then run the analysis again:</p>
-        <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
-          {freightCorrectivePoints(state.blocked.diagnostics).map((point) => (
+      <Alert variant="error" title={freightStatusBanner('blocked', t)}>
+        <p className="mt-1 text-sm">{t('freight.presentation.fixChecksIntro')}</p>
+        <ul className="mt-2 list-disc space-y-1 ps-5 text-sm">
+          {freightCorrectivePoints(state.blocked.diagnostics, t).map((point) => (
             <li key={point}>{point}</li>
           ))}
         </ul>
@@ -121,10 +127,13 @@ export function FreightStateNotice({ state }: { state: FreightState }) {
       counts.customerTransactions.futureExcluded +
       counts.supplierTransactions.futureExcluded;
     return (
-      <Alert variant="warn" title={FREIGHT_STATUS_BANNERS.partial}>
+      <Alert variant="warn" title={freightStatusBanner('partial', t)}>
         <p className="mt-1 text-sm">
-          {rejected} records were not used, {suppressed} repeated records were counted once, and {future} records
-          dated after the analysis date were excluded. Figures shown are provisional.
+          {t('freight.presentation.partialDetail', {
+            rejected,
+            suppressed,
+            future,
+          })}
         </p>
       </Alert>
     );
@@ -133,24 +142,28 @@ export function FreightStateNotice({ state }: { state: FreightState }) {
   return (
     <div role="status" className="flex items-center gap-3 rounded-[14px] border border-accent/30 bg-accent-soft px-4 py-3.5 text-sm text-accent-ink sm:px-5">
       <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
-      <span>{FREIGHT_STATUS_BANNERS.success}</span>
+      <span>{freightStatusBanner('success', t)}</span>
     </div>
   );
 }
 
 export function FreightPreviousResultCard({ result }: { result: FreightRunResult }) {
+  const t = useTranslation();
   return (
-    <section aria-label="Previous successful analysis" className="card p-5 sm:p-6">
+    <section aria-label={t('freight.presentation.previousAria')} className="card p-5 sm:p-6">
       <div className="flex flex-wrap items-center gap-3">
-        <FreightStatusBadge tone="success">Previous successful analysis</FreightStatusBadge>
+        <FreightStatusBadge tone="success">{t('freight.presentation.previousBadge')}</FreightStatusBadge>
         <p className="text-sm text-muted">
-          Across {result.dashboard.comparableJobCount} of {result.dashboard.jobCount} jobs
+          {t('freight.presentation.previousAcross', {
+            comparable: result.dashboard.comparableJobCount,
+            total: result.dashboard.jobCount,
+          })}
         </p>
       </div>
       <p className="money mt-3 text-lg font-semibold text-ink">
         {formatFreightPaisa(result.dashboard.grossAdverseVarianceComparablePaisa)}
       </p>
-      <p className="mt-1 text-sm text-muted">Gross adverse variance in that analysis. It is not a confirmed loss.</p>
+      <p className="mt-1 text-sm text-muted">{t('freight.presentation.previousNote')}</p>
     </section>
   );
 }

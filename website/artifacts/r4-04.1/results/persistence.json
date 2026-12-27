@@ -1,0 +1,81 @@
+{
+  "passed": 15,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "fresh / resolves to English",
+      "pass": true,
+      "detail": "{\"path\":\"/\",\"lang\":\"en\",\"dir\":\"ltr\",\"stored\":null,\"h1\":\"See what was paid, what is missing, and why.\",\"selected\":\"en\",\"options\":[[\"en\",false],[\"ur\",false],[\"urr\",false],[\"sd\",true],[\"pa\",true],[\"ps\",true],[\"br\",true]]}"
+    },
+    {
+      "name": "selector shows 7 options with only en/ur/urr enabled",
+      "pass": true,
+      "detail": "[[\"en\",false],[\"ur\",false],[\"urr\",false],[\"sd\",true],[\"pa\",true],[\"ps\",true],[\"br\",true]]"
+    },
+    {
+      "name": "selector switch en->ur persists and sets RTL",
+      "pass": true,
+      "detail": "{\"path\":\"/ur\",\"lang\":\"ur-PK\",\"dir\":\"rtl\",\"stored\":\"ur\",\"h1\":\"دیکھیں کتنی ادائیگی ہوئی، کیا نہیں ملا اور کیوں۔\",\"selected\":\"ur\",\"options\":[[\"en\",false],[\"ur\",false],[\"urr\",false],[\"sd\",true],[\"pa\",true],[\"ps\",true],[\"br\",true]]}"
+    },
+    {
+      "name": "selector switch ur->urr persists and sets LTR",
+      "pass": true,
+      "detail": "{\"path\":\"/urr\",\"lang\":\"ur-Latn-PK\",\"dir\":\"ltr\",\"stored\":\"urr\",\"h1\":\"Dekhein kitni adaigi hui, kya nahi mila aur kyun.\",\"selected\":\"urr\",\"options\":[[\"en\",false],[\"ur\",false],[\"urr\",false],[\"sd\",true],[\"pa\",true],[\"ps\",true],[\"br\",true]]}"
+    },
+    {
+      "name": "selector switch urr->en persists and sets English",
+      "pass": true,
+      "detail": "{\"path\":\"/\",\"lang\":\"en\",\"dir\":\"ltr\",\"stored\":\"en\",\"h1\":\"See what was paid, what is missing, and why.\",\"selected\":\"en\",\"options\":[[\"en\",false],[\"ur\",false],[\"urr\",false],[\"sd\",true],[\"pa\",true],[\"ps\",true],[\"br\",true]]}"
+    },
+    {
+      "name": "prefixed URL /ur beats stale storage en",
+      "pass": true,
+      "detail": "{\"path\":\"/ur\",\"lang\":\"ur-PK\",\"dir\":\"rtl\",\"selected\":\"ur\"}"
+    },
+    {
+      "name": "prefixed URL /urr beats stale storage ur",
+      "pass": true,
+      "detail": "{\"path\":\"/urr\",\"lang\":\"ur-Latn-PK\",\"dir\":\"ltr\",\"selected\":\"urr\"}"
+    },
+    {
+      "name": "prefixed URL /industries beats stale storage ur",
+      "pass": true,
+      "detail": "{\"path\":\"/industries\",\"lang\":\"en\",\"dir\":\"ltr\",\"selected\":\"en\"}"
+    },
+    {
+      "name": "prefixed URL /ur/industries beats stale storage urr",
+      "pass": true,
+      "detail": "{\"path\":\"/ur/industries\",\"lang\":\"ur-PK\",\"dir\":\"rtl\",\"selected\":\"ur\"}"
+    },
+    {
+      "name": "unapproved stored \"sd\" resolves to English",
+      "pass": true,
+      "detail": "{\"lang\":\"en\",\"dir\":\"ltr\",\"selected\":\"en\",\"h1\":\"See what was paid, what is missing, and \"}"
+    },
+    {
+      "name": "unapproved stored \"pa\" resolves to English",
+      "pass": true,
+      "detail": "{\"lang\":\"en\",\"dir\":\"ltr\",\"selected\":\"en\",\"h1\":\"See what was paid, what is missing, and \"}"
+    },
+    {
+      "name": "unapproved stored \"xx-invalid\" resolves to English",
+      "pass": true,
+      "detail": "{\"lang\":\"en\",\"dir\":\"ltr\",\"selected\":\"en\",\"h1\":\"See what was paid, what is missing, and \"}"
+    },
+    {
+      "name": "unapproved stored \"constructor\" resolves to English",
+      "pass": true,
+      "detail": "{\"lang\":\"en\",\"dir\":\"ltr\",\"selected\":\"en\",\"h1\":\"See what was paid, what is missing, and \"}"
+    },
+    {
+      "name": "unapproved stored \"__proto__\" resolves to English",
+      "pass": true,
+      "detail": "{\"lang\":\"en\",\"dir\":\"ltr\",\"selected\":\"en\",\"h1\":\"See what was paid, what is missing, and \"}"
+    },
+    {
+      "name": "localized URL wins while leaving stored preference intact",
+      "pass": true,
+      "detail": "{\"lang\":\"ur-PK\",\"dir\":\"rtl\",\"selected\":\"ur\",\"stored\":\"en\"}"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+#review-tools { display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:center; background:#12394a; color:white; padding:8px; font:15px/1.5 system-ui }
+#review-tools :is(button,select) { border-radius:5px; padding:4px 10px; background:white; color:#12394a }
+html[dir=rtl] .font-sans { font-family:"Noto Naskh Arabic","Segoe UI",Tahoma,sans-serif }
+html[dir=rtl] :is(h1,h2,h3,h4,p,a,button,label,li,td,th,summary,span,small) { letter-spacing:normal; line-height:1.65 }
+html[dir=rtl] :is(.text-xs,.text-sm) { font-size:1rem }
+html[dir=rtl] :is(h1,h2,h3,h4) { line-height:1.45 }
+html[dir=rtl] bdi { font-family:system-ui }
+html[dir=rtl] .marketing-home, html[dir=rtl] .marketing-home :is(h1,h2,h3,h4,.font-sans,.font-display) {
+  font-family:"Noto Naskh Arabic","Segoe UI",Tahoma,sans-serif;
+}
+#faqs button span { min-width:0; padding-inline:3px; overflow-wrap:anywhere }
+#faqs button { padding-inline:6px }
+html[lang="ur-Latn-PK"] :is([class*="text-[11px]"],[class*="text-[10px]"]) { font-size:12px }
+.line-clamp-2 { display:block; overflow:visible; -webkit-line-clamp:unset }
+#sample-summary :is(dd,span.tabular-nums) { direction:ltr; unicode-bidi:isolate }
+html[dir=rtl] :is([class*="text-[11px]"],[class*="text-[12px]"],[class*="text-[13px]"],[class*="text-[14px]"]) { font-size:16px }

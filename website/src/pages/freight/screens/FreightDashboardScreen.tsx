@@ -1,6 +1,7 @@
 import type { Dispatch } from 'react';
 import { Link } from 'react-router-dom';
 import { EmptyState } from '../../../components/ui/EmptyState';
+import { useTranslation } from '../../../i18n/useTranslation';
 import { FreightDashboardOverview } from '../components/FreightDashboardOverview';
 import {
   FreightPreviousResultCard,
@@ -17,6 +18,7 @@ export function FreightDashboardScreen({
   dispatch: Dispatch<FreightAction>;
   onExploreSample: () => void;
 }) {
+  const t = useTranslation();
   const result = state.lastValidResult;
 
   return (
@@ -28,15 +30,15 @@ export function FreightDashboardScreen({
       {result === null ? (
         !state.loading && state.blocked === null ? (
           <EmptyState
-            title="No analysis yet"
-            description="Explore sample freight data to see the dashboard, or import your own CSV files."
+            title={t('freight.dashboard.emptyTitle')}
+            description={t('freight.dashboard.emptyDescription')}
             action={
               <div className="flex flex-wrap justify-center gap-2">
                 <button type="button" className="btn-primary" onClick={onExploreSample}>
-                  Explore sample data
+                  {t('freight.import.sampleButton')}
                 </button>
                 <Link to="/app/freight/import" className="btn-secondary">
-                  Import CSV files
+                  {t('freight.dashboard.importCsv')}
                 </Link>
               </div>
             }

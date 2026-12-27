@@ -22,10 +22,10 @@ export const industries: Industry[] = [
     shortName: 'E-commerce',
     status: 'available',
     statusLabel: 'Available',
-    summary: 'Settlement reconciliation',
+    summary: 'Courier payment check',
     description:
-      'Match orders and shipments to courier settlements. Review expected payments, recorded payments, outstanding balances, and items that need review.',
-    examples: ['Order-to-settlement matching', 'Charges and return visibility', 'Outstanding and overdue payouts'],
+      'Match orders and shipments to courier payments. See what was paid, what is missing, and which charges need a look.',
+    examples: ['Match orders to payments', 'See charges and returns', 'See unpaid and late payouts'],
     cta: 'View sample report',
     href: '/demo',
   },
@@ -35,10 +35,10 @@ export const industries: Industry[] = [
     shortName: 'Freight forwarding',
     status: 'preview',
     statusLabel: 'Preview (sample data)',
-    summary: 'Job margin and balance review',
+    summary: 'Job profit and balance check',
     description:
-      'Compare approved and recorded revenue and cost for each job. Review customer receivables and supplier payables. The freight preview uses a built-in sample dataset.',
-    examples: ['Job-level margin differences', 'Customer and supplier balances', 'Source-backed findings'],
+      'Compare expected and recorded money for each job. See customer and supplier balances. The preview uses sample data.',
+    examples: ['Profit difference by job', 'Customer and supplier balances', 'Each finding links to a source row'],
     cta: 'Open freight preview',
     href: '/app/freight',
   },
@@ -48,5 +48,5 @@ export const industriesIntro = {
   eyebrow: 'Two supported workflows',
   title: 'Built for your business',
   description:
-    'E-commerce settlements and freight jobs use different records. Marginovia keeps the workflows separate so each result is easy to trace.',
+    'E-commerce and freight use different records. Marginovia keeps them separate so results are easy to follow.',
 };

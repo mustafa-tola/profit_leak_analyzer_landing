@@ -83,11 +83,15 @@ export const PUBLIC_ROUTES: readonly PublicRoute[] = [
 /** A single `<meta>` element: `name="..."` or `property="..."`. */
 export type MetaTag = { attr: 'name' | 'property'; key: string; content: string };
 
+export type LocaleAlternate = { hreflang: string; href: string };
+
 export type DocumentMetadata = {
   title: string;
   robots: string;
   /** Absolute canonical URL. Present only for publicly indexable pages. */
   canonical?: string;
+  /** Published locale alternates, including x-default. Never present on private/noindex pages. */
+  alternates?: LocaleAlternate[];
   metas: MetaTag[];
 };
 

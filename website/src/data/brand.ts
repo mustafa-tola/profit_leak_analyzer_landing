@@ -5,8 +5,8 @@ export const brand = {
   hero: {
     eyebrow: 'For e-commerce sellers and freight forwarders',
     heading: 'See what was paid, what is missing, and why.',
-    body: 'Marginovia compares your orders, shipments, jobs, and settlement records. It shows where money matches, where it does not, and which rows need review.',
-    supporting: 'Works from CSV exports you already have. New accounts are onboarded by invitation.',
+    body: 'Upload your business records. Marginovia compares them and shows where money matches, where it does not, and what to check.',
+    supporting: 'Uses CSV files you already have. New accounts are by invitation.',
   },
   cta: {
     primary: 'View sample report',

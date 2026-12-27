@@ -2,10 +2,11 @@ import type { Dispatch } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import type { FreightRunResult } from '../../../freight/index';
+import { useTranslation } from '../../../i18n/useTranslation';
 import {
-  FREIGHT_RUN_STATUS_LABELS,
   formatFreightDate,
   formatFreightPaisa,
+  freightRunStatusLabel,
 } from '../freightFormat';
 import type { FreightAction, FreightState } from '../freightState';
 import { FreightStatusBadge } from './FreightPresentation';
@@ -24,45 +25,44 @@ export function FreightDashboardOverview({
   result: FreightRunResult;
   dispatch: Dispatch<FreightAction>;
 }) {
+  const t = useTranslation();
   return (
     <section aria-labelledby="freight-dashboard-heading">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
         <div>
           <h2 id="freight-dashboard-heading" className="font-display text-xl font-semibold text-ink sm:text-2xl">
-            Freight financial overview
+            {t('freight.dashboard.title')}
           </h2>
           <p className="mt-1 text-sm text-muted">
-            Recorded figures · analysis date {formatFreightDate(result.cutoff)}
+            {t('freight.dashboard.subtitle', { date: formatFreightDate(result.cutoff, { translate: t }) })}
           </p>
         </div>
         <FreightStatusBadge tone={result.status === 'PARTIAL_DATA' ? 'warning' : 'success'}>
-          {FREIGHT_RUN_STATUS_LABELS[result.status]}
+          {freightRunStatusLabel(result.status, t)}
         </FreightStatusBadge>
       </div>
 
       <FreightKpiStrip result={result} />
-      <p className="mt-3 text-sm text-muted">
-        Recorded figures include accepted records only. Comparable-job profitability is shown separately where noted.
-      </p>
+      <p className="mt-3 text-sm text-muted">{t('freight.dashboard.recordedNote')}</p>
 
       <section aria-labelledby="freight-balances-heading" className="card mt-4 p-4 sm:p-5">
         <h3 id="freight-balances-heading" className="font-display font-semibold text-ink">
-          Portfolio outstanding balances
+          {t('freight.dashboard.balancesHeading')}
         </h3>
         <dl className="mt-2 grid gap-3 sm:grid-cols-2">
           <div>
-            <dt className="text-sm text-muted">Outstanding receivables</dt>
+            <dt className="text-sm text-muted">{t('freight.dashboard.receivables')}</dt>
             <dd className="money font-semibold text-ink">{formatFreightPaisa(result.dashboard.receivablesPaisa)}</dd>
           </div>
           <div>
-            <dt className="text-sm text-muted">Outstanding payables</dt>
+            <dt className="text-sm text-muted">{t('freight.dashboard.payables')}</dt>
             <dd className="money font-semibold text-ink">{formatFreightPaisa(result.dashboard.payablesPaisa)}</dd>
           </div>
         </dl>
         <p className="mt-2 text-sm text-muted">
           {result.status === 'PARTIAL_DATA'
-            ? 'Provisional totals from accepted records. Incomplete data may affect these balances.'
-            : 'Totals reflect accepted records through the analysis date.'}
+            ? t('freight.dashboard.balancesPartial')
+            : t('freight.dashboard.balancesComplete')}
         </p>
       </section>
 
@@ -82,10 +82,10 @@ export function FreightDashboardOverview({
 
       <div className="mt-4 flex flex-wrap gap-2">
         <Link to="/app/freight/jobs" className="btn-text">
-          Review jobs <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          {t('freight.dashboard.reviewJobs')} <ArrowRight className="h-4 w-4 rtl:-scale-x-100" aria-hidden="true" />
         </Link>
         <Link to="/app/freight/findings" className="btn-text">
-          View review items <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          {t('freight.dashboard.viewReviewItems')} <ArrowRight className="h-4 w-4 rtl:-scale-x-100" aria-hidden="true" />
         </Link>
       </div>
     </section>

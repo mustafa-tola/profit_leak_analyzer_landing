@@ -9,12 +9,12 @@ import {
   PUBLIC_ROUTES,
   assertValidPublicRoutes,
   buildPublicMetadata,
-  canonicalFor,
   isAppPath,
   isDemoPath,
   type PublicRoutePath,
 } from '../seo/publicRoutes';
 import { renderSitemapXml } from '../seo/sitemap';
+import { sitemapUrls } from '../i18n/localeUrlRules';
 
 const websiteRoot = process.cwd();
 const read = (relativePath: string) => readFileSync(resolve(websiteRoot, relativePath), 'utf8');
@@ -122,17 +122,12 @@ describe('M2 SEO: generated sitemap.xml', () => {
   const sitemap = renderSitemapXml();
   const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
 
-  it('lists only the canonical public pages from the registry', () => {
-    expect(locations).toEqual([
-      'https://marginovia.com/',
-      'https://marginovia.com/industries',
-      'https://marginovia.com/privacy',
-      'https://marginovia.com/terms',
-    ]);
+  it('lists the canonical public pages for all published locales', () => {
+    expect(locations).toEqual(sitemapUrls());
   });
 
   it('is generated from the same registry the prerenderer uses', () => {
-    expect(locations).toEqual(PUBLIC_ROUTES.map((route) => canonicalFor(route)));
+    expect(locations).toEqual(sitemapUrls());
   });
 
   it('excludes app, API, redirect, error, preview and query-string URLs', () => {

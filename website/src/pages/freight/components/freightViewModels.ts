@@ -5,9 +5,11 @@ import type {
   FreightRowCounts,
 } from '../../../freight/index';
 import {
-  FREIGHT_DUE_STATUS_LABELS,
-  FREIGHT_FINDING_LABELS,
+  defaultFreightTranslate,
   formatFreightPaisa,
+  freightDueStatusLabel,
+  freightFindingLabel,
+  type Translate,
 } from '../freightFormat';
 
 export type FreightSignalKind = 'up' | 'down' | 'flat' | 'check' | 'warning' | 'info';
@@ -58,18 +60,31 @@ function signOfPaisa(value: string | null | undefined): -1 | 0 | 1 | null {
   }
 }
 
-export function formatFreightSourceLabel(file: FreightFileName | 'INPUT'): string {
-  if (file === 'INPUT') return 'Analysis settings';
-  if (file === 'jobs.csv') return 'Jobs file';
-  if (file === 'customer_transactions.csv') return 'Customer invoices and receipts';
-  return 'Supplier invoices and payments';
+export function formatFreightSourceLabel(
+  file: FreightFileName | 'INPUT',
+  translate: Translate = defaultFreightTranslate,
+): string {
+  if (file === 'INPUT') return translate('freight.viewModels.sourceLabels.INPUT');
+  if (file === 'jobs.csv') return translate('freight.viewModels.sourceLabels.jobsCsv');
+  if (file === 'customer_transactions.csv') {
+    return translate('freight.viewModels.sourceLabels.customerTransactionsCsv');
+  }
+  return translate('freight.viewModels.sourceLabels.supplierTransactionsCsv');
 }
 
-export function formatFreightFileSize(byteLength: number): string {
-  if (!Number.isFinite(byteLength) || byteLength <= 0) return '0 B';
-  if (byteLength < 1024) return `${Math.floor(byteLength)} B`;
+export function formatFreightFileSize(
+  byteLength: number,
+  translate: Translate = defaultFreightTranslate,
+): string {
+  const bytes = translate('freight.format.bytes');
+  if (!Number.isFinite(byteLength) || byteLength <= 0) return `0 ${bytes}`;
+  if (byteLength < 1024) return `${Math.floor(byteLength)} ${bytes}`;
 
-  const units = ['KB', 'MB', 'GB'] as const;
+  const units = [
+    translate('freight.format.kilobytes'),
+    translate('freight.format.megabytes'),
+    translate('freight.format.gigabytes'),
+  ] as const;
   let value = byteLength;
   let unitIndex = -1;
   while (value >= 1024 && unitIndex < units.length - 1) {
@@ -80,17 +95,20 @@ export function formatFreightFileSize(byteLength: number): string {
   return `${displayed} ${units[unitIndex]}`;
 }
 
-export function buildFileSelectionView(input: {
-  bytes: Uint8Array | null;
-  name: string;
-  rowCounts?: FreightRowCounts | null;
-}): FileSelectionView {
+export function buildFileSelectionView(
+  input: {
+    bytes: Uint8Array | null;
+    name: string;
+    rowCounts?: FreightRowCounts | null;
+  },
+  translate: Translate = defaultFreightTranslate,
+): FileSelectionView {
   if (input.bytes === null) {
     return {
       selected: false,
       displayName: '',
       sizeText: '',
-      rowCountText: 'Row count appears after checks.',
+      rowCountText: translate('freight.viewModels.selection.rowCountPending'),
     };
   }
 
@@ -102,16 +120,25 @@ export function buildFileSelectionView(input: {
 
   return {
     selected: true,
-    displayName: input.name.trim() === '' ? 'Selected file' : input.name.trim(),
-    sizeText: formatFreightFileSize(input.bytes.byteLength),
+    displayName:
+      input.name.trim() === ''
+        ? translate('freight.viewModels.selection.selectedFile')
+        : input.name.trim(),
+    sizeText: formatFreightFileSize(input.bytes.byteLength, translate),
     rowCountText:
       counts === null || notUsed === null
-        ? 'Row count appears after checks.'
-        : `${counts.accepted} used · ${notUsed} not used`,
+        ? translate('freight.viewModels.selection.rowCountPending')
+        : translate('freight.viewModels.selection.rowCounts', {
+            accepted: counts.accepted,
+            notUsed,
+          }),
   };
 }
 
-export function buildFinancialSignals(job: FreightJobResult): FreightFinancialSignals {
+export function buildFinancialSignals(
+  job: FreightJobResult,
+  translate: Translate = defaultFreightTranslate,
+): FreightFinancialSignals {
   const profitSign = signOfPaisa(job.recordedGrossProfitPaisa);
   const varianceSign = job.comparable ? signOfPaisa(job.signedVariancePaisa) : null;
   const margin = job.grossMarginPercent === null ? null : Number(job.grossMarginPercent);
@@ -119,53 +146,68 @@ export function buildFinancialSignals(job: FreightJobResult): FreightFinancialSi
   return {
     profit:
       profitSign === 1
-        ? { label: 'Positive profit', kind: 'up', tone: 'success' }
+        ? { label: translate('freight.viewModels.signals.positiveProfit'), kind: 'up', tone: 'success' }
         : profitSign === -1
-          ? { label: 'Negative profit', kind: 'down', tone: 'error' }
-          : { label: 'No profit', kind: 'flat', tone: 'info' },
+          ? { label: translate('freight.viewModels.signals.negativeProfit'), kind: 'down', tone: 'error' }
+          : { label: translate('freight.viewModels.signals.noProfit'), kind: 'flat', tone: 'info' },
     margin:
       margin === null || !Number.isFinite(margin)
-        ? { label: 'Margin not available', kind: 'flat', tone: 'info' }
+        ? { label: translate('freight.viewModels.signals.marginNotAvailable'), kind: 'flat', tone: 'info' }
         : margin === 0
-          ? { label: 'Zero margin', kind: 'flat', tone: 'info' }
+          ? { label: translate('freight.viewModels.signals.zeroMargin'), kind: 'flat', tone: 'info' }
           : margin < 0
-            ? { label: 'Negative margin', kind: 'down', tone: 'error' }
-            : { label: 'Positive margin', kind: 'up', tone: 'success' },
+            ? { label: translate('freight.viewModels.signals.negativeMargin'), kind: 'down', tone: 'error' }
+            : { label: translate('freight.viewModels.signals.positiveMargin'), kind: 'up', tone: 'success' },
     variance:
       varianceSign === -1
-        ? { label: 'Below baseline', kind: 'down', tone: 'error' }
+        ? { label: translate('freight.viewModels.signals.belowBaseline'), kind: 'down', tone: 'error' }
         : varianceSign === 1
-          ? { label: 'Above baseline', kind: 'up', tone: 'success' }
+          ? { label: translate('freight.viewModels.signals.aboveBaseline'), kind: 'up', tone: 'success' }
           : varianceSign === 0
-            ? { label: 'On baseline', kind: 'flat', tone: 'info' }
-            : { label: 'Not comparable', kind: 'info', tone: 'info' },
+            ? { label: translate('freight.viewModels.signals.onBaseline'), kind: 'flat', tone: 'info' }
+            : { label: translate('freight.viewModels.signals.notComparable'), kind: 'info', tone: 'info' },
     figureQuality: job.provisional
-      ? { label: 'Provisional figures', kind: 'warning', tone: 'warning' }
-      : { label: 'Complete records', kind: 'check', tone: 'success' },
+      ? { label: translate('freight.viewModels.signals.provisionalFigures'), kind: 'warning', tone: 'warning' }
+      : { label: translate('freight.viewModels.signals.completeRecords'), kind: 'check', tone: 'success' },
   };
 }
 
-export function buildFindingSummary(finding: FreightFinding): FindingSummaryView {
+export function buildFindingSummary(
+  finding: FreightFinding,
+  translate: Translate = defaultFreightTranslate,
+): FindingSummaryView {
   const reference = finding.evidence.find((item) => item.reference.trim() !== '')?.reference.trim();
   const isOutstandingBalance =
     finding.code === 'OUTSTANDING_RECEIVABLE' || finding.code === 'UNBILLED_REIMBURSEMENT';
 
   return {
-    label: FREIGHT_FINDING_LABELS[finding.code],
+    label: freightFindingLabel(finding.code, translate),
     referenceLabel:
-      reference === undefined ? `Job ${finding.jobId}` : `Job ${finding.jobId} · Ref ${reference}`,
-    exposureLabel: isOutstandingBalance ? 'Outstanding balance' : 'Potential exposure',
+      reference === undefined
+        ? translate('freight.viewModels.findingSummary.jobOnly', { jobId: finding.jobId })
+        : translate('freight.viewModels.findingSummary.jobWithRef', {
+            jobId: finding.jobId,
+            reference,
+          }),
+    exposureLabel: isOutstandingBalance
+      ? translate('freight.viewModels.findingSummary.outstandingBalance')
+      : translate('freight.viewModels.findingSummary.potentialExposure'),
     exposureText:
       finding.exposurePaisa === null
-        ? 'Amount not calculated'
+        ? translate('freight.viewModels.findingSummary.amountNotCalculated')
         : formatFreightPaisa(finding.exposurePaisa),
     exposureNote: isOutstandingBalance
-      ? 'Outstanding balance · not a confirmed loss.'
-      : 'Not a confirmed loss.',
-    dueLabel: finding.dueStatus === null ? null : FREIGHT_DUE_STATUS_LABELS[finding.dueStatus],
+      ? translate('freight.viewModels.findingSummary.outstandingNote')
+      : translate('freight.viewModels.findingSummary.notConfirmedLoss'),
+    dueLabel:
+      finding.dueStatus === null ? null : freightDueStatusLabel(finding.dueStatus, translate),
     evidence: finding.evidence.map((item, index) => ({
       key: `${item.file}-${item.reference}-${index}`,
-      text: `${formatFreightSourceLabel(item.file)} · ${item.reference} · ${formatFreightPaisa(item.amountPaisa)}`,
+      text: translate('freight.viewModels.findingSummary.evidenceLine', {
+        source: formatFreightSourceLabel(item.file, translate),
+        reference: item.reference,
+        amount: formatFreightPaisa(item.amountPaisa),
+      }),
     })),
   };
 }

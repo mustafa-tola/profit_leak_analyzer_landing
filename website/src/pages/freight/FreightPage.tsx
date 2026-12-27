@@ -4,6 +4,7 @@ import { SignedIn, SignedOut, SignIn, useAuth } from '@clerk/clerk-react';
 import { SignInBrandPanel } from '../../components/auth/SignInBrandPanel';
 import { Footer } from '../../components/Footer';
 import { Navbar } from '../../components/Navbar';
+import { useTranslation } from '../../i18n/useTranslation';
 import { NotFoundPage } from '../NotFoundPage';
 import { FreightWorkspace } from './FreightWorkspace';
 
@@ -27,6 +28,7 @@ export function FreightPage({
   setTheme: React.Dispatch<React.SetStateAction<'light' | 'dark'>>;
 }) {
   const { pathname } = useLocation();
+  const t = useTranslation();
   if (!FREIGHT_PATHS.has(pathname)) return <NotFoundPage />;
 
   if (!clerkKey) {
@@ -34,21 +36,21 @@ export function FreightPage({
       <main className="mx-auto max-w-3xl px-5 py-16 sm:px-6">
         <div className="card p-6 sm:p-8">
           <SignInBrandPanel
-            eyebrow="Marginovia freight preview"
-            heading="Sign-in setup needed"
-            description="This protected preview needs sign-in to be configured. Return to the home page if you are just exploring."
+            eyebrow={t('freight.page.eyebrow')}
+            heading={t('freight.page.setupHeading')}
+            description={t('freight.page.setupDescription')}
           >
             <details className="mt-5 border-t border-line pt-4">
-              <summary className="cursor-pointer text-sm font-semibold text-ink">Technical setup details</summary>
+              <summary className="cursor-pointer text-sm font-semibold text-ink">{t('freight.page.technicalSummary')}</summary>
               <p className="mt-2 text-sm text-muted">
-                Contact the demo owner if sign-in needs to be configured for this preview.
+                {t('freight.page.technicalBody')}
               </p>
             </details>
             <a
               href="/"
               className="mt-6 inline-flex items-center text-sm font-semibold text-accent-ink underline-offset-4 hover:underline"
             >
-              Return to the home page
+              {t('freight.page.returnHome')}
             </a>
           </SignInBrandPanel>
         </div>
@@ -59,14 +61,14 @@ export function FreightPage({
   return (
     <main className="min-h-screen bg-canvas text-ink">
       <SignedOut>
-        <Navbar />
+        <Navbar theme={theme} onToggleTheme={() => setTheme(theme === 'dark' ? 'light' : 'dark')} />
         <div className="mx-auto grid max-w-6xl gap-8 px-5 py-12 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(22rem,0.9fr)] lg:items-start lg:gap-12 lg:py-16">
           <SignInBrandPanel
-            eyebrow="Marginovia freight preview"
-            heading="Sign in to try the freight preview"
-            description="Use sample freight jobs to explore profit differences and review items. Your files stay in this browser."
+            eyebrow={t('freight.page.eyebrow')}
+            heading={t('freight.page.signInHeading')}
+            description={t('freight.page.signInDescription')}
           />
-          <section aria-label="Sign in" className="card flex justify-center p-4 sm:p-6 lg:sticky lg:top-24">
+          <section aria-label={t('freight.page.signInAria')} className="card flex justify-center p-4 sm:p-6 lg:sticky lg:top-24">
             <SignIn
               routing="hash"
               signUpUrl="/app/freight#/sign-up"
@@ -75,7 +77,7 @@ export function FreightPage({
             />
           </section>
         </div>
-        <Footer theme={theme} onToggleTheme={() => setTheme((current) => (current === 'dark' ? 'light' : 'dark'))} />
+        <Footer />
       </SignedOut>
       <SignedIn>
         <FreightSessionGate isDark={isDark} />

@@ -2,11 +2,12 @@ import type {
   FreightJobOrigin,
   FreightJobResult,
 } from '../../../freight/index';
+import { useTranslation, type Translate } from '../../../i18n/useTranslation';
 import {
-  FREIGHT_JOB_STATUS_LABELS,
   formatFreightMoneyOrDash,
   formatFreightPaisa,
   formatFreightPercent,
+  freightJobStatusLabel,
 } from '../freightFormat';
 import { FreightFinancialSignal } from './FreightFinancialSignal';
 import { FreightStatusBadge } from './FreightPresentation';
@@ -23,8 +24,10 @@ export interface FreightJobListProps {
   ) => void;
 }
 
-function routeText(origin: FreightJobOrigin | undefined): string {
-  return origin === undefined ? 'Route not supplied' : `${origin.origin} → ${origin.destination}`;
+function routeText(origin: FreightJobOrigin | undefined, t: Translate): string {
+  return origin === undefined
+    ? t('freight.jobs.routeNotSupplied')
+    : t('freight.jobs.routeArrow', { origin: origin.origin, destination: origin.destination });
 }
 
 export function FreightJobList({
@@ -33,41 +36,42 @@ export function FreightJobList({
   onSelect,
   registerRowButton,
 }: FreightJobListProps) {
+  const t = useTranslation();
   return (
     <>
-      <div className="table-wrap hidden md:block" role="region" aria-label="Jobs" tabIndex={0}>
+      <div className="table-wrap hidden md:block" role="region" aria-label={t('freight.jobs.ariaJobs')} tabIndex={0}>
         <table className="table">
           <thead>
             <tr>
-              <th scope="col">Job</th>
-              <th scope="col">Route</th>
-              <th scope="col">Job status</th>
-              <th scope="col">Financial signal</th>
-              <th scope="col">Recorded profit</th>
-              <th scope="col">Variance</th>
-              <th scope="col">Margin</th>
-              <th scope="col">Figure quality</th>
+              <th scope="col">{t('freight.jobs.table.job')}</th>
+              <th scope="col">{t('freight.jobs.table.route')}</th>
+              <th scope="col">{t('freight.jobs.table.jobStatus')}</th>
+              <th scope="col">{t('freight.jobs.table.financialSignal')}</th>
+              <th scope="col">{t('freight.jobs.table.recordedProfit')}</th>
+              <th scope="col">{t('freight.jobs.table.variance')}</th>
+              <th scope="col">{t('freight.jobs.table.margin')}</th>
+              <th scope="col">{t('freight.jobs.table.figureQuality')}</th>
             </tr>
           </thead>
           <tbody>
             {jobs.map((job) => {
-              const signals = buildFinancialSignals(job);
+              const signals = buildFinancialSignals(job, t);
               return (
                 <tr key={job.jobId}>
-                  <th scope="row" className="border-b border-line px-4 py-3.5 text-left text-sm font-semibold text-ink">
+                  <th scope="row" className="border-b border-line px-4 py-3.5 text-start text-sm font-semibold text-ink">
                     <button
                       type="button"
                       ref={(element) => registerRowButton(job.jobId, 'desktop', element)}
                       onClick={() => onSelect(job.jobId)}
-                      className="rounded text-left font-semibold text-accent-ink underline-offset-4 hover:underline"
+                      className="rounded text-start font-semibold text-accent-ink underline-offset-4 hover:underline"
                     >
                       {job.jobId}
                     </button>
                   </th>
-                  <td className="text-sm text-muted">{routeText(origins.get(job.jobId))}</td>
+                  <td className="text-sm text-muted">{routeText(origins.get(job.jobId), t)}</td>
                   <td>
                     <FreightStatusBadge tone="info">
-                      {FREIGHT_JOB_STATUS_LABELS[job.status]}
+                      {freightJobStatusLabel(job.status, t)}
                     </FreightStatusBadge>
                   </td>
                   <td>
@@ -117,19 +121,19 @@ export function FreightJobList({
                   type="button"
                   ref={(element) => registerRowButton(job.jobId, 'mobile', element)}
                   onClick={() => onSelect(job.jobId)}
-                  className="min-h-11 rounded text-left font-display text-base font-semibold text-accent-ink underline-offset-4 hover:underline"
+                  className="min-h-11 rounded text-start font-display text-base font-semibold text-accent-ink underline-offset-4 hover:underline"
                 >
                   {job.jobId}
                 </button>
                 <FreightStatusBadge tone="info">
-                  {FREIGHT_JOB_STATUS_LABELS[job.status]}
+                  {freightJobStatusLabel(job.status, t)}
                 </FreightStatusBadge>
               </div>
-              <p className="mt-1 text-sm text-muted">{routeText(origins.get(job.jobId))}</p>
+              <p className="mt-1 text-sm text-muted">{routeText(origins.get(job.jobId), t)}</p>
               <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-3 text-sm">
                 <div>
                   <dt className="text-xs font-semibold uppercase tracking-wide text-muted">
-                    Recorded profit
+                    {t('freight.jobs.table.recordedProfit')}
                   </dt>
                   <dd className="money mt-0.5 font-semibold text-ink">
                     {formatFreightPaisa(job.recordedGrossProfitPaisa)}
@@ -141,7 +145,9 @@ export function FreightJobList({
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-xs font-semibold uppercase tracking-wide text-muted">Variance</dt>
+                  <dt className="text-xs font-semibold uppercase tracking-wide text-muted">
+                    {t('freight.jobs.table.variance')}
+                  </dt>
                   <dd className="money mt-0.5 font-semibold text-ink">
                     {formatFreightMoneyOrDash(job.signedVariancePaisa)}
                   </dd>
@@ -152,7 +158,9 @@ export function FreightJobList({
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-xs font-semibold uppercase tracking-wide text-muted">Margin</dt>
+                  <dt className="text-xs font-semibold uppercase tracking-wide text-muted">
+                    {t('freight.jobs.table.margin')}
+                  </dt>
                   <dd className="money mt-0.5 font-semibold text-ink">
                     {formatFreightPercent(job.grossMarginPercent)}
                   </dd>
@@ -164,7 +172,7 @@ export function FreightJobList({
                 </div>
                 <div>
                   <dt className="text-xs font-semibold uppercase tracking-wide text-muted">
-                    Figure quality
+                    {t('freight.jobs.table.figureQuality')}
                   </dt>
                   <dd className="mt-1">
                     <FreightFinancialSignal

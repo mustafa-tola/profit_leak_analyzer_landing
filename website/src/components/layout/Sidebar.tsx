@@ -13,22 +13,23 @@ import {
   X,
   ArrowLeftRight,
 } from 'lucide-react';
+import { useTranslation, type MessageKey } from '../../i18n/useTranslation';
 import { Badge } from '../ui/Badge';
 
 type SidebarItem = {
   id: string;
-  label: string;
+  labelKey: MessageKey;
   icon: React.ReactNode;
   badge?: number | string;
 };
 
 const SIDEBAR_ITEMS: SidebarItem[] = [
-  { id: 'dashboard', label: 'Overview', icon: <LayoutDashboard className="h-4 w-4" aria-hidden="true" /> },
-  { id: 'upload', label: 'Upload & Analyze', icon: <FileUp className="h-4 w-4" aria-hidden="true" /> },
-  { id: 'exceptions', label: 'Exceptions', icon: <ShieldAlert className="h-4 w-4" aria-hidden="true" /> },
-  { id: 'settlements', label: 'Settlements', icon: <FileCheck className="h-4 w-4" aria-hidden="true" /> },
-  { id: 'reports', label: 'Reports', icon: <FileText className="h-4 w-4" aria-hidden="true" /> },
-  { id: 'history', label: 'Previous analyses', icon: <History className="h-4 w-4" aria-hidden="true" /> },
+  { id: 'dashboard', labelKey: 'workspace.nav.dashboard', icon: <LayoutDashboard className="h-4 w-4" aria-hidden="true" /> },
+  { id: 'upload', labelKey: 'workspace.nav.upload', icon: <FileUp className="h-4 w-4" aria-hidden="true" /> },
+  { id: 'exceptions', labelKey: 'workspace.nav.exceptions', icon: <ShieldAlert className="h-4 w-4" aria-hidden="true" /> },
+  { id: 'settlements', labelKey: 'workspace.nav.settlements', icon: <FileCheck className="h-4 w-4" aria-hidden="true" /> },
+  { id: 'reports', labelKey: 'workspace.nav.reports', icon: <FileText className="h-4 w-4" aria-hidden="true" /> },
+  { id: 'history', labelKey: 'workspace.nav.history', icon: <History className="h-4 w-4" aria-hidden="true" /> },
 ];
 
 interface SidebarProps {
@@ -48,6 +49,7 @@ export function Sidebar({
   onClose,
   isMobile = false,
 }: SidebarProps) {
+  const t = useTranslation();
   const location = useLocation();
 
   const isActive = (id: string) => activeView === id || location.pathname === `/app/${id}`;
@@ -62,16 +64,16 @@ export function Sidebar({
             type="button"
             onClick={onClose}
             className="inline-flex h-9 w-9 items-center justify-center rounded-md text-muted hover:bg-subtle hover:text-ink"
-            aria-label="Close navigation"
+            aria-label={t('workspace.nav.closeNavigation')}
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
         )}
         <LogoMark />
-        <span className="font-display font-semibold text-lg tracking-tight text-ink dark:text-white">marginovia</span>
+        <span className="font-display font-semibold text-lg tracking-tight text-ink dark:text-white">{t('workspace.brand.wordmark')}</span>
       </div>
 
-      <nav className="sidebar-nav p-2" aria-label="Main navigation">
+      <nav className="sidebar-nav p-2" aria-label={t('workspace.nav.mainAria')}>
         {SIDEBAR_ITEMS.map((item) => {
           const active = isActive(item.id);
           return (
@@ -82,7 +84,7 @@ export function Sidebar({
                 onViewChange(item.id);
                 onClose?.();
               }}
-              className={`w-full flex items-center gap-2.5 rounded-[10px] px-2.5 py-2 text-[13px] font-medium transition text-left ${
+              className={`w-full flex items-center gap-2.5 rounded-[10px] px-2.5 py-2 text-[13px] font-medium transition text-start ${
                 active
                   ? 'bg-accent-soft text-accent-ink dark:bg-accent/30 dark:text-accent shadow-sm'
                   : 'text-muted hover:bg-subtle hover:text-ink dark:text-muted/60 dark:hover:bg-white/10 dark:hover:text-white'
@@ -90,9 +92,9 @@ export function Sidebar({
               aria-current={active ? 'page' : undefined}
             >
               {item.icon}
-              <span>{item.label}</span>
+              <span>{t(item.labelKey)}</span>
               {item.badge !== undefined && (
-                <Badge variant="partial" className="ml-auto">
+                <Badge variant="partial" className="ms-auto">
                   {item.badge}
                 </Badge>
               )}
@@ -108,7 +110,7 @@ export function Sidebar({
             onViewChange('settings');
             onClose?.();
           }}
-          className={`w-full flex items-center gap-2.5 rounded-[10px] px-2.5 py-2 text-[13px] font-medium transition text-left ${
+          className={`w-full flex items-center gap-2.5 rounded-[10px] px-2.5 py-2 text-[13px] font-medium transition text-start ${
             activeView === 'settings'
               ? 'bg-accent-soft text-accent-ink dark:bg-accent/30 dark:text-accent shadow-sm'
               : 'text-muted hover:bg-subtle hover:text-ink dark:text-muted/60 dark:hover:bg-white/10 dark:hover:text-white'
@@ -116,7 +118,7 @@ export function Sidebar({
           aria-current={activeView === 'settings' ? 'page' : undefined}
         >
           <Settings className="h-4 w-4" aria-hidden="true" />
-          Settings
+          {t('workspace.nav.settings')}
         </button>
         <button
           type="button"
@@ -124,7 +126,7 @@ export function Sidebar({
             onViewChange('help');
             onClose?.();
           }}
-          className={`w-full flex items-center gap-2.5 rounded-[10px] px-2.5 py-2 text-[13px] font-medium transition text-left ${
+          className={`w-full flex items-center gap-2.5 rounded-[10px] px-2.5 py-2 text-[13px] font-medium transition text-start ${
             activeView === 'help'
               ? 'bg-accent-soft text-accent-ink dark:bg-accent/30 dark:text-accent shadow-sm'
               : 'text-muted hover:bg-subtle hover:text-ink dark:text-muted/60 dark:hover:bg-white/10 dark:hover:text-white'
@@ -132,7 +134,7 @@ export function Sidebar({
           aria-current={activeView === 'help' ? 'page' : undefined}
         >
           <HelpCircle className="h-4 w-4" aria-hidden="true" />
-          Help & Support
+          {t('workspace.nav.help')}
         </button>
       </div>
 
@@ -142,8 +144,8 @@ export function Sidebar({
           onClick={onClose}
           className="flex w-full items-center gap-2.5 rounded-[10px] px-2.5 py-2 text-[13px] font-medium text-muted transition hover:bg-subtle hover:text-ink dark:text-muted/60 dark:hover:bg-white/10 dark:hover:text-white"
         >
-          <ArrowLeftRight className="h-4 w-4" aria-hidden="true" />
-          All industries
+          <ArrowLeftRight className="h-4 w-4 rtl:-scale-x-100" aria-hidden="true" />
+          {t('workspace.nav.allIndustries')}
         </Link>
       </div>
 

@@ -10,14 +10,15 @@ import type {
   FreightJobResult,
   FreightRunResult,
 } from '../../../freight/index';
+import { useTranslation } from '../../../i18n/useTranslation';
 import {
-  FREIGHT_DUE_STATUS_LABELS,
-  FREIGHT_JOB_STATUS_LABELS,
-  FREIGHT_RELIABILITY_LABELS,
   formatFreightDate,
   formatFreightMoneyOrDash,
   formatFreightPaisa,
   formatFreightPercent,
+  freightDueStatusLabel,
+  freightJobStatusLabel,
+  freightReliabilityLabel,
 } from '../freightFormat';
 import {
   FreightDefinitionList,
@@ -41,6 +42,7 @@ export function FreightJobsScreen({
   state: FreightState;
   dispatch: Dispatch<FreightAction>;
 }) {
+  const t = useTranslation();
   const result = state.lastValidResult;
   const returnJobIdRef = useRef<string | null>(null);
   const rowButtonRefs = useRef({
@@ -106,11 +108,11 @@ export function FreightJobsScreen({
       {result === null ? (
         !state.loading && state.blocked === null ? (
           <EmptyState
-            title="No analysis yet"
-            description="Load freight data and run the checks before reviewing jobs."
+            title={t('freight.jobs.emptyTitle')}
+            description={t('freight.jobs.emptyDescription')}
             action={
               <Link to="/app/freight/import" className="btn-secondary">
-                Go to import
+                {t('freight.jobs.goToImport')}
               </Link>
             }
           />
@@ -129,26 +131,24 @@ export function FreightJobsScreen({
         <>
           <section aria-labelledby="freight-jobs-heading">
             <h2 id="freight-jobs-heading" className="font-display text-xl font-semibold text-ink sm:text-2xl">
-              Jobs
+              {t('freight.jobs.heading')}
             </h2>
-            <p className="mt-1 text-sm text-muted">
-              Open a job to see recorded figures, balances and its source records.
-            </p>
+            <p className="mt-1 text-sm text-muted">{t('freight.jobs.intro')}</p>
           </section>
 
-          <section aria-label="Filter jobs" className="card p-4 sm:p-5">
+          <section aria-label={t('freight.jobs.ariaFilter')} className="card p-4 sm:p-5">
             <div className="grid gap-4 sm:grid-cols-3">
               <Input
                 id="freight-job-search"
-                label="Job reference"
+                label={t('freight.jobs.jobReferenceLabel')}
                 type="search"
                 value={state.jobQuery}
-                placeholder="Search jobs"
+                placeholder={t('freight.jobs.searchPlaceholder')}
                 onChange={(event) => dispatch({ type: 'SET_JOB_QUERY', value: event.target.value })}
               />
               <Select
                 id="freight-job-status"
-                label="Job status"
+                label={t('freight.jobs.jobStatusLabel')}
                 value={state.jobStatus}
                 onChange={(event) =>
                   dispatch({
@@ -157,34 +157,34 @@ export function FreightJobsScreen({
                   })
                 }
               >
-                <option value="ALL">All statuses</option>
-                <option value="OPEN">Open</option>
-                <option value="BILLABLE">Ready to bill</option>
-                <option value="CLOSED">Closed</option>
+                <option value="ALL">{t('freight.jobs.allStatuses')}</option>
+                <option value="OPEN">{t('freight.format.jobStatusLabels.OPEN')}</option>
+                <option value="BILLABLE">{t('freight.format.jobStatusLabels.BILLABLE')}</option>
+                <option value="CLOSED">{t('freight.format.jobStatusLabels.CLOSED')}</option>
               </Select>
               <Select
                 id="freight-job-sort"
-                label="Sort by"
+                label={t('freight.jobs.sortByLabel')}
                 value={state.jobSort}
                 onChange={(event) =>
                   dispatch({ type: 'SET_JOB_SORT', value: event.target.value as typeof state.jobSort })
                 }
               >
-                <option value="reference">Job reference</option>
-                <option value="variance">Largest adverse variance</option>
-                <option value="margin">Lowest margin</option>
+                <option value="reference">{t('freight.jobs.sortReference')}</option>
+                <option value="variance">{t('freight.jobs.sortVariance')}</option>
+                <option value="margin">{t('freight.jobs.sortMargin')}</option>
               </Select>
             </div>
           </section>
 
           {filteredJobs.length === 0 ? (
             <EmptyState
-              title="No jobs match these filters."
-              description="Try a different reference or clear the filters."
+              title={t('freight.jobs.noMatchTitle')}
+              description={t('freight.jobs.noMatchDescription')}
               icon={<Search className="h-5 w-5 text-muted" aria-hidden="true" />}
               action={
                 <Button variant="secondary" onClick={clearFilters}>
-                  Clear filters
+                  {t('freight.jobs.clearFilters')}
                 </Button>
               }
             />
@@ -220,26 +220,31 @@ function JobDetail({
   onBack: () => void;
   dispatch: Dispatch<FreightAction>;
 }) {
+  const t = useTranslation();
   const origin = result.jobOrigins.find((item) => item.jobId === job.jobId);
   const balances = result.invoiceBalances.filter((balance) => balance.jobId === job.jobId);
   const findings = result.findings.filter((finding) => finding.jobId === job.jobId);
-  const signals = buildFinancialSignals(job);
+  const signals = buildFinancialSignals(job, t);
   const variance =
     job.signedVariancePaisa === null
-      ? 'A variance is not shown because the approved baseline is unknown or the records are not complete.'
+      ? t('freight.jobs.detail.varianceUnknown')
       : BigInt(job.signedVariancePaisa) < 0n
-        ? `Recorded gross profit is ${formatFreightPaisa(job.adverseVariancePaisa)} below the approved baseline for comparable records.`
-        : `Recorded gross profit is ${formatFreightPaisa(job.favourableVariancePaisa)} above the approved baseline for comparable records.`;
+        ? t('freight.jobs.detail.varianceBelow', {
+            amount: formatFreightPaisa(job.adverseVariancePaisa),
+          })
+        : t('freight.jobs.detail.varianceAbove', {
+            amount: formatFreightPaisa(job.favourableVariancePaisa),
+          });
 
   return (
     <div className="space-y-4 sm:space-y-5">
       <Button
         variant="secondary"
         size="sm"
-        leftIcon={<ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />}
+        startIcon={<ArrowLeft className="h-4 w-4 shrink-0 rtl:-scale-x-100" aria-hidden="true" />}
         onClick={onBack}
       >
-        Back to jobs
+        {t('freight.jobs.detail.backToJobs')}
       </Button>
 
       <section aria-labelledby="freight-job-detail-heading">
@@ -247,14 +252,16 @@ function JobDetail({
           <h2 id="freight-job-detail-heading" className="font-display text-2xl font-semibold text-ink">
             {job.jobId}
           </h2>
-          <FreightStatusBadge tone="info">{FREIGHT_JOB_STATUS_LABELS[job.status]}</FreightStatusBadge>
+          <FreightStatusBadge tone="info">{freightJobStatusLabel(job.status, t)}</FreightStatusBadge>
           <FreightStatusBadge tone={signals.figureQuality.tone}>
             {signals.figureQuality.label}
           </FreightStatusBadge>
         </div>
         <p className="mt-1 text-sm text-muted">
-          {origin !== undefined ? `${origin.origin} to ${origin.destination}` : 'Route not supplied'} · Analysis date{' '}
-          {formatFreightDate(result.cutoff)}
+          {origin !== undefined
+            ? t('freight.jobs.detail.routeTo', { origin: origin.origin, destination: origin.destination })
+            : t('freight.jobs.routeNotSupplied')}{' '}
+          · {t('freight.jobs.detail.analysisDate', { date: formatFreightDate(result.cutoff, { translate: t }) })}
         </p>
         <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
           <FreightFinancialSignal kind={signals.profit.kind} tone={signals.profit.tone}>
@@ -271,37 +278,61 @@ function JobDetail({
 
       <section aria-labelledby="freight-job-numbers-heading" className="card p-4 sm:p-5">
         <h3 id="freight-job-numbers-heading" className="font-display text-lg font-semibold text-ink">
-          Numbers for this job
+          {t('freight.jobs.detail.numbersHeading')}
         </h3>
         <div className="mt-4">
           <FreightDefinitionList
             rows={[
               {
-                label: 'Expected revenue',
+                label: t('freight.jobs.detail.expectedRevenue'),
                 value: formatFreightMoneyOrDash(job.expectedRevenuePaisa),
-                hint: job.expectedRevenuePaisa === null ? 'Unknown baseline' : undefined,
+                hint:
+                  job.expectedRevenuePaisa === null
+                    ? t('freight.jobs.detail.unknownBaseline')
+                    : undefined,
               },
-              { label: 'Recorded revenue', value: formatFreightPaisa(job.recordedRevenuePaisa) },
               {
-                label: 'Expected cost',
+                label: t('freight.jobs.detail.recordedRevenue'),
+                value: formatFreightPaisa(job.recordedRevenuePaisa),
+              },
+              {
+                label: t('freight.jobs.detail.expectedCost'),
                 value: formatFreightMoneyOrDash(job.expectedCostPaisa),
-                hint: job.expectedCostPaisa === null ? 'Unknown baseline' : undefined,
+                hint:
+                  job.expectedCostPaisa === null
+                    ? t('freight.jobs.detail.unknownBaseline')
+                    : undefined,
               },
-              { label: 'Recorded direct cost', value: formatFreightPaisa(job.recordedDirectCostPaisa) },
               {
-                label: 'Expected gross profit',
+                label: t('freight.jobs.detail.recordedDirectCost'),
+                value: formatFreightPaisa(job.recordedDirectCostPaisa),
+              },
+              {
+                label: t('freight.jobs.detail.expectedGrossProfit'),
                 value: formatFreightMoneyOrDash(job.expectedGrossProfitPaisa),
-                hint: job.expectedGrossProfitPaisa === null ? 'Unknown baseline' : undefined,
+                hint:
+                  job.expectedGrossProfitPaisa === null
+                    ? t('freight.jobs.detail.unknownBaseline')
+                    : undefined,
               },
-              { label: 'Recorded gross profit', value: formatFreightPaisa(job.recordedGrossProfitPaisa) },
               {
-                label: 'Difference from approved baseline',
-                value: formatFreightMoneyOrDash(job.signedVariancePaisa),
-                hint: job.signedVariancePaisa === null ? 'Unknown baseline' : undefined,
+                label: t('freight.jobs.detail.recordedGrossProfit'),
+                value: formatFreightPaisa(job.recordedGrossProfitPaisa),
               },
-              { label: 'Margin', value: formatFreightPercent(job.grossMarginPercent) },
-              { label: 'Still to collect', value: formatFreightPaisa(job.receivablesPaisa) },
-              { label: 'Still to pay', value: formatFreightPaisa(job.payablesPaisa) },
+              {
+                label: t('freight.jobs.detail.differenceFromBaseline'),
+                value: formatFreightMoneyOrDash(job.signedVariancePaisa),
+                hint:
+                  job.signedVariancePaisa === null
+                    ? t('freight.jobs.detail.unknownBaseline')
+                    : undefined,
+              },
+              { label: t('freight.jobs.detail.margin'), value: formatFreightPercent(job.grossMarginPercent) },
+              {
+                label: t('freight.jobs.detail.stillToCollect'),
+                value: formatFreightPaisa(job.receivablesPaisa),
+              },
+              { label: t('freight.jobs.detail.stillToPay'), value: formatFreightPaisa(job.payablesPaisa) },
             ]}
           />
         </div>
@@ -310,38 +341,63 @@ function JobDetail({
 
       <section aria-labelledby="freight-job-reliability-heading" className="card p-4 sm:p-5">
         <h3 id="freight-job-reliability-heading" className="font-display text-lg font-semibold text-ink">
-          How complete are these figures?
+          {t('freight.jobs.detail.completenessHeading')}
         </h3>
         <ul className="mt-3 space-y-2 text-sm text-muted">
-          <li>Revenue records: {FREIGHT_RELIABILITY_LABELS[job.reliability.revenue]}.</li>
-          <li>Cost records: {FREIGHT_RELIABILITY_LABELS[job.reliability.cost]}.</li>
-          <li>Customer balances: {FREIGHT_RELIABILITY_LABELS[job.reliability.receivables]}.</li>
-          <li>Supplier balances: {FREIGHT_RELIABILITY_LABELS[job.reliability.payables]}.</li>
-          <li>Approved baseline: {FREIGHT_RELIABILITY_LABELS[job.reliability.baseline]}.</li>
+          <li>
+            {t('freight.jobs.detail.revenueRecords', {
+              status: freightReliabilityLabel(job.reliability.revenue, t),
+            })}
+          </li>
+          <li>
+            {t('freight.jobs.detail.costRecords', {
+              status: freightReliabilityLabel(job.reliability.cost, t),
+            })}
+          </li>
+          <li>
+            {t('freight.jobs.detail.customerBalances', {
+              status: freightReliabilityLabel(job.reliability.receivables, t),
+            })}
+          </li>
+          <li>
+            {t('freight.jobs.detail.supplierBalances', {
+              status: freightReliabilityLabel(job.reliability.payables, t),
+            })}
+          </li>
+          <li>
+            {t('freight.jobs.detail.approvedBaseline', {
+              status: freightReliabilityLabel(job.reliability.baseline, t),
+            })}
+          </li>
         </ul>
       </section>
 
       <section aria-labelledby="freight-job-balances-heading" className="card p-4 sm:p-5">
         <h3 id="freight-job-balances-heading" className="font-display text-lg font-semibold text-ink">
-          Invoice balances and due status
+          {t('freight.jobs.detail.balancesHeading')}
         </h3>
         {balances.length === 0 ? (
-          <p className="mt-2 text-sm text-muted">No accepted invoices are linked to this job.</p>
+          <p className="mt-2 text-sm text-muted">{t('freight.jobs.detail.noAcceptedInvoices')}</p>
         ) : (
-          <div className="table-wrap mt-4" role="region" aria-label="Invoice balances for this job" tabIndex={0}>
+          <div
+            className="table-wrap mt-4"
+            role="region"
+            aria-label={t('freight.jobs.detail.ariaBalances')}
+            tabIndex={0}
+          >
             <table className="table">
               <thead>
                 <tr>
-                  <th scope="col">Document</th>
-                  <th scope="col">Still outstanding</th>
-                  <th scope="col">Due status</th>
-                  <th scope="col">Due date</th>
+                  <th scope="col">{t('freight.jobs.detail.document')}</th>
+                  <th scope="col">{t('freight.jobs.detail.stillOutstanding')}</th>
+                  <th scope="col">{t('freight.jobs.detail.dueStatus')}</th>
+                  <th scope="col">{t('freight.jobs.detail.dueDate')}</th>
                 </tr>
               </thead>
               <tbody>
                 {balances.map((balance) => (
                   <tr key={`${balance.file}-${balance.recordId}`}>
-                    <th scope="row" className="border-b border-line px-4 py-3.5 text-left text-sm font-medium text-ink">
+                    <th scope="row" className="border-b border-line px-4 py-3.5 text-start text-sm font-medium text-ink">
                       {balance.documentRef}
                     </th>
                     <td className="money">{formatFreightPaisa(balance.outstandingPaisa)}</td>
@@ -355,25 +411,25 @@ function JobDetail({
                               : 'success'
                         }
                       >
-                        {FREIGHT_DUE_STATUS_LABELS[balance.status]}
+                        {freightDueStatusLabel(balance.status, t)}
                       </FreightStatusBadge>
                     </td>
-                    <td>{formatFreightDate(balance.dueDate)}</td>
+                    <td>{formatFreightDate(balance.dueDate, { translate: t })}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
         )}
-        <p className="mt-3 text-xs text-muted">Balances are not losses or profit adjustments.</p>
+        <p className="mt-3 text-xs text-muted">{t('freight.jobs.detail.balancesNote')}</p>
       </section>
 
       <section aria-labelledby="freight-job-review-heading" className="card p-4 sm:p-5">
         <h3 id="freight-job-review-heading" className="font-display text-lg font-semibold text-ink">
-          Review items for this job
+          {t('freight.jobs.detail.reviewItemsHeading')}
         </h3>
         {findings.length === 0 ? (
-          <p className="mt-2 text-sm text-muted">No review items were raised for this job.</p>
+          <p className="mt-2 text-sm text-muted">{t('freight.jobs.detail.noReviewItemsForJob')}</p>
         ) : (
           <ul className="mt-4 space-y-3">
             {findings.map((finding) => (
@@ -386,33 +442,36 @@ function JobDetail({
           onClick={() => dispatch({ type: 'SET_FINDING_QUERY', value: job.jobId })}
           className="btn-text mt-4"
         >
-          Open in review items <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          {t('freight.jobs.detail.openInReviewItems')}{' '}
+          <ArrowRight className="h-4 w-4 rtl:-scale-x-100" aria-hidden="true" />
         </Link>
       </section>
 
       <details className="card p-4 sm:p-5">
-        <summary className="cursor-pointer text-sm font-semibold text-ink">Source details</summary>
+        <summary className="cursor-pointer text-sm font-semibold text-ink">
+          {t('freight.jobs.detail.sourceDetails')}
+        </summary>
         <div className="mt-4 space-y-4 text-sm">
           <div>
-            <h4 className="font-semibold text-ink">Accepted invoice records</h4>
+            <h4 className="font-semibold text-ink">{t('freight.jobs.detail.acceptedInvoiceRecords')}</h4>
             <ul className="mt-2 space-y-1 text-muted">
-              {balances.length === 0 && <li>No accepted invoice records.</li>}
+              {balances.length === 0 && <li>{t('freight.jobs.detail.noAcceptedInvoiceRecords')}</li>}
               {balances.map((balance) => (
                 <li key={`${balance.file}-${balance.recordId}-source`}>
-                  {formatFreightSourceLabel(balance.file)} · {balance.documentRef} ·{' '}
+                  {formatFreightSourceLabel(balance.file, t)} · {balance.documentRef} ·{' '}
                   {formatFreightPaisa(balance.amountPaisa)}
                 </li>
               ))}
             </ul>
           </div>
           <div>
-            <h4 className="font-semibold text-ink">Review item evidence</h4>
+            <h4 className="font-semibold text-ink">{t('freight.jobs.detail.reviewItemEvidence')}</h4>
             <ul className="mt-2 space-y-1 text-muted">
-              {findings.length === 0 && <li>No review item evidence.</li>}
+              {findings.length === 0 && <li>{t('freight.jobs.detail.noReviewItemEvidence')}</li>}
               {findings.flatMap((finding) =>
                 finding.evidence.map((evidence) => (
                   <li key={`${finding.stableId}-${evidence.file}-${evidence.reference}`}>
-                    {formatFreightSourceLabel(evidence.file)} · {evidence.reference} ·{' '}
+                    {formatFreightSourceLabel(evidence.file, t)} · {evidence.reference} ·{' '}
                     {formatFreightPaisa(evidence.amountPaisa)}
                   </li>
                 )),
@@ -422,7 +481,7 @@ function JobDetail({
         </div>
         <p className="mt-4 flex items-center gap-2 text-xs text-muted">
           <FileText className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-          Amounts above are taken directly from the accepted source records.
+          {t('freight.jobs.detail.sourceAmountsNote')}
         </p>
       </details>
     </div>

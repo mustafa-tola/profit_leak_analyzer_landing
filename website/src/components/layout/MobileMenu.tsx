@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Bell, Download, Menu, Share2, X } from 'lucide-react';
 import { UserButton } from '@clerk/clerk-react';
 import { Sidebar } from './Sidebar';
+import { useTranslation, type MessageKey } from '../../i18n/useTranslation';
 import type { PublicAnalysisRun } from '../../lib/api';
 
 interface MobileMenuProps {
@@ -21,6 +22,7 @@ export function MobileMenu({
   activeView,
   onViewChange,
 }: MobileMenuProps) {
+  const t = useTranslation();
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   useLayoutEffect(() => {
@@ -41,7 +43,7 @@ export function MobileMenu({
     <dialog
       ref={dialogRef}
       id="workspace-navigation"
-      aria-label="Navigation menu"
+      aria-label={t('workspace.nav.navigationMenuAria')}
       className="m-0 h-dvh max-h-none max-w-[100vw] overflow-hidden bg-surface p-0 backdrop:bg-black/40"
       onCancel={(event) => {
         event.preventDefault();
@@ -82,8 +84,9 @@ export function WorkspaceHeader({
   onExport,
   onViewChange,
 }: HeaderProps) {
+  const t = useTranslation();
   const [notificationsOpen, setNotificationsOpen] = useState(false);
-  const [shareLabel, setShareLabel] = useState('Share');
+  const [shareLabel, setShareLabel] = useState(t('workspace.header.share'));
   const notificationsRef = useRef<HTMLDivElement>(null);
   const notificationsButtonRef = useRef<HTMLButtonElement>(null);
 
@@ -116,13 +119,13 @@ export function WorkspaceHeader({
     try {
       if (navigator.share) {
         await navigator.share({
-          title: 'Marginovia analysis',
-          text: 'Review this analysis in Marginovia.',
+          title: t('workspace.header.shareTitle'),
+          text: t('workspace.header.shareText'),
           url,
         });
       } else if (navigator.clipboard?.writeText) {
         await navigator.clipboard.writeText(url);
-        setShareLabel('Link copied');
+        setShareLabel(t('workspace.header.linkCopied'));
       } else {
         const input = document.createElement('textarea');
         input.value = url;
@@ -133,23 +136,23 @@ export function WorkspaceHeader({
         input.select();
         document.execCommand('copy');
         input.remove();
-        setShareLabel('Link copied');
+        setShareLabel(t('workspace.header.linkCopied'));
       }
     } catch (error) {
-      if ((error as Error).name !== 'AbortError') setShareLabel('Copy failed');
+      if ((error as Error).name !== 'AbortError') setShareLabel(t('workspace.header.copyFailed'));
     }
-    window.setTimeout(() => setShareLabel('Share'), 2500);
+    window.setTimeout(() => setShareLabel(t('workspace.header.share')), 2500);
   };
 
-  const viewLabels: Record<string, string> = {
-    dashboard: 'Overview',
-    upload: 'Upload & Analyze',
-    exceptions: 'Exceptions',
-    settlements: 'Settlements',
-    reports: 'Reports',
-    history: 'Previous analyses',
-    settings: 'Settings',
-    help: 'Help & Support',
+  const viewLabels: Record<string, MessageKey> = {
+    dashboard: 'workspace.nav.dashboard',
+    upload: 'workspace.nav.upload',
+    exceptions: 'workspace.nav.exceptions',
+    settlements: 'workspace.nav.settlements',
+    reports: 'workspace.nav.reports',
+    history: 'workspace.nav.history',
+    settings: 'workspace.nav.settings',
+    help: 'workspace.nav.help',
   };
 
   const exceptions = run?.counts?.exceptions ?? 0;
@@ -163,7 +166,7 @@ export function WorkspaceHeader({
             type="button"
             onClick={() => setMobileMenuOpen(true)}
             className="inline-flex h-10 w-10 items-center justify-center rounded-[9px] text-muted hover:bg-subtle hover:text-ink"
-            aria-label="Open navigation menu"
+            aria-label={t('workspace.nav.openNavigationMenu')}
             aria-expanded={isMobileMenuOpen}
             aria-haspopup="dialog"
             aria-controls={isMobileMenuOpen ? 'workspace-navigation' : undefined}
@@ -174,20 +177,20 @@ export function WorkspaceHeader({
       </div>
       <div className="min-w-0 flex-1 [overflow-wrap:anywhere]">
         <h1 className="font-display text-xl font-semibold text-ink tracking-tight">
-          {viewLabels[view]}
+          {viewLabels[view] ? t(viewLabels[view]) : view}
         </h1>
         {view === 'dashboard' && run && (
           <div className="mt-0.5 text-xs font-medium text-muted">
-            <p>Analysis date {run.as_of_date ?? 'not available'}</p>
+            <p>{t('workspace.header.analysisDate', { date: run.as_of_date ?? t('workspace.header.analysisDateUnavailable') })}</p>
             <details className="mt-0.5">
-              <summary className="w-fit cursor-pointer hover:text-ink">Analysis details</summary>
+              <summary className="w-fit cursor-pointer hover:text-ink">{t('workspace.header.analysisDetails')}</summary>
               <dl className="mt-1 space-y-0.5">
                 <div>
-                  <dt className="inline">Account: </dt>
+                  <dt className="inline">{t('workspace.header.accountPrefix')}</dt>
                   <dd className="inline text-ink">{run.seller_id}</dd>
                 </div>
                 <div>
-                  <dt className="inline">Run: </dt>
+                  <dt className="inline">{t('workspace.header.runPrefix')}</dt>
                   <dd className="inline font-mono text-ink">{run.run_id.slice(0, 8)}</dd>
                 </div>
               </dl>
@@ -202,10 +205,10 @@ export function WorkspaceHeader({
               type="button"
               onClick={onExport}
               className="inline-flex items-center gap-2 rounded-[9px] border border-[#CBD5E1] bg-[#FDF2E3] px-3 py-2 text-xs font-medium text-[#92400E] hover:bg-[#FDE6C8] transition"
-              aria-label="Export summary CSV"
+              aria-label={t('workspace.header.exportSummaryCsvAria')}
             >
               <Download className="h-3 w-3" />
-              Export CSV
+              {t('workspace.header.exportCsv')}
             </button>
             <button
               type="button"
@@ -224,13 +227,13 @@ export function WorkspaceHeader({
               ref={notificationsButtonRef}
               onClick={() => setNotificationsOpen((open) => !open)}
               className="relative flex h-8 w-8 items-center justify-center rounded-full border border-[#CBD5E1] bg-surface text-ink hover:bg-[#F1F5F9] transition"
-              aria-label="Notifications"
+              aria-label={t('workspace.header.notificationsAria')}
               aria-haspopup="dialog"
               aria-expanded={notificationsOpen}
             >
               <Bell className="h-4 w-4" />
               {exceptions > 0 ? (
-                <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-warn px-1 text-[10px] font-bold text-white">
+                <span className="absolute -end-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-warn px-1 text-[10px] font-bold text-white">
                   {exceptions > 99 ? '99+' : exceptions}
                 </span>
               ) : null}
@@ -238,27 +241,27 @@ export function WorkspaceHeader({
             {notificationsOpen ? (
               <div
                 role="dialog"
-                aria-label="Notifications"
-                className="absolute right-0 top-10 z-50 w-[min(20rem,calc(100vw-6rem))] rounded-xl border border-line bg-surface shadow-lift"
+                aria-label={t('workspace.header.notificationsHeading')}
+                className="absolute end-0 top-10 z-50 w-[min(20rem,calc(100vw-6rem))] rounded-xl border border-line bg-surface shadow-lift"
               >
                 <div className="border-b border-line px-4 py-3 text-sm font-semibold text-ink">
-                  Notifications
+                  {t('workspace.header.notificationsHeading')}
                 </div>
                 {run ? (
                   <div className="space-y-3 px-4 py-4 text-sm">
-                    <p className="font-medium text-ink">Analysis ready</p>
+                    <p className="font-medium text-ink">{t('workspace.header.analysisReady')}</p>
                     <p className="text-muted">{run.quality_message}</p>
                     <dl className="space-y-1.5 rounded-lg bg-canvas p-3 text-xs">
                       <div className="flex justify-between gap-3">
-                        <dt className="text-muted">Quality</dt>
+                        <dt className="text-muted">{t('workspace.header.quality')}</dt>
                         <dd className="font-medium text-ink">{run.analysis_quality}</dd>
                       </div>
                       <div className="flex justify-between gap-3">
-                        <dt className="text-muted">Exceptions</dt>
+                        <dt className="text-muted">{t('workspace.header.exceptions')}</dt>
                         <dd className="font-medium text-ink">{exceptions}</dd>
                       </div>
                       <div className="flex justify-between gap-3">
-                        <dt className="text-muted">Validation errors</dt>
+                        <dt className="text-muted">{t('workspace.header.validationErrors')}</dt>
                         <dd className="font-medium text-ink">{validationErrors}</dd>
                       </div>
                     </dl>
@@ -271,7 +274,7 @@ export function WorkspaceHeader({
                         }}
                         className="rounded-lg action-fill px-3 py-1.5 text-xs font-semibold"
                       >
-                        Review exceptions
+                        {t('workspace.header.reviewExceptions')}
                       </button>
                       <button
                         type="button"
@@ -281,13 +284,13 @@ export function WorkspaceHeader({
                         }}
                         className="rounded-lg border border-line px-3 py-1.5 text-xs font-semibold text-ink hover:bg-subtle"
                       >
-                        Previous analyses
+                        {t('workspace.nav.history')}
                       </button>
                     </div>
                   </div>
                 ) : (
                   <div className="space-y-3 px-4 py-4 text-sm text-muted">
-                    <p>No analysis notifications yet. Upload CSV files to create your first run.</p>
+                    <p>{t('workspace.header.noNotifications')}</p>
                     <button
                       type="button"
                       onClick={() => {
@@ -296,14 +299,14 @@ export function WorkspaceHeader({
                       }}
                       className="rounded-lg action-fill px-3 py-1.5 text-xs font-semibold"
                     >
-                      Upload &amp; analyze
+                      {t('workspace.views.dashboardView.uploadAndAnalyze')}
                     </button>
                   </div>
                 )}
               </div>
             ) : null}
           </div>
-          <div className="relative inline-block text-left">
+          <div className="relative inline-block text-start">
             <UserButton
               afterSignOutUrl="/"
               appearance={{

@@ -52,6 +52,15 @@ export function applyDocumentMetadata(metadata: DocumentMetadata): void {
     document.head.querySelectorAll('link[rel="canonical"]').forEach((el) => el.remove());
   }
 
+  document.head.querySelectorAll('link[rel="alternate"][hreflang]').forEach((el) => el.remove());
+  for (const alternate of metadata.alternates ?? []) {
+    const link = document.createElement('link');
+    link.setAttribute('rel', 'alternate');
+    link.setAttribute('hreflang', alternate.hreflang);
+    link.setAttribute('href', alternate.href);
+    document.head.appendChild(link);
+  }
+
   // Meta keywords are obsolete and must never be reintroduced by a stale build.
   document.head.querySelectorAll('meta[name="keywords"]').forEach((el) => el.remove());
 }

@@ -17,6 +17,7 @@ import { readFile, writeFile, rm } from 'node:fs/promises';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { build } from 'vite';
+import { localeBootScript } from './lib/locale-boot.mjs';
 
 const root = process.cwd();
 const distDir = join(root, 'dist');
@@ -80,7 +81,7 @@ function readClientAssets(manifest) {
   };
 }
 
-function renderDocument(metadata, { body, prerendered, assets }) {
+function renderDocument(metadata, { body, prerendered, assets, localeAttributes, bootScript }) {
   const metaTags = [
     `<meta name="robots" content="${escapeHtml(metadata.robots)}" />`,
     ...metadata.metas.map(
@@ -90,18 +91,23 @@ function renderDocument(metadata, { body, prerendered, assets }) {
   const canonical = metadata.canonical
     ? [`<link rel="canonical" href="${escapeHtml(metadata.canonical)}" />`]
     : [];
+  const alternates = (metadata.alternates ?? []).map(
+    (alt) => `<link rel="alternate" hreflang="${escapeHtml(alt.hreflang)}" href="${escapeHtml(alt.href)}" />`,
+  );
   const rootAttributes = prerendered ? ' data-prerendered="true"' : '';
 
   return `<!doctype html>
-<html lang="en">
+<html lang="${escapeHtml(localeAttributes.lang)}" dir="${escapeHtml(localeAttributes.dir)}">
   <head>
     <meta charset="UTF-8" />
+    <script>try{if(localStorage.getItem('marginovia.theme')==='dark')document.documentElement.classList.add('dark')}catch{}</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    ${bootScript}
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Inter+Display:wght@500;600;700&amp;display=swap" />
     <meta name="color-scheme" content="light dark" />
     <title>${escapeHtml(metadata.title)}</title>
-${[...metaTags, ...canonical].map((line) => `    ${line}`).join('\n')}
+${[...metaTags, ...canonical, ...alternates].map((line) => `    ${line}`).join('\n')}
 ${ICON_LINKS.map((line) => `    ${line}`).join('\n')}
 ${[...assets.stylesheets, ...assets.preloads].map((line) => `    ${line}`).join('\n')}
   </head>
@@ -134,6 +140,11 @@ async function main() {
   const assets = readClientAssets(manifest);
   const prerender = await import(`${pathToFileURL(join(ssrOutDir, 'entry.mjs')).href}?v=${Date.now()}`);
 
+  const defaultAttributes = prerender.documentLocaleAttributes(prerender.DEFAULT_LOCALE);
+  const bootSettings = Object.fromEntries(
+    prerender.publishedLocales().map((code) => [code, prerender.documentLocaleAttributes(code)]),
+  );
+  const bootScript = localeBootScript(bootSettings);
   const written = [];
 
   for (const route of prerender.PUBLIC_ROUTES) {
@@ -143,10 +154,12 @@ async function main() {
         `Prerendered ${route.path} does not contain its expected heading "${route.heading}".`,
       );
     }
-    const html = renderDocument(prerender.buildPublicMetadata(route), {
+    const html = renderDocument(prerender.buildLocaleMetadata(route), {
       body,
       prerendered: true,
       assets,
+      localeAttributes: defaultAttributes,
+      bootScript,
     });
     await writeFile(join(distDir, route.outputFile), html, 'utf8');
     written.push({ path: route.path, file: route.outputFile, bytes: Buffer.byteLength(html) });
@@ -156,6 +169,8 @@ async function main() {
     body: '',
     prerendered: false,
     assets,
+    localeAttributes: defaultAttributes,
+    bootScript,
   });
   await writeFile(join(distDir, 'app.html'), appHtml, 'utf8');
 
@@ -166,6 +181,8 @@ async function main() {
     body: '',
     prerendered: false,
     assets,
+    localeAttributes: defaultAttributes,
+    bootScript,
   });
   await writeFile(join(distDir, 'demo.html'), demoHtml, 'utf8');
 

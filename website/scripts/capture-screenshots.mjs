@@ -6,7 +6,13 @@
  * the same routing simulator used by `browser-check.mjs`. No test-only
  * dependencies are added.
  *
- * Usage: node scripts/capture-screenshots.mjs <output-directory> [route]
+ * Usage:
+ *   node scripts/capture-screenshots.mjs <output-directory> [route]
+ *   node scripts/capture-screenshots.mjs --rtl-matrix [output-directory]
+ *
+ * `--rtl-matrix` captures test-only LTR/RTL × light/dark × 390/768/1280
+ * screenshots of the built English page (direction applied at runtime) plus
+ * an injected RTL content fixture that is never shipped in `dist/`.
  */
 import { spawn } from 'node:child_process';
 import { existsSync } from 'node:fs';
@@ -15,8 +21,14 @@ import { tmpdir } from 'node:os';
 import { extname, join, resolve } from 'node:path';
 import { MIME_TYPES, resolveRequest } from './lib/vercel-static-server.mjs';
 
-const outputDirectory = resolve(process.cwd(), process.argv[2] ?? 'artifacts/screenshots');
-const route = process.argv[3] ?? '/';
+const rtlMatrix = process.argv[2] === '--rtl-matrix';
+const outputDirectory = resolve(
+  process.cwd(),
+  rtlMatrix
+    ? (process.argv[3] ?? 'artifacts/r4-03a/rtl-screenshots')
+    : (process.argv[2] ?? 'artifacts/screenshots'),
+);
+const route = rtlMatrix ? '/' : (process.argv[3] ?? '/');
 const websiteRoot = process.cwd();
 const distRoot = resolve(websiteRoot, 'dist');
 const origin = 'http://localhost:5173';
@@ -167,6 +179,109 @@ async function main() {
     return result.result.value;
   }
 
+  if (rtlMatrix) {
+    await send('Emulation.setScrollbarsHidden', { hidden: true });
+    const manifest = [];
+    // Test-only RTL content fixture: injected in the browser, never in dist/.
+    const rtlFixture = `<section class="card p-5" data-locale-test="rtl-fixture"><h1>مثال: رقم Meaning</h1>` +
+      `<p>طریقہ: <span class="money" data-locale-token="financial">PKR 3,500</span> — ` +
+      `<span data-locale-token="financial">SAMPLE-ORD-204</span></p>` +
+      `<div class="table-wrap"><table class="table"><thead><tr><th>نام</th><th>رقم</th></tr></thead>` +
+      `<tbody><tr><td>نمونہ</td><td class="money">PKR 12,460</td></tr></tbody></table></div>` +
+      `<select class="form-select w-full" aria-label="ٹیسٹ"><option>انتخاب</option></select></section>`;
+
+    for (const viewport of viewports) {
+      await send('Emulation.setDeviceMetricsOverride', {
+        width: viewport.width,
+        height: viewport.height,
+        deviceScaleFactor: 1,
+        mobile: viewport.width < 768,
+      });
+      for (const theme of ['light', 'dark']) {
+        for (const dir of ['ltr', 'rtl']) {
+          await goto(route);
+          await evaluate('document.fonts.ready.then(() => true)');
+          if (await evaluate("document.documentElement.classList.contains('dark')") !== (theme === 'dark')) {
+            await evaluate(`document.querySelector('header [data-locale-ui="theme-toggle"]').click()`);
+          }
+          await sleep(500);
+          await evaluate(`document.documentElement.dir = ${JSON.stringify(dir)}`);
+          await evaluate("document.querySelector('header')?.style.setProperty('position', 'static')");
+          const metrics = await evaluate(`(() => ({
+            dir: document.documentElement.dir,
+            overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+            dark: document.documentElement.classList.contains('dark'),
+          }))()`);
+          const filename = join(outputDirectory, `matrix-${viewport.width}-${theme}-${dir}.png`);
+          const { data } = await send('Page.captureScreenshot', {
+            format: 'png',
+            captureBeyondViewport: true,
+            fromSurface: true,
+          });
+          await writeFile(filename, Buffer.from(data, 'base64'));
+          manifest.push({ ...metrics, viewport: viewport.width, theme, dir, file: filename });
+          console.log(filename, JSON.stringify(metrics));
+        }
+      }
+
+      // Injected RTL fixture (test-only, RTL direction) for script + token isolation.
+      await goto(route);
+      await sleep(400);
+      await evaluate(`(() => {
+        document.documentElement.lang = 'ur-PK';
+        document.documentElement.dir = 'rtl';
+        const host = document.createElement('div');
+        host.id = 'rtl-test-fixture';
+        host.className = 'mx-auto max-w-5xl px-5 py-8';
+        host.innerHTML = ${JSON.stringify(rtlFixture)};
+        document.body.prepend(host);
+        return true;
+      })()`);
+      const fixtureMetrics = await evaluate(`(() => {
+        document.documentElement.lang = 'ur-PK';
+        document.documentElement.dir = 'rtl';
+        const token = document.querySelector('[data-locale-token="financial"]');
+        const table = document.querySelector('#rtl-test-fixture .table');
+        const select = document.querySelector('#rtl-test-fixture .form-select');
+        return {
+          dir: document.documentElement.dir,
+          tableAlign: getComputedStyle(table).textAlign,
+          tokenDirection: getComputedStyle(token).direction,
+          selectBackgroundPosition: getComputedStyle(select).backgroundPosition,
+          overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        };
+      })()`);
+      for (const theme of ['light', 'dark']) {
+        await evaluate(`(() => {
+          const isDark = document.documentElement.classList.contains('dark');
+          if (isDark !== ${theme === 'dark'}) document.querySelector('header [data-locale-ui="theme-toggle"]').click();
+          return true;
+        })()`);
+        await sleep(400);
+        const rect = await evaluate(`(() => {
+          const el = document.querySelector('#rtl-test-fixture');
+          const box = el.getBoundingClientRect();
+          window.scrollTo({ top: 0, behavior: 'instant' });
+          return { x: Math.max(0, box.x + scrollX), y: Math.max(0, box.y + scrollY), width: box.width, height: box.height };
+        })()`);
+        const filename = join(outputDirectory, `rtl-fixture-${viewport.width}-${theme}.png`);
+        const { data } = await send('Page.captureScreenshot', {
+          format: 'png',
+          captureBeyondViewport: true,
+          fromSurface: true,
+          clip: { ...rect, scale: 1 },
+        });
+        await writeFile(filename, Buffer.from(data, 'base64'));
+        manifest.push({ ...fixtureMetrics, viewport: viewport.width, theme, dir: 'rtl', fixture: true, file: filename });
+        console.log(filename, JSON.stringify(fixtureMetrics));
+      }
+    }
+    await writeFile(join(outputDirectory, 'rtl-matrix.json'), JSON.stringify(manifest, null, 2) + '\n');
+    const failures = manifest.filter((item) => item.overflow > 1);
+    if (failures.length) throw new Error(`RTL matrix horizontal overflow: ${JSON.stringify(failures)}`);
+    return;
+  }
+
   const routeSlug = route === '/' ? 'home' : route.replace(/^\//, '').replace(/[^a-z0-9]+/gi, '-');
   const selector = process.env.CAPTURE_SELECTOR;
 
@@ -192,8 +307,8 @@ async function main() {
     for (const theme of ['light', 'dark']) {
       await goto(route);
       await evaluate('document.fonts.ready.then(() => true)');
-      if (theme === 'dark') {
-        await evaluate(`document.querySelector('footer button[aria-label="Switch to dark mode"]').click()`);
+      if (await evaluate("document.documentElement.classList.contains('dark')") !== (theme === 'dark')) {
+        await evaluate(`document.querySelector('header [data-locale-ui="theme-toggle"]').click()`);
       }
       await sleep(700);
       await evaluate("document.querySelector('header')?.style.setProperty('position', 'static')");

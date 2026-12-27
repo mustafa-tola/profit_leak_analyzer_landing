@@ -1,12 +1,15 @@
 import { Link } from 'react-router-dom';
 import type { Industry } from '../data/industries';
+import { indexedKey, useTranslation } from '../i18n/useTranslation';
 
 type IndustryCardProps = {
   industry: Industry;
+  index: number;
   headingLevel?: 'h2' | 'h3';
 };
 
-export function IndustryCard({ industry, headingLevel = 'h3' }: IndustryCardProps) {
+export function IndustryCard({ industry, index, headingLevel = 'h3' }: IndustryCardProps) {
+  const t = useTranslation();
   const Heading = headingLevel;
   const headingId = `industry-${industry.id}-heading`;
   const available = industry.status === 'available';
@@ -14,17 +17,23 @@ export function IndustryCard({ industry, headingLevel = 'h3' }: IndustryCardProp
   return (
     <section aria-labelledby={headingId} className="border-t border-line pt-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent-ink">{industry.summary}</p>
-        <p className={`text-xs font-semibold ${available ? 'text-accent-ink' : 'text-warn'}`}>{industry.statusLabel}</p>
+        <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent-ink">
+          {t(indexedKey('industries.items', index, '.summary'))}
+        </p>
+        <p className={`text-xs font-semibold ${available ? 'text-accent-ink' : 'text-warn'}`}>
+          {t(indexedKey('industries.items', index, '.statusLabel'))}
+        </p>
       </div>
       <Heading id={headingId} className="mt-4 font-display text-2xl font-semibold text-ink">
-        {industry.name}
+        {t(indexedKey('industries.items', index, '.name'))}
       </Heading>
-      <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">{industry.description}</p>
+      <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">
+        {t(indexedKey('industries.items', index, '.description'))}
+      </p>
       <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
-        {industry.examples.map((example) => (
+        {industry.examples.map((example, exampleIndex) => (
           <li key={example} className="text-sm text-ink/80">
-            {example}
+            {t(indexedKey(`industries.items[${index}].examples`, exampleIndex))}
           </li>
         ))}
       </ul>
@@ -34,7 +43,7 @@ export function IndustryCard({ industry, headingLevel = 'h3' }: IndustryCardProp
           available ? 'action-fill' : 'border border-line bg-surface text-ink hover:bg-subtle'
         }`}
       >
-        {industry.cta}
+        {t(indexedKey('industries.items', index, '.cta'))}
       </Link>
     </section>
   );

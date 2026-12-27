@@ -7,7 +7,20 @@ import type {
   FreightRunResult,
   PaisaString,
 } from '../../../freight/index';
-import { FREIGHT_FINDING_LABELS, formatFreightPaisa } from '../freightFormat';
+import type { MessageKey } from '../../../i18n/useTranslation';
+import {
+  FINDING_LABEL_KEYS,
+  defaultFreightTranslate,
+  formatFreightPaisa,
+  freightFindingLabel,
+  type Translate,
+} from '../freightFormat';
+
+const COMPLETENESS_LABEL_KEYS: Record<'revenue' | 'cost' | 'baseline', MessageKey> = {
+  revenue: 'freight.dashboard.completeness.revenue',
+  cost: 'freight.dashboard.completeness.cost',
+  baseline: 'freight.dashboard.completeness.baseline',
+};
 
 export type FindingMixCode = FindingCode | 'OTHER';
 
@@ -91,17 +104,18 @@ function reliabilityAttention(
 
 export function buildFindingMix(
   findings: readonly FreightFinding[],
+  translate: Translate = defaultFreightTranslate,
 ): FindingMixItem[] {
   const counts = new Map<FindingCode, number>();
   for (const finding of findings) {
     counts.set(finding.code, (counts.get(finding.code) ?? 0) + 1);
   }
 
-  return Object.entries(FREIGHT_FINDING_LABELS)
-    .map(([code, label]) => ({
-      code: code as FindingCode,
-      label,
-      count: counts.get(code as FindingCode) ?? 0,
+  return (Object.keys(FINDING_LABEL_KEYS) as FindingCode[])
+    .map((code) => ({
+      code,
+      label: freightFindingLabel(code, translate),
+      count: counts.get(code) ?? 0,
     }))
     .sort((left, right) => right.count - left.count || left.label.localeCompare(right.label));
 }
@@ -159,7 +173,10 @@ export function buildVarianceItems(
   };
 }
 
-export function buildCompleteness(result: FreightRunResult): CompletenessView {
+export function buildCompleteness(
+  result: FreightRunResult,
+  translate: Translate = defaultFreightTranslate,
+): CompletenessView {
   const jobs = result.jobs;
   const completeJobs = jobs.filter((job) =>
     Object.values(job.reliability).every((value) => value === 'RELIABLE'),
@@ -167,15 +184,20 @@ export function buildCompleteness(result: FreightRunResult): CompletenessView {
 
   const row = (
     id: CompletenessItem['id'],
-    label: string,
+    labelKey: 'revenue' | 'cost' | 'baseline',
     count: number,
   ): CompletenessItem => ({
     id,
-    label,
+    label: translate(COMPLETENESS_LABEL_KEYS[labelKey]),
     detail:
       count === 0
-        ? 'Complete'
-        : `${count} ${count === 1 ? 'job needs' : 'jobs need'} attention`,
+        ? translate('freight.dashboard.completeness.complete')
+        : translate(
+            count === 1
+              ? 'freight.dashboard.completeness.jobNeedsAttention'
+              : 'freight.dashboard.completeness.jobsNeedAttention',
+            { count },
+          ),
     attention: count > 0,
   });
 
@@ -183,14 +205,17 @@ export function buildCompleteness(result: FreightRunResult): CompletenessView {
     completeJobs,
     jobCount: jobs.length,
     items: [
-      row('revenue', 'Revenue records', reliabilityAttention(jobs, 'revenue')),
-      row('cost', 'Cost records', reliabilityAttention(jobs, 'cost')),
-      row('baseline', 'Approved baselines', reliabilityAttention(jobs, 'baseline')),
+      row('revenue', 'revenue', reliabilityAttention(jobs, 'revenue')),
+      row('cost', 'cost', reliabilityAttention(jobs, 'cost')),
+      row('baseline', 'baseline', reliabilityAttention(jobs, 'baseline')),
     ],
   };
 }
 
-export function buildComparison(dashboard: FreightDashboard): ComparisonView {
+export function buildComparison(
+  dashboard: FreightDashboard,
+  translate: Translate = defaultFreightTranslate,
+): ComparisonView {
   const expected = dashboard.expectedGrossProfitComparablePaisa;
   const recorded = dashboard.recordedGrossProfitComparablePaisa;
   const net = dashboard.netVarianceComparablePaisa;
@@ -205,12 +230,16 @@ export function buildComparison(dashboard: FreightDashboard): ComparisonView {
   const netMagnitude = absolutePaisa(net);
   const title =
     dashboard.comparableJobCount === 0
-      ? 'No jobs can be compared in this analysis.'
+      ? translate('freight.dashboard.comparison.emptyTitle')
       : netAmount < 0n
-        ? `Recorded profit was ${formatFreightPaisa(netMagnitude.toString())} below the approved baseline`
+        ? translate('freight.dashboard.comparison.belowTitle', {
+            amount: formatFreightPaisa(netMagnitude.toString()),
+          })
         : netAmount > 0n
-          ? `Recorded profit was ${formatFreightPaisa(netMagnitude.toString())} above the approved baseline`
-          : 'Recorded profit matched the approved baseline';
+          ? translate('freight.dashboard.comparison.aboveTitle', {
+              amount: formatFreightPaisa(netMagnitude.toString()),
+            })
+          : translate('freight.dashboard.comparison.matchedTitle');
 
   return {
     empty: dashboard.comparableJobCount === 0,

@@ -1,0 +1,66 @@
+[
+  [
+    "Tab",
+    "A",
+    "Marginovia کا نشان",
+    true,
+    false,
+    false
+  ],
+  [
+    "Tab",
+    "SELECT",
+    "language-select",
+    true,
+    false,
+    false
+  ],
+  [
+    "Tab",
+    "BUTTON",
+    "ڈارک موڈ آن کریں",
+    true,
+    false,
+    false
+  ],
+  [
+    "Space",
+    "BUTTON",
+    "لائٹ موڈ آن کریں",
+    true,
+    true,
+    false
+  ],
+  [
+    "Tab",
+    "BUTTON",
+    "مینو کھولیں",
+    true,
+    true,
+    false
+  ],
+  [
+    "Space",
+    "BUTTON",
+    "مینو بند کریں",
+    true,
+    true,
+    true
+  ],
+  [
+    "Tab",
+    "A",
+    "آپ کیا دیکھ سکتے ہیں",
+    true,
+    true,
+    true
+  ],
+  [
+    "Escape",
+    "BUTTON",
+    "مینو کھولیں",
+    true,
+    true,
+    false
+  ]
+]

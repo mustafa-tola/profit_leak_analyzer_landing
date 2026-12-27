@@ -1,0 +1,9 @@
+{
+  "description": "Physical directional tokens intentionally retained after the R4-03A logical-property pass.",
+  "entries": [
+    { "pattern": "^left-0$", "reason": "Fixed overlay/pseudo-element coordinate" },
+    { "pattern": "^right-0$", "reason": "Fixed overlay/pseudo-element coordinate" },
+    { "pattern": "^left-1/2$", "reason": "Chart zero-axis midpoint geometry" },
+    { "pattern": "^text-left$", "reason": "Explicit monospace/code block alignment" }
+  ]
+}

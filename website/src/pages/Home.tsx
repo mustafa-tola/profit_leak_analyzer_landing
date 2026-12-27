@@ -2,9 +2,8 @@ import { useState } from 'react';
 import { Hero } from '../components/Hero';
 import { HowItWorks } from '../components/HowItWorks';
 import { CapabilitiesSection } from '../components/CapabilitiesSection';
-import { EcommerceSolution, FreightSolution } from '../components/SolutionSections';
+import { EcommerceSolution } from '../components/SolutionSections';
 import { ProductDemoSection } from '../components/ProductDemoSection';
-import { TrustSection } from '../components/TrustSection';
 import { Pricing } from '../components/Pricing';
 import { FaqSection } from '../components/FaqSection';
 import { LeadForm } from '../components/LeadForm';
@@ -19,9 +18,7 @@ export function Home({ theme }: { theme: 'light' | 'dark' }) {
       <HowItWorks />
       <CapabilitiesSection theme={theme} />
       <EcommerceSolution />
-      <FreightSolution />
       <ProductDemoSection />
-      <TrustSection />
       <Pricing onSelectPlan={setSelectedPlan} />
       <FaqSection />
       <LeadForm plan={selectedPlan} onPlanChange={setSelectedPlan} />
