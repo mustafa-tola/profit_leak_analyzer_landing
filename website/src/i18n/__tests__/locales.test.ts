@@ -23,7 +23,6 @@ import {
 } from '../translations';
 import { FINANCIAL_GLOSSARY, assertProtectedTokensPreserved, protectedTokens } from '../glossary';
 import { brand } from '../../data/brand';
-import { pricingNote } from '../../data/pricing';
 import { steps } from '../../data/steps';
 
 describe('locale registry', () => {
@@ -53,7 +52,8 @@ describe('English source of truth and approval gate', () => {
   it('sources the shared English catalog from the approved content modules', () => {
     expect(DEFAULT_LOCALE).toBe('en');
     expect(enMessages.brand.heroHeading).toBe(brand.hero.heading);
-    expect(enMessages.qualifications.pricingAndAccess).toBe(pricingNote);
+    expect(enMessages.qualifications.invitationOnly).toBe('New accounts are by invitation.');
+    expect(enMessages.qualifications.volumeAndAccess).toBe('We confirm volume and access before setting up your account.');
     expect(enMessages.howItWorks.steps[0].title).toBe(steps[0].title);
     expect(translationProblems(enMessages)).toEqual([]);
   });
@@ -95,7 +95,7 @@ describe('English source of truth and approval gate', () => {
 
   it('rejects catalogs that alter protected financial tokens', () => {
     const withChangedToken = structuredClone(enMessages);
-    withChangedToken.pricing.tiers[1].price = 'PKR 4,500';
+    withChangedToken.dashboard.kpis[0].value = 'PKR 48,240';
     expect(translationProblems(withChangedToken)).toEqual(
       expect.arrayContaining([expect.stringContaining('Protected financial tokens changed')]),
     );

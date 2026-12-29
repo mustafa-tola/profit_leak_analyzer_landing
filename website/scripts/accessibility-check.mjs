@@ -116,18 +116,17 @@ const DOM_CHECKS = `(() => {
   if (location.pathname === '/') {
     const primary = document.querySelector(innerWidth < 768 ? '#top a[href="/demo"]' : 'header a[href="/demo"]');
     if (!primary || !visible(primary) || primary.textContent.trim() !== 'View sample report') problems.push('Missing visible sample CTA');
-    const pricing = [...document.querySelectorAll('#pricing article a')];
-    const tops = pricing.map(el => el.getBoundingClientRect().top);
+    const quote = [...document.querySelectorAll('#ask-for-quote a[href="/#request-demo"]')];
     const menu = document.querySelector('header [data-locale-ui="menu-toggle"]');
     if (innerWidth >= 768 && primary && visible(menu) && primary.getBoundingClientRect().right > menu.getBoundingClientRect().left) problems.push('Menu overlaps CTA');
-    // Pricing cards stack below the lg breakpoint; only side-by-side cards share a top edge.
-    if (pricing.length !== 3 || pricing.some(el => el.getAttribute('href') !== '/#request-demo') ||
-        (innerWidth >= 1024 && Math.max(...tops) - Math.min(...tops) > 1)) problems.push('Pricing actions misaligned');
+    if (quote.length !== 1 || !visible(quote[0]) || quote[0].textContent.trim() !== 'Ask for a Quote' || quote[0].getBoundingClientRect().height < 44) problems.push('Quote CTA missing');
     if (!document.querySelector('#request-demo button[type=submit]:disabled') ||
-        document.querySelector('#request-demo :is(input,select):enabled')) problems.push('Booking enabled');
-    const pricingText = document.querySelector('#pricing')?.textContent ?? '';
-    if (!pricingText.includes('PKR') || !pricingText.includes('invitation') ||
-        !/confirm volume and access before setting up your account/i.test(pricingText)) problems.push('Pricing disclosure missing');
+        document.querySelector('#request-demo :is(input,select):enabled') ||
+        document.querySelector('#demo-plan')) problems.push('Booking enabled');
+    const quoteText = document.querySelector('#ask-for-quote')?.textContent ?? '';
+    if (!quoteText.includes('New accounts are by invitation.') || !quoteText.includes('We confirm volume and access before setting up your account.') ||
+        !quoteText.includes('Online requests are not open yet.') || !quoteText.includes('You can view the sample report now.')) problems.push('Quote disclosure missing');
+    if (['PKR 3,500', 'PKR 7,500', 'PKR 0', 'Simple plans'].some(text => quoteText.includes(text))) problems.push('Pricing content still visible');
   }
   // Test visible HTML text on solid backgrounds, compositing alpha in sRGB.
   const rgb = value => value.match(/[0-9.]+/g).map(Number);
@@ -254,7 +253,7 @@ async function main() {
         await sleep(100);
         const links = await evaluate(`Array.from(document.querySelectorAll('#mobile-primary-navigation a'))
           .filter(a => a.getBoundingClientRect().width > 0).map(a => a.pathname + a.hash)`);
-        for (const href of ['/#capabilities', '/#industries', '/#pricing', '/app', ...(viewport.width < 768 ? ['/demo'] : [])]) {
+        for (const href of ['/#capabilities', '/#industries', '/#ask-for-quote', '/app', ...(viewport.width < 768 ? ['/demo'] : [])]) {
           if (!links.includes(href)) failures.push('Mobile menu missing ' + href);
         }
         await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape', code: 'Escape' });

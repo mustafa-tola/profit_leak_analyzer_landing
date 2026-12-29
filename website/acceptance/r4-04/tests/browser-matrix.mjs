@@ -38,7 +38,7 @@ const ENGLISH_LEAKS = [
   'Payout variance',
   'Unexpected return fee',
   'Unsupported surcharge',
-  'Prices are in PKR. New accounts are by invitation.',
+  'Ask for a quote for your business.',
 ];
 
 const reviewMetadata = JSON.parse(await readFile(join(ROOT, 'review', 'metadata.json'), 'utf8'));

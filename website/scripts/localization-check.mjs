@@ -26,7 +26,7 @@ function check(name, condition, detail = '') {
 
 // ── Static document invariants ─────────────────────────────────────────────
 const APPROVED_MAIN_SHA256 = {
-  'index.html': '3d78b32d739f',
+  'index.html': 'de38145f2290',
   'industries.html': '48eca596097c',
   'privacy.html': '62a8eed82c48',
   'terms.html': '96fa7035f38c',

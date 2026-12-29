@@ -48,7 +48,7 @@ describe('approved marketing redesign', () => {
 
       'demo',
 
-      'pricing',
+      'ask-for-quote',
       'faqs',
       'request-demo',
     ];
@@ -70,7 +70,8 @@ describe('approved marketing redesign', () => {
 
     expect(header).toContain('>What you can see</a>');
     expect(header).toContain('>Industries</a>');
-    expect(header).toContain('>Pricing</a>');
+    expect(header).toContain('>Ask for Quote</a>');
+    expect(header).not.toContain('>Pricing</a>');
     expect(header).toContain('>Sign in</a>');
     expect(header).toContain('>View sample report</a>');
     expect(header).toContain('Switch to dark mode');
@@ -85,6 +86,7 @@ describe('approved marketing redesign', () => {
     expect(footer).toContain('>Sample report</a>');
     expect(footer).toContain('>Request access</a>');
     expect(footer).toContain('New accounts are by invitation.');
+    expect(footer).toContain('>Ask for Quote</a>');
   });
 
   it('shows Upload, Reconcile and Review with distinct availability states', () => {
@@ -119,15 +121,23 @@ describe('approved marketing redesign', () => {
     expect(home).not.toMatch(/built for cod/i);
   });
 
-  it('routes every pricing CTA to invitation-only onboarding', () => {
+  it('routes the quote CTA to invitation-only onboarding', () => {
     const markup = shell('/');
 
-    expect(markup).toContain('Simple plans for e-commerce sellers');
-    expect(markup).toContain('confirm volume and access before setting up your account');
+    expect(markup).toContain('Ask for a quote for your business.');
+    expect(markup).toContain('Ask for a Quote');
     expect(markup).toContain('New accounts are by invitation.');
-    expect(markup).not.toContain('Most popular');
-    expect(markup).not.toContain('featured');
-    expect((markup.match(/href="\/#request-demo"/g) ?? []).length).toBeGreaterThanOrEqual(3);
+    expect(markup).toContain('We confirm volume and access before setting up your account.');
+    expect(markup).toContain('Online requests are not open yet.');
+    expect(markup).toContain('You can view the sample report now.');
+    expect(markup).not.toContain('Simple plans for e-commerce sellers');
+    expect(markup).not.toMatch(/\bPKR\s?(?:0|3,500|7,500)\b/);
+    expect(markup).not.toContain('id="demo-plan"');
+    expect(markup).not.toContain('Plan of interest');
+    expect(markup).toContain('id="ask-for-quote"');
+    const quoteSection = markup.slice(markup.indexOf('id="ask-for-quote"'), markup.indexOf('id="faqs"'));
+    expect(quoteSection).toContain('href="/#request-demo"');
+    expect(quoteSection).toContain('Ask for a Quote');
   });
 
   it('keeps the demo-request form unavailable without a verified destination', () => {
@@ -141,6 +151,7 @@ describe('approved marketing redesign', () => {
     expect(markup).toContain('disabled=""');
     expect(markup).not.toContain('Request sent');
     expect(markup).not.toMatch(/mailto:sales@/i);
+    expect(markup).not.toContain('id="demo-plan"');
   });
 
   it('renders the noindex sample report with provisional labels and source traceability', () => {

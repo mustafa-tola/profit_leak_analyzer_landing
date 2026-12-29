@@ -110,7 +110,7 @@ describe('future localized routing simulation (en, ur, urr, pa)', () => {
 
   it('rejects changed protected tokens and mismatched placeholders on a simulated catalog', () => {
     const changedToken: Catalog = structuredClone(enMessages);
-    changedToken.pricing.tiers[1].price = 'PKR 4,500';
+    changedToken.dashboard.kpis[0].value = 'PKR 48,240';
     expect(translationProblems(changedToken)).toEqual(
       expect.arrayContaining([expect.stringContaining('Protected financial tokens changed')]),
     );

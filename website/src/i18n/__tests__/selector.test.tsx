@@ -6,7 +6,6 @@ import { LanguageSelector } from '../../components/LanguageSelector';
 import { LocaleProvider } from '../LocaleProvider';
 import { LOCALES } from '../locales';
 import { brand } from '../../data/brand';
-import { pricingNote } from '../../data/pricing';
 
 function renderHome() {
   return renderToStaticMarkup(
@@ -43,7 +42,10 @@ describe('language selector and unchanged English content', () => {
     expect(markup).toContain(brand.hero.body);
     expect(markup).toContain('Real product screen. Figures are examples. Flagged items need review.');
     expect(markup).toContain('A flagged item needs review. It is not a confirmed loss.');
-    expect(markup).toContain(pricingNote);
+    expect(markup).toContain('New accounts are by invitation.');
+    expect(markup).toContain('We confirm volume and access before setting up your account.');
+    expect(markup).toContain('Ask for a Quote');
+    expect(markup).not.toContain('PKR 3,500');
     expect(markup).toContain('Online requests are not open yet.');
     expect(markup).toContain('id="language-select"');
     expect(markup).not.toContain('اردو');

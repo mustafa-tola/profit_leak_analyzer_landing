@@ -153,14 +153,12 @@ export const publicMessages = {
       companyPlaceholder: 'Company name',
       workflow: 'Workflow',
       volume: 'Monthly volume',
-      plan: 'Plan of interest',
     },
     options: {
       workflowPlaceholder: 'Select a workflow',
       ecommerce: 'E-commerce settlement reconciliation',
       freight: 'Freight forwarding (preview)',
       volumePlaceholder: 'Select a range',
-      planOption: '{name} - {price} / month',
     },
     volumeOptions: [...volumeOptions] as string[],
     validation: {

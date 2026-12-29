@@ -155,15 +155,13 @@ export const urMessages: Catalog = {
       company: "کمپنی",
       companyPlaceholder: "کمپنی کا نام",
       workflow: "کام کا طریقہ",
-      volume: "ماہانہ لین دین کی تعداد",
-      plan: "پسندیدہ پلان"
+      volume: "ماہانہ لین دین کی تعداد"
     },
     options: {
       workflowPlaceholder: "کام کا طریقہ چنیں",
       ecommerce: "آن لائن کاروبار کی ادائیگیوں کا حساب ملانا",
       freight: "فریٹ فارورڈنگ (جھلک)",
-      volumePlaceholder: "تعداد کی حد منتخب کریں",
-      planOption: "{name} - {price} / مہینہ"
+      volumePlaceholder: "تعداد کی حد منتخب کریں"
     },
     volumeOptions: [
       "500 سے کم لین دین",
@@ -485,8 +483,8 @@ export const urMessages: Catalog = {
         href: "#industries"
       },
       {
-        label: "قیمتیں",
-        href: "#pricing"
+        label: "قوٹ کے لیے پوچھیں",
+        href: "#ask-for-quote"
       }
     ],
     footer: [
@@ -499,8 +497,8 @@ export const urMessages: Catalog = {
         href: "/industries"
       },
       {
-        label: "قیمتیں",
-        href: "#pricing"
+        label: "قوٹ کے لیے پوچھیں",
+        href: "#ask-for-quote"
       },
       {
         label: "نمونہ رپورٹ",
@@ -549,49 +547,12 @@ export const urMessages: Catalog = {
       }
     ]
   },
-  pricing: {
-    eyebrow: "قیمتیں",
-    title: "آن لائن بیچنے والوں کے لیے آسان پلان",
-    description: "مفت نمونہ رپورٹ سے شروع کریں۔ اکاؤنٹ بنانے سے پہلے ہم لین دین کی تعداد اور رسائی کی تصدیق کرتے ہیں۔",
-    currencyPeriod: "PKR / مہینہ",
-    perMonth: "/ مہینہ",
-    choosePlan: "{name} چنیں",
-    tiers: [
-      {
-        id: "free",
-        name: "مفت",
-        price: "PKR 0",
-        description: "ریکارڈ کی پہلی جانچ کے لیے۔",
-        features: [
-          "اپنی CSV فائلیں اپ لوڈ کریں",
-          "متوقع اور درج ادائیگیاں دیکھیں",
-          "جو رقمیں ادا نہیں ہوئیں اور جو انٹریاں چیک کرنی ہیں وہ دیکھیں"
-        ]
-      },
-      {
-        id: "growth",
-        name: "گروتھ",
-        price: "PKR 3,500",
-        description: "ہر مہینے ادائیگیاں چیک کرنے والی ٹیم کے لیے۔",
-        features: [
-          "مفت پلان کی تمام سہولتیں",
-          "اکاؤنٹ بناتے وقت ماہانہ لین دین کی تعداد کی تصدیق",
-          "ہر مہینے کی ادائیگیاں دیکھیں"
-        ]
-      },
-      {
-        id: "business",
-        name: "بزنس",
-        price: "PKR 7,500",
-        description: "زیادہ لین دین اور رسائی کے واضح پلان کے لیے۔",
-        features: [
-          "گروتھ کی تمام سہولتیں",
-          "دعوت سے پہلے زیادہ لین دین کی جانچ",
-          "اکاؤنٹ بناتے وقت رسائی اور مدد طے ہوتی ہیں"
-        ]
-      }
-    ],
-    note: "قیمتیں PKR میں ہیں۔ نیا اکاؤنٹ دعوت پر کھلتا ہے۔ اکاؤنٹ بنانے سے پہلے ہم تعداد اور رسائی کی تصدیق کرتے ہیں۔"
+  quote: {
+    eyebrow: "قوٹ",
+    title: "اپنے کاروبار کے لیے قوٹ پوچھیں۔",
+    description: "قوٹ آپ کی ماہانہ لین دین کی تعداد اور جن ریکارڈوں کی جانچ چاہتے ہیں اُن پر مبنی ہوتا ہے۔",
+    cta: "قوٹ کے لیے پوچھیں",
+    closedDetail: "آپ ابھی نمونہ رپورٹ دیکھ سکتے ہیں۔"
   },
   faqs: {
     eyebrow: "سوال",
@@ -701,7 +662,8 @@ export const urMessages: Catalog = {
     sampleData: "مثال کا ڈیٹا",
     figuresAreExamples: "اصل اسکرین۔ اعداد و شمار مثال ہیں۔ نشان والی انٹریاں چیک کرنا ضروری ہے۔",
     flaggedNeedsReview: "نشان والی انٹری چیک کرنی ضروری ہے۔ نقصان کی تصدیق نہیں ہوئی۔",
-    pricingAndAccess: "قیمتیں PKR میں ہیں۔ نیا اکاؤنٹ دعوت پر کھلتا ہے۔ اکاؤنٹ بنانے سے پہلے ہم تعداد اور رسائی کی تصدیق کرتے ہیں۔",
+    invitationOnly: "نیا اکاؤنٹ دعوت پر کھلتا ہے۔",
+    volumeAndAccess: "اکاؤنٹ بنانے سے پہلے ہم تعداد اور رسائی کی تصدیق کرتے ہیں۔",
     onlineRequestsClosed: "آن لائن درخواستیں ابھی قبول نہیں کی جا رہیں۔"
   },
   workspace: {

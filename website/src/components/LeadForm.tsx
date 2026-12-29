@@ -4,11 +4,8 @@ import { Input } from './ui/Input';
 import { Select } from './ui/Select';
 import { Button } from './ui/Button';
 import { volumeOptions } from '../data/leadForm';
-import { pricingTiers } from '../data/pricing';
-import type { PlanId } from '../data/pricing';
 import { indexedKey, useTranslation } from '../i18n/useTranslation';
 
-type LeadFormProps = { plan: PlanId; onPlanChange: (plan: PlanId) => void };
 type Status = 'idle' | 'sending' | 'sent' | 'error';
 type Errors = { email?: string; company?: string; workflow?: string; volume?: string };
 
@@ -27,7 +24,7 @@ function requestDestination(value?: string) {
 const bookingApproved = false;
 const REQUEST_ENDPOINT = bookingApproved ? requestDestination(endpoint) : undefined;
 
-export function LeadForm({ plan, onPlanChange }: LeadFormProps) {
+export function LeadForm() {
   const t = useTranslation();
   const [email, setEmail] = useState('');
   const [company, setCompany] = useState('');
@@ -64,7 +61,6 @@ export function LeadForm({ plan, onPlanChange }: LeadFormProps) {
           company: company.trim(),
           workflow,
           volume,
-          plan,
         }),
       });
       if (!response.ok || response.headers.get('content-type')?.includes('text/html')) throw new Error(`Request failed with status ${response.status}`);
@@ -183,22 +179,6 @@ export function LeadForm({ plan, onPlanChange }: LeadFormProps) {
                       ))}
                     </Select>
                   </div>
-
-                  <Select
-                    id="demo-plan"
-                    label={t('leadForm.fields.plan')}
-                    value={plan}
-                    onChange={(event) => onPlanChange(event.target.value as PlanId)}
-                  >
-                    {pricingTiers.map((tier, index) => (
-                      <option key={tier.id} value={tier.id}>
-                        {t('leadForm.options.planOption', {
-                          name: t(indexedKey('pricing.tiers', index, '.name')),
-                          price: t(indexedKey('pricing.tiers', index, '.price')),
-                        })}
-                      </option>
-                    ))}
-                  </Select>
 
                   {status === 'error' ? (
                     <p role="alert" className="text-sm text-danger">{submitError}</p>

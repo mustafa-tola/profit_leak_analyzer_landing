@@ -156,15 +156,13 @@ export const urrMessages: Catalog = {
       company: "Company",
       companyPlaceholder: "Company ka naam",
       workflow: "Kaam ka tareeqa",
-      volume: "Mahana len den ki tadaad",
-      plan: "Pasandeeda plan"
+      volume: "Mahana len den ki tadaad"
     },
     options: {
       workflowPlaceholder: "Kaam ka tareeqa chunein",
       ecommerce: "Online karobar ki adaigiyon ka hisaab milana",
       freight: "Freight forwarding (jhalak)",
-      volumePlaceholder: "Tadaad ki range chunein",
-      planOption: "{name} - {price} / mahina"
+      volumePlaceholder: "Tadaad ki range chunein"
     },
     volumeOptions: [
       "500 se kam len den",
@@ -486,8 +484,8 @@ export const urrMessages: Catalog = {
         href: "#industries"
       },
       {
-        label: "Qeematein",
-        href: "#pricing"
+        label: "Quote ke liye poochhein",
+        href: "#ask-for-quote"
       }
     ],
     footer: [
@@ -500,8 +498,8 @@ export const urrMessages: Catalog = {
         href: "/industries"
       },
       {
-        label: "Qeematein",
-        href: "#pricing"
+        label: "Quote ke liye poochhein",
+        href: "#ask-for-quote"
       },
       {
         label: "Sample report",
@@ -550,49 +548,12 @@ export const urrMessages: Catalog = {
       }
     ]
   },
-  pricing: {
-    eyebrow: "Qeematein",
-    title: "Online bechnay walon ke liye aasan plan",
-    description: "Muft sample report se shuru karein. Account banane se pehle hum len den ki tadaad aur rasai ki tasdeeq karte hain.",
-    currencyPeriod: "PKR / mahina",
-    perMonth: "/ mahina",
-    choosePlan: "{name} chunein",
-    tiers: [
-      {
-        id: "free",
-        name: "Muft",
-        price: "PKR 0",
-        description: "Record ki pehli jaanch ke liye.",
-        features: [
-          "Apni CSV files upload karein",
-          "Mutawaqqa aur darj adaigiyan dekhein",
-          "Jo raqmein ada nahi huin aur jo entries check karni hain woh dekhein"
-        ]
-      },
-      {
-        id: "growth",
-        name: "Growth",
-        price: "PKR 3,500",
-        description: "Har mahine adaigiyan check karne wali team ke liye.",
-        features: [
-          "Muft plan ki tamam sahulatein",
-          "Account banate waqt mahana len den ki tadaad ki tasdeeq",
-          "Har mahine ki adaigiyan dekhein"
-        ]
-      },
-      {
-        id: "business",
-        name: "Business",
-        price: "PKR 7,500",
-        description: "Zyada len den aur rasai ke wazeh plan ke liye.",
-        features: [
-          "Growth ki tamam sahulatein",
-          "Dawat se pehle zyada len den ki jaanch",
-          "Account banate waqt rasai aur madad tay hoti hain"
-        ]
-      }
-    ],
-    note: "Qeematein PKR mein hain. Naya account dawat par khulta hai. Account banane se pehle hum tadaad aur rasai ki tasdeeq karte hain."
+  quote: {
+    eyebrow: "Quote",
+    title: "Apne karobar ke liye quote poochhein.",
+    description: "Quote aap ki mahana len den ki tadaad aur jin records ki jaanch chahte hain un par mabni hota hai.",
+    cta: "Quote ke liye poochhein",
+    closedDetail: "Aap abhi sample report dekh sakte hain."
   },
   faqs: {
     eyebrow: "Sawal",
@@ -702,7 +663,8 @@ export const urrMessages: Catalog = {
     sampleData: "Misaal ka data",
     figuresAreExamples: "Asal screen. Aankray misaal hain. Nishan wali entries check karna zaroori hai.",
     flaggedNeedsReview: "Nishan wali entry check karni zaroori hai. Nuqsan ki tasdeeq nahi hui.",
-    pricingAndAccess: "Qeematein PKR mein hain. Naya account dawat par khulta hai. Account banane se pehle hum tadaad aur rasai ki tasdeeq karte hain.",
+    invitationOnly: "Naya account dawat par khulta hai.",
+    volumeAndAccess: "Account banane se pehle hum tadaad aur rasai ki tasdeeq karte hain.",
     onlineRequestsClosed: "Online darkhwastein abhi qabool nahi ki ja raheen."
   },
   workspace: {
