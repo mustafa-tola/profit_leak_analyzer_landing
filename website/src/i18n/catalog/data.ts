@@ -9,7 +9,6 @@ import { findings, kpis } from '../../data/dashboard';
 import { faqs } from '../../data/faqs';
 import { industries, industriesIntro } from '../../data/industries';
 import { footerLinks, navLinks } from '../../data/navigation';
-import { pricingNote, pricingTiers } from '../../data/pricing';
 import { principles } from '../../data/principles';
 import { steps } from '../../data/steps';
 
@@ -43,21 +42,12 @@ export const dataMessages = {
     description: 'Check the expected amount, the recorded amount, and the original row before you act.',
     principles: principles.map(({ title, description }) => ({ title, description })),
   },
-  pricing: {
-    eyebrow: 'Pricing',
-    title: 'Simple plans for e-commerce sellers',
-    description: 'Start with the free sample report. We confirm volume and access before setting up your account.',
-    currencyPeriod: 'PKR / month',
-    perMonth: '/ month',
-    choosePlan: 'Choose {name}',
-    tiers: pricingTiers.map(({ id, name, price, description, features }) => ({
-      id,
-      name,
-      price,
-      description,
-      features: [...features],
-    })),
-    note: pricingNote,
+  quote: {
+    eyebrow: 'Quotes',
+    title: 'Ask for a quote for your business.',
+    description: 'A quote is based on your monthly volume and the records you want to check.',
+    cta: 'Ask for a Quote',
+    closedDetail: 'You can view the sample report now.',
   },
   faqs: {
     eyebrow: 'Questions',
@@ -102,7 +92,8 @@ export const dataMessages = {
     sampleData: 'Example data',
     figuresAreExamples: 'Real product screen. Figures are examples. Flagged items need review.',
     flaggedNeedsReview: 'A flagged item needs review. It is not a confirmed loss.',
-    pricingAndAccess: pricingNote,
+    invitationOnly: 'New accounts are by invitation.',
+    volumeAndAccess: 'We confirm volume and access before setting up your account.',
     onlineRequestsClosed: 'Online requests are not open yet.',
   },
 } as const;

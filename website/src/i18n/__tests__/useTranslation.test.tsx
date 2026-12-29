@@ -28,7 +28,7 @@ describe('useTranslation', () => {
     expect(t('qualifications.flaggedNeedsReview')).toBe(enMessages.qualifications.flaggedNeedsReview);
     expect(t('navigation.primary[0].label')).toBe(enMessages.navigation.primary[0].label);
     expect(t('howItWorks.steps[0].title')).toBe(enMessages.howItWorks.steps[0].title);
-    expect(t('pricing.tiers[0].features[0]')).toBe(enMessages.pricing.tiers[0].features[0]);
+    expect(t('howItWorks.steps[0].detail')).toBe(enMessages.howItWorks.steps[0].detail);
     expect(t('leadForm.volumeOptions[1]')).toBe(enMessages.leadForm.volumeOptions[1]);
   });
 

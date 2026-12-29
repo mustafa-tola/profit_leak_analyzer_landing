@@ -1,17 +1,13 @@
-import { useState } from 'react';
 import { Hero } from '../components/Hero';
 import { HowItWorks } from '../components/HowItWorks';
 import { CapabilitiesSection } from '../components/CapabilitiesSection';
 import { EcommerceSolution } from '../components/SolutionSections';
 import { ProductDemoSection } from '../components/ProductDemoSection';
-import { Pricing } from '../components/Pricing';
+import { AskForQuote } from '../components/AskForQuote';
 import { FaqSection } from '../components/FaqSection';
 import { LeadForm } from '../components/LeadForm';
-import type { PlanId } from '../data/pricing';
 
 export function Home({ theme }: { theme: 'light' | 'dark' }) {
-  const [selectedPlan, setSelectedPlan] = useState<PlanId>('free');
-
   return (
     <main className="marketing-home">
       <Hero theme={theme} />
@@ -19,9 +15,9 @@ export function Home({ theme }: { theme: 'light' | 'dark' }) {
       <CapabilitiesSection theme={theme} />
       <EcommerceSolution />
       <ProductDemoSection />
-      <Pricing onSelectPlan={setSelectedPlan} />
+      <AskForQuote />
       <FaqSection />
-      <LeadForm plan={selectedPlan} onPlanChange={setSelectedPlan} />
+      <LeadForm />
     </main>
   );
 }
